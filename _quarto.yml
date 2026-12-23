@@ -100,6 +100,11 @@ book:
     - part: "Хавсралт"
       chapters:
         - A.qmd
+    - part: "Хавсралт B. Python"
+      chapters:
+        - B-1.qmd
+        - B-2.qmd
+        - B-4.qmd
     - part: "Сонгосон бодлогын хариу"
       chapters:
         - ans-1.qmd
