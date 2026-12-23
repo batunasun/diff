@@ -1,0 +1,152 @@
+# B.8 Лапласын хувиргалт {#sB-8 .unnumbered}
+
+*[7-р бүлэгт](7-1.qmd) хамаарна. Орчуулагчийн нэмэлт, эх номд байхгүй.*
+
+## Хувиргалт ба урвуу хувиргалт {#sB-8-a .unnumbered}
+
+```python
+import sympy as sp
+
+t, s = sp.symbols("t s", positive=True)
+
+def L(f):
+    return sp.laplace_transform(f, t, s, noconds=True)
+
+def Linv(F):
+    return sp.inverse_laplace_transform(F, s, t)
+
+for f in [t**3, sp.exp(-2*t)*sp.cos(3*t), t*sp.sin(2*t)]:
+    print(f, " -> ", sp.simplify(L(f)))
+```
+
+```text
+t**3  ->  6/s**4
+exp(-2*t)*cos(3*t)  ->  (s + 2)/((s + 2)**2 + 9)
+t*sin(2*t)  ->  4*s/(s**4 + 8*s**2 + 16)
+```
+
+$t$-г эерэг (`positive=True`) гэж зарласан нь чухал. Ингэхгүй бол урвуу хувиргалтын хариунд `Heaviside(t)` үржигдэхүүн илүү гарч ирнэ. `noconds=True` нь $s > a$ маягийн нөхцөлийг хариунаас хасна.
+
+::: {#exB-8-1 .book-example}
+**Жишээ 1.** [7.3-р хэсгийн Жишээ 2](7-3.qmd#ex7-3-2): $R(s) = \dfrac{s^2 + 1}{s^3 - 2s^2 - 8s}$ функцийн урвуу хувиргалтыг ол.
+:::
+
+```python
+R = (s**2 + 1)/(s**3 - 2*s**2 - 8*s)
+print("энгийн бутархай:", sp.apart(R, s))
+print("урвуу хувиргалт:", sp.expand(Linv(R)))
+```
+
+```text
+энгийн бутархай: 5/(12*(s + 2)) + 17/(24*(s - 4)) - 1/(8*s)
+урвуу хувиргалт: 17*exp(4*t)/24 - 1/8 + 5*exp(-2*t)/12
+```
+
+`apart` нь энгийн бутархайд задлах үйлдэл. Гараар бодохдоо коэффициентээ үүгээр шалгаарай.
+
+## Анхны нөхцөлтэй бодлого {#sB-8-b .unnumbered}
+
+::: {#exB-8-2 .book-example}
+**Жишээ 2.** [7.2-р хэсгийн Жишээ 1](7-2.qmd#ex7-2-1): $x'' - x' - 6x = 0$, $x(0) = 2$, $x'(0) = -1$.
+:::
+
+Гар аргын гурван алхмыг яг дагана: тэгшитгэлийг хувиргах, $X(s)$-ийг олох, буцааж хувиргах.
+
+```python
+X = sp.symbols("X")
+x0, v0 = 2, -1
+
+transformed = (s**2*X - s*x0 - v0) - (s*X - x0) - 6*X      # = 0
+Xs = sp.solve(transformed, X)[0]
+print("X(s) =", sp.factor(Xs))
+print("x(t) =", sp.expand(Linv(Xs)))
+```
+
+```text
+X(s) = (2*s - 3)/((s - 3)*(s + 2))
+x(t) = 3*exp(3*t)/5 + 7*exp(-2*t)/5
+```
+
+## Тасралттай хүч {#sB-8-c .unnumbered}
+
+::: {#exB-8-3 .book-example}
+**Жишээ 3.** [7.5-р хэсгийн Жишээ 4](7-5.qmd#ex7-5-4): $x'' + 4x = f(t)$, $x(0) = x'(0) = 0$. Энд $0 \leqq t < 2\pi$ үед $f(t) = \cos 2t$, цааш $f(t) = 0$.
+:::
+
+Номын хариу: $t < 2\pi$ үед $x = \frac{1}{4}t\sin 2t$, цааш $x = \frac{\pi}{2}\sin 2t$. Үүнийг тоон шийдтэй тулгая. Тасралттай хүчтэй бодлогыг тасралтын цэг дээр нь хувааж, хэсэг бүрийг тусад нь бодох нь найдвартай: нэг хэсгийн төгсгөлийн төлөв дараагийн хэсгийн анхны нөхцөл болно.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+def piece(F, t0, t1, u0):
+    """x'' + 4x = F(t) бодлогыг [t0, t1] дээр u0 = [x, x'] төлвөөс эхлүүлж бодно."""
+    tt = np.linspace(t0, t1, 400)
+    sol = solve_ivp(lambda t, u: [u[1], F(t) - 4*u[0]], (t0, t1), u0,
+                    t_eval=tt, rtol=1e-10, atol=1e-10)
+    return tt, sol.y
+
+T = 2*np.pi
+t1, u1 = piece(lambda t: np.cos(2*t), 0, T, [0, 0])
+t2, u2 = piece(lambda t: 0, T, 2*T, u1[:, -1])
+
+plt.figure(figsize=(6.5, 3.5))
+plt.plot(t1, u1[0], lw=2, label=r"$f(t) = \cos 2t$")
+plt.plot(t2, u2[0], lw=2, label="$f(t) = 0$")
+plt.xlabel("$t$")
+plt.ylabel("$x$")
+plt.legend(loc="upper left")
+plt.show()
+
+print("зөрүү:", f"{np.abs(u1[0] - t1*np.sin(2*t1)/4).max():.0e},",
+      f"{np.abs(u2[0] - np.pi/2*np.sin(2*t2)).max():.0e}")
+```
+
+```text
+зөрүү: 3e-10, 8e-10
+```
+
+::: {#fB-8-1 .book-figure}
+![](images/B-8-1.png){.wide}
+
+**Зураг B.8.1.** Хүч үйлчилж байхад далайц өсөж, хүчийг авмагц тогтворжино. [Зураг 7.5.6](7-5.qmd#f7-5-6)-тай харьцуул.
+:::
+
+## Импульс {#sB-8-d .unnumbered}
+
+::: {#exB-8-4 .book-example}
+**Жишээ 4.** [7.6-р хэсгийн Жишээ 1](7-6.qmd#ex7-6-1): $x'' + 4x = 8\delta_{2\pi}(t)$, $x(0) = 3$, $x'(0) = 0$.
+:::
+
+Компьютер дельта функцийг шууд тооцож чадахгүй. Гэвч утгыг нь бид мэднэ: $m = 1$ массад өгсөн $p = 8$ импульс нь байрлалыг өөрчлөхгүйгээр хурдыг агшин зуур $p/m = 8$-аар нэмнэ. Иймд $t = 2\pi$ дээр зогсоод, хурдан дээр 8 нэмээд үргэлжлүүлнэ.
+
+```python
+t1, u1 = piece(lambda t: 0, 0, T, [3, 0])
+t2, u2 = piece(lambda t: 0, T, 2*T, u1[:, -1] + [0, 8])
+
+plt.figure(figsize=(6.5, 3.5))
+plt.plot(np.r_[t1, t2], np.r_[u1[0], u2[0]], lw=2)
+plt.axvline(T, color="0.6", ls=":")
+plt.xlabel("$t$")
+plt.ylabel("$x$")
+plt.show()
+
+print("далайц: өмнө", np.abs(u1[0]).max().round(3), " дараа", np.abs(u2[0]).max().round(3))
+```
+
+```text
+далайц: өмнө 3.0  дараа 5.0
+```
+
+::: {#fB-8-2 .book-figure}
+![](images/B-8-2.png){.wide}
+
+**Зураг B.8.2.** $t = 2\pi$ үеийн цохилт далайцыг 3-аас 5 болгоно. [Зураг 7.6.3](7-6.qmd#f7-6-3)-тай харьцуул.
+:::
+
+## Өөрөө туршаарай {#sB-8-e .unnumbered}
+
+1. [Лапласын хувиргалтын хүснэгтээс](laplace.qmd) гурван томьёог `L` функцээр шалга.
+2. [7.3-р хэсгийн Жишээ 1](7-3.qmd#ex7-3-1)-ийн $x'' + 6x' + 34x = 0$, $x(0) = 3$, $x'(0) = 1$ бодлогыг Жишээ 2-ын гурван алхмаар бод.
+3. Жишээ 4-т цохилтыг $t = \pi/4$ агшинд өг. Масс тэр үед хаана байх вэ, далайц хэд болох вэ?

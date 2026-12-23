@@ -104,7 +104,14 @@ book:
       chapters:
         - B-1.qmd
         - B-2.qmd
+        - B-3.qmd
         - B-4.qmd
+        - B-5.qmd
+        - B-6.qmd
+        - B-7.qmd
+        - B-8.qmd
+        - B-9.qmd
+        - B-10.qmd
     - part: "Сонгосон бодлогын хариу"
       chapters:
         - ans-1.qmd

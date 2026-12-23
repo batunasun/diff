@@ -1,0 +1,146 @@
+# B.5 Хэлбэлзэл: замхрал ба резонанс {#sB-5 .unnumbered}
+
+*[3.4](3-4.qmd) ба [3.6-р хэсэгт](3-6.qmd) хамаарна. Орчуулагчийн нэмэлт, эх номд байхгүй.*
+
+Энэ хэсэгт $mx'' + cx' + kx = F(t)$ тэгшитгэлийг нэг функцээр бодож, параметрийг нь өөрчлөхөд хөдөлгөөн хэрхэн хувирахыг харна. Хоёрдугаар эрэмбийн тэгшитгэлийг `solve_ivp`-д өгөхийн тулд $v = x'$ гэж аваад систем болгоно:
+
+$$
+x' = v, \quad v' = \frac{F(t) - cv - kx}{m}.
+$$
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+def oscillator(m, c, k, x0, v0, t, F=lambda t: 0):
+    """mx'' + cx' + kx = F(t), x(0) = x0, x'(0) = v0. t дээрх x-ийг буцаана."""
+    def rhs(t, u):
+        x, v = u
+        return [v, (F(t) - c*v - k*x)/m]
+    sol = solve_ivp(rhs, (t[0], t[-1]), [x0, v0], t_eval=t, rtol=1e-9, atol=1e-9)
+    return sol.y[0]
+```
+
+## Гурван төрлийн замхрал {#sB-5-a .unnumbered}
+
+::: {#exB-5-1 .book-example}
+**Жишээ 1.** [3.4-р хэсгийн Жишээ 2](3-4.qmd#ex3-4-2)-ын $m = \frac{1}{2}$, $k = 50$, $x(0) = 1$, $x'(0) = -5$ системд $c = 1$ байв. $c$-г ихэсгэвэл юу болох вэ?
+:::
+
+Критик замхрал $c_{\text{cr}} = \sqrt{4km} = 10$ үед тохионо.
+
+```python
+t = np.linspace(0, 2.5, 500)
+plt.figure(figsize=(6.5, 3.8))
+for c, name in [(1, "дутуу"), (10, "критик"), (20, "хэт")]:
+    plt.plot(t, oscillator(0.5, c, 50, 1, -5, t), lw=2, label=f"$c = {c}$ ({name})")
+plt.axhline(0, color="0.7", lw=0.8)
+plt.xlabel("$t$ (с)")
+plt.ylabel("$x$ (м)")
+plt.legend()
+plt.show()
+
+w1 = np.sqrt(99)
+book = np.exp(-t)*(np.cos(w1*t) - 4/w1*np.sin(w1*t))
+print("номын томьёотой хамгийн их зөрүү:",
+      f"{np.abs(oscillator(0.5, 1, 50, 1, -5, t) - book).max():.0e}")
+```
+
+```text
+номын томьёотой хамгийн их зөрүү: 1e-09
+```
+
+::: {#fB-5-1 .book-figure}
+![](images/B-5-1.png){.wide}
+
+**Зураг B.5.1.** Нэг системийн дутуу, критик, хэт замхралтай хөдөлгөөн.
+:::
+
+$c = 1$ үеийн тоон шийд номын $x(t) = e^{-t}\left(\cos\sqrt{99}\,t - \frac{4}{\sqrt{99}}\sin\sqrt{99}\,t\right)$ томьёотой таарч байна.
+
+## Цохилт {#sB-5-b .unnumbered}
+
+::: {#exB-5-2 .book-example}
+**Жишээ 2.** [3.6-р хэсгийн Жишээ 2](3-6.qmd#ex3-6-2): $m = 0.1$, $\omega_0 = 55$, $F(t) = 50\cos 45t$. Энд $k = m\omega_0^2 = 302.5$.
+:::
+
+```python
+t = np.linspace(0, 2, 3000)
+x = oscillator(0.1, 0, 302.5, 0, 0, t, F=lambda t: 50*np.cos(45*t))
+
+plt.figure(figsize=(6.5, 3.2))
+plt.plot(t, x, lw=1)
+plt.plot(t, np.sin(5*t), "--", color="C3")
+plt.plot(t, -np.sin(5*t), "--", color="C3", label=r"$\pm\sin 5t$")
+plt.xlabel("$t$")
+plt.ylabel("$x$")
+plt.legend(loc="upper right")
+plt.show()
+```
+
+::: {#fB-5-2 .book-figure}
+![](images/B-5-2.png){.wide}
+
+**Зураг B.5.2.** $x(t) = \sin 5t\sin 50t$. Далайц нь $\sin 5t$ муруйгаар аажим өөрчлөгдөнө. [Зураг 3.6.3](3-6.qmd#f3-6-3)-тай харьцуул.
+:::
+
+## Практик резонанс {#sB-5-c .unnumbered}
+
+::: {#exB-5-3 .book-example}
+**Жишээ 3.** [3.6-р хэсгийн Жишээ 6](3-6.qmd#ex3-6-6)-ийн $x'' + 2x' + 26x = 82\cos\omega t$ системийн тогтворжсон далайц аль $\omega$ үед хамгийн их вэ?
+:::
+
+Номд уламжлал авч $\omega = \sqrt{24}$ гэж олсон. Бид $C(\omega)$ функцийн хамгийн их утгыг шууд хайгаад, дараа нь тэгшитгэлийг өөрийг нь бодож шалгана.
+
+```python
+from scipy.optimize import minimize_scalar
+
+def amplitude(w, m=1, c=2, k=26, F0=82):
+    return F0/np.sqrt((k - m*w**2)**2 + (c*w)**2)
+
+best = minimize_scalar(lambda w: -amplitude(w), bounds=(1, 10), method="bounded")
+print(f"хамгийн их далайц C = {-best.fun:.4f}, w = {best.x:.4f}, sqrt(24) = {24**0.5:.4f}")
+
+# Шалгалт: шилжилтийн шийд замхарсны дараах бодит далайц
+t = np.linspace(0, 40, 8000)
+for w in [4, 24**0.5, 7]:
+    x = oscillator(1, 2, 26, 6, 0, t, F=lambda t: 82*np.cos(w*t))
+    print(f"w = {w:.4f}: тоон шийдийн далайц {np.abs(x[t > 20]).max():.4f}, "
+          f"томьёо {amplitude(w):.4f}")
+```
+
+```text
+хамгийн их далайц C = 8.2000, w = 4.8990, sqrt(24) = 4.8990
+w = 4.0000: тоон шийдийн далайц 6.4031, томьёо 6.4031
+w = 4.8990: тоон шийдийн далайц 8.2000, томьёо 8.2000
+w = 7.0000: тоон шийдийн далайц 3.0454, томьёо 3.0454
+```
+
+$\omega = 4$ үеийн далайц $\sqrt{41} \approx 6.4031$ нь мөн номынхтой таарна.
+
+```python
+w = np.linspace(0, 10, 400)
+plt.figure(figsize=(6, 3.8))
+for c in [0.5, 1, 2, 4]:
+    plt.plot(w, amplitude(w, c=c), lw=2, label=f"$c = {c}$")
+plt.axvline(np.sqrt(26), color="0.6", ls=":")
+plt.xlabel(r"$\omega$")
+plt.ylabel(r"$C(\omega)$")
+plt.legend()
+plt.show()
+```
+
+::: {#fB-5-3 .book-figure}
+![](images/B-5-3.png)
+
+**Зураг B.5.3.** Замхрал багасах тусам оргил өндөр болж, $\omega_0 = \sqrt{26}$ (цэгтэй шугам) руу ойртоно.
+:::
+
+Гүүр, автомашины хийц зохиохдоо гадны хүчний давтамжийг энэ оргилоос хол байлгах, эсвэл замхралыг нэмэх шаардлагатай байдгийн учир энэ.
+
+## Өөрөө туршаарай {#sB-5-d .unnumbered}
+
+1. Жишээ 1-д $c = 9$ ба $c = 11$ авч, критик тохиолдолтой нэг зурагт зур. Аль нь тэнцвэртээ хамгийн хурдан хүрэх вэ?
+2. $x'' + 9x = 80\cos\omega t$, $x(0) = x'(0) = 0$ системд $\omega = 5$, $3.2$, $3$ гэж авч зур. $\omega = 3$ үед юу болох вэ?
+3. [3.6-р хэсгийн Жишээ 5](3-6.qmd#ex3-6-5)-ын автомашинд ($m = 800$, $k = 7 \times 10^4$) замхруулагч $c = 3000$-ыг буцааж холбоод, далайцыг хурдны функц болгон зур.

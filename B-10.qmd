@@ -1,0 +1,211 @@
+# B.10 Фурьегийн цуваа, дулаан ба долгион {#sB-10 .unnumbered}
+
+*[9](9-1.qmd) ба [10-р бүлэгт](10-1.qmd) хамаарна. Орчуулагчийн нэмэлт, эх номд байхгүй.*
+
+## Фурьегийн коэффициентийг тоогоор олох {#sB-10-a .unnumbered}
+
+::: {#exB-10-1 .book-example}
+**Жишээ 1.** [9.1-р хэсгийн Жишээ 2](9-1.qmd#ex9-1-2)-ын функц: $-\pi < t \leqq 0$ үед $f(t) = 0$, $0 < t < \pi$ үед $f(t) = t$. Номын хариу: $a_0 = \frac{\pi}{2}$, сондгой $n$-д $a_n = -\frac{2}{n^2\pi}$ (тэгш бол 0), $b_n = \frac{(-1)^{n+1}}{n}$.
+:::
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import quad
+
+def fourier(f, L, N, points=None):
+    """2L үетэй f-ийн a_0..a_N, b_0..b_N. points: f-ийн тасралт, хугарлын цэгүүд."""
+    def integral(g):
+        return quad(g, -L, L, points=points, limit=200)[0]/L
+    a = [integral(lambda t: f(t)*np.cos(n*np.pi*t/L)) for n in range(N + 1)]
+    b = [integral(lambda t: f(t)*np.sin(n*np.pi*t/L)) for n in range(N + 1)]
+    return np.array(a), np.array(b)
+
+a, b = fourier(lambda t: t if t > 0 else 0, np.pi, 4, points=[0])
+print("a =", a.round(4))
+print("b =", b.round(4))
+print("ном: a0 =", round(np.pi/2, 4), " a1 =", round(-2/np.pi, 4), " a3 =", round(-2/(9*np.pi), 4))
+```
+
+```text
+a = [ 1.5708 -0.6366  0.     -0.0707  0.    ]
+b = [ 0.      1.     -0.5     0.3333 -0.25  ]
+ном: a0 = 1.5708  a1 = -0.6366  a3 = -0.0707
+```
+
+## Гиббсийн үзэгдэл {#sB-10-b .unnumbered}
+
+::: {#exB-10-2 .book-example}
+**Жишээ 2.** [9.1-р хэсгийн Жишээ 1](9-1.qmd#ex9-1-1)-ийн дөрвөлжин долгионы хэсэгчилсэн нийлбэр
+
+$$
+S_N(t) = \frac{4}{\pi}\sum_{n=1}^N \frac{\sin(2n - 1)t}{2n - 1}.
+$$
+:::
+
+```python
+def S(N, t):
+    return 4/np.pi*sum(np.sin((2*n - 1)*t)/(2*n - 1) for n in range(1, N + 1))
+
+t = np.linspace(-np.pi, np.pi, 4001)
+fig, axes = plt.subplots(1, 3, figsize=(11, 3), sharey=True)
+for ax, N in zip(axes, [3, 12, 50]):
+    ax.plot(t, np.sign(t), color="0.7", lw=2)
+    ax.plot(t, S(N, t), lw=1.2)
+    ax.set_title(f"$N = {N}$")
+    ax.set_xlabel("$t$")
+plt.show()
+
+fine = np.linspace(0, 0.5, 200001)
+for N in [3, 12, 50, 200]:
+    print(f"N = {N:3d}: хамгийн их утга {S(N, fine).max():.4f}")
+```
+
+```text
+N =   3: хамгийн их утга 1.1862
+N =  12: хамгийн их утга 1.1796
+N =  50: хамгийн их утга 1.1790
+N = 200: хамгийн их утга 1.1790
+```
+
+::: {#fB-10-1 .book-figure}
+![](images/B-10-1.png){.wide}
+
+**Зураг B.10.1.** Гишүүн нэмэх тусам хэт давалт нарийсах боловч намдахгүй. [Зураг 9.1.3](9-1.qmd#f9-1-3)-тай харьцуул.
+:::
+
+Хамгийн их утга 1 биш, $1.179$ орчим руу тэмүүлнэ. Энэ бол программын алдаа биш, Гиббсийн үзэгдэл.
+
+## Хөрч буй саваа {#sB-10-c .unnumbered}
+
+::: {#exB-10-3 .book-example}
+**Жишээ 3.** [9.5-р хэсгийн Жишээ 2](9-5.qmd#ex9-5-2): $L = 50$ см саваа $100^\circ$C-аас, хоёр үзүүр нь $0^\circ$C-д хөрнө.
+
+$$
+u(x, t) = \frac{400}{\pi}\sum_{n \text{ сондгой}} \frac{1}{n}\exp\left(-\frac{n^2\pi^2kt}{L^2}\right)\sin\frac{n\pi x}{L}.
+$$
+:::
+
+```python
+def rod(x, t, k, L=50, u0=100, terms=200):
+    n = np.arange(1, 2*terms, 2)[:, None]
+    return 4*u0/np.pi*np.sum(np.exp(-(n*np.pi/L)**2*k*t)/n*np.sin(n*np.pi*x/L), axis=0)
+
+x = np.linspace(0, 50, 300)
+plt.figure(figsize=(6, 4))
+for t in [10, 100, 300, 900, 1800, 3600]:
+    plt.plot(x, rod(x, t, 0.15), lw=2, label=f"$t = {t}$ с")
+plt.xlabel("$x$ (см)")
+plt.ylabel("$u$ (°C)")
+plt.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
+plt.show()
+
+print("төмөр  k = 0.15:  u(25, 1800) =", rod(np.array([25]), 1800, 0.15).round(2))
+print("бетон  k = 0.005: u(25, 1800) =", rod(np.array([25]), 1800, 0.005).round(2))
+```
+
+```text
+төмөр  k = 0.15:  u(25, 1800) = [43.85]
+бетон  k = 0.005: u(25, 1800) = [100.]
+```
+
+::: {#fB-10-2 .book-figure}
+![](images/B-10-2.png)
+
+**Зураг B.10.2.** Төмөр савааны температурын хуваарилалт янз бүрийн агшинд.
+:::
+
+Хоёр тоо номын $43.85^\circ$C ба $100.00^\circ$C-тай таарна.
+
+## Ижил бодлогыг цуваагүйгээр {#sB-10-d .unnumbered}
+
+Савааг $\Delta x$ зайтай цэгүүдэд хувааж, $u_{xx}$-ийг ялгавраар солиход цэг бүрд нэг ердийн дифференциал тэгшитгэл гарна:
+
+$$
+\frac{du_i}{dt} = k\,\frac{u_{i-1} - 2u_i + u_{i+1}}{(\Delta x)^2}.
+$$
+
+Энэ аргыг шулуунуудын арга (*method of lines*) гэнэ. Томьёогоор бодогдохгүй бодлогод ч ажилладаг нь давуу тал.
+
+```python
+from scipy.integrate import solve_ivp
+
+n, L, k = 101, 50, 0.15
+dx = L/(n - 1)
+
+def heat(t, u):
+    du = np.zeros(n)                                   # үзүүрүүд 0 градус хэвээр
+    du[1:-1] = k*(u[:-2] - 2*u[1:-1] + u[2:])/dx**2
+    return du
+
+u0 = np.full(n, 100.0)
+u0[[0, -1]] = 0
+sol = solve_ivp(heat, (0, 1800), u0, method="BDF", rtol=1e-8, atol=1e-8)
+print("u(25, 1800) =", sol.y[n//2, -1].round(2))
+```
+
+```text
+u(25, 1800) = 43.85
+```
+
+`method="BDF"` нь ийм *хөшүүн* системд зориулсан арга. Анхдагч RK45 зөв хариу өгөх боловч маш олон жижиг алхам хийнэ.
+
+## Хэлбэлзэх утас {#sB-10-e .unnumbered}
+
+::: {#exB-10-4 .book-example}
+**Жишээ 4.** Дундаасаа татаж тавьсан, $L = \pi$, $a = 1$ утас ([9.6-р хэсэг](9-6.qmd)). Анхны хэлбэр нь $f(x) = \frac{\pi}{2} - \left|x - \frac{\pi}{2}\right|$ гурвалжин, анхны хурд тэг.
+:::
+
+Даламберын шийд $y(x, t) = \frac{1}{2}[F(x + at) + F(x - at)]$. Энд $F$ нь $f$-ийн сондгой, $2L$ үетэй үргэлжлэл.
+
+```python
+def F(x):
+    z = (x + np.pi) % (2*np.pi) - np.pi             # [-pi, pi) руу шилжүүлэх
+    return np.sign(z)*(np.pi/2 - np.abs(np.abs(z) - np.pi/2))
+
+x = np.linspace(0, np.pi, 400)
+fig, axes = plt.subplots(1, 5, figsize=(12, 2.4), sharey=True)
+for ax, frac in zip(axes, [0, 0.25, 0.5, 0.75, 1]):
+    t = frac*np.pi
+    ax.plot(x, (F(x + t) + F(x - t))/2, lw=2)
+    ax.axhline(0, color="0.7", lw=0.8)
+    ax.set_title(rf"$t = {frac}\pi$")
+plt.show()
+```
+
+::: {#fB-10-3 .book-figure}
+![](images/B-10-3.png){.wide}
+
+**Зураг B.10.3.** Утас синусоид хэлбэрээр биш, оройгоо тэгшилсэн трапец хэлбэрээр хөдөлж, хагас үеийн дараа ($t = \pi$) толин хэлбэртээ ирнэ.
+:::
+
+## Цилиндр ба Бесселийн цуваа {#sB-10-f .unnumbered}
+
+::: {#exB-10-5 .book-example}
+**Жишээ 5.** [10.4-р хэсгийн Жишээ 1](10-4.qmd#ex10-4-1)-ийн (a) тохиолдол: $c = 10$ см радиустай, $u_0 = 100^\circ$C төмөр цилиндрийн ($k = 0.15$) гадаргууг $0^\circ$C болгоход тэнхлэгийн температур 2 минутын дараа хэд байх вэ?
+:::
+
+```python
+from scipy.special import j0, j1, jn_zeros
+
+g = jn_zeros(0, 40)
+
+def cylinder(r, t, c=10, k=0.15, u0=100):
+    return 2*u0*np.sum(np.exp(-g**2*k*t/c**2)*j0(g*r/c)/(g*j1(g)))
+
+print("J0-ийн тэгүүд:", g[:5].round(5))
+print("u(0, 120) =", cylinder(0, 120).round(2))
+```
+
+```text
+J0-ийн тэгүүд: [ 2.40483  5.52008  8.65373 11.79153 14.93092]
+u(0, 120) = 56.13
+```
+
+Номын хариу $56.12^\circ$C. Зууны нэгийн зөрүү нь номд гишүүдийг нь аравтын таван орноор тоймлож нэмснээс гарсан.
+
+## Өөрөө туршаарай {#sB-10-g .unnumbered}
+
+1. Жишээ 1-ийн `fourier` функцийг [9.1-р хэсгийн](9-1.qmd#s9-1-problems) бодлогуудаас нэгэнд хэрэглэж, [хариутай](ans-9.qmd#ans-9-1) тулга.
+2. Савааны баруун үзүүрийг дулаан тусгаарла: `heat` функцэд сүүлийн цэгийг `du[-1] = 2*k*(u[-2] - u[-1])/dx**2` гэж бод. 30 минутын дараа аль цэг хамгийн халуун байх вэ?
+3. Жишээ 4-ийн утсыг дундаас нь биш, $x = \pi/4$ цэгээс татаж тавь.
