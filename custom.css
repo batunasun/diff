@@ -80,3 +80,8 @@ body.quarto-dark .book-theorem > p:first-child > strong { color: #5cc4b7; }
 /* Бодлогоос хариу руу очих холбоос */
 .to-ans { font-size: .9em; margin: -.25rem 0 .75rem; }
 .to-ans p { margin: 0; }
+
+/* Бүлгээс Python хавсралт руу очих холбоос */
+.to-py { border-left: 4px solid #237a70; padding: .4rem .9rem; margin: 1.5rem 0; }
+.to-py p { margin: 0; }
+body.quarto-dark .to-py { border-color: #5cc4b7; }
