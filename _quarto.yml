@@ -145,3 +145,5 @@ format:
     include-in-header:
       text: |
         <meta name="robots" content="noindex, nofollow">
+    # Холбоос дээр хулгана аваачихад агуулгыг харуулах цонх
+    include-after-body: xref-hover.html
