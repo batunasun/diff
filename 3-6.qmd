@@ -483,7 +483,7 @@ $$
 ::: {#f3-6-8 .book-figure}
 ![](images/fig-3-6-8.png){.wide}
 
-**Зураг 3.6.8.** [(24)](#e3-6-24) анхны нөхцөлтэй бодлогын $x_0 = -20$, $-10$, 0, 10, 20 үеийн шийдүүд. Интерактив хувилбар: [bit.ly/3DJ7YF0](https://bit.ly/3DJ7YF0).
+**Зураг 3.6.8.** [(24)](#e3-6-24) анхны нөхцөлтэй бодлогын $x_0 = -20$, $-10$, 0, 10, 20 үеийн шийдүүд. Интерактив хувилбар: [Pearson, Figure 3.6.8](https://media.pearsoncmg.com/cmg/pmmg_mml_shared/animations/geogebra/advanced_math/2022/edwards3.6.8.html).
 :::
 
 ::: {#f3-6-9 .book-figure}
