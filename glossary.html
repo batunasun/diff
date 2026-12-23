@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Нэр томьёоны толь – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./integrals.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./glossary.html">Нэр томьёоны толь</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#gl-mn" id="toc-gl-mn" class="nav-link active" data-scroll-target="#gl-mn">Монгол – англи</a>
+  <ul class="collapse">
+  <li><a href="#gl-mn-1" id="toc-gl-mn-1" class="nav-link" data-scroll-target="#gl-mn-1">А</a></li>
+  <li><a href="#gl-mn-2" id="toc-gl-mn-2" class="nav-link" data-scroll-target="#gl-mn-2">Б</a></li>
+  <li><a href="#gl-mn-3" id="toc-gl-mn-3" class="nav-link" data-scroll-target="#gl-mn-3">В</a></li>
+  <li><a href="#gl-mn-4" id="toc-gl-mn-4" class="nav-link" data-scroll-target="#gl-mn-4">Г</a></li>
+  <li><a href="#gl-mn-5" id="toc-gl-mn-5" class="nav-link" data-scroll-target="#gl-mn-5">Д</a></li>
+  <li><a href="#gl-mn-6" id="toc-gl-mn-6" class="nav-link" data-scroll-target="#gl-mn-6">Е</a></li>
+  <li><a href="#gl-mn-8" id="toc-gl-mn-8" class="nav-link" data-scroll-target="#gl-mn-8">Ж</a></li>
+  <li><a href="#gl-mn-9" id="toc-gl-mn-9" class="nav-link" data-scroll-target="#gl-mn-9">З</a></li>
+  <li><a href="#gl-mn-10" id="toc-gl-mn-10" class="nav-link" data-scroll-target="#gl-mn-10">И</a></li>
+  <li><a href="#gl-mn-12" id="toc-gl-mn-12" class="nav-link" data-scroll-target="#gl-mn-12">К</a></li>
+  <li><a href="#gl-mn-13" id="toc-gl-mn-13" class="nav-link" data-scroll-target="#gl-mn-13">Л</a></li>
+  <li><a href="#gl-mn-14" id="toc-gl-mn-14" class="nav-link" data-scroll-target="#gl-mn-14">М</a></li>
+  <li><a href="#gl-mn-15" id="toc-gl-mn-15" class="nav-link" data-scroll-target="#gl-mn-15">Н</a></li>
+  <li><a href="#gl-mn-16" id="toc-gl-mn-16" class="nav-link" data-scroll-target="#gl-mn-16">О</a></li>
+  <li><a href="#gl-mn-17" id="toc-gl-mn-17" class="nav-link" data-scroll-target="#gl-mn-17">Ө</a></li>
+  <li><a href="#gl-mn-18" id="toc-gl-mn-18" class="nav-link" data-scroll-target="#gl-mn-18">П</a></li>
+  <li><a href="#gl-mn-19" id="toc-gl-mn-19" class="nav-link" data-scroll-target="#gl-mn-19">Р</a></li>
+  <li><a href="#gl-mn-20" id="toc-gl-mn-20" class="nav-link" data-scroll-target="#gl-mn-20">С</a></li>
+  <li><a href="#gl-mn-21" id="toc-gl-mn-21" class="nav-link" data-scroll-target="#gl-mn-21">Т</a></li>
+  <li><a href="#gl-mn-22" id="toc-gl-mn-22" class="nav-link" data-scroll-target="#gl-mn-22">У</a></li>
+  <li><a href="#gl-mn-23" id="toc-gl-mn-23" class="nav-link" data-scroll-target="#gl-mn-23">Ү</a></li>
+  <li><a href="#gl-mn-24" id="toc-gl-mn-24" class="nav-link" data-scroll-target="#gl-mn-24">Ф</a></li>
+  <li><a href="#gl-mn-25" id="toc-gl-mn-25" class="nav-link" data-scroll-target="#gl-mn-25">Х</a></li>
+  <li><a href="#gl-mn-26" id="toc-gl-mn-26" class="nav-link" data-scroll-target="#gl-mn-26">Ц</a></li>
+  <li><a href="#gl-mn-27" id="toc-gl-mn-27" class="nav-link" data-scroll-target="#gl-mn-27">Ч</a></li>
+  <li><a href="#gl-mn-28" id="toc-gl-mn-28" class="nav-link" data-scroll-target="#gl-mn-28">Ш</a></li>
+  <li><a href="#gl-mn-33" id="toc-gl-mn-33" class="nav-link" data-scroll-target="#gl-mn-33">Э</a></li>
+  <li><a href="#gl-mn-34" id="toc-gl-mn-34" class="nav-link" data-scroll-target="#gl-mn-34">Ю</a></li>
+  <li><a href="#gl-mn-35" id="toc-gl-mn-35" class="nav-link" data-scroll-target="#gl-mn-35">Я</a></li>
+  </ul></li>
+  <li><a href="#gl-en" id="toc-gl-en" class="nav-link" data-scroll-target="#gl-en">Англи – монгол</a>
+  <ul class="collapse">
+  <li><a href="#gl-en-a" id="toc-gl-en-a" class="nav-link" data-scroll-target="#gl-en-a">A</a></li>
+  <li><a href="#gl-en-b" id="toc-gl-en-b" class="nav-link" data-scroll-target="#gl-en-b">B</a></li>
+  <li><a href="#gl-en-c" id="toc-gl-en-c" class="nav-link" data-scroll-target="#gl-en-c">C</a></li>
+  <li><a href="#gl-en-d" id="toc-gl-en-d" class="nav-link" data-scroll-target="#gl-en-d">D</a></li>
+  <li><a href="#gl-en-e" id="toc-gl-en-e" class="nav-link" data-scroll-target="#gl-en-e">E</a></li>
+  <li><a href="#gl-en-f" id="toc-gl-en-f" class="nav-link" data-scroll-target="#gl-en-f">F</a></li>
+  <li><a href="#gl-en-g" id="toc-gl-en-g" class="nav-link" data-scroll-target="#gl-en-g">G</a></li>
+  <li><a href="#gl-en-h" id="toc-gl-en-h" class="nav-link" data-scroll-target="#gl-en-h">H</a></li>
+  <li><a href="#gl-en-i" id="toc-gl-en-i" class="nav-link" data-scroll-target="#gl-en-i">I</a></li>
+  <li><a href="#gl-en-j" id="toc-gl-en-j" class="nav-link" data-scroll-target="#gl-en-j">J</a></li>
+  <li><a href="#gl-en-l" id="toc-gl-en-l" class="nav-link" data-scroll-target="#gl-en-l">L</a></li>
+  <li><a href="#gl-en-m" id="toc-gl-en-m" class="nav-link" data-scroll-target="#gl-en-m">M</a></li>
+  <li><a href="#gl-en-n" id="toc-gl-en-n" class="nav-link" data-scroll-target="#gl-en-n">N</a></li>
+  <li><a href="#gl-en-o" id="toc-gl-en-o" class="nav-link" data-scroll-target="#gl-en-o">O</a></li>
+  <li><a href="#gl-en-p" id="toc-gl-en-p" class="nav-link" data-scroll-target="#gl-en-p">P</a></li>
+  <li><a href="#gl-en-q" id="toc-gl-en-q" class="nav-link" data-scroll-target="#gl-en-q">Q</a></li>
+  <li><a href="#gl-en-r" id="toc-gl-en-r" class="nav-link" data-scroll-target="#gl-en-r">R</a></li>
+  <li><a href="#gl-en-s" id="toc-gl-en-s" class="nav-link" data-scroll-target="#gl-en-s">S</a></li>
+  <li><a href="#gl-en-t" id="toc-gl-en-t" class="nav-link" data-scroll-target="#gl-en-t">T</a></li>
+  <li><a href="#gl-en-u" id="toc-gl-en-u" class="nav-link" data-scroll-target="#gl-en-u">U</a></li>
+  <li><a href="#gl-en-v" id="toc-gl-en-v" class="nav-link" data-scroll-target="#gl-en-v">V</a></li>
+  <li><a href="#gl-en-w" id="toc-gl-en-w" class="nav-link" data-scroll-target="#gl-en-w">W</a></li>
+  <li><a href="#gl-en-y" id="toc-gl-en-y" class="nav-link" data-scroll-target="#gl-en-y">Y</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-glossary" class="quarto-section-identifier">Нэр томьёоны толь</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Энэ номд хэрэглэсэн нэр томьёог хоёр дарааллаар өгөв: эхлээд <a href="#gl-mn">монгол цагаан толгойгоор</a>, дараа нь <a href="#gl-en">англи цагаан толгойгоор</a>. Мөр бүрийн төгсгөлийн дугаар нь тухайн нэр томьёог тайлбарласан эсвэл анх хэрэглэсэн хэсэг рүү очих холбоос юм (<strong>A</strong> — Хавсралт). Зарим нэр томьёо зөвхөн бодлого эсвэл хэрэглээний хэсэгт гардаг.</p>
+<section id="gl-mn" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="gl-mn">Монгол – англи</h2>
+<section id="gl-mn-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-1">А</h3>
+<ul>
+<li><strong>Автоном систем</strong> (<em>Autonomous system</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Автоном тэгшитгэл</strong> (<em>Autonomous equation</em>) — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Агаарын эсэргүүцлийн удаашрал</strong> (<em>Air resistance deceleration</em>) — <a href="./4-3.html#s4-3-problems">4.3</a></li>
+<li><strong>Агналт</strong> (<em>Harvesting</em>) — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Адилтгалын зарчим</strong> (<em>Identity principle</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Албадмал Дуффингийн тэгшитгэл</strong> (<em>Forced Duffing equation</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Албадмал хөдөлгөөн</strong> (<em>Forced motion</em>) — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Алдааны функц</strong> (<em>Error function</em>) — <a href="./1-5.html#s1-5-problems">1.5</a></li>
+<li><strong>Алдааны хүлцэл</strong> (<em>Error tolerance</em>) — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Алхмын хэмжээ</strong> (<em>Step size</em>) — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Аналитик функц</strong> (<em>Analytic function</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Анхны нөхцөл</strong> (<em>Initial condition</em>) — <a href="./1-1.html#s1-1-a">1.1</a></li>
+<li><strong>Анхны нөхцөлтэй бодлого</strong> (<em>Initial value problem</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Анхны утгаас тасралтгүй хамаарах чанар</strong> (<em>Continuous dependence on initial values</em>) — <a href="./A.html#sA-5">A</a></li>
+<li><strong>Асаах–унтраах функц</strong> (<em>On–off function</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Асимптот ойролцоолол</strong> (<em>Asymptotic approximation</em>) — <a href="./8-5.html#s8-5-problems">8.5</a></li>
+<li><strong>Асимптот тогтвортой</strong> (<em>Asymptotically stable</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Афели</strong> (<em>Aphelion</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-2">Б</h3>
+<ul>
+<li><strong>Багтаамж</strong> (<em>Capacitance</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Байгалийн бууралт</strong> (<em>Natural decay</em>) — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Байгалийн өсөлт</strong> (<em>Natural growth</em>) — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Бараг шугаман систем</strong> (<em>Almost linear system</em>) — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Бернуллийн тэгшитгэл</strong> (<em>Bernoulli equation</em>) — <a href="./1-6.html#s1-6-b">1.6</a></li>
+<li><strong>Биномын цуваа</strong> (<em>Binomial series</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Битүү траектори</strong> (<em>Closed trajectory</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Бифуркацын диаграмм</strong> (<em>Bifurcation diagram</em>) — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Бифуркацын цэг</strong> (<em>Bifurcation point</em>) — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Бодит утгат</strong> (<em>Real-valued</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Босго популяц</strong> (<em>Threshold population</em>) — <a href="./2-1.html#s2-1-e">2.1</a></li>
+<li><strong>Босоо баганын нугаралт</strong> (<em>Buckling of a vertical column</em>) — <a href="./8-6.html#s8-6">8.6</a></li>
+<li><strong>Бөмбөрцгийн гармоник</strong> (<em>Spherical harmonic</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Бөмбөрцөг координат</strong> (<em>Spherical coordinates</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Бөхсөн систем</strong> (<em>Degenerate system</em>) — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Бүрдүүлэгч функцүүд</strong> (<em>Building-block functions</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Бүрэн хувийн утга</strong> (<em>Complete eigenvalue</em>) — <a href="./5-5.html#s5-5">5.5</a></li>
+<li><strong>Бүрэн эсэргүүцэл</strong> (<em>Impedance</em>) — <a href="./3-7.html#s3-7-b">3.7</a></li>
+<li><strong>Бүтэн дифференциалт тэгшитгэл</strong> (<em>Exact differential equation</em>) — <a href="./1-6.html#s1-6-d">1.6</a></li>
+<li><strong>Бүтэн долгионы шулуутгал</strong> (<em>Full-wave rectification</em>) — <a href="./7-5.html#s7-5-problems">7.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-3">В</h3>
+<ul>
+<li><strong>Вейерштрассын <span class="math inline">\(M\)</span> шинжүүр</strong> (<em>Weierstrass <span class="math inline">\(M\)</span>-test</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Вектор орон</strong> (<em>Vector field</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Векторын норм</strong> (<em>Norm of a vector</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Вронскиан</strong> (<em>Wronskian</em>) — <a href="./3-1.html#s3-1-c">3.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-4">Г</h3>
+<ul>
+<li><strong>Гадны хүчний вектор</strong> (<em>External force vector</em>) — <a href="./5-4.html#s5-4-b">5.4</a></li>
+<li><strong>Гайхалтай аттрактор</strong> (<em>Strange attractor</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Гамма функц</strong> (<em>Gamma function</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Гаралт, хариу</strong> (<em>Output, response</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Гиббсийн үзэгдэл</strong> (<em>Gibbs’s phenomenon</em>) — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Гипергеометр тэгшитгэл</strong> (<em>Hypergeometric equation</em>) — <a href="./8-3.html#s8-3-problems">8.3</a></li>
+<li><strong>Гипергеометр цуваа</strong> (<em>Hypergeometric series</em>) — <a href="./8-3.html#s8-3-problems">8.3</a></li>
+<li><strong>Гипоциклоид</strong> (<em>Hypocycloid</em>) — <a href="./4-2.html#s4-2-problems">4.2</a></li>
+<li><strong>Гишүүнчлэн дифференциалчлах</strong> (<em>Termwise differentiation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Гишүүнчлэн интегралчлах</strong> (<em>Termwise integration</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Глобал оршин байх чанар</strong> (<em>Global existence</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Гурвалжин долгион</strong> (<em>Triangular wave</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Гүйгч долгион</strong> (<em>Traveling wave</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-5">Д</h3>
+<ul>
+<li><strong>Даац</strong> (<em>Carrying capacity</em>) — <a href="./2-1.html#s2-1-b">2.1</a></li>
+<li><strong>Давстай устай сав</strong> (<em>Brine tank</em>) — <a href="./5-2.html#s5-2-problems">5.2</a></li>
+<li><strong>Давталт</strong> (<em>Iteration</em>) — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Давтамжийн тэгшитгэл</strong> (<em>Frequency equation</em>) — <a href="./10-3.html#s10-3-problems">10.3</a></li>
+<li><strong>Давхардлын зэрэг</strong> (<em>Multiplicity</em>) — <a href="./5-5.html#s5-5">5.5</a></li>
+<li><strong>Давхардсан тэгшитгэл</strong> (<em>Redundant equations</em>) — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Давхардсан язгуур</strong> (<em>Repeated roots</em>) — <a href="./3-1.html#s3-1-d">3.1</a></li>
+<li><strong>Дагуу хэлбэлзэл</strong> (<em>Longitudinal vibrations</em>) — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Далайц</strong> (<em>Amplitude</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Даламберын шийд</strong> (<em>D’Alembert solution</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Далд шийд</strong> (<em>Implicit solution</em>) — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>Дам нуруу</strong> (<em>Beam</em>) — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Дамжуулах функц</strong> (<em>Transfer function</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Дараалсан ойролцооллын арга, Пикарын арга</strong> (<em>Method of successive approximations, Picard’s method</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Дасан зохицох арга</strong> (<em>Adaptive method</em>) — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Динамик бөхөөгч</strong> (<em>Dynamic damper</em>) — <a href="./5-4.html#s5-4-problems">5.4</a></li>
+<li><strong>Диракийн дельта функц</strong> (<em>Dirac delta function</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Дирихлегийн бодлого</strong> (<em>Dirichlet problem</em>) — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Дифференциал тэгшитгэл</strong> (<em>Differential equation</em>) — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Дифференциал тэгшитгэлийн систем</strong> (<em>System of differential equations</em>) — <a href="./4-1.html#s4-1">4.1</a></li>
+<li><strong>Дифференциалчлагдах</strong> (<em>Differentiable</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Долгионы тэгшитгэл</strong> (<em>Wave equation</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Дөрвөлжин долгион</strong> (<em>Square wave</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Дулаан дамжуулалтын коэффициент</strong> (<em>Thermal conductivity</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Дулаан дамжуулалтын тэгшитгэл</strong> (<em>Heat equation</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Дулаан солилцооны коэффициент</strong> (<em>Heat transfer coefficient</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Дулаан тусгаарлагдсан үзүүр</strong> (<em>Insulated end</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Дулааны агууламж</strong> (<em>Heat content</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Дулааны урсгалын нягт</strong> (<em>Heat flux</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Дундаж утгын теорем</strong> (<em>Mean value theorem</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Дурын тогтмол</strong> (<em>Arbitrary constant</em>) — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Дутагдал</strong> (<em>Defect</em>) — <a href="./5-5.html#s5-5-a">5.5</a></li>
+<li><strong>Дутагдалтай хувийн утга</strong> (<em>Defective eigenvalue</em>) — <a href="./5-5.html#s5-5-b">5.5</a></li>
+<li><strong>Дутуу замхралтай</strong> (<em>Underdamped</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Дэд завсар</strong> (<em>Subinterval</em>) — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Дюамелийн зарчим</strong> (<em>Duhamel’s principle</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-6" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-6">Е</h3>
+<ul>
+<li><strong>Ердийн дифференциал тэгшитгэл</strong> (<em>Ordinary differential equation</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Ердийн цэг</strong> (<em>Ordinary point</em>) — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Ерөнхий шийд</strong> (<em>General solution</em>) — <a href="./1-2.html#s1-2">1.2</a></li>
+<li><strong>Ерөнхийлсөн функц</strong> (<em>Generalized function</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Ерөнхийлсөн хувийн вектор</strong> (<em>Generalized eigenvector</em>) — <a href="./5-5.html#s5-5-c">5.5</a></li>
+<li><strong>Ерөнхийлсөн хувийн векторуудын хэлхээ</strong> (<em>Chain of generalized eigenvectors</em>) — <a href="./5-5.html#s5-5-d">5.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-8" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-8">Ж</h3>
+<ul>
+<li><strong>Жигд нийлэлт</strong> (<em>Uniform convergence</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>(Системийн) жингийн функц</strong> (<em>Weight function (of a system)</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Жинхэнэ бус зангилаа</strong> (<em>Improper node</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Жинхэнэ зангилаа</strong> (<em>Proper node</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-9" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-9">З</h3>
+<ul>
+<li><strong>Задралын тогтмол</strong> (<em>Decay constant</em>) — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Зайлуулах арга</strong> (<em>Method of elimination</em>) — <a href="./4-2.html#s4-2">4.2</a></li>
+<li><strong>Залруулагч</strong> (<em>Corrector</em>) — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Замнал</strong> (<em>Trajectory (flight path)</em>) — <a href="./1-6.html#s1-6-c">1.6</a></li>
+<li><strong>Замхрал</strong> (<em>Damping</em>) — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Замхралгүй хөдөлгөөн</strong> (<em>Undamped motion</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Замхралтай хөдөлгөөн</strong> (<em>Damped motion</em>) — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Замхруулагч</strong> (<em>Dashpot</em>) — <a href="./3-1.html#s3-1-a">3.1</a></li>
+<li><strong>Зангилаа</strong> (<em>Node</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Зангилааны радиус</strong> (<em>Nodal radius</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Зангилааны тойрог</strong> (<em>Nodal circle</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Зангилаат үүсгэгч</strong> (<em>Nodal source</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Зангилаат шингээгч</strong> (<em>Nodal sink</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Захын нөхцөлтэй бодлого</strong> (<em>Boundary value problem</em>) — <a href="./3-8.html#s3-8">3.8</a></li>
+<li><strong>Зөв тавигдсан бодлого</strong> (<em>Well-posed problem</em>) — <a href="./A.html#sA-5">A</a></li>
+<li><strong>Зөөлөн пүрш</strong> (<em>Soft spring</em>) — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Зэрэгт цуваа</strong> (<em>Power series</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Зэрэгт цуваан дүрслэл</strong> (<em>Power series representation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Зэрэгт цувааны арга</strong> (<em>Power series method</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-10" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-10">И</h3>
+<ul>
+<li><strong>Ижил хэмжээст тэгшитгэл</strong> (<em>Equidimensional equation</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Ил шийд</strong> (<em>Explicit solution</em>) — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>(Дифференциал тэгшитгэлийн) илтгэгчид</strong> (<em>Exponents (of a differential equation)</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Импульс</strong> (<em>Impulse</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Индукц</strong> (<em>Mathematical induction</em>) — <a href="./3-3.html#s3-3-c">3.3</a></li>
+<li><strong>Индукцлэл</strong> (<em>Inductance</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Инженерийн функц</strong> (<em>Engineering functions</em>) — <a href="./7-5.html#s7-5-app">7.5</a></li>
+<li><strong>Интеграл синус функц</strong> (<em>Sine integral function</em>) — <a href="./1-5.html#s1-5-a">1.5</a></li>
+<li><strong>Интеграл тэгшитгэл</strong> (<em>Integral equation</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Интеграл-дифференциал тэгшитгэл</strong> (<em>Integrodifferential equation</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Интегралчлах үржигдэхүүн</strong> (<em>Integrating factor</em>) — <a href="./1-5.html#s1-5">1.5</a></li>
+<li><strong>Исгэх сав</strong> (<em>Fermentation tank</em>) — <a href="./4-1.html#s4-1-problems">4.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-12" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-12">К</h3>
+<ul>
+<li><strong>Квадрат үржигдэхүүн</strong> (<em>Quadratic factor</em>) — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Клерогийн тэгшитгэл</strong> (<em>Clairaut equation</em>) — <a href="./1-6.html#s1-6-problems">1.6</a></li>
+<li><strong>Комплекс хосмог</strong> (<em>Complex conjugate pair</em>) — <a href="./3-3.html#s3-3-e">3.3</a></li>
+<li><strong>Компьютер алгебрын систем</strong> (<em>Computer algebra system</em>) — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Конденсатор</strong> (<em>Capacitor</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Консол</strong> (<em>Cantilever</em>) — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Коши–Шварцын тэнцэтгэл биш</strong> (<em>Cauchy–Schwarz inequality</em>) — <a href="./A.html#sA-problems">A</a></li>
+<li><strong>Коэффициентийн матриц</strong> (<em>Coefficient matrix</em>) — <a href="./5-1.html#s5-1-f">5.1</a></li>
+<li><strong>Крамерын дүрэм</strong> (<em>Cramer’s rule</em>) — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Критик замхралтай</strong> (<em>Critically damped</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Критик хурд</strong> (<em>Critical speed</em>) — <a href="./3-8.html#s3-8-b">3.8</a></li>
+<li><strong>Критик цэг</strong> (<em>Critical point</em>) — <a href="./2-2.html#s2-2">2.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-13" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-13">Л</h3>
+<ul>
+<li><strong>Лапласиан</strong> (<em>Laplacian</em>) — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Лапласын тэгшитгэл, потенциалын тэгшитгэл</strong> (<em>Laplace equation, potential equation</em>) — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Лапласын урвуу хувиргалт</strong> (<em>Inverse Laplace transform</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Лапласын хувиргалт</strong> (<em>Laplace transform</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Лежандрын олон гишүүнт</strong> (<em>Legendre polynomial</em>) — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Лежандрын тэгшитгэл</strong> (<em>Legendre equation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Лежандрын холбоост функц</strong> (<em>Associated Legendre function</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Липшицийн нөхцөл</strong> (<em>Lipschitz condition</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Липшицийн утгаар тасралтгүй</strong> (<em>Lipschitz continuous</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Логарифм декремент</strong> (<em>Logarithmic decrement</em>) — <a href="./3-4.html#s3-4-problems">3.4</a></li>
+<li><strong>Логарифмтай тохиолдол</strong> (<em>Logarithmic case</em>) — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Логистик тэгшитгэл</strong> (<em>Logistic equation</em>) — <a href="./2-1.html#s2-1-a">2.1</a></li>
+<li><strong>Локал алдаа</strong> (<em>Local error</em>) — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Локал оршин байх чанар</strong> (<em>Local existence</em>) — <a href="./A.html#sA-3">A</a></li>
+</ul>
+</section>
+<section id="gl-mn-14" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-14">М</h3>
+<ul>
+<li><strong>Маклорены цуваа</strong> (<em>Maclaurin series</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Масс үйлчлэлийн хууль</strong> (<em>Law of mass action</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Массын матриц</strong> (<em>Mass matrix</em>) — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Математик загвар</strong> (<em>Mathematical model</em>) — <a href="./1-1.html#s1-1-b">1.1</a></li>
+<li><strong>Матриц</strong> (<em>Matrix</em>) — <a href="./5-1.html#s5-1-a">5.1</a></li>
+<li><strong>Матриц утгат функц</strong> (<em>Matrix-valued function</em>) — <a href="./5-1.html#s5-1-e">5.1</a></li>
+<li><strong>Матрицан экспонент</strong> (<em>Matrix exponential</em>) — <a href="./5-6.html#s5-6-c">5.6</a></li>
+<li><strong>Матрицын норм</strong> (<em>Norm of a matrix</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Махчин–идшийн систем</strong> (<em>Predator–prey system</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Махчлал</strong> (<em>Predation</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Мембраны потенциал</strong> (<em>Membrane potential</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Механик–цахилгааны адилсал</strong> (<em>Mechanical–electrical analogy</em>) — <a href="./3-7.html#s3-7-a">3.7</a></li>
+<li><strong>Мөрдлөгөө</strong> (<em>Corollary</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Мөрөөр хялбарчлах</strong> (<em>Row reduction</em>) — <a href="./5-1.html#s5-1-h">5.1</a></li>
+<li><strong>Мөр–тодорхойлогчийн хавтгай</strong> (<em>Trace–determinant plane</em>) — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+<li><strong>Мөхөл</strong> (<em>Extinction</em>) — <a href="./2-1.html#s2-1-e">2.1</a></li>
+<li><strong>Муруйг хавтгайруулах</strong> (<em>Flattening the curve</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Мушгиа үүсгэгч</strong> (<em>Spiral source</em>) — <a href="./5-3.html#s5-3-j">5.3</a></li>
+<li><strong>Мушгиа цэг</strong> (<em>Spiral point</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Мушгиа шингээгч</strong> (<em>Spiral sink</em>) — <a href="./5-3.html#s5-3-j">5.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-15" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-15">Н</h3>
+<ul>
+<li><strong>Налуу</strong> (<em>Slope</em>) — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Налуу өнцөг</strong> (<em>Angle of inclination</em>) — <a href="./4-3.html#s4-3-c">4.3</a></li>
+<li><strong>Налуугийн орон</strong> (<em>Slope field</em>) — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Нарийссан саваа</strong> (<em>Tapered rod</em>) — <a href="./8-6.html#s8-6-problems">8.6</a></li>
+<li><strong>Нас баралтын коэффициент</strong> (<em>Death rate</em>) — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Нийлбэрийн индекс</strong> (<em>Index of summation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Нийлбэрийн индексийг шилжүүлэх</strong> (<em>Shift of index of summation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Нийлэлтийн радиус</strong> (<em>Radius of convergence</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Нийлэх өргөтгөсөн интеграл</strong> (<em>Convergent improper integral</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Нийцгүй тэгшитгэл</strong> (<em>Inconsistent equations</em>) — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Нильпотент матриц</strong> (<em>Nilpotent matrix</em>) — <a href="./5-6.html#s5-6-b">5.6</a></li>
+<li><strong>(Хэлбэлзлийн) нормал горим</strong> (<em>Normal mode (of vibration)</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Нормал хэлбэр</strong> (<em>Normal form</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Нөхөн тавилт</strong> (<em>Restocking</em>) — <a href="./2-5.html#s2-5-app">2.5</a></li>
+<li><strong>Нугарсан саваа</strong> (<em>Buckled rod</em>) — <a href="./3-8.html#s3-8-d">3.8</a></li>
+<li><strong>Нугастай үзүүр</strong> (<em>Hinged end</em>) — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Нэг параметрт шийдийн бүл</strong> (<em>One-parameter family of solutions</em>) — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Нэг талын хязгаар</strong> (<em>One-sided limit</em>) — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Нэгдүгээр төрлийн Бесселийн функц</strong> (<em>Bessel function of the first kind</em>) — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Нэгдүгээр уламжлал</strong> (<em>First derivative</em>) — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Нэгдүгээр эрэмбийн систем</strong> (<em>First-order system</em>) — <a href="./4-1.html#s4-1">4.1</a></li>
+<li><strong>Нэгдүгээр эрэмбийн шугаман тэгшитгэл</strong> (<em>Linear first-order equation</em>) — <a href="./1-5.html#s1-5">1.5</a></li>
+<li><strong>Нэгж алхмын функц</strong> (<em>Unit step function</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Нэгж алхмын хариу</strong> (<em>Unit step response</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Нэгж импульс</strong> (<em>Unit impulse</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Нэгж импульсийн хариу</strong> (<em>Unit impulse response</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Нэгж матриц</strong> (<em>Identity matrix</em>) — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Нэгж шатан функц</strong> (<em>Unit staircase function</em>) — <a href="./7-1.html#s7-1-problems">7.1</a></li>
+<li><strong>Нэгэн төрлийн бус шугаман тэгшитгэл</strong> (<em>Nonhomogeneous linear equation</em>) — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Нэгэн төрлийн захын нөхцөл</strong> (<em>Homogeneous boundary conditions</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Нэгэн төрлийн тэгшитгэл</strong> (<em>Homogeneous equation</em>) — <a href="./1-6.html#s1-6-a">1.6</a></li>
+<li><strong>Нэгэн төрлийн шугаман тэгшитгэл</strong> (<em>Homogeneous linear equation</em>) — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Нэмэлт функц</strong> (<em>Complementary function</em>) — <a href="./3-2.html#s3-2-d">3.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-16" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-16">О</h3>
+<ul>
+<li><strong>Обертон, гармоник</strong> (<em>Overtone, harmonic</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Ойролцоо резонанс</strong> (<em>Near resonance</em>) — <a href="./9-4.html#s9-4">9.4</a></li>
+<li><strong>Октав</strong> (<em>Octave</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Олон гишүүнт дифференциал оператор</strong> (<em>Polynomial differential operator</em>) — <a href="./3-3.html#s3-3-c">3.3</a></li>
+<li><strong>Олон гишүүнт рекуррент хамаарал</strong> (<em>Many-term recurrence relation</em>) — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Онцгой цэг</strong> (<em>Singular point</em>) — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Онцгой шийд</strong> (<em>Singular solution</em>) — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>Операторын тодорхойлогч</strong> (<em>Operational determinant</em>) — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Орлуулгын арга</strong> (<em>Substitution method</em>) — <a href="./1-6.html#s1-6">1.6</a></li>
+<li><strong>Оролт</strong> (<em>Input</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Ороогч муруй</strong> (<em>Envelope curve</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Ороомог</strong> (<em>Inductor</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Ортогонал функцүүд</strong> (<em>Orthogonal functions</em>) — <a href="./9-1.html#s9-1">9.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-17" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-17">Ө</h3>
+<ul>
+<li><strong>Өндөр эрэмбийн шугаман тэгшитгэл</strong> (<em>Linear equation of higher order</em>) — <a href="./4-2.html#s4-2">4.2</a></li>
+<li><strong>Өнцөг давтамж</strong> (<em>Circular frequency</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Өргөтгөсөн интеграл</strong> (<em>Improper integral</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Өргөтгөсөн матриц</strong> (<em>Augmented matrix</em>) — <a href="./5-1.html#s5-1-h">5.1</a></li>
+<li><strong>Өрсөлдөөний систем</strong> (<em>Competition system</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Өртөмтгий</strong> (<em>Susceptible</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Өсгөлтийн коэффициент</strong> (<em>Amplification factor</em>) — <a href="./3-6.html#s3-6-c">3.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-18" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-18">П</h3>
+<ul>
+<li><strong>Параметр вариацлах арга</strong> (<em>Variation of parameters</em>) — <a href="./3-5.html#s3-5-c">3.5</a></li>
+<li><strong>Параметртэй Бесселийн тэгшитгэл</strong> (<em>Parametric Bessel equation</em>) — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Пенлевегийн нэгдүгээр трансцендент</strong> (<em>First Painlevé transcendent</em>) — <a href="./8-6.html#s8-6-app">8.6</a></li>
+<li><strong>Перигели</strong> (<em>Perihelion</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Пикарын ойролцоолол</strong> (<em>Picard approximation</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Популяцын ерөнхий тэгшитгэл</strong> (<em>General population equation</em>) — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Популяцын тэсрэлт</strong> (<em>Population explosion</em>) — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Практик резонанс</strong> (<em>Practical resonance</em>) — <a href="./3-6.html#s3-6-e">3.6</a></li>
+<li><strong>Псевдодавтамж</strong> (<em>Pseudofrequency</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Псевдоүе</strong> (<em>Pseudoperiod</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Пуужингийн хөдөлгүүрийн түлхэлт</strong> (<em>Rocket propulsion</em>) — <a href="./2-3.html#s2-3-app">2.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-19" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-19">Р</h3>
+<ul>
+<li><strong>Радиал нэгж вектор</strong> (<em>Radial unit vector</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Радиал тэгш хэмтэй</strong> (<em>Radially symmetric</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Радиал хэлбэлзэл</strong> (<em>Radial vibrations</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Реактив эсэргүүцэл</strong> (<em>Reactance</em>) — <a href="./3-7.html#s3-7-b">3.7</a></li>
+<li><strong>Регуляр бус онцгой цэг</strong> (<em>Irregular singular point</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Регуляр онцгой цэг</strong> (<em>Regular singular point</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Регуляр Штурм–Лиувиллийн бодлого</strong> (<em>Regular Sturm–Liouville problem</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Резистор</strong> (<em>Resistor</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Резонанс</strong> (<em>Resonance</em>) — <a href="./3-6.html#s3-6-c">3.6</a></li>
+<li><strong>Рекуррент хамаарал</strong> (<em>Recurrence relation</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Риккатийн тэгшитгэл</strong> (<em>Riccati equation</em>) — <a href="./1-6.html#s1-6-problems">1.6</a></li>
+<li><strong>Рунге–Куттын арга</strong> (<em>Runge–Kutta method</em>) — <a href="./2-6.html#s2-6">2.6</a></li>
+</ul>
+</section>
+<section id="gl-mn-20" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-20">С</h3>
+<ul>
+<li><strong>Саатуулалт</strong> (<em>Inhibition</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Савны каскад</strong> (<em>Cascade of tanks</em>) — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Сайжруулсан Эйлерийн арга</strong> (<em>Improved Euler method</em>) — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Сарних өргөтгөсөн интеграл</strong> (<em>Divergent improper integral</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Сепаратрис</strong> (<em>Separatrix</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Сингуляр биш матриц</strong> (<em>Nonsingular matrix</em>) — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Сингуляр матриц</strong> (<em>Singular matrix</em>) — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Сингуляр Штурм–Лиувиллийн бодлого</strong> (<em>Singular Sturm–Liouville problem</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Сондгой үргэлжлэл</strong> (<em>Odd extension</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Сондгой функц</strong> (<em>Odd function</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Сондгой хагас үржвэрт синусын цуваа</strong> (<em>Odd half-multiple sine series</em>) — <a href="./9-3.html#s9-3-problems">9.3</a></li>
+<li><strong>Суперпозицийн зарчим</strong> (<em>Principle of superposition</em>) — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Суурь давтамж</strong> (<em>Fundamental frequency</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Суурь матриц</strong> (<em>Fundamental matrix</em>) — <a href="./5-6.html#s5-6">5.6</a></li>
+<li><strong>Сүйрэл</strong> (<em>Doomsday</em>) — <a href="./2-1.html#s2-1-e">2.1</a></li>
+<li><strong>Сүргийн дархлаа</strong> (<em>Herd immunity</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Сэрээ диаграмм</strong> (<em>Pitchfork diagram</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Сэрээ хэлбэрийн бифуркац</strong> (<em>Pitchfork bifurcation</em>) — <a href="./2-2.html#s2-2-problems">2.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-21" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-21">Т</h3>
+<ul>
+<li><strong>Таамаглагч</strong> (<em>Predictor</em>) — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Таамаглагч–залруулагч арга</strong> (<em>Predictor–corrector method</em>) — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Таталцлаас гарах хурд</strong> (<em>Escape velocity</em>) — <a href="./2-3.html#s2-3-d">2.3</a></li>
+<li><strong>Тейлорын цуваа</strong> (<em>Taylor series</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Телефоны тэгшитгэл</strong> (<em>Telephone equation</em>) — <a href="./10-3.html#s10-3-problems">10.3</a></li>
+<li><strong>Тембр</strong> (<em>Timbre</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Температур дамжуулалтын коэффициент</strong> (<em>Thermal diffusivity</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Тогтворгүй</strong> (<em>Unstable</em>) — <a href="./2-2.html#s2-2-a">2.2</a></li>
+<li><strong>Тогтворжсон температур</strong> (<em>Steady-state temperature</em>) — <a href="./9-5.html#s9-5-problems">9.5</a></li>
+<li><strong>Тогтворжсон үелэх шийд</strong> (<em>Steady periodic solution</em>) — <a href="./3-7.html#s3-7-a">3.7</a></li>
+<li><strong>Тогтворжсон хурд</strong> (<em>Terminal velocity</em>) — <a href="./2-3.html#s2-3-a">2.3</a></li>
+<li><strong>Тогтвортой</strong> (<em>Stable</em>) — <a href="./2-2.html#s2-2-a">2.2</a></li>
+<li><strong>Тодорхойгүй коэффициентийн арга</strong> (<em>Method of undetermined coefficients</em>) — <a href="./3-5.html#s3-5">3.5</a></li>
+<li><strong>Тодорхойлогч</strong> (<em>Determinant</em>) — <a href="./5-1.html#s5-1-d">5.1</a></li>
+<li><strong>Тодорхойлогч тэгшитгэл</strong> (<em>Indicial equation</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Тоймлолтын алдаа</strong> (<em>Roundoff error</em>) — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Төгсгөлгүй зурвас</strong> (<em>Infinite strip</em>) — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Төгсгөлгүй хавтан</strong> (<em>Infinite slab</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Төгсгөлийн нөхцөлүүд</strong> (<em>Endpoint conditions</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Төгсгөлийн цэгийн бодлого</strong> (<em>Endpoint problem</em>) — <a href="./3-8.html#s3-8">3.8</a></li>
+<li><strong>Төрөлтийн коэффициент</strong> (<em>Birth rate</em>) — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Траектори</strong> (<em>Trajectory (phase plane)</em>) — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Трапец долгион</strong> (<em>Trapezoidal wave</em>) — <a href="./9-2.html#s9-2-app">9.2</a></li>
+<li><strong>Тригонометрийн цуваа</strong> (<em>Trigonometric series</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Туршилтын шийд</strong> (<em>Trial solution</em>) — <a href="./3-5.html#s3-5-a">3.5</a></li>
+<li><strong>Тусгаарлагдсан критик цэг</strong> (<em>Isolated critical point</em>) — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Тухайн уламжлалт дифференциал тэгшитгэл</strong> (<em>Partial differential equation</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Тухайн шийд</strong> (<em>Particular solution</em>) — <a href="./1-2.html#s1-2">1.2</a></li>
+<li><strong>Түвшний шугам</strong> (<em>Level curve</em>) — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Түлш дуусах үе</strong> (<em>Burnout</em>) — <a href="./2-3.html#s2-3-app">2.3</a></li>
+<li><strong>Тэгш үргэлжлэл</strong> (<em>Even extension</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Тэгш функц</strong> (<em>Even function</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Тэнцвэрийн шийд</strong> (<em>Equilibrium solution</em>) — <a href="./2-2.html#s2-2">2.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-22" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-22">У</h3>
+<ul>
+<li><strong>Урвуу матриц</strong> (<em>Inverse matrix</em>) — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Урсгалын функц</strong> (<em>Stream function</em>) — <a href="./9-7.html#s9-7-problems">9.7</a></li>
+<li><strong>Урсгалын шугам</strong> (<em>Streamline</em>) — <a href="./9-7.html#s9-7-problems">9.7</a></li>
+<li><strong>Уусгагч</strong> (<em>Solvent</em>) — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Уусмал</strong> (<em>Solution (liquid)</em>) — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Ууссан бодис</strong> (<em>Solute</em>) — <a href="./1-5.html#s1-5-b">1.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-23" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-23">Ү</h3>
+<ul>
+<li><strong>Үе</strong> (<em>Period</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Үе хоёрчлогдох</strong> (<em>Period doubling</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Үелэх функц</strong> (<em>Periodic function</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Үйлдлийн потенциал</strong> (<em>Action potential</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Үл хамаарах хувьсагч</strong> (<em>Independent variable</em>) — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Үнэн зөв байдал</strong> (<em>Accuracy</em>) — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Үсрэлт</strong> (<em>Jump</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Үсрэлттэй тасралт</strong> (<em>Jump discontinuity</em>) — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Үүсгэгч</strong> (<em>Source</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+</ul>
+</section>
+<section id="gl-mn-24" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-24">Ф</h3>
+<ul>
+<li><strong>Фазын диаграмм</strong> (<em>Phase diagram</em>) — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Фазын зургуудын цуглуулга</strong> (<em>Phase portrait gallery</em>) — <a href="./5-3.html#s5-3-gallery">5.3</a></li>
+<li><strong>Фазын өнцөг</strong> (<em>Phase angle</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Фазын хавтгай</strong> (<em>Phase plane</em>) — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Фазын хавтгайн зураг</strong> (<em>Phase plane portrait</em>) — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Фазын хоцролт</strong> (<em>Phase delay</em>) — <a href="./10-3.html#s10-3">10.3</a></li>
+<li><strong>Фейгенбаумын тогтмол</strong> (<em>Feigenbaum constant</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Формал цуваан шийд</strong> (<em>Formal series solution</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Фробениусын арга</strong> (<em>Method of Frobenius</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Фробениусын цуваа</strong> (<em>Frobenius series</em>) — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Фурье–Бесселийн цуваа</strong> (<em>Fourier–Bessel series</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Фурьегийн давхар цуваа</strong> (<em>Double Fourier series</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Фурьегийн косинусын цуваа</strong> (<em>Fourier cosine series</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Фурьегийн коэффициентүүд</strong> (<em>Fourier coefficients</em>) — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Фурьегийн синусын цуваа</strong> (<em>Fourier sine series</em>) — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Фурьегийн цуваа</strong> (<em>Fourier series</em>) — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Фурье–Лежандрын цуваа</strong> (<em>Fourier–Legendre series</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+</ul>
+</section>
+<section id="gl-mn-25" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-25">Х</h3>
+<ul>
+<li><strong>Хавтан</strong> (<em>Slab</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Хагас долгионы шулуутгал</strong> (<em>Half-wave rectification</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Хагас задралын хугацаа</strong> (<em>Half-life</em>) — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Хагас параметр</strong> (<em>Semilatus rectum</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Хагас тогтвортой</strong> (<em>Semistable</em>) — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Хагас үе</strong> (<em>Half-period</em>) — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Халдвартай</strong> (<em>Infected</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Хамаарагч хувьсагч</strong> (<em>Dependent variable</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Хамтын ажиллагаа</strong> (<em>Cooperation</em>) — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Характеристик тэгшитгэл</strong> (<em>Characteristic equation, auxiliary equation</em>) — <a href="./3-1.html#s3-1-d">3.1</a></li>
+<li><strong>Харгалзах нэгэн төрлийн тэгшитгэл</strong> (<em>Associated homogeneous equation</em>) — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Хатуу пүрш</strong> (<em>Hard spring</em>) — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Хоёр гишүүнт рекуррент хамаарал</strong> (<em>Two-term recurrence relation</em>) — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Хоёр Т хэлбэрийн дам нуруу</strong> (<em>I beam</em>) — <a href="./10-3.html#s10-3">10.3</a></li>
+<li><strong>Хоёр хэмжээст долгионы тэгшитгэл</strong> (<em>Two-dimensional wave equation</em>) — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Хоёр хэмжээст дулааны тэгшитгэл</strong> (<em>Two-dimensional heat equation</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Хоёрдугаар төрлийн Бесселийн функц</strong> (<em>Bessel function of the second kind</em>) — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Холимгийн бодлого</strong> (<em>Mixture problem</em>) — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Хопфын бифуркац</strong> (<em>Hopf bifurcation</em>) — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+<li><strong>Хотойлтын муруй</strong> (<em>Deflection curve</em>) — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Хөдөлгөөнгүй бэхэлсэн үзүүр</strong> (<em>Built-in end, fixed end, clamped end</em>) — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Хөдөлгөөний тоо хэмжээ</strong> (<em>Momentum</em>) — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Хөндлөн нэгж вектор</strong> (<em>Transverse unit vector</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Хөндлөн хэлбэлзэл</strong> (<em>Transverse vibrations</em>) — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Хөндөлт</strong> (<em>Perturbation</em>) — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Хөрвүүлсэн матриц</strong> (<em>Transpose</em>) — <a href="./5-1.html#s5-1-a">5.1</a></li>
+<li><strong>Хөрөөний шүдэн функц</strong> (<em>Sawtooth function</em>) — <a href="./7-2.html#s7-2-problems">7.2</a></li>
+<li><strong>Хөшүүний матриц</strong> (<em>Stiffness matrix</em>) — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Хувийн вектор</strong> (<em>Eigenvector</em>) — <a href="./5-2.html#s5-2">5.2</a></li>
+<li><strong>Хувийн давтамж</strong> (<em>Natural frequency</em>) — <a href="./3-6.html#s3-6-a">3.6</a></li>
+<li><strong>Хувийн дулаан багтаамж</strong> (<em>Specific heat</em>) — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Хувийн жин</strong> (<em>Specific gravity</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Хувийн утга</strong> (<em>Eigenvalue</em>) — <a href="./3-8.html#s3-8-a">3.8</a></li>
+<li><strong>Хувийн утгын арга</strong> (<em>Eigenvalue method</em>) — <a href="./5-2.html#s5-2">5.2</a></li>
+<li><strong>Хувийн функц</strong> (<em>Eigenfunction</em>) — <a href="./3-8.html#s3-8-a">3.8</a></li>
+<li><strong>Хувийн функцийн цуваа</strong> (<em>Eigenfunction series</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Хувийн функцээр задлах</strong> (<em>Eigenfunction expansion</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Хувиргасан Бесселийн функцүүд</strong> (<em>Modified Bessel functions</em>) — <a href="./8-6.html#s8-6-app">8.6</a></li>
+<li><strong>Хувьсагч нь ялгагдах тэгшитгэл</strong> (<em>Separable equation</em>) — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Хувьсагч ялгах арга</strong> (<em>Separation of variables</em>) — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Хувьсах алхамтай арга</strong> (<em>Variable step size method</em>) — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Хувьсах урттай дүүжин</strong> (<em>Variable-length pendulum</em>) — <a href="./8-6.html#s8-6-problems">8.6</a></li>
+<li><strong>Хугацааны урвалт</strong> (<em>Time reversal</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Хугацааны хоцролт</strong> (<em>Time lag</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Хуниас</strong> (<em>Convolution</em>) — <a href="./7-4.html#s7-4">7.4</a></li>
+<li><strong>Хуримтлагдсан алдаа</strong> (<em>Cumulative error</em>) — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Хүчдэлийн уналт</strong> (<em>Voltage drop</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Хэлбэлзлийн өөрийн горим</strong> (<em>Natural mode of oscillation</em>) — <a href="./4-2.html#s4-2-b">4.2</a></li>
+<li><strong>Хэлбэлзэх мембран</strong> (<em>Vibrating membrane</em>) — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Хэлбэлзэх утас</strong> (<em>Vibrating string</em>) — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Хэсэгчилсэн загвар</strong> (<em>Compartmental model</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Хэсэгчилсэн нийлбэр</strong> (<em>Partial sum</em>) — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Хэсэгчилсэн шинжилгээ</strong> (<em>Compartmental analysis</em>) — <a href="./5-2.html#s5-2-c">5.2</a></li>
+<li><strong>Хэсэгчлэн гөлгөр функц</strong> (<em>Piecewise smooth function</em>) — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Хэсэгчлэн тасралтгүй функц</strong> (<em>Piecewise continuous function</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Хэт замхралтай</strong> (<em>Overdamped</em>) — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Хязгаарын популяц</strong> (<em>Limiting population</em>) — <a href="./2-1.html#s2-1-b">2.1</a></li>
+<li><strong>Хязгаарын хурд</strong> (<em>Limiting velocity</em>) — <a href="./1-3.html#s1-3-b">1.3</a></li>
+<li><strong>Хязгаарын цикл</strong> (<em>Limit cycle</em>) — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-26" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-26">Ц</h3>
+<ul>
+<li><strong>Цахилгаан хөдөлгөх хүч</strong> (<em>Electromotive force (emf)</em>) — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Циклоид</strong> (<em>Cycloid</em>) — <a href="./4-2.html#s4-2-problems">4.2</a></li>
+<li><strong>Цилиндр координат</strong> (<em>Cylindrical coordinates</em>) — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Цор ганц</strong> (<em>Unique</em>) — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Цорго</strong> (<em>Spout</em>) — <a href="./2-2.html#s2-2-a">2.2</a></li>
+<li><strong>Цохилт</strong> (<em>Beats</em>) — <a href="./3-6.html#s3-6-b">3.6</a></li>
+<li><strong>Цуваан шийд</strong> (<em>Series solution</em>) — <a href="./8-1.html#s8-1">8.1</a></li>
+</ul>
+</section>
+<section id="gl-mn-27" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-27">Ч</h3>
+<ul>
+<li><strong>Чиглэлийн орон</strong> (<em>Direction field</em>) — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Чөлөөт биеийн диаграмм</strong> (<em>Free body diagram</em>) — <a href="./4-1.html#s4-1-a">4.1</a></li>
+<li><strong>Чөлөөт тулгууртай үзүүр</strong> (<em>Simply supported end</em>) — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Чөлөөт хөдөлгөөн</strong> (<em>Free motion</em>) — <a href="./3-4.html#s3-4">3.4</a></li>
+</ul>
+</section>
+<section id="gl-mn-28" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-28">Ш</h3>
+<ul>
+<li><strong>Шийд оршин байх ба цор ганц байх</strong> (<em>Existence and uniqueness of solutions</em>) — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Шийдийн муруй</strong> (<em>Solution curve</em>) — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Шилжилтийн вектор</strong> (<em>Displacement vector</em>) — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Шилжилтийн температур</strong> (<em>Transient temperature</em>) — <a href="./9-5.html#s9-5-problems">9.5</a></li>
+<li><strong>Шилжилтийн шийд</strong> (<em>Transient solution</em>) — <a href="./3-6.html#s3-6-e">3.6</a></li>
+<li><strong>Шилжүүлэлт (<span class="math inline">\(s\)</span> тэнхлэг дээрх)</strong> (<em>Translation on the <span class="math inline">\(s\)</span>-axis</em>) — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Шилжүүлэлт (<span class="math inline">\(t\)</span> тэнхлэг дээрх)</strong> (<em>Translation on the <span class="math inline">\(t\)</span>-axis</em>) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Шингээгч</strong> (<em>Sink</em>) — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Штурм–Лиувиллийн бодлого</strong> (<em>Sturm–Liouville problem</em>) — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Шугаман үржигдэхүүн</strong> (<em>Linear factor</em>) — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Шугаман хамааралгүй</strong> (<em>Linearly independent</em>) — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Шугаман хамааралтай</strong> (<em>Linearly dependent</em>) — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Шугаман чанар</strong> (<em>Linearity</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Шугаманчлал</strong> (<em>Linearization</em>) — <a href="./6-2.html#s6-2">6.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-33" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-33">Э</h3>
+<ul>
+<li><strong>Эдгэрсэн</strong> (<em>Recovered</em>) — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Эзлэхүүний харимхайн модуль</strong> (<em>Bulk modulus</em>) — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Эзэлхүүн</strong> (<em>Volume</em>) — <a href="./1-1.html#s1-1-a">1.1</a></li>
+<li><strong>Эйлерийн арга</strong> (<em>Euler’s method</em>) — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Эйлерийн нугарах хүч</strong> (<em>Euler buckling force</em>) — <a href="./3-8.html#s3-8-d">3.8</a></li>
+<li><strong>Эйрийн тэгшитгэл</strong> (<em>Airy equation</em>) — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Эйрийн функцүүд</strong> (<em>Airy functions</em>) — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Экспоненциал эрэмбэ</strong> (<em>Exponential order</em>) — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Эксцентриситет</strong> (<em>Eccentricity</em>) — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Элементар бус функц</strong> (<em>Nonelementary function</em>) — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Эллипс интеграл</strong> (<em>Elliptic integral</em>) — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Эмх замбараагүй байдал, хаос</strong> (<em>Chaos</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Эмээлийн цэг</strong> (<em>Saddle point</em>) — <a href="./5-3.html#s5-3-c">5.3</a></li>
+<li><strong>Энгийн бутархайн задаргаа</strong> (<em>Partial fraction decomposition</em>) — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Энгийн гармоник хөдөлгөөн</strong> (<em>Simple harmonic motion</em>) — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Энгийн дүүжин</strong> (<em>Simple pendulum</em>) — <a href="./3-4.html#s3-4-a">3.4</a></li>
+<li><strong>Эргэлдэгч утас</strong> (<em>Whirling string</em>) — <a href="./3-8.html#s3-8-b">3.8</a></li>
+<li><strong>Эрмитийн олон гишүүнт</strong> (<em>Hermite polynomial</em>) — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Эрмитийн тэгшитгэл</strong> (<em>Hermite equation</em>) — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Эрэмбийг нь бууруулж болох хоёрдугаар эрэмбийн тэгшитгэл</strong> (<em>Reducible second-order equation</em>) — <a href="./1-6.html#s1-6-e">1.6</a></li>
+<li><strong><span class="math inline">\(p\)</span> эрэмбийн Бесселийн тэгшитгэл</strong> (<em>Bessel’s equation of order <span class="math inline">\(p\)</span></em>) — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Эрэмбэ</strong> (<em>Order</em>) — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>(Ерөнхийлсөн хувийн векторын) эрэмбэ</strong> (<em>Rank (of a generalized eigenvector)</em>) — <a href="./5-5.html#s5-5-c">5.5</a></li>
+<li><strong>Эрэмбэ бууруулах арга</strong> (<em>Reduction of order</em>) — <a href="./3-2.html#s3-2-problems">3.2</a></li>
+<li><strong>Эрэмбэ бууруулах томьёо</strong> (<em>Reduction-of-order formula</em>) — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Эсэргүүцлийн коэффициент</strong> (<em>Drag coefficient</em>) — <a href="./2-3.html#s2-3-a">2.3</a></li>
+<li><strong>Эсэргүүцлийн матриц</strong> (<em>Resistance matrix</em>) — <a href="./5-5.html#s5-5-e">5.5</a></li>
+<li><strong>Эх функц</strong> (<em>Antiderivative</em>) — <a href="./1-2.html#s1-2">1.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-34" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-34">Ю</h3>
+<ul>
+<li><strong>Юнгийн модуль</strong> (<em>Young’s modulus</em>) — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Юүлүүр</strong> (<em>Funnel</em>) — <a href="./2-2.html#s2-2-a">2.2</a></li>
+</ul>
+</section>
+<section id="gl-mn-35" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-mn-35">Я</h3>
+<ul>
+<li><strong>Якобийн матриц</strong> (<em>Jacobian matrix</em>) — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Ялгаварт тэгшитгэл</strong> (<em>Difference equation</em>) — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Ялгаралтын тогтмол</strong> (<em>Elimination constant</em>) — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Ялтас</strong> (<em>Plate, lamina</em>) — <a href="./9-7.html#s9-7">9.7</a></li>
+</ul>
+</section>
+</section>
+<section id="gl-en" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="gl-en">Англи – монгол</h2>
+<section id="gl-en-a" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-a">A</h3>
+<ul>
+<li><strong>Accuracy</strong> — Үнэн зөв байдал — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Action potential</strong> — Үйлдлийн потенциал — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Adaptive method</strong> — Дасан зохицох арга — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Air resistance deceleration</strong> — Агаарын эсэргүүцлийн удаашрал — <a href="./4-3.html#s4-3-problems">4.3</a></li>
+<li><strong>Airy equation</strong> — Эйрийн тэгшитгэл — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Airy functions</strong> — Эйрийн функцүүд — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Almost linear system</strong> — Бараг шугаман систем — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Amplification factor</strong> — Өсгөлтийн коэффициент — <a href="./3-6.html#s3-6-c">3.6</a></li>
+<li><strong>Amplitude</strong> — Далайц — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Analytic function</strong> — Аналитик функц — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Angle of inclination</strong> — Налуу өнцөг — <a href="./4-3.html#s4-3-c">4.3</a></li>
+<li><strong>Antiderivative</strong> — Эх функц — <a href="./1-2.html#s1-2">1.2</a></li>
+<li><strong>Aphelion</strong> — Афели — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Arbitrary constant</strong> — Дурын тогтмол — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Associated homogeneous equation</strong> — Харгалзах нэгэн төрлийн тэгшитгэл — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Associated Legendre function</strong> — Лежандрын холбоост функц — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Asymptotic approximation</strong> — Асимптот ойролцоолол — <a href="./8-5.html#s8-5-problems">8.5</a></li>
+<li><strong>Asymptotically stable</strong> — Асимптот тогтвортой — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Augmented matrix</strong> — Өргөтгөсөн матриц — <a href="./5-1.html#s5-1-h">5.1</a></li>
+<li><strong>Autonomous equation</strong> — Автоном тэгшитгэл — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Autonomous system</strong> — Автоном систем — <a href="./6-1.html#s6-1">6.1</a></li>
+</ul>
+</section>
+<section id="gl-en-b" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-b">B</h3>
+<ul>
+<li><strong>Beam</strong> — Дам нуруу — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Beats</strong> — Цохилт — <a href="./3-6.html#s3-6-b">3.6</a></li>
+<li><strong>Bernoulli equation</strong> — Бернуллийн тэгшитгэл — <a href="./1-6.html#s1-6-b">1.6</a></li>
+<li><strong>Bessel function of the first kind</strong> — Нэгдүгээр төрлийн Бесселийн функц — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Bessel function of the second kind</strong> — Хоёрдугаар төрлийн Бесселийн функц — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Bessel’s equation of order <span class="math inline">\(p\)</span></strong> — <span class="math inline">\(p\)</span> эрэмбийн Бесселийн тэгшитгэл — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Bifurcation diagram</strong> — Бифуркацын диаграмм — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Bifurcation point</strong> — Бифуркацын цэг — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Binomial series</strong> — Биномын цуваа — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Birth rate</strong> — Төрөлтийн коэффициент — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Boundary value problem</strong> — Захын нөхцөлтэй бодлого — <a href="./3-8.html#s3-8">3.8</a></li>
+<li><strong>Brine tank</strong> — Давстай устай сав — <a href="./5-2.html#s5-2-problems">5.2</a></li>
+<li><strong>Buckled rod</strong> — Нугарсан саваа — <a href="./3-8.html#s3-8-d">3.8</a></li>
+<li><strong>Buckling of a vertical column</strong> — Босоо баганын нугаралт — <a href="./8-6.html#s8-6">8.6</a></li>
+<li><strong>Building-block functions</strong> — Бүрдүүлэгч функцүүд — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Built-in end, fixed end, clamped end</strong> — Хөдөлгөөнгүй бэхэлсэн үзүүр — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Bulk modulus</strong> — Эзлэхүүний харимхайн модуль — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Burnout</strong> — Түлш дуусах үе — <a href="./2-3.html#s2-3-app">2.3</a></li>
+</ul>
+</section>
+<section id="gl-en-c" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-c">C</h3>
+<ul>
+<li><strong>Cantilever</strong> — Консол — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Capacitance</strong> — Багтаамж — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Capacitor</strong> — Конденсатор — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Carrying capacity</strong> — Даац — <a href="./2-1.html#s2-1-b">2.1</a></li>
+<li><strong>Cascade of tanks</strong> — Савны каскад — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Cauchy–Schwarz inequality</strong> — Коши–Шварцын тэнцэтгэл биш — <a href="./A.html#sA-problems">A</a></li>
+<li><strong>Chain of generalized eigenvectors</strong> — Ерөнхийлсөн хувийн векторуудын хэлхээ — <a href="./5-5.html#s5-5-d">5.5</a></li>
+<li><strong>Chaos</strong> — Эмх замбараагүй байдал, хаос — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Characteristic equation, auxiliary equation</strong> — Характеристик тэгшитгэл — <a href="./3-1.html#s3-1-d">3.1</a></li>
+<li><strong>Circular frequency</strong> — Өнцөг давтамж — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Clairaut equation</strong> — Клерогийн тэгшитгэл — <a href="./1-6.html#s1-6-problems">1.6</a></li>
+<li><strong>Closed trajectory</strong> — Битүү траектори — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Coefficient matrix</strong> — Коэффициентийн матриц — <a href="./5-1.html#s5-1-f">5.1</a></li>
+<li><strong>Compartmental analysis</strong> — Хэсэгчилсэн шинжилгээ — <a href="./5-2.html#s5-2-c">5.2</a></li>
+<li><strong>Compartmental model</strong> — Хэсэгчилсэн загвар — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Competition system</strong> — Өрсөлдөөний систем — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Complementary function</strong> — Нэмэлт функц — <a href="./3-2.html#s3-2-d">3.2</a></li>
+<li><strong>Complete eigenvalue</strong> — Бүрэн хувийн утга — <a href="./5-5.html#s5-5">5.5</a></li>
+<li><strong>Complex conjugate pair</strong> — Комплекс хосмог — <a href="./3-3.html#s3-3-e">3.3</a></li>
+<li><strong>Computer algebra system</strong> — Компьютер алгебрын систем — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Continuous dependence on initial values</strong> — Анхны утгаас тасралтгүй хамаарах чанар — <a href="./A.html#sA-5">A</a></li>
+<li><strong>Convergent improper integral</strong> — Нийлэх өргөтгөсөн интеграл — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Convolution</strong> — Хуниас — <a href="./7-4.html#s7-4">7.4</a></li>
+<li><strong>Cooperation</strong> — Хамтын ажиллагаа — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Corollary</strong> — Мөрдлөгөө — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Corrector</strong> — Залруулагч — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Cramer’s rule</strong> — Крамерын дүрэм — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Critical point</strong> — Критик цэг — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Critical speed</strong> — Критик хурд — <a href="./3-8.html#s3-8-b">3.8</a></li>
+<li><strong>Critically damped</strong> — Критик замхралтай — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Cumulative error</strong> — Хуримтлагдсан алдаа — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Cycloid</strong> — Циклоид — <a href="./4-2.html#s4-2-problems">4.2</a></li>
+<li><strong>Cylindrical coordinates</strong> — Цилиндр координат — <a href="./10-4.html#s10-4">10.4</a></li>
+</ul>
+</section>
+<section id="gl-en-d" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-d">D</h3>
+<ul>
+<li><strong>D’Alembert solution</strong> — Даламберын шийд — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Damped motion</strong> — Замхралтай хөдөлгөөн — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Damping</strong> — Замхрал — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Dashpot</strong> — Замхруулагч — <a href="./3-1.html#s3-1-a">3.1</a></li>
+<li><strong>Death rate</strong> — Нас баралтын коэффициент — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Decay constant</strong> — Задралын тогтмол — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Defect</strong> — Дутагдал — <a href="./5-5.html#s5-5-a">5.5</a></li>
+<li><strong>Defective eigenvalue</strong> — Дутагдалтай хувийн утга — <a href="./5-5.html#s5-5-b">5.5</a></li>
+<li><strong>Deflection curve</strong> — Хотойлтын муруй — <a href="./3-8.html#s3-8-c">3.8</a></li>
+<li><strong>Degenerate system</strong> — Бөхсөн систем — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Dependent variable</strong> — Хамаарагч хувьсагч — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Determinant</strong> — Тодорхойлогч — <a href="./5-1.html#s5-1-d">5.1</a></li>
+<li><strong>Difference equation</strong> — Ялгаварт тэгшитгэл — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Differentiable</strong> — Дифференциалчлагдах — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Differential equation</strong> — Дифференциал тэгшитгэл — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Dirac delta function</strong> — Диракийн дельта функц — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Direction field</strong> — Чиглэлийн орон — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Dirichlet problem</strong> — Дирихлегийн бодлого — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Displacement vector</strong> — Шилжилтийн вектор — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Divergent improper integral</strong> — Сарних өргөтгөсөн интеграл — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Doomsday</strong> — Сүйрэл — <a href="./2-1.html#s2-1-e">2.1</a></li>
+<li><strong>Double Fourier series</strong> — Фурьегийн давхар цуваа — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Drag coefficient</strong> — Эсэргүүцлийн коэффициент — <a href="./2-3.html#s2-3-a">2.3</a></li>
+<li><strong>Duhamel’s principle</strong> — Дюамелийн зарчим — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Dynamic damper</strong> — Динамик бөхөөгч — <a href="./5-4.html#s5-4-problems">5.4</a></li>
+</ul>
+</section>
+<section id="gl-en-e" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-e">E</h3>
+<ul>
+<li><strong>Eccentricity</strong> — Эксцентриситет — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Eigenfunction</strong> — Хувийн функц — <a href="./3-8.html#s3-8-a">3.8</a></li>
+<li><strong>Eigenfunction expansion</strong> — Хувийн функцээр задлах — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Eigenfunction series</strong> — Хувийн функцийн цуваа — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Eigenvalue</strong> — Хувийн утга — <a href="./3-8.html#s3-8-a">3.8</a></li>
+<li><strong>Eigenvalue method</strong> — Хувийн утгын арга — <a href="./5-2.html#s5-2">5.2</a></li>
+<li><strong>Eigenvector</strong> — Хувийн вектор — <a href="./5-2.html#s5-2">5.2</a></li>
+<li><strong>Electromotive force (emf)</strong> — Цахилгаан хөдөлгөх хүч — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Elimination constant</strong> — Ялгаралтын тогтмол — <a href="./1-4.html#s1-4-b">1.4</a></li>
+<li><strong>Elliptic integral</strong> — Эллипс интеграл — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Endpoint conditions</strong> — Төгсгөлийн нөхцөлүүд — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Endpoint problem</strong> — Төгсгөлийн цэгийн бодлого — <a href="./3-8.html#s3-8">3.8</a></li>
+<li><strong>Engineering functions</strong> — Инженерийн функц — <a href="./7-5.html#s7-5-app">7.5</a></li>
+<li><strong>Envelope curve</strong> — Ороогч муруй — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Equidimensional equation</strong> — Ижил хэмжээст тэгшитгэл — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Equilibrium solution</strong> — Тэнцвэрийн шийд — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Error function</strong> — Алдааны функц — <a href="./1-5.html#s1-5-problems">1.5</a></li>
+<li><strong>Error tolerance</strong> — Алдааны хүлцэл — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Escape velocity</strong> — Таталцлаас гарах хурд — <a href="./2-3.html#s2-3-d">2.3</a></li>
+<li><strong>Euler buckling force</strong> — Эйлерийн нугарах хүч — <a href="./3-8.html#s3-8-d">3.8</a></li>
+<li><strong>Euler’s method</strong> — Эйлерийн арга — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Even extension</strong> — Тэгш үргэлжлэл — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Even function</strong> — Тэгш функц — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Exact differential equation</strong> — Бүтэн дифференциалт тэгшитгэл — <a href="./1-6.html#s1-6-d">1.6</a></li>
+<li><strong>Existence and uniqueness of solutions</strong> — Шийд оршин байх ба цор ганц байх — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Explicit solution</strong> — Ил шийд — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>Exponential order</strong> — Экспоненциал эрэмбэ — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Exponents (of a differential equation)</strong> — (Дифференциал тэгшитгэлийн) илтгэгчид — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>External force vector</strong> — Гадны хүчний вектор — <a href="./5-4.html#s5-4-b">5.4</a></li>
+<li><strong>Extinction</strong> — Мөхөл — <a href="./2-1.html#s2-1-e">2.1</a></li>
+</ul>
+</section>
+<section id="gl-en-f" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-f">F</h3>
+<ul>
+<li><strong>Feigenbaum constant</strong> — Фейгенбаумын тогтмол — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Fermentation tank</strong> — Исгэх сав — <a href="./4-1.html#s4-1-problems">4.1</a></li>
+<li><strong>First derivative</strong> — Нэгдүгээр уламжлал — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>First Painlevé transcendent</strong> — Пенлевегийн нэгдүгээр трансцендент — <a href="./8-6.html#s8-6-app">8.6</a></li>
+<li><strong>First-order system</strong> — Нэгдүгээр эрэмбийн систем — <a href="./4-1.html#s4-1">4.1</a></li>
+<li><strong>Flattening the curve</strong> — Муруйг хавтгайруулах — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Forced Duffing equation</strong> — Албадмал Дуффингийн тэгшитгэл — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Forced motion</strong> — Албадмал хөдөлгөөн — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Formal series solution</strong> — Формал цуваан шийд — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Fourier coefficients</strong> — Фурьегийн коэффициентүүд — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Fourier cosine series</strong> — Фурьегийн косинусын цуваа — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Fourier series</strong> — Фурьегийн цуваа — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Fourier sine series</strong> — Фурьегийн синусын цуваа — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Fourier–Bessel series</strong> — Фурье–Бесселийн цуваа — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Fourier–Legendre series</strong> — Фурье–Лежандрын цуваа — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Free body diagram</strong> — Чөлөөт биеийн диаграмм — <a href="./4-1.html#s4-1-a">4.1</a></li>
+<li><strong>Free motion</strong> — Чөлөөт хөдөлгөөн — <a href="./3-4.html#s3-4">3.4</a></li>
+<li><strong>Frequency equation</strong> — Давтамжийн тэгшитгэл — <a href="./10-3.html#s10-3-problems">10.3</a></li>
+<li><strong>Frobenius series</strong> — Фробениусын цуваа — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Full-wave rectification</strong> — Бүтэн долгионы шулуутгал — <a href="./7-5.html#s7-5-problems">7.5</a></li>
+<li><strong>Fundamental frequency</strong> — Суурь давтамж — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Fundamental matrix</strong> — Суурь матриц — <a href="./5-6.html#s5-6">5.6</a></li>
+<li><strong>Funnel</strong> — Юүлүүр — <a href="./2-2.html#s2-2-a">2.2</a></li>
+</ul>
+</section>
+<section id="gl-en-g" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-g">G</h3>
+<ul>
+<li><strong>Gamma function</strong> — Гамма функц — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>General population equation</strong> — Популяцын ерөнхий тэгшитгэл — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>General solution</strong> — Ерөнхий шийд — <a href="./1-2.html#s1-2">1.2</a></li>
+<li><strong>Generalized eigenvector</strong> — Ерөнхийлсөн хувийн вектор — <a href="./5-5.html#s5-5-c">5.5</a></li>
+<li><strong>Generalized function</strong> — Ерөнхийлсөн функц — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Gibbs’s phenomenon</strong> — Гиббсийн үзэгдэл — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Global existence</strong> — Глобал оршин байх чанар — <a href="./A.html#sA-1">A</a></li>
+</ul>
+</section>
+<section id="gl-en-h" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-h">H</h3>
+<ul>
+<li><strong>Half-life</strong> — Хагас задралын хугацаа — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Half-period</strong> — Хагас үе — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Half-wave rectification</strong> — Хагас долгионы шулуутгал — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Hard spring</strong> — Хатуу пүрш — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Harvesting</strong> — Агналт — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Heat content</strong> — Дулааны агууламж — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Heat equation</strong> — Дулаан дамжуулалтын тэгшитгэл — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Heat flux</strong> — Дулааны урсгалын нягт — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Heat transfer coefficient</strong> — Дулаан солилцооны коэффициент — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Herd immunity</strong> — Сүргийн дархлаа — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Hermite equation</strong> — Эрмитийн тэгшитгэл — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Hermite polynomial</strong> — Эрмитийн олон гишүүнт — <a href="./8-2.html#s8-2-problems">8.2</a></li>
+<li><strong>Hinged end</strong> — Нугастай үзүүр — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Homogeneous boundary conditions</strong> — Нэгэн төрлийн захын нөхцөл — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Homogeneous equation</strong> — Нэгэн төрлийн тэгшитгэл — <a href="./1-6.html#s1-6-a">1.6</a></li>
+<li><strong>Homogeneous linear equation</strong> — Нэгэн төрлийн шугаман тэгшитгэл — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Hopf bifurcation</strong> — Хопфын бифуркац — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+<li><strong>Hypergeometric equation</strong> — Гипергеометр тэгшитгэл — <a href="./8-3.html#s8-3-problems">8.3</a></li>
+<li><strong>Hypergeometric series</strong> — Гипергеометр цуваа — <a href="./8-3.html#s8-3-problems">8.3</a></li>
+<li><strong>Hypocycloid</strong> — Гипоциклоид — <a href="./4-2.html#s4-2-problems">4.2</a></li>
+</ul>
+</section>
+<section id="gl-en-i" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-i">I</h3>
+<ul>
+<li><strong>I beam</strong> — Хоёр Т хэлбэрийн дам нуруу — <a href="./10-3.html#s10-3">10.3</a></li>
+<li><strong>Identity matrix</strong> — Нэгж матриц — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Identity principle</strong> — Адилтгалын зарчим — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Impedance</strong> — Бүрэн эсэргүүцэл — <a href="./3-7.html#s3-7-b">3.7</a></li>
+<li><strong>Implicit solution</strong> — Далд шийд — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>Improper integral</strong> — Өргөтгөсөн интеграл — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Improper node</strong> — Жинхэнэ бус зангилаа — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Improved Euler method</strong> — Сайжруулсан Эйлерийн арга — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Impulse</strong> — Импульс — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Inconsistent equations</strong> — Нийцгүй тэгшитгэл — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Independent variable</strong> — Үл хамаарах хувьсагч — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>Index of summation</strong> — Нийлбэрийн индекс — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Indicial equation</strong> — Тодорхойлогч тэгшитгэл — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Inductance</strong> — Индукцлэл — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Inductor</strong> — Ороомог — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Infected</strong> — Халдвартай — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Infinite slab</strong> — Төгсгөлгүй хавтан — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Infinite strip</strong> — Төгсгөлгүй зурвас — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Inhibition</strong> — Саатуулалт — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Initial condition</strong> — Анхны нөхцөл — <a href="./1-1.html#s1-1-a">1.1</a></li>
+<li><strong>Initial value problem</strong> — Анхны нөхцөлтэй бодлого — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Input</strong> — Оролт — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Insulated end</strong> — Дулаан тусгаарлагдсан үзүүр — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Integral equation</strong> — Интеграл тэгшитгэл — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Integrating factor</strong> — Интегралчлах үржигдэхүүн — <a href="./1-5.html#s1-5">1.5</a></li>
+<li><strong>Integrodifferential equation</strong> — Интеграл-дифференциал тэгшитгэл — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Inverse Laplace transform</strong> — Лапласын урвуу хувиргалт — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Inverse matrix</strong> — Урвуу матриц — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Irregular singular point</strong> — Регуляр бус онцгой цэг — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Isolated critical point</strong> — Тусгаарлагдсан критик цэг — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Iteration</strong> — Давталт — <a href="./2-4.html#s2-4">2.4</a></li>
+</ul>
+</section>
+<section id="gl-en-j" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-j">J</h3>
+<ul>
+<li><strong>Jacobian matrix</strong> — Якобийн матриц — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Jump</strong> — Үсрэлт — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Jump discontinuity</strong> — Үсрэлттэй тасралт — <a href="./9-2.html#s9-2">9.2</a></li>
+</ul>
+</section>
+<section id="gl-en-l" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-l">L</h3>
+<ul>
+<li><strong>Laplace equation, potential equation</strong> — Лапласын тэгшитгэл, потенциалын тэгшитгэл — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Laplace transform</strong> — Лапласын хувиргалт — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Laplacian</strong> — Лапласиан — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Law of mass action</strong> — Масс үйлчлэлийн хууль — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Legendre equation</strong> — Лежандрын тэгшитгэл — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Legendre polynomial</strong> — Лежандрын олон гишүүнт — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Level curve</strong> — Түвшний шугам — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Limit cycle</strong> — Хязгаарын цикл — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+<li><strong>Limiting population</strong> — Хязгаарын популяц — <a href="./2-1.html#s2-1-b">2.1</a></li>
+<li><strong>Limiting velocity</strong> — Хязгаарын хурд — <a href="./1-3.html#s1-3-b">1.3</a></li>
+<li><strong>Linear equation of higher order</strong> — Өндөр эрэмбийн шугаман тэгшитгэл — <a href="./4-2.html#s4-2">4.2</a></li>
+<li><strong>Linear factor</strong> — Шугаман үржигдэхүүн — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Linear first-order equation</strong> — Нэгдүгээр эрэмбийн шугаман тэгшитгэл — <a href="./1-5.html#s1-5">1.5</a></li>
+<li><strong>Linearity</strong> — Шугаман чанар — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Linearization</strong> — Шугаманчлал — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Linearly dependent</strong> — Шугаман хамааралтай — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Linearly independent</strong> — Шугаман хамааралгүй — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Lipschitz condition</strong> — Липшицийн нөхцөл — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Lipschitz continuous</strong> — Липшицийн утгаар тасралтгүй — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Local error</strong> — Локал алдаа — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Local existence</strong> — Локал оршин байх чанар — <a href="./A.html#sA-3">A</a></li>
+<li><strong>Logarithmic case</strong> — Логарифмтай тохиолдол — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Logarithmic decrement</strong> — Логарифм декремент — <a href="./3-4.html#s3-4-problems">3.4</a></li>
+<li><strong>Logistic equation</strong> — Логистик тэгшитгэл — <a href="./2-1.html#s2-1-a">2.1</a></li>
+<li><strong>Longitudinal vibrations</strong> — Дагуу хэлбэлзэл — <a href="./10-2.html#s10-2">10.2</a></li>
+</ul>
+</section>
+<section id="gl-en-m" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-m">M</h3>
+<ul>
+<li><strong>Maclaurin series</strong> — Маклорены цуваа — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Many-term recurrence relation</strong> — Олон гишүүнт рекуррент хамаарал — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Mass matrix</strong> — Массын матриц — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Mathematical induction</strong> — Индукц — <a href="./3-3.html#s3-3-c">3.3</a></li>
+<li><strong>Mathematical model</strong> — Математик загвар — <a href="./1-1.html#s1-1-b">1.1</a></li>
+<li><strong>Matrix</strong> — Матриц — <a href="./5-1.html#s5-1-a">5.1</a></li>
+<li><strong>Matrix exponential</strong> — Матрицан экспонент — <a href="./5-6.html#s5-6-c">5.6</a></li>
+<li><strong>Matrix-valued function</strong> — Матриц утгат функц — <a href="./5-1.html#s5-1-e">5.1</a></li>
+<li><strong>Mean value theorem</strong> — Дундаж утгын теорем — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Mechanical–electrical analogy</strong> — Механик–цахилгааны адилсал — <a href="./3-7.html#s3-7-a">3.7</a></li>
+<li><strong>Membrane potential</strong> — Мембраны потенциал — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Method of elimination</strong> — Зайлуулах арга — <a href="./4-2.html#s4-2">4.2</a></li>
+<li><strong>Method of Frobenius</strong> — Фробениусын арга — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Method of successive approximations, Picard’s method</strong> — Дараалсан ойролцооллын арга, Пикарын арга — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Method of undetermined coefficients</strong> — Тодорхойгүй коэффициентийн арга — <a href="./3-5.html#s3-5">3.5</a></li>
+<li><strong>Mixture problem</strong> — Холимгийн бодлого — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Modified Bessel functions</strong> — Хувиргасан Бесселийн функцүүд — <a href="./8-6.html#s8-6-app">8.6</a></li>
+<li><strong>Momentum</strong> — Хөдөлгөөний тоо хэмжээ — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Multiplicity</strong> — Давхардлын зэрэг — <a href="./5-5.html#s5-5">5.5</a></li>
+</ul>
+</section>
+<section id="gl-en-n" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-n">N</h3>
+<ul>
+<li><strong>Natural decay</strong> — Байгалийн бууралт — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Natural frequency</strong> — Хувийн давтамж — <a href="./3-6.html#s3-6-a">3.6</a></li>
+<li><strong>Natural growth</strong> — Байгалийн өсөлт — <a href="./1-4.html#s1-4-c">1.4</a></li>
+<li><strong>Natural mode of oscillation</strong> — Хэлбэлзлийн өөрийн горим — <a href="./4-2.html#s4-2-b">4.2</a></li>
+<li><strong>Near resonance</strong> — Ойролцоо резонанс — <a href="./9-4.html#s9-4">9.4</a></li>
+<li><strong>Nilpotent matrix</strong> — Нильпотент матриц — <a href="./5-6.html#s5-6-b">5.6</a></li>
+<li><strong>Nodal circle</strong> — Зангилааны тойрог — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Nodal radius</strong> — Зангилааны радиус — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Nodal sink</strong> — Зангилаат шингээгч — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Nodal source</strong> — Зангилаат үүсгэгч — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Node</strong> — Зангилаа — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Nonelementary function</strong> — Элементар бус функц — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Nonhomogeneous linear equation</strong> — Нэгэн төрлийн бус шугаман тэгшитгэл — <a href="./3-1.html#s3-1">3.1</a></li>
+<li><strong>Nonsingular matrix</strong> — Сингуляр биш матриц — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Norm of a matrix</strong> — Матрицын норм — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Norm of a vector</strong> — Векторын норм — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Normal form</strong> — Нормал хэлбэр — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Normal mode (of vibration)</strong> — (Хэлбэлзлийн) нормал горим — <a href="./10-4.html#s10-4">10.4</a></li>
+</ul>
+</section>
+<section id="gl-en-o" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-o">O</h3>
+<ul>
+<li><strong>Octave</strong> — Октав — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Odd extension</strong> — Сондгой үргэлжлэл — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Odd function</strong> — Сондгой функц — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Odd half-multiple sine series</strong> — Сондгой хагас үржвэрт синусын цуваа — <a href="./9-3.html#s9-3-problems">9.3</a></li>
+<li><strong>One-parameter family of solutions</strong> — Нэг параметрт шийдийн бүл — <a href="./1-1.html#s1-1">1.1</a></li>
+<li><strong>One-sided limit</strong> — Нэг талын хязгаар — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>On–off function</strong> — Асаах–унтраах функц — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Operational determinant</strong> — Операторын тодорхойлогч — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Order</strong> — Эрэмбэ — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Ordinary differential equation</strong> — Ердийн дифференциал тэгшитгэл — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Ordinary point</strong> — Ердийн цэг — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Orthogonal functions</strong> — Ортогонал функцүүд — <a href="./9-1.html#s9-1">9.1</a></li>
+<li><strong>Output, response</strong> — Гаралт, хариу — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Overdamped</strong> — Хэт замхралтай — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Overtone, harmonic</strong> — Обертон, гармоник — <a href="./9-6.html#s9-6">9.6</a></li>
+</ul>
+</section>
+<section id="gl-en-p" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-p">P</h3>
+<ul>
+<li><strong>Parametric Bessel equation</strong> — Параметртэй Бесселийн тэгшитгэл — <a href="./8-5.html#s8-5">8.5</a></li>
+<li><strong>Partial differential equation</strong> — Тухайн уламжлалт дифференциал тэгшитгэл — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Partial fraction decomposition</strong> — Энгийн бутархайн задаргаа — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Partial sum</strong> — Хэсэгчилсэн нийлбэр — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Particular solution</strong> — Тухайн шийд — <a href="./1-2.html#s1-2">1.2</a></li>
+<li><strong>Perihelion</strong> — Перигели — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Period</strong> — Үе — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Period doubling</strong> — Үе хоёрчлогдох — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Periodic function</strong> — Үелэх функц — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Perturbation</strong> — Хөндөлт — <a href="./6-2.html#s6-2">6.2</a></li>
+<li><strong>Phase angle</strong> — Фазын өнцөг — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Phase delay</strong> — Фазын хоцролт — <a href="./10-3.html#s10-3">10.3</a></li>
+<li><strong>Phase diagram</strong> — Фазын диаграмм — <a href="./2-2.html#s2-2">2.2</a></li>
+<li><strong>Phase plane</strong> — Фазын хавтгай — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Phase plane portrait</strong> — Фазын хавтгайн зураг — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Phase portrait gallery</strong> — Фазын зургуудын цуглуулга — <a href="./5-3.html#s5-3-gallery">5.3</a></li>
+<li><strong>Picard approximation</strong> — Пикарын ойролцоолол — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Piecewise continuous function</strong> — Хэсэгчлэн тасралтгүй функц — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Piecewise smooth function</strong> — Хэсэгчлэн гөлгөр функц — <a href="./9-2.html#s9-2">9.2</a></li>
+<li><strong>Pitchfork bifurcation</strong> — Сэрээ хэлбэрийн бифуркац — <a href="./2-2.html#s2-2-problems">2.2</a></li>
+<li><strong>Pitchfork diagram</strong> — Сэрээ диаграмм — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Plate, lamina</strong> — Ялтас — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Polynomial differential operator</strong> — Олон гишүүнт дифференциал оператор — <a href="./3-3.html#s3-3-c">3.3</a></li>
+<li><strong>Population explosion</strong> — Популяцын тэсрэлт — <a href="./2-1.html#s2-1">2.1</a></li>
+<li><strong>Power series</strong> — Зэрэгт цуваа — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Power series method</strong> — Зэрэгт цувааны арга — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Power series representation</strong> — Зэрэгт цуваан дүрслэл — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Practical resonance</strong> — Практик резонанс — <a href="./3-6.html#s3-6-e">3.6</a></li>
+<li><strong>Predation</strong> — Махчлал — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Predator–prey system</strong> — Махчин–идшийн систем — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Predictor</strong> — Таамаглагч — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Predictor–corrector method</strong> — Таамаглагч–залруулагч арга — <a href="./2-5.html#s2-5-a">2.5</a></li>
+<li><strong>Principle of superposition</strong> — Суперпозицийн зарчим — <a href="./3-1.html#s3-1-b">3.1</a></li>
+<li><strong>Proper node</strong> — Жинхэнэ зангилаа — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Pseudofrequency</strong> — Псевдодавтамж — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Pseudoperiod</strong> — Псевдоүе — <a href="./3-4.html#s3-4-c">3.4</a></li>
+</ul>
+</section>
+<section id="gl-en-q" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-q">Q</h3>
+<ul>
+<li><strong>Quadratic factor</strong> — Квадрат үржигдэхүүн — <a href="./7-3.html#s7-3">7.3</a></li>
+</ul>
+</section>
+<section id="gl-en-r" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-r">R</h3>
+<ul>
+<li><strong>Radial unit vector</strong> — Радиал нэгж вектор — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Radial vibrations</strong> — Радиал хэлбэлзэл — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Radially symmetric</strong> — Радиал тэгш хэмтэй — <a href="./10-4.html#s10-4">10.4</a></li>
+<li><strong>Radius of convergence</strong> — Нийлэлтийн радиус — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Rank (of a generalized eigenvector)</strong> — (Ерөнхийлсөн хувийн векторын) эрэмбэ — <a href="./5-5.html#s5-5-c">5.5</a></li>
+<li><strong>Reactance</strong> — Реактив эсэргүүцэл — <a href="./3-7.html#s3-7-b">3.7</a></li>
+<li><strong>Real-valued</strong> — Бодит утгат — <a href="./1-1.html#s1-1-c">1.1</a></li>
+<li><strong>Recovered</strong> — Эдгэрсэн — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>Recurrence relation</strong> — Рекуррент хамаарал — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Reducible second-order equation</strong> — Эрэмбийг нь бууруулж болох хоёрдугаар эрэмбийн тэгшитгэл — <a href="./1-6.html#s1-6-e">1.6</a></li>
+<li><strong>Reduction of order</strong> — Эрэмбэ бууруулах арга — <a href="./3-2.html#s3-2-problems">3.2</a></li>
+<li><strong>Reduction-of-order formula</strong> — Эрэмбэ бууруулах томьёо — <a href="./8-4.html#s8-4">8.4</a></li>
+<li><strong>Redundant equations</strong> — Давхардсан тэгшитгэл — <a href="./4-2.html#s4-2-a">4.2</a></li>
+<li><strong>Regular singular point</strong> — Регуляр онцгой цэг — <a href="./8-3.html#s8-3">8.3</a></li>
+<li><strong>Regular Sturm–Liouville problem</strong> — Регуляр Штурм–Лиувиллийн бодлого — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Repeated roots</strong> — Давхардсан язгуур — <a href="./3-1.html#s3-1-d">3.1</a></li>
+<li><strong>Resistance matrix</strong> — Эсэргүүцлийн матриц — <a href="./5-5.html#s5-5-e">5.5</a></li>
+<li><strong>Resistor</strong> — Резистор — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Resonance</strong> — Резонанс — <a href="./3-6.html#s3-6-c">3.6</a></li>
+<li><strong>Restocking</strong> — Нөхөн тавилт — <a href="./2-5.html#s2-5-app">2.5</a></li>
+<li><strong>Riccati equation</strong> — Риккатийн тэгшитгэл — <a href="./1-6.html#s1-6-problems">1.6</a></li>
+<li><strong>Rocket propulsion</strong> — Пуужингийн хөдөлгүүрийн түлхэлт — <a href="./2-3.html#s2-3-app">2.3</a></li>
+<li><strong>Roundoff error</strong> — Тоймлолтын алдаа — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Row reduction</strong> — Мөрөөр хялбарчлах — <a href="./5-1.html#s5-1-h">5.1</a></li>
+<li><strong>Runge–Kutta method</strong> — Рунге–Куттын арга — <a href="./2-6.html#s2-6">2.6</a></li>
+</ul>
+</section>
+<section id="gl-en-s" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-s">S</h3>
+<ul>
+<li><strong>Saddle point</strong> — Эмээлийн цэг — <a href="./5-3.html#s5-3-c">5.3</a></li>
+<li><strong>Sawtooth function</strong> — Хөрөөний шүдэн функц — <a href="./7-2.html#s7-2-problems">7.2</a></li>
+<li><strong>Semilatus rectum</strong> — Хагас параметр — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Semistable</strong> — Хагас тогтвортой — <a href="./2-2.html#s2-2-c">2.2</a></li>
+<li><strong>Separable equation</strong> — Хувьсагч нь ялгагдах тэгшитгэл — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Separation of variables</strong> — Хувьсагч ялгах арга — <a href="./1-4.html#s1-4">1.4</a></li>
+<li><strong>Separatrix</strong> — Сепаратрис — <a href="./6-3.html#s6-3">6.3</a></li>
+<li><strong>Series solution</strong> — Цуваан шийд — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Shift of index of summation</strong> — Нийлбэрийн индексийг шилжүүлэх — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Simple harmonic motion</strong> — Энгийн гармоник хөдөлгөөн — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Simple pendulum</strong> — Энгийн дүүжин — <a href="./3-4.html#s3-4-a">3.4</a></li>
+<li><strong>Simply supported end</strong> — Чөлөөт тулгууртай үзүүр — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Sine integral function</strong> — Интеграл синус функц — <a href="./1-5.html#s1-5-a">1.5</a></li>
+<li><strong>Singular matrix</strong> — Сингуляр матриц — <a href="./5-1.html#s5-1-c">5.1</a></li>
+<li><strong>Singular point</strong> — Онцгой цэг — <a href="./8-2.html#s8-2">8.2</a></li>
+<li><strong>Singular solution</strong> — Онцгой шийд — <a href="./1-4.html#s1-4-a">1.4</a></li>
+<li><strong>Singular Sturm–Liouville problem</strong> — Сингуляр Штурм–Лиувиллийн бодлого — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Sink</strong> — Шингээгч — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Slab</strong> — Хавтан — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Slope</strong> — Налуу — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Slope field</strong> — Налуугийн орон — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Soft spring</strong> — Зөөлөн пүрш — <a href="./6-4.html#s6-4">6.4</a></li>
+<li><strong>Solute</strong> — Ууссан бодис — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Solution curve</strong> — Шийдийн муруй — <a href="./1-3.html#s1-3-a">1.3</a></li>
+<li><strong>Solution (liquid)</strong> — Уусмал — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Solvent</strong> — Уусгагч — <a href="./1-5.html#s1-5-b">1.5</a></li>
+<li><strong>Source</strong> — Үүсгэгч — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Specific gravity</strong> — Хувийн жин — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Specific heat</strong> — Хувийн дулаан багтаамж — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Spherical coordinates</strong> — Бөмбөрцөг координат — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Spherical harmonic</strong> — Бөмбөрцгийн гармоник — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Spiral point</strong> — Мушгиа цэг — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Spiral sink</strong> — Мушгиа шингээгч — <a href="./5-3.html#s5-3-j">5.3</a></li>
+<li><strong>Spiral source</strong> — Мушгиа үүсгэгч — <a href="./5-3.html#s5-3-j">5.3</a></li>
+<li><strong>Spout</strong> — Цорго — <a href="./2-2.html#s2-2-a">2.2</a></li>
+<li><strong>Square wave</strong> — Дөрвөлжин долгион — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Stable</strong> — Тогтвортой — <a href="./2-2.html#s2-2-a">2.2</a></li>
+<li><strong>Steady periodic solution</strong> — Тогтворжсон үелэх шийд — <a href="./3-7.html#s3-7-a">3.7</a></li>
+<li><strong>Steady-state temperature</strong> — Тогтворжсон температур — <a href="./9-5.html#s9-5-problems">9.5</a></li>
+<li><strong>Step size</strong> — Алхмын хэмжээ — <a href="./2-4.html#s2-4">2.4</a></li>
+<li><strong>Stiffness matrix</strong> — Хөшүүний матриц — <a href="./5-4.html#s5-4">5.4</a></li>
+<li><strong>Strange attractor</strong> — Гайхалтай аттрактор — <a href="./6-5.html#s6-5">6.5</a></li>
+<li><strong>Stream function</strong> — Урсгалын функц — <a href="./9-7.html#s9-7-problems">9.7</a></li>
+<li><strong>Streamline</strong> — Урсгалын шугам — <a href="./9-7.html#s9-7-problems">9.7</a></li>
+<li><strong>Sturm–Liouville problem</strong> — Штурм–Лиувиллийн бодлого — <a href="./10-1.html#s10-1">10.1</a></li>
+<li><strong>Subinterval</strong> — Дэд завсар — <a href="./2-4.html#s2-4-a">2.4</a></li>
+<li><strong>Substitution method</strong> — Орлуулгын арга — <a href="./1-6.html#s1-6">1.6</a></li>
+<li><strong>Susceptible</strong> — Өртөмтгий — <a href="./6-4.html#s6-4-app">6.4</a></li>
+<li><strong>System of differential equations</strong> — Дифференциал тэгшитгэлийн систем — <a href="./4-1.html#s4-1">4.1</a></li>
+</ul>
+</section>
+<section id="gl-en-t" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-t">T</h3>
+<ul>
+<li><strong>Tapered rod</strong> — Нарийссан саваа — <a href="./8-6.html#s8-6-problems">8.6</a></li>
+<li><strong>Taylor series</strong> — Тейлорын цуваа — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Telephone equation</strong> — Телефоны тэгшитгэл — <a href="./10-3.html#s10-3-problems">10.3</a></li>
+<li><strong>Terminal velocity</strong> — Тогтворжсон хурд — <a href="./2-3.html#s2-3-a">2.3</a></li>
+<li><strong>Termwise differentiation</strong> — Гишүүнчлэн дифференциалчлах — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Termwise integration</strong> — Гишүүнчлэн интегралчлах — <a href="./9-3.html#s9-3">9.3</a></li>
+<li><strong>Thermal conductivity</strong> — Дулаан дамжуулалтын коэффициент — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Thermal diffusivity</strong> — Температур дамжуулалтын коэффициент — <a href="./9-5.html#s9-5">9.5</a></li>
+<li><strong>Threshold population</strong> — Босго популяц — <a href="./2-1.html#s2-1-e">2.1</a></li>
+<li><strong>Timbre</strong> — Тембр — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Time lag</strong> — Хугацааны хоцролт — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Time reversal</strong> — Хугацааны урвалт — <a href="./5-3.html#s5-3-d">5.3</a></li>
+<li><strong>Trace–determinant plane</strong> — Мөр–тодорхойлогчийн хавтгай — <a href="./6-2.html#s6-2-problems">6.2</a></li>
+<li><strong>Trajectory (flight path)</strong> — Замнал — <a href="./1-6.html#s1-6-c">1.6</a></li>
+<li><strong>Trajectory (phase plane)</strong> — Траектори — <a href="./4-1.html#s4-1-c">4.1</a></li>
+<li><strong>Transfer function</strong> — Дамжуулах функц — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Transient solution</strong> — Шилжилтийн шийд — <a href="./3-6.html#s3-6-e">3.6</a></li>
+<li><strong>Transient temperature</strong> — Шилжилтийн температур — <a href="./9-5.html#s9-5-problems">9.5</a></li>
+<li><strong>Translation on the <span class="math inline">\(s\)</span>-axis</strong> — Шилжүүлэлт (<span class="math inline">\(s\)</span> тэнхлэг дээрх) — <a href="./7-3.html#s7-3">7.3</a></li>
+<li><strong>Translation on the <span class="math inline">\(t\)</span>-axis</strong> — Шилжүүлэлт (<span class="math inline">\(t\)</span> тэнхлэг дээрх) — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Transpose</strong> — Хөрвүүлсэн матриц — <a href="./5-1.html#s5-1-a">5.1</a></li>
+<li><strong>Transverse unit vector</strong> — Хөндлөн нэгж вектор — <a href="./4-1.html#s4-1-app">4.1</a></li>
+<li><strong>Transverse vibrations</strong> — Хөндлөн хэлбэлзэл — <a href="./10-2.html#s10-2">10.2</a></li>
+<li><strong>Trapezoidal wave</strong> — Трапец долгион — <a href="./9-2.html#s9-2-app">9.2</a></li>
+<li><strong>Traveling wave</strong> — Гүйгч долгион — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Trial solution</strong> — Туршилтын шийд — <a href="./3-5.html#s3-5-a">3.5</a></li>
+<li><strong>Triangular wave</strong> — Гурвалжин долгион — <a href="./7-5.html#s7-5">7.5</a></li>
+<li><strong>Trigonometric series</strong> — Тригонометрийн цуваа — <a href="./8-1.html#s8-1">8.1</a></li>
+<li><strong>Two-dimensional heat equation</strong> — Хоёр хэмжээст дулааны тэгшитгэл — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Two-dimensional wave equation</strong> — Хоёр хэмжээст долгионы тэгшитгэл — <a href="./9-7.html#s9-7">9.7</a></li>
+<li><strong>Two-term recurrence relation</strong> — Хоёр гишүүнт рекуррент хамаарал — <a href="./8-2.html#s8-2">8.2</a></li>
+</ul>
+</section>
+<section id="gl-en-u" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-u">U</h3>
+<ul>
+<li><strong>Undamped motion</strong> — Замхралгүй хөдөлгөөн — <a href="./3-4.html#s3-4-b">3.4</a></li>
+<li><strong>Underdamped</strong> — Дутуу замхралтай — <a href="./3-4.html#s3-4-c">3.4</a></li>
+<li><strong>Uniform convergence</strong> — Жигд нийлэлт — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Unique</strong> — Цор ганц — <a href="./1-3.html#s1-3-c">1.3</a></li>
+<li><strong>Unit impulse</strong> — Нэгж импульс — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Unit impulse response</strong> — Нэгж импульсийн хариу — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Unit staircase function</strong> — Нэгж шатан функц — <a href="./7-1.html#s7-1-problems">7.1</a></li>
+<li><strong>Unit step function</strong> — Нэгж алхмын функц — <a href="./7-1.html#s7-1">7.1</a></li>
+<li><strong>Unit step response</strong> — Нэгж алхмын хариу — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Unstable</strong> — Тогтворгүй — <a href="./2-2.html#s2-2-a">2.2</a></li>
+</ul>
+</section>
+<section id="gl-en-v" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-v">V</h3>
+<ul>
+<li><strong>Variable step size method</strong> — Хувьсах алхамтай арга — <a href="./4-3.html#s4-3-d">4.3</a></li>
+<li><strong>Variable-length pendulum</strong> — Хувьсах урттай дүүжин — <a href="./8-6.html#s8-6-problems">8.6</a></li>
+<li><strong>Variation of parameters</strong> — Параметр вариацлах арга — <a href="./3-5.html#s3-5-c">3.5</a></li>
+<li><strong>Vector field</strong> — Вектор орон — <a href="./6-1.html#s6-1">6.1</a></li>
+<li><strong>Vibrating membrane</strong> — Хэлбэлзэх мембран — <a href="./10-5.html#s10-5">10.5</a></li>
+<li><strong>Vibrating string</strong> — Хэлбэлзэх утас — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Voltage drop</strong> — Хүчдэлийн уналт — <a href="./3-7.html#s3-7">3.7</a></li>
+<li><strong>Volume</strong> — Эзэлхүүн — <a href="./1-1.html#s1-1-a">1.1</a></li>
+</ul>
+</section>
+<section id="gl-en-w" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-w">W</h3>
+<ul>
+<li><strong>Wave equation</strong> — Долгионы тэгшитгэл — <a href="./9-6.html#s9-6">9.6</a></li>
+<li><strong>Weierstrass <span class="math inline">\(M\)</span>-test</strong> — Вейерштрассын <span class="math inline">\(M\)</span> шинжүүр — <a href="./A.html#sA-1">A</a></li>
+<li><strong>Weight function (of a system)</strong> — (Системийн) жингийн функц — <a href="./7-6.html#s7-6">7.6</a></li>
+<li><strong>Well-posed problem</strong> — Зөв тавигдсан бодлого — <a href="./A.html#sA-5">A</a></li>
+<li><strong>Whirling string</strong> — Эргэлдэгч утас — <a href="./3-8.html#s3-8-b">3.8</a></li>
+<li><strong>Wronskian</strong> — Вронскиан — <a href="./3-1.html#s3-1-c">3.1</a></li>
+</ul>
+</section>
+<section id="gl-en-y" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gl-en-y">Y</h3>
+<ul>
+<li><strong>Young’s modulus</strong> — Юнгийн модуль — <a href="./3-8.html#s3-8-c">3.8</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./integrals.html" class="pagination-link" aria-label="Интегралын хүснэгт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Интегралын хүснэгт</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

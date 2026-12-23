@@ -1,0 +1,82 @@
+/* Номын хавтасны зурагт хэмжээ, сүүдэр, булангийн дугуйралт өгөх */
+.cover-img,
+.quarto-cover-image {
+  float: right;
+  max-width: 210px;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  margin-left: 24px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Хулганаар очиход бага зэрэг товойх эффект */
+.cover-img:hover,
+.quarto-cover-image:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+/* Харанхуй горимд (Dark mode) сүүдрийг илүү зохистой болгох */
+body.quarto-dark .cover-img,
+body.quarto-dark .quarto-cover-image {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Гар утасны дэлгэц дээр хавтсыг голлуулах */
+@media (max-width: 768px) {
+  .cover-img,
+  .quarto-cover-image {
+    display: block;
+    float: none !important;
+    margin: 0 auto 20px auto;
+  }
+}
+
+/* Зүүн цэсний ШУТИС-ийн логог багасгах */
+.sidebar-logo {
+  max-height: 75px;
+  width: auto;
+  margin-bottom: 10px;
+}
+
+/* Урт математик томьёонууд гар утсан дээр хуудсыг хажуу тийш сунгахаас сэргийлэх */
+.math.display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* Бодлого ба хэсгийн зургийн тайлбар (Зураг P1.9., Зураг PT1.1.) */
+.prob-figure, .part-figure { margin: 1.2em 0; text-align: center; }
+.prob-figure > p:last-child, .part-figure > p:last-child { font-size: 0.9em; color: #6c757d; }
+
+/* Эх номын дугаартай жишээ, зураг (Жишээ 3, Зураг 1.1.3) */
+.book-example { border-top: 1px solid #c9d3d1; margin: 1.6em 0; padding-top: 0.7em; }
+.book-example > p:first-child > strong:first-child { color: #237a70; }
+body.quarto-dark .book-example > p:first-child > strong:first-child { color: #5cc4b7; }
+.book-figure { margin: 1.4em 0; text-align: center; }
+.book-figure img { max-width: min(100%, 420px); background: #fff; }
+.book-figure img.wide { max-width: min(100%, 680px); }
+.book-figure > p:last-child { font-size: 0.9em; color: #6c757d; }
+
+/* Теорем */
+.book-theorem { border: 2px solid #237a70; border-radius: 4px; padding: 0.9em 1.1em 0.2em; margin: 1.6em 0; }
+.book-theorem > p:first-child > strong { color: #237a70; }
+body.quarto-dark .book-theorem > p:first-child > strong { color: #5cc4b7; }
+.book-figure pre { display: inline-block; text-align: left; }
+.book-figure table { width: auto; margin: 0 auto 0.8em; }
+
+/* Бодлогын хариу */
+.ans > p, .ans section > p { margin-bottom: 0.55em; }
+.ans img.ans-fig { background: #fff; max-width: 100%; height: auto; margin: 0.2em 0 0.6em 1.6em; padding: 4px; }
+.ans table { width: auto; margin-left: 1.6em; }
+.ans h2 { clear: both; }
+
+/* Интегралын хүснэгтийн мөрүүд: нарийн дэлгэцэд урт томьёог хажуу тийш гүйлгэнэ */
+.formula-list > p { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin-bottom: 0.6em; }
+
+/* Бодлогоос хариу руу очих холбоос */
+.to-ans { font-size: .9em; margin: -.25rem 0 .75rem; }
+.to-ans p { margin: 0; }

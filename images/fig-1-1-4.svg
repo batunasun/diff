@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="'Times New Roman',Times,serif" font-size="19" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 10 5 0 9z" fill="#222"/></marker></defs>
+<rect width="640" height="400" fill="#fff"/>
+<g stroke="#222" stroke-width="1.4" marker-end="url(#a)">
+<path d="M270 85 125 295"/><path d="M200 330H455"/><path d="M515 295 370 85"/></g>
+<g fill="#f8cfcc" stroke="#6b6bb0"><rect x="240" y="15" width="160" height="70"/><rect x="25" y="295" width="160" height="70"/><rect x="455" y="295" width="160" height="70"/></g>
+<g fill="#c3d2ee" stroke="#5577bb"><ellipse cx="197" cy="190" rx="78" ry="50"/><ellipse cx="443" cy="190" rx="78" ry="50"/><ellipse cx="318" cy="330" rx="82" ry="50"/></g>
+<g fill="#111"><text x="320" y="44">Бодит</text><text x="320" y="68">нөхцөл</text>
+<text x="105" y="324">Математик</text><text x="105" y="348">загвар</text>
+<text x="535" y="324">Математик</text><text x="535" y="348">үр дүн</text>
+<text x="197" y="196">Томьёолол</text><text x="443" y="196">Тайлбарлалт</text>
+<text x="318" y="324">Математик</text><text x="318" y="348">шинжилгээ</text></g>
+</svg>

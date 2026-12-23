@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Хавсралт. Шийд оршин байх ба цор ганц байх – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./B-1.html" rel="next">
+<link href="./10-5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./A.html">Хавсралт</a></li><li class="breadcrumb-item"><a href="./A.html">Хавсралт. Шийд оршин байх ба цор ганц байх</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#sA-1" id="toc-sA-1" class="nav-link active" data-scroll-target="#sA-1">A.1 Шийд оршин байх</a></li>
+  <li><a href="#sA-2" id="toc-sA-2" class="nav-link" data-scroll-target="#sA-2">A.2 Шугаман систем</a></li>
+  <li><a href="#sA-3" id="toc-sA-3" class="nav-link" data-scroll-target="#sA-3">A.3 Локал оршин байх чанар</a></li>
+  <li><a href="#sA-4" id="toc-sA-4" class="nav-link" data-scroll-target="#sA-4">A.4 Шийд цор ганц байх</a></li>
+  <li><a href="#sA-5" id="toc-sA-5" class="nav-link" data-scroll-target="#sA-5">A.5 Зөв тавигдсан бодлого ба математик загвар</a></li>
+  <li><a href="#sA-problems" id="toc-sA-problems" class="nav-link" data-scroll-target="#sA-problems">A.5 Бодлогууд</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./A.html">Хавсралт</a></li><li class="breadcrumb-item"><a href="./A.html">Хавсралт. Шийд оршин байх ба цор ганц байх</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sA" class="quarto-section-identifier">Хавсралт. Шийд оршин байх ба цор ганц байх</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>1-р бүлэгт бид</p>
+<p><span id="eA-1"><span class="math display">\[
+\frac{dy}{dx} = f(x, y), \quad y(a) = b \tag{1}
+\]</span></span></p>
+<p>хэлбэрийн анхны нөхцөлтэй бодлого (<span class="math inline">\(x = a\)</span> цэгийг агуулсан өгөгдсөн завсар дээр) цорын ганц шийдтэй байж чадахгүй байх тохиолдол бий гэдгийг үзсэн. Жишээлбэл <a href="./1-3.html#s1-3-problems">1.3-р хэсгийн Бодлого 33</a>-ын хариу ёсоор</p>
+<p><span id="eA-2"><span class="math display">\[
+x^2\frac{dy}{dx} + y^2 = 0, \quad y(0) = b \tag{2}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(b = 0\)</span>-ээс бусад үед огт шийдгүй, харин <span class="math inline">\(b = 0\)</span> үед төгсгөлгүй олон шийдтэй. <a href="./1-3.html#s1-3-problems">1.3-р хэсгийн Бодлого 30</a>-аар<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span id="eA-3"><span class="math display">\[
+\frac{dy}{dx} = -\sqrt{1 - y^2}, \quad y(0) = 1 \tag{3}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(0 \leq x \leq \pi\)</span> завсарт <span class="math inline">\(y_1(x) \equiv 1\)</span> ба <span class="math inline">\(y_2(x) = \cos x\)</span> гэсэн ялгаатай хоёр шийдтэй. Энэ хавсралтад бид <a href="#eA-1">(1)</a> дэх анхны нөхцөлтэй бодлого нэг, зөвхөн нэг шийдтэй байхыг баталгаажуулахад хангалттай, <span class="math inline">\(f(x, y)\)</span> функцэд тавих нөхцөлүүдийг судална. Дараа нь <a href="./1-3.html">1.3</a>, <a href="./3-1.html">3.1</a>, <a href="./3-2.html">3.2</a>, <a href="./4-1.html">4.1</a>-р хэсэгт баталгаагүй томьёолсон, шийд оршин байх ба цор ганц байх тухай теоремуудын зохих хувилбарыг батална.</p>
+<section id="sA-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-1">A.1 Шийд оршин байх</h2>
+<p>Бидний хэрэглэх арга бол Францын математикч Эмиль Пикарын (1856–1941) боловсруулсан <strong>дараалсан ойролцооллын арга</strong> юм. Энэ арга нь дараах баримтад тулгуурлана: <span class="math inline">\(y(x)\)</span> функц <span class="math inline">\(x = a\)</span>-г агуулсан <span class="math inline">\(I\)</span> задгай завсарт <a href="#eA-1">(1)</a> дэх анхны нөхцөлтэй бодлогыг хангах гарцаагүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(I\)</span>-ийн бүх <span class="math inline">\(x\)</span>-ийн хувьд</p>
+<p><span id="eA-4"><span class="math display">\[
+y(x) = b + \int_a^x f(t, y(t))\,dt \tag{4}
+\]</span></span></p>
+<p>интеграл тэгшитгэлийг хангах явдал юм. Тухайлбал <span class="math inline">\(y(x)\)</span> нь <a href="#eA-4">(4)</a> тэгшитгэлийг хангаж байвал <span class="math inline">\(y(a) = b\)</span> байх нь илт бөгөөд <a href="#eA-4">(4)</a>-ийн хоёр талыг (интеграл, дифференциал тооллын үндсэн теоремыг ашиглан) дифференциалчилбал <span class="math inline">\(y'(x) = f(x, y(x))\)</span> дифференциал тэгшитгэл гарна.</p>
+<p><a href="#eA-4">(4)</a> тэгшитгэлийг бодохыг оролдохдоо</p>
+<p><span id="eA-5"><span class="math display">\[
+y_0(x) \equiv b \tag{5}
+\]</span></span></p>
+<p>анхны функцээс эхэлж, дараа нь шийд рүү нийлнэ гэж найдах <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span>, <span class="math inline">\(y_3\)</span>, <span class="math inline">\(\ldots\)</span> функцийн дарааллыг давталтаар тодорхойлно. Тодруулбал</p>
+<p><span id="eA-6"><span class="math display">\[
+\begin{aligned} y_1(x) &amp;= b + \int_a^x f(t, y_0(t))\,dt \quad \text{ба} \\ y_2(x) &amp;= b + \int_a^x f(t, y_1(t))\,dt \end{aligned} \tag{6}
+\]</span></span></p>
+<p>гэж авна. Ерөнхий тохиолдолд <a href="#eA-4">(4)</a> тэгшитгэлийн баруун талд <span class="math inline">\(y\)</span>-ийн оронд <span class="math inline">\(y_n\)</span>-ийг орлуулж <span class="math inline">\(y_{n+1}\)</span>-ийг гаргана:</p>
+<p><span id="eA-7"><span class="math display">\[
+y_{n+1}(x) = b + \int_a^x f(t, y_n(t))\,dt. \tag{7}
+\]</span></span></p>
+<p><span class="math inline">\(\{y_n(x)\}_0^\infty\)</span> функц бүр <span class="math inline">\(x = a\)</span>-г агуулсан ямар нэг задгай завсарт (бүх <span class="math inline">\(n\)</span>-ийн хувьд ижил завсарт) тодорхойлогдсон бөгөөд энэ завсрын цэг бүрд</p>
+<p><span id="eA-8"><span class="math display">\[
+y(x) = \lim_{n \to \infty} y_n(x) \tag{8}
+\]</span></span></p>
+<p>хязгаар оршин байдаг гэж мэдэж байя. Тэгвэл</p>
+<p><span class="math display">\[
+y(x) = \lim_{n \to \infty} y_{n+1}(x) = \lim_{n \to \infty}\left[b + \int_a^x f(t, y_n(t))\,dt\right]
+\]</span></p>
+<p><span id="eA-9"><span class="math display">\[
+\phantom{y(x)} = b + \lim_{n \to \infty}\int_a^x f(t, y_n(t))\,dt \tag{9}
+\]</span></span></p>
+<p><span id="eA-10"><span class="math display">\[
+\phantom{y(x)} = b + \int_a^x f\left(t, \lim_{n \to \infty} y_n(t)\right)dt, \tag{10}
+\]</span></span></p>
+<p>улмаар</p>
+<p><span class="math display">\[
+y(x) = b + \int_a^x f(t, y(t))\,dt
+\]</span></p>
+<p>гэж мөрдөнө; гэхдээ үүний тулд <a href="#eA-9">(9)</a>-өөс <a href="#eA-10">(10)</a>-д шилжихэд хязгаарын үйлдлүүдийн байрыг сольсныг үндэслэж чадах ёстой. Иймээс таатай нөхцөлд <a href="#eA-5">(5)</a> ба <a href="#eA-7">(7)</a> тэгшитгэлээр давталтаар тодорхойлсон <span class="math inline">\(\{y_n(x)\}\)</span> дараалал <a href="#eA-4">(4)</a> дэх интеграл тэгшитгэлийн <span class="math inline">\(y(x)\)</span> шийд рүү, улмаар <a href="#eA-1">(1)</a> дэх анхны нөхцөлтэй бодлогын шийд рүү нийлнэ гэж хүлээх нь зүйн хэрэг.</p>
+<div id="exA-1" class="book-example">
+<p><strong>Жишээ 1.</strong></p>
+<p><span id="eA-11"><span class="math display">\[
+\frac{dy}{dx} = y, \quad y(0) = 1 \tag{11}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогод дараалсан ойролцооллын аргыг хэрэглэхийн тулд <a href="#eA-5">(5)</a> ба <a href="#eA-7">(7)</a> тэгшитгэлийг бичвэл</p>
+<p><span id="eA-12"><span class="math display">\[
+y_0(x) \equiv 1, \quad y_{n+1}(x) = 1 + \int_0^x y_n(t)\,dt \tag{12}
+\]</span></span></p>
+<p>гарна. <a href="#eA-12">(12)</a> дахь давталтын томьёо нь</p>
+<p><span class="math display">\[
+\begin{aligned} y_1(x) &amp;= 1 + \int_0^x 1\,dt = 1 + x, \\ y_2(x) &amp;= 1 + \int_0^x (1 + t)\,dt = 1 + x + \tfrac{1}{2}x^2, \\ y_3(x) &amp;= 1 + \int_0^x \left(1 + t + \tfrac{1}{2}t^2\right)dt = 1 + x + \tfrac{1}{2}x^2 + \tfrac{1}{6}x^3 \end{aligned}
+\]</span></p>
+<p>ба</p>
+<p><span class="math display">\[
+\begin{aligned} y_4(x) &amp;= 1 + \int_0^x \left(1 + t + \tfrac{1}{2}t^2 + \tfrac{1}{6}t^3\right)dt \\ &amp;= 1 + x + \tfrac{1}{2}x^2 + \tfrac{1}{6}x^3 + \tfrac{1}{24}x^4 \end{aligned}
+\]</span></p>
+<p>гэж өгнө. Бид зэрэгт цуваан шийдийн хэсэгчилсэн нийлбэрүүдийн дарааллыг гаргаж байгаа нь илт; үнэндээ энэ цуваа <span class="math inline">\(y(x) = e^x\)</span>-ийн цуваа болохыг шууд танина. Экспоненциал функц үнэхээр <a href="#eA-11">(11)</a> дэх анхны нөхцөлтэй бодлогын шийд болохыг харуулахад хүндрэл алга. Мөн хичээнгүй оюутан ийм маягаар гаргасан <span class="math inline">\(y_n(x)\)</span> нь <span class="math inline">\(y(x) = e^x\)</span>-ийн тэг дээр төвтэй Тейлорын цувааны <span class="math inline">\(n\)</span> дүгээр хэсэгчилсэн нийлбэр болохыг (<span class="math inline">\(n\)</span>-ээр индукц хэрэглэн) шалгаж болно.</p>
+</div>
+<div id="exA-2" class="book-example">
+<p><strong>Жишээ 2.</strong></p>
+<p><span id="eA-13"><span class="math display">\[
+\frac{dy}{dx} = 4xy, \quad y(0) = 3 \tag{13}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогод дараалсан ойролцооллын аргыг хэрэглэхийн тулд <a href="#exA-1">Жишээ 1</a>-ийн адил <a href="#eA-5">(5)</a> ба <a href="#eA-7">(7)</a> тэгшитгэлийг бичнэ. Одоо</p>
+<p><span id="eA-14"><span class="math display">\[
+y_0(x) \equiv 3, \quad y_{n+1}(x) = 3 + \int_0^x 4ty_n(t)\,dt \tag{14}
+\]</span></span></p>
+<p>гарна. <a href="#eA-14">(14)</a> дэх давталтын томьёо нь</p>
+<p><span class="math display">\[
+\begin{aligned} y_1(x) &amp;= 3 + \int_0^x (4t)(3)\,dt = 3 + 6x^2, \\ y_2(x) &amp;= 3 + \int_0^x (4t)(3 + 6t^2)\,dt = 3 + 6x^2 + 6x^4, \\ y_3(x) &amp;= 3 + \int_0^x (4t)(3 + 6t^2 + 6t^4)\,dt \\ &amp;= 3 + 6x^2 + 6x^4 + 4x^6 \end{aligned}
+\]</span></p>
+<p>ба</p>
+<p><span class="math display">\[
+\begin{aligned} y_4(x) &amp;= 3 + \int_0^x (4t)(3 + 6t^2 + 6t^4 + 4t^6)\,dt \\ &amp;= 3 + 6x^2 + 6x^4 + 4x^6 + 2x^8 \end{aligned}
+\]</span></p>
+<p>гэж өгнө. Бид зэрэгт цуваан шийдийн хэсэгчилсэн нийлбэрүүдийг гаргаж байгаа нь дахин илт байна. Ямар функц ийм зэрэгт цуваатай болох нь тийм ч илэрхий биш боловч <a href="#eA-13">(13)</a> дахь анхны нөхцөлтэй бодлогыг хувьсагч ялгах аргаар амархан бодно:</p>
+<p><span class="math display">\[
+\begin{aligned} y(x) &amp;= 3\exp\left(2x^2\right) = 3\sum_{n=0}^\infty\frac{(2x^2)^n}{n!} \\ &amp;= 3 + 6x^2 + 6x^4 + 4x^6 + 2x^8 + \tfrac{4}{5}x^{10} + \cdots. \end{aligned}
+\]</span></p>
+</div>
+<p>Зарим тохиолдолд шийдийг таних, эсвэл цувааных нь их дугаартай хэсэгчилсэн нийлбэрээр анхны утгынх нь ойролцоох <span class="math inline">\(x\)</span>-ийн хувьд шийдийг нарийвчлалтай ойролцоолохын тулд хамаагүй олон гишүүн бодох шаардлагатай байж болно. Аз болоход <em>Maple</em>, <em>Mathematica</em> мэтийн компьютерийн алгебрын системүүд Жишээ 1, 2 дахь шиг (тоон биш) симбол интегралчлалыг гүйцэтгэж чадна. Шаардлагатай бол <a href="#exA-2">Жишээ 2</a>-ын эхний зуун гишүүнийг та хэдхэн минутад гаргаж болно.</p>
+<p>Мэдээж ерөнхий тохиолдолд бид шийдийг элементар аргаар олж чадахгүй учраас Пикарын аргыг хэрэглэдэг. Шийдийн зөв зэрэгт цуваан задаргаа гэж бидний итгэж буй цувааны олон гишүүнийг гаргасан гэж үзье. Дараалсан ойролцооллын аргаар гарах <span class="math inline">\(\{y_n(x)\}\)</span> дараалал шийд рүү нийлэх нь урьдчилан баталгаатай байх нөхцөлүүд бидэнд <em>зайлшгүй</em> хэрэгтэй. <span class="math inline">\(m\)</span> ширхэг нэгдүгээр эрэмбийн тэгшитгэлийн системийн</p>
+<p><span id="eA-15"><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, t), \quad \mathbf{x}(a) = \mathbf{b} \tag{15}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогыг авч үзэх нь адилхан тохиромжтой; энд</p>
+<p><span class="math display">\[
+\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_m \end{bmatrix}, \quad \mathbf{f} = \begin{bmatrix} f_1 \\ f_2 \\ f_3 \\ \vdots \\ f_m \end{bmatrix} \quad \text{ба} \quad \mathbf{b} = \begin{bmatrix} b_1 \\ b_2 \\ b_3 \\ \vdots \\ b_m \end{bmatrix}.
+\]</span></p>
+<p>(<a href="./5-1.html">5.1-р хэсэгт</a> оруулсан) энэ вектор тэмдэглэгээний тусламжтайгаар [скаляр] ганц <span class="math inline">\(x' = f(x, t)\)</span> тэгшитгэлийн тухай ихэнх үр дүнг <a href="#eA-15">(15)</a>-д товчилж бичсэн, <span class="math inline">\(m\)</span> ширхэг нэгдүгээр эрэмбийн тэгшитгэлийн системийн адил төстэй үр дүн болгон амархан ерөнхийлж болдог. Иймээс вектор тэмдэглэгээ хэрэглэх хичээл зүтгэлийг түүний өгөх ерөнхий чанар бүрэн нөхнө.</p>
+<p><a href="#eA-15">(15)</a> дахь системийн хувьд дараалсан ойролцооллын арга нь <span class="math inline">\(t\)</span>-ийн вектор утгат</p>
+<p><span class="math display">\[
+\mathbf{x}_n(t) = \begin{bmatrix} x_{1n}(t) \\ x_{2n}(t) \\ x_{3n}(t) \\ \vdots \\ x_{mn}(t) \end{bmatrix}
+\]</span></p>
+<p>функцүүдийн <span class="math inline">\(\{\mathbf{x}_n(t)\}_0^\infty\)</span> дарааллыг</p>
+<p><span id="eA-16"><span class="math display">\[
+\mathbf{x}_0(t) \equiv \mathbf{b}, \quad \mathbf{x}_{n+1}(t) = \mathbf{b} + \int_a^t \mathbf{f}(\mathbf{x}_n(s), s)\,ds \tag{16}
+\]</span></span></p>
+<p>гэсэн давталтаар тодорхойлон бодохыг шаарддаг.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Вектор утгат функцийг байгуулагч бүрээр нь интегралчилдаг гэдгийг сана.</p>
+<div id="exA-3" class="book-example">
+<p><strong>Жишээ 3.</strong> <span class="math inline">\(m \times m\)</span> тогтмол коэффициентийн <span class="math inline">\(\mathbf{A}\)</span> матрицтай нэгэн төрлийн шугаман системийн <span class="math inline">\(m\)</span> хэмжээст</p>
+<p><span id="eA-17"><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x}, \quad \mathbf{x}(0) = \mathbf{b} \tag{17}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогыг авч үзье. <a href="#eA-16">(16)</a> дахь тэгшитгэлүүд</p>
+<p><span id="eA-18"><span class="math display">\[
+\mathbf{x}_0(t) = \mathbf{b}, \quad \mathbf{x}_{n+1}(t) = \mathbf{b} + \int_0^t \mathbf{A}\mathbf{x}_n(s)\,ds \tag{18}
+\]</span></span></p>
+<p>хэлбэртэй болно.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Ийнхүү</p>
+<p><span class="math display">\[
+\begin{aligned} \mathbf{x}_1(t) &amp;= \mathbf{b} + \int_0^t \mathbf{A}\mathbf{b}\,ds = \mathbf{b} + \mathbf{A}\mathbf{b}t = (\mathbf{I} + \mathbf{A}t)\mathbf{b}; \\ \mathbf{x}_2(t) &amp;= \mathbf{b} + \int_0^t \mathbf{A}(\mathbf{b} + \mathbf{A}\mathbf{b}s)\,ds \\ &amp;= \mathbf{b} + \mathbf{A}\mathbf{b}t + \tfrac{1}{2}\mathbf{A}^2\mathbf{b}t^2 = \left(\mathbf{I} + \mathbf{A}t + \tfrac{1}{2}\mathbf{A}^2t^2\right)\mathbf{b} \end{aligned}
+\]</span></p>
+<p>ба</p>
+<p><span class="math display">\[
+\begin{aligned} \mathbf{x}_3(t) &amp;= \mathbf{b} + \int_0^t \mathbf{A}\left(\mathbf{b} + \mathbf{A}\mathbf{b}s + \tfrac{1}{2}\mathbf{A}^2\mathbf{b}s^2\right)ds \\ &amp;= \left(\mathbf{I} + \mathbf{A}t + \tfrac{1}{2}\mathbf{A}^2t^2 + \tfrac{1}{6}\mathbf{A}^3t^3\right)\mathbf{b}. \end{aligned}
+\]</span></p>
+<p>Иймээс бид <a href="#eA-17">(17)</a>-гийн, <a href="./5-6.html">5.6-р хэсэгт</a> гаргаж байсан</p>
+<p><span id="eA-19"><span class="math display">\[
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{b} = \left(\sum_{n=0}^\infty\frac{(\mathbf{A}t)^n}{n!}\right)\mathbf{b} \tag{19}
+\]</span></span></p>
+<p>экспоненциал цуваан шийдийн эхний хэдэн хэсэгчилсэн нийлбэрийг гаргалаа.</p>
+</div>
+<p>Дараалсан ойролцооллын аргын нийлэлтийг тогтоох түлхүүр нь <span class="math inline">\(t\)</span>-г тогтмол байлгаж <span class="math inline">\(\mathbf{x}\)</span>-ийг өөрчлөхөд <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> өөрчлөгдөх хурдад тавих зохих нөхцөл юм. <span class="math inline">\(R\)</span> нь <span class="math inline">\((m + 1)\)</span> хэмжээст <span class="math inline">\((\mathbf{x}, t)\)</span> огторгуйн муж бөгөөд <span class="math inline">\((\mathbf{x}_1, t)\)</span> ба <span class="math inline">\((\mathbf{x}_2, t)\)</span> нь <span class="math inline">\(R\)</span>-ийн цэгүүд байх бүрд</p>
+<p><span id="eA-20"><span class="math display">\[
+|\mathbf{f}(\mathbf{x}_1, t) - \mathbf{f}(\mathbf{x}_2, t)| \leq k|\mathbf{x}_1 - \mathbf{x}_2| \tag{20}
+\]</span></span></p>
+<p>байх <span class="math inline">\(k &gt; 0\)</span> тогтмол оршин байвал <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> функцийг <span class="math inline">\(R\)</span> дээр <strong>Липшицийн утгаар тасралтгүй</strong> гэнэ. <span class="math inline">\(m\)</span> хэмжээст <span class="math inline">\(\mathbf{x}\)</span> цэг буюу векторын <strong>нормыг</strong></p>
+<p><span id="eA-21"><span class="math display">\[
+|\mathbf{x}| = \sqrt{x_1^2 + x_2^2 + x_3^2 + \cdots + x_m^2} \tag{21}
+\]</span></span></p>
+<p>гэж тодорхойлдгийг сана. Тэгвэл <span class="math inline">\(|\mathbf{x}_1 - \mathbf{x}_2|\)</span> нь ердөө <span class="math inline">\(\mathbf{x}_1\)</span> ба <span class="math inline">\(\mathbf{x}_2\)</span> цэгийн хоорондох Евклидийн зай юм.</p>
+<div id="exA-4" class="book-example">
+<p><strong>Жишээ 4.</strong> <span class="math inline">\(f(x, t) = x^2\exp\left(-t^2\right)\sin t\)</span>, <span class="math inline">\(R\)</span> нь <span class="math inline">\(xt\)</span> хавтгайн<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <span class="math inline">\(0 \leq x \leq 2\)</span> зурвас байг. <span class="math inline">\((x_1, t)\)</span> ба <span class="math inline">\((x_2, t)\)</span> хоёулаа <span class="math inline">\(R\)</span>-ийн цэг бол</p>
+<p><span class="math display">\[
+\begin{aligned} |f(x_1, t) - f(x_2, t)| &amp;= \left|\exp\left(-t^2\right)\sin t\right| \cdot |x_1 + x_2| \cdot |x_1 - x_2| \\ &amp;\leq 4|x_1 - x_2|; \end{aligned}
+\]</span></p>
+<p>учир нь бүх <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\(\left|\exp\left(-t^2\right)\sin t\right| \leq 1\)</span> бөгөөд <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span> хоёулаа <span class="math inline">\([0, 2]\)</span> завсарт байвал <span class="math inline">\(|x_1 + x_2| \leq 4\)</span>. Ийнхүү <span class="math inline">\(f\)</span> нь <span class="math inline">\(k = 4\)</span> байх <a href="#eA-20">(20)</a> дахь Липшицийн нөхцөлийг хангах тул <span class="math inline">\(R\)</span> зурваст Липшицийн утгаар тасралтгүй.</p>
+</div>
+<div id="exA-5" class="book-example">
+<p><strong>Жишээ 5.</strong> <span class="math inline">\(xt\)</span> хавтгайн <span class="math inline">\(0 \leq x \leq 1\)</span>, <span class="math inline">\(0 \leq t \leq 1\)</span> байх <span class="math inline">\((x, t)\)</span> цэгүүдээс тогтох <span class="math inline">\(R\)</span> тэгш өнцөгт дээр <span class="math inline">\(f(x, t) = t\sqrt{x}\)</span> байг. Тэгвэл <span class="math inline">\(x_1 = x\)</span>, <span class="math inline">\(x_2 = 0\)</span>, <span class="math inline">\(t = 1\)</span> гэж авбал</p>
+<p><span class="math display">\[
+|f(x, 1) - f(0, 1)| = \sqrt{x} = \frac{1}{\sqrt{x}}|x - 0|
+\]</span></p>
+<p>гэж олно. <span class="math inline">\(x \to 0^+\)</span> үед <span class="math inline">\(x^{-1/2} \to +\infty\)</span> тул ямар ч (төгсгөлөг) <span class="math inline">\(k &gt; 0\)</span> тогтмолоор <a href="#eA-20">(20)</a> дахь Липшицийн нөхцөл биелэх боломжгүйг харна. Ийнхүү <span class="math inline">\(f\)</span> функц <span class="math inline">\(R\)</span> дээр тасралтгүй нь илт боловч <span class="math inline">\(R\)</span> дээр Липшицийн утгаар тасралтгүй <em>биш</em>.</p>
+</div>
+<p>Харин <span class="math inline">\(f(x, t)\)</span> функц <span class="math inline">\(xt\)</span> хавтгайн битүү <span class="math inline">\(R\)</span> тэгш өнцөгт дээр тасралтгүй <span class="math inline">\(f_x(x, t)\)</span> тухайн уламжлалтай гэж үзээд, <span class="math inline">\(R\)</span> дээрх <span class="math inline">\(|f_x(x, t)|\)</span>-ийн хамгийн их утгыг <span class="math inline">\(k\)</span> гэж тэмдэглэе. Тэгвэл дифференциал тооллын дундаж утгын теоремоор <span class="math inline">\((x_1, x_2)\)</span> доторх ямар нэг <span class="math inline">\(\overline{x}\)</span>-ийн хувьд</p>
+<p><span class="math display">\[
+|f(x_1, t) - f(x_2, t)| = |f_x(\overline{x}, t) \cdot (x_1 - x_2)|
+\]</span></p>
+<p>болох тул <span class="math inline">\(|f_x(\overline{x}, t)| \leq k\)</span> учраас</p>
+<p><span class="math display">\[
+|f(x_1, t) - f(x_2, t)| \leq k|x_1 - x_2|
+\]</span></p>
+<p>гэж мөрдөнө. Ийнхүү битүү тэгш өнцөгт дээр тодорхойлогдсон, тасралтгүй дифференциалчлагдах <span class="math inline">\(f(x, t)\)</span> функц тэнд Липшицийн утгаар <em>тасралтгүй</em>. Илүү ерөнхий тохиолдолд, гүнзгийрүүлсэн анализын олон хувьсагчийн дундаж утгын теоремыг үүнтэй адил ашиглаж, <em><span class="math inline">\((\mathbf{x}, t)\)</span> огторгуйн битүү тэгш өнцөгт <span class="math inline">\(R\)</span> муж дээр тасралтгүй дифференциалчлагдах байгуулагч функцүүдтэй, вектор утгат <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> функц <span class="math inline">\(R\)</span> дээр Липшицийн утгаар тасралтгүй</em> гэдгийг баталж болно.</p>
+<div id="exA-6" class="book-example">
+<p><strong>Жишээ 6.</strong> <span class="math inline">\(f(x, t) = x^2\)</span> функц <span class="math inline">\(xt\)</span> хавтгайн дурын битүү [зааглагдсан] муж дээр Липшицийн утгаар тасралтгүй. Харин энэ функцийг <span class="math inline">\(0 \leq t \leq 1\)</span>, <span class="math inline">\(x\)</span> нь дурын байх <span class="math inline">\((x, t)\)</span> цэгүүдээс тогтох төгсгөлгүй <span class="math inline">\(R\)</span> зурваст авч үзье. Тэгвэл</p>
+<p><span class="math display">\[
+|f(x_1, t) - f(x_2, t)| = |x_1^2 - x_2^2| = |x_1 + x_2| \cdot |x_1 - x_2|.
+\]</span></p>
+<p><span class="math inline">\(|x_1 + x_2|\)</span>-ыг хэдийд ч хүссэнээрээ их болгож болох тул <span class="math inline">\(f\)</span> төгсгөлгүй <span class="math inline">\(R\)</span> зурваст Липшицийн утгаар тасралтгүй <em>биш</em> гэж мөрдөнө.</p>
+</div>
+<p><span class="math inline">\(I\)</span> нь <span class="math inline">\(t\)</span> тэнхлэгийн завсар бол <span class="math inline">\(t\)</span> нь <span class="math inline">\(I\)</span>-д орших бүх <span class="math inline">\((\mathbf{x}, t)\)</span> цэгийн олонлог нь (<span class="math inline">\(m + 1\)</span> хэмжээст) огторгуй дахь төгсгөлгүй зурвас буюу хавтан юм (<a href="#fA-1">Зураг A.1</a>-д үзүүлснээр). Ийм төгсгөлгүй хавтан дээр <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> Липшицийн утгаар тасралтгүй байх нь маш хүчтэй нөхцөл болохыг <a href="#exA-6">Жишээ 6</a> харуулна. Гэсэн хэдий ч ийм хавтан дээр <span class="math inline">\(\mathbf{f}\)</span> Липшицийн утгаар тасралтгүй гэсэн нөхцөлийн дор</p>
+<p><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, t), \quad \mathbf{x}(a) = \mathbf{b} \tag{15}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогын шийд оршин байх нь ихээхэн чухал ач холбогдолтой.</p>
+<div id="fA-1" class="book-figure">
+<p><img src="images/fig-A-1.png" class="img-fluid"></p>
+<p><strong>Зураг A.1.</strong> <span class="math inline">\((m + 1)\)</span> хэмжээст огторгуй дахь төгсгөлгүй хавтан.</p>
+</div>
+<div id="tA-1" class="book-theorem">
+<p><strong>Теорем 1. Шийдийн глобал оршин байх чанар</strong></p>
+<p><span class="math inline">\(\mathbf{f}\)</span> нь <span class="math inline">\(m + 1\)</span> бодит хувьсагчийн, (<span class="math inline">\(m\)</span> байгуулагчтай) вектор утгат функц, <span class="math inline">\(I\)</span> нь <span class="math inline">\(t = a\)</span>-г агуулсан [зааглагдсан эсвэл зааглагдаагүй] задгай завсар байг. <span class="math inline">\(I\)</span>-ийн бүх <span class="math inline">\(t\)</span> ба бүх <span class="math inline">\(\mathbf{x}_1\)</span>, <span class="math inline">\(\mathbf{x}_2\)</span>-ын хувьд <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> тасралтгүй бөгөөд <a href="#eA-20">(20)</a> дахь Липшицийн нөхцөлийг хангадаг бол <a href="#eA-15">(15)</a> дахь анхны нөхцөлтэй бодлого <span class="math inline">\(I\)</span> завсарт [бүхэлд нь] шийдтэй.</p>
+</div>
+<p><strong><em>Баталгаа:</em></strong> Давталтаар тодорхойлогдох</p>
+<p><span class="math display">\[
+\mathbf{x}_0(t) \equiv \mathbf{b}, \quad \mathbf{x}_{n+1}(t) = \mathbf{b} + \int_a^t \mathbf{f}(\mathbf{x}_n(s), s)\,ds \tag{16}
+\]</span></p>
+<p>дараалсан ойролцооллуудын <span class="math inline">\(\{\mathbf{x}_n(t)\}_0^\infty\)</span> дараалал <a href="#eA-15">(15)</a>-ын <span class="math inline">\(\mathbf{x}(t)\)</span> шийд рүү нийлэхийг харуулахыг хүснэ. Эдгээр функц тус бүр нь тасралтгүй функцийн [тодорхой бус] интеграл тул ээлж дараалан <span class="math inline">\(I\)</span> дээр тасралтгүй болохыг харна.</p>
+<p><span class="math inline">\(t \to t + a\)</span> хувиргалт <a href="#eA-15">(15)</a>-ыг <span class="math inline">\(t = 0\)</span> анхны цэгтэй эквивалент бодлого болгох тул <span class="math inline">\(a = 0\)</span> гэж үзэж болно. Мөн бид <span class="math inline">\(I\)</span> завсрын зөвхөн <span class="math inline">\(t \geq 0\)</span> хэсгийг авч үзнэ; <span class="math inline">\(t \leq 0\)</span> тохиолдлын нарийн ширийн нь маш төстэй.</p>
+<p>Баталгааны гол хэсэг нь <span class="math inline">\([0, T]\)</span> нь <span class="math inline">\(I\)</span>-д агуулагдах битүү (ба зааглагдсан) завсар бол <span class="math inline">\(\{\mathbf{x}_n(t)\}\)</span> дараалал <span class="math inline">\([0, T]\)</span> дээр <span class="math inline">\(\mathbf{x}(t)\)</span> хязгаарын функц рүү <em>жигд</em> нийлэхийг харуулахад оршино. Энэ нь өгөгдсөн <span class="math inline">\(\epsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(n \geq N\)</span> ба <span class="math inline">\([0, T]\)</span>-ийн бүх <span class="math inline">\(t\)</span>-ийн хувьд</p>
+<p><span id="eA-22"><span class="math display">\[
+|\mathbf{x}_n(t) - \mathbf{x}(t)| &lt; \epsilon \tag{22}
+\]</span></span></p>
+<p>байх <span class="math inline">\(N\)</span> бүхэл тоо оршин байна гэсэн үг. Ердийн (жигд биш байж болох) нийлэлтийн үед бүх <span class="math inline">\(n \geq N\)</span>-ийн хувьд <a href="#eA-22">(22)</a>-ыг биелүүлэх <span class="math inline">\(N\)</span> бүхэл тоо <span class="math inline">\(t\)</span>-ээс хамаарч, <span class="math inline">\(I\)</span>-ийн бүх <span class="math inline">\(t\)</span>-д тохирох ганц <span class="math inline">\(N\)</span> байхгүй байж болно. <span class="math inline">\(\{\mathbf{x}_n(t)\}\)</span> дарааллын энэ жигд нийлэлтийг тогтоомогц дараах дүгнэлтүүд гүнзгийрүүлсэн анализын стандарт теоремуудаас мөрдөнө (A. E. Taylor ба W. R. Mann, <em>Advanced Calculus</em>, 3rd ed.&nbsp;(New York: John Wiley, 1983) номын 620–622-р хуудсыг үз):</p>
+<ol type="1">
+<li><p><span class="math inline">\(\mathbf{x}(t)\)</span> хязгаарын функц <span class="math inline">\([0, T]\)</span> дээр тасралтгүй.</p></li>
+<li><p><span class="math inline">\(N\)</span>-ийг <span class="math inline">\(n \geq N\)</span> үед <a href="#eA-22">(22)</a> дахь тэнцэтгэл биш биелэхээр сонговол <span class="math inline">\(\mathbf{f}\)</span>-ийн Липшицийн тасралтгүй чанараас <span class="math inline">\([0, T]\)</span>-ийн бүх <span class="math inline">\(t\)</span> ба <span class="math inline">\(n \geq N\)</span>-ийн хувьд</p>
+<p><span class="math display">\[
+|\mathbf{f}(\mathbf{x}_n(t), t) - \mathbf{f}(\mathbf{x}(t), t)| \leq k|\mathbf{x}_n(t) - \mathbf{x}(t)| &lt; k\epsilon
+\]</span></p>
+<p>гарах тул <span class="math inline">\(\{\mathbf{f}(\mathbf{x}_n(t), t)\}_0^\infty\)</span> дараалал <span class="math inline">\([0, T]\)</span> дээр <span class="math inline">\(\mathbf{f}(\mathbf{x}(t), t)\)</span> рүү жигд нийлнэ.</p></li>
+<li><p>Жигд нийлэх дараалал буюу цувааг гишүүнчлэн интегралчилж болох тул <a href="#eA-16">(16)</a> дахь давталтын томьёонд хязгаар авбал</p>
+<p><span class="math display">\[
+\begin{aligned} \mathbf{x}(t) = \lim_{n \to \infty} \mathbf{x}_{n+1}(t) &amp;= \mathbf{b} + \lim_{n \to \infty}\int_0^t \mathbf{f}(\mathbf{x}_n(s), s)\,ds \\ &amp;= \mathbf{b} + \int_0^t \lim_{n \to \infty} \mathbf{f}(\mathbf{x}_n(s), s)\,ds \end{aligned}
+\]</span></p>
+<p>гэж мөрдөнө; ийнхүү</p>
+<p><span id="eA-23"><span class="math display">\[
+\mathbf{x}(t) = \mathbf{b} + \int_0^t \mathbf{f}(\mathbf{x}(s), s)\,ds. \tag{23}
+\]</span></span></p></li>
+<li><p><span class="math inline">\(\mathbf{x}(t)\)</span> функц <span class="math inline">\([0, T]\)</span> дээр тасралтгүй тул <a href="#eA-23">(23)</a> дахь интеграл тэгшитгэлээс (<a href="#eA-4">(4)</a> дэх нэг хэмжээст тохиолдлын адил) <span class="math inline">\([0, T]\)</span> дээр <span class="math inline">\(\mathbf{x}'(t) = \mathbf{f}(\mathbf{x}(t), t)\)</span> гэж мөрдөнө. Гэтэл энэ нь <span class="math inline">\(I\)</span> задгай завсрын битүү дэд завсар бүр дээр үнэн бол <span class="math inline">\(I\)</span> завсарт бүхэлд нь мөн үнэн.</p></li>
+</ol>
+<p>Иймээс <span class="math inline">\(\{\mathbf{x}_n(t)\}_0^\infty\)</span> дараалал битүү <span class="math inline">\([0, T]\)</span> завсарт жигд нийлэхийг батлах л үлдлээ. <span class="math inline">\([0, T]\)</span>-ийн <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\(|\mathbf{f}(\mathbf{b}, t)|\)</span>-ийн хамгийн их утгыг <span class="math inline">\(M\)</span> гэе. Тэгвэл</p>
+<p><span id="eA-24"><span class="math display">\[
+\begin{aligned} |\mathbf{x}_1(t) - \mathbf{x}_0(t)| &amp;= \left|\int_0^t \mathbf{f}(\mathbf{x}_0(s), s)\,ds\right| \\ &amp;\leq \int_0^t |\mathbf{f}(\mathbf{b}, s)|\,ds \leq Mt. \end{aligned} \tag{24}
+\]</span></span></p>
+<p>Дараа нь</p>
+<p><span class="math display">\[
+\begin{aligned} |\mathbf{x}_2(t) - \mathbf{x}_1(t)| &amp;= \left|\int_0^t \left[\mathbf{f}(\mathbf{x}_1(s), s) - \mathbf{f}(\mathbf{x}_0(s), s)\right]ds\right| \\ &amp;\leq k\int_0^t |\mathbf{x}_1(s) - \mathbf{x}_0(s)|\,ds, \end{aligned}
+\]</span></p>
+<p>улмаар</p>
+<p><span id="eA-25"><span class="math display">\[
+|\mathbf{x}_2(t) - \mathbf{x}_1(t)| \leq k\int_0^t Ms\,ds = \tfrac{1}{2}kMt^2. \tag{25}
+\]</span></span></p>
+<p>Одоо индукцээр үргэлжлүүлнэ.</p>
+<p><span id="eA-26"><span class="math display">\[
+|\mathbf{x}_n(t) - \mathbf{x}_{n-1}(t)| \leq \frac{M}{k} \cdot \frac{(kt)^n}{n!} \tag{26}
+\]</span></span></p>
+<p>гэж үзье. Тэгвэл</p>
+<p><span class="math display">\[
+\begin{aligned} |\mathbf{x}_{n+1}(t) - \mathbf{x}_n(t)| &amp;= \left|\int_0^t \left[\mathbf{f}(\mathbf{x}_n(s), s) - \mathbf{f}(\mathbf{x}_{n-1}(s), s)\right]ds\right| \\ &amp;\leq k\int_0^t |\mathbf{x}_n(s) - \mathbf{x}_{n-1}(s)|\,ds \end{aligned}
+\]</span></p>
+<p>гэж мөрдөх тул</p>
+<p><span class="math display">\[
+|\mathbf{x}_{n+1}(t) - \mathbf{x}_n(t)| \leq k\int_0^t \frac{M}{k} \cdot \frac{(ks)^n}{n!}\,ds.
+\]</span></p>
+<p>Энэ интегралыг бодвол</p>
+<p><span class="math display">\[
+|\mathbf{x}_{n+1}(t) - \mathbf{x}_n(t)| \leq \frac{M}{k} \cdot \frac{(kt)^{n+1}}{(n + 1)!}
+\]</span></p>
+<p>гарна. Ийнхүү <a href="#eA-26">(26)</a> нь бүх <span class="math inline">\(n \geq 1\)</span>-ийн хувьд <span class="math inline">\([0, T]\)</span> дээр биелнэ.</p>
+<p>Иймээс</p>
+<p><span id="eA-27"><span class="math display">\[
+\mathbf{x}_0(t) + \sum_{n=1}^\infty\left[\mathbf{x}_n(t) - \mathbf{x}_{n-1}(t)\right] \tag{27}
+\]</span></span></p>
+<p>төгсгөлгүй цувааны гишүүд (<span class="math inline">\([0, T]\)</span> завсарт хэмжээгээрээ) эерэг тогтмолуудаас тогтох, нийлдэг<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p><span id="eA-28"><span class="math display">\[
+\sum_{n=1}^\infty\frac{M}{k} \cdot \frac{(kT)^n}{n!} = \frac{M}{k}\left(e^{kT} - 1\right) \tag{28}
+\]</span></span></p>
+<p>цувааны гишүүдээр зааглагдана. Тэгэхээр (Taylor ба Mann-ы номын 618–619-р хуудсанд буй Вейерштрассын <span class="math inline">\(M\)</span> шинжүүрээр) <a href="#eA-27">(27)</a> дахь цуваа <span class="math inline">\([0, T]\)</span> дээр жигд нийлнэ. Гэтэл энэ цувааны хэсэгчилсэн нийлбэрүүдийн дараалал нь ердөө л бидний анхны <span class="math inline">\(\{\mathbf{x}_n(t)\}_0^\infty\)</span> дараалсан ойролцооллуудын дараалал тул Теорем 1-ийн баталгаа эцэслэн гүйцлээ. ▲</p>
+</section>
+<section id="sA-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-2">A.2 Шугаман систем</h2>
+<p>Дээрх глобал оршин байх теоремын чухал хэрэглээ нь шугаман системийн</p>
+<p><span id="eA-29"><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{A}(t)\mathbf{x} + \mathbf{g}(t), \quad \mathbf{x}(a) = \mathbf{b} \tag{29}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого юм; энд <span class="math inline">\(m \times m\)</span> матриц утгат <span class="math inline">\(\mathbf{A}(t)\)</span> функц ба вектор утгат <span class="math inline">\(\mathbf{g}(t)\)</span> функц <span class="math inline">\(t = a\)</span> цэгийг агуулсан [зааглагдсан эсвэл зааглагдаагүй] <span class="math inline">\(I\)</span> задгай завсарт тасралтгүй. <a href="#tA-1">Теорем 1</a>-ийг <a href="#eA-29">(29)</a> дэх шугаман системд хэрэглэхийн тулд эхлээд, Теорем 1-ийн баталгаанд <span class="math inline">\(I\)</span>-ийн битүү бөгөөд зааглагдсан <span class="math inline">\(J\)</span> дэд завсар бүрийн хувьд <span class="math inline">\(J\)</span>-ийн бүх <span class="math inline">\(t\)</span> (ба бүх <span class="math inline">\(\mathbf{x}_1\)</span>, <span class="math inline">\(\mathbf{x}_2\)</span>)-ийн хувьд</p>
+<p><span class="math display">\[
+|\mathbf{f}(\mathbf{x}_1, t) - \mathbf{f}(\mathbf{x}_2, t)| \leq k|\mathbf{x}_1 - \mathbf{x}_2| \tag{20}
+\]</span></p>
+<p>байх Липшицийн <span class="math inline">\(k\)</span> тогтмол оршин байх л шаардлагатай болохыг тэмдэглэе. Ийнхүү бүхэл <span class="math inline">\(I\)</span> задгай завсарт тохирох Липшицийн ганц тогтмол бидэнд хэрэггүй.</p>
+<p><a href="#eA-29">(29)</a>-д <span class="math inline">\(\mathbf{f}(\mathbf{x}, t) = \mathbf{A}(t)\mathbf{x} + \mathbf{g}(t)\)</span> тул</p>
+<p><span id="eA-30"><span class="math display">\[
+\mathbf{f}(\mathbf{x}_1, t) - \mathbf{f}(\mathbf{x}_2, t) = \mathbf{A}(t)(\mathbf{x}_1 - \mathbf{x}_2). \tag{30}
+\]</span></span></p>
+<p>Иймээс <span class="math inline">\(\mathbf{A}(t)\)</span> битүү бөгөөд зааглагдсан <span class="math inline">\(J\)</span> завсарт тасралтгүй бол <span class="math inline">\(J\)</span>-ийн бүх <span class="math inline">\(t\)</span>-ийн хувьд</p>
+<p><span id="eA-31"><span class="math display">\[
+|\mathbf{A}(t)\mathbf{x}| \leq k|\mathbf{x}| \tag{31}
+\]</span></span></p>
+<p>байх <span class="math inline">\(k\)</span> тогтмол бий гэж харуулахад хангалттай. Гэтэл энэ нь</p>
+<p><span id="eA-32"><span class="math display">\[
+|\mathbf{A}\mathbf{x}| \leq \|\mathbf{A}\| \cdot |\mathbf{x}| \tag{32}
+\]</span></span></p>
+<p>гэсэн баримтаас (Бодлого 17) мөрдөнө; энд <span class="math inline">\(\mathbf{A}\)</span> матрицын <span class="math inline">\(\|\mathbf{A}\|\)</span> <strong>нормыг</strong></p>
+<p><span id="eA-33"><span class="math display">\[
+\|\mathbf{A}\| = \left(\sum_{i,j=1}^m (a_{ij})^2\right)^{1/2} \tag{33}
+\]</span></span></p>
+<p>гэж тодорхойлно. <span class="math inline">\(\mathbf{A}(t)\)</span> битүү бөгөөд зааглагдсан <span class="math inline">\(J\)</span> завсарт тасралтгүй тул <span class="math inline">\(\|\mathbf{A}\|\)</span> норм <span class="math inline">\(J\)</span> дээр зааглагдсан, иймээс хүссэнчлэн <a href="#eA-31">(31)</a> мөрдөнө. Ийнхүү <a href="#eA-29">(29)</a> дэх шугаман анхны нөхцөлтэй бодлогын хувьд дараах глобал оршин байх теоремтой боллоо.</p>
+<div id="tA-2" class="book-theorem">
+<p><strong>Теорем 2. Шугаман системийн шийд оршин байх</strong></p>
+<p><span class="math inline">\(m \times m\)</span> матриц утгат <span class="math inline">\(\mathbf{A}(t)\)</span> функц ба вектор утгат <span class="math inline">\(\mathbf{g}(t)\)</span> функц <span class="math inline">\(t = a\)</span> цэгийг агуулсан [зааглагдсан эсвэл зааглагдаагүй] <span class="math inline">\(I\)</span> задгай завсарт тасралтгүй байг. Тэгвэл</p>
+<p><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{A}(t)\mathbf{x} + \mathbf{g}(t), \quad \mathbf{x}(a) = \mathbf{b} \tag{29}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(I\)</span> завсарт [бүхэлд нь] шийдтэй.</p>
+</div>
+<p><a href="./4-1.html">4.1-р хэсэгт</a> үзсэнчлэн <span class="math inline">\(m\)</span> дүгээр эрэмбийн</p>
+<p><span id="eA-34"><span class="math display">\[
+\begin{aligned} &amp;x^{(m)} + a_1(t)x^{(m-1)} + \cdots + a_{m-1}(t)x' + a_m(t)x = p(t), \\ &amp;x(a) = b_0, \quad x'(a) = b_1, \quad \ldots, \quad x^{(m-1)}(a) = b_{m-1} \end{aligned} \tag{34}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогыг <a href="#eA-29">(29)</a> дэх хэлбэрийн, эквивалент <span class="math inline">\(m \times m\)</span> систем болгон амархан хувиргаж болно. Иймээс <a href="#eA-34">(34)</a> дэх <span class="math inline">\(a_1(t)\)</span>, <span class="math inline">\(a_2(t)\)</span>, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(a_m(t)\)</span> ба <span class="math inline">\(p(t)\)</span> функцүүд бүгд <span class="math inline">\(t = a\)</span>-г агуулсан [зааглагдсан эсвэл зааглагдаагүй] <span class="math inline">\(I\)</span> задгай завсарт тасралтгүй бол <a href="#eA-34">(34)</a> дэх анхны нөхцөлтэй бодлого <span class="math inline">\(I\)</span> завсарт [бүхэлд нь] шийдтэй гэж <a href="#tA-2">Теорем 2</a>-оос мөрдөнө.</p>
+</section>
+<section id="sA-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-3">A.3 Локал оршин байх чанар</h2>
+<p><em>Шугаман бус</em></p>
+<p><span id="eA-35"><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, t), \quad \mathbf{x}(a) = \mathbf{b} \tag{35}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогын хувьд <span class="math inline">\(\mathbf{f}\)</span> нь <span class="math inline">\((\mathbf{x}, t)\)</span> хавтан дээр (<span class="math inline">\(t\)</span> нь <span class="math inline">\(I\)</span>-д, <span class="math inline">\(\mathbf{x}\)</span> дурын) Липшицийн нөхцөлийг хангана гэсэн Теорем 1-ийн нөхцөл бодит бус бөгөөд ховор биелдэг. Үүнийг дараах энгийн жишээ харуулна.</p>
+<div id="exA-7" class="book-example">
+<p><strong>Жишээ 1.</strong></p>
+<p><span id="eA-36"><span class="math display">\[
+\frac{dx}{dt} = x^2, \quad x(0) = b &gt; 0 \tag{36}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогыг авч үзье.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> <a href="#exA-6">A.1-ийн Жишээ 6</a>-д үзсэнчлэн <span class="math inline">\(x' = x^2\)</span> тэгшитгэл «зурвасын Липшицийн нөхцөлийг» хангахгүй. <a href="#eA-36">(36)</a>-г хувьсагч ялгах аргаар бодвол</p>
+<p><span id="eA-37"><span class="math display">\[
+x(t) = \frac{b}{1 - bt} \tag{37}
+\]</span></span></p>
+<p>гарна. <span class="math inline">\(t = 1/b\)</span> үед хуваарь тэг болох тул <span class="math inline">\(x' = x^2\)</span> дифференциал тэгшитгэл бүх тоон шулуун дээр «сайхан харагддаг» (тэгшитгэлийн баруун талын функц хаа сайгүй тасралтгүй) хэдий ч <a href="#eA-37">(37)</a> тэгшитгэл <a href="#eA-36">(36)</a> дахь анхны нөхцөлтэй бодлогын шийдийг зөвхөн <span class="math inline">\(t &lt; 1/b\)</span> үед өгнө. Тухайлбал <span class="math inline">\(b\)</span> их бол бид <span class="math inline">\(t = 0\)</span>-ээс баруун тийш зөвхөн маш бага завсарт шийдтэй байна.</p>
+</div>
+<p><a href="#tA-2">Теорем 2</a> нь <em>шугаман</em> тэгшитгэлүүд глобал шийдтэй гэж баталгаажуулдаг боловч <a href="#exA-7">дээрх Жишээ 1</a> харуулснаар, ерөнхий тохиолдолд «сайхан» шугаман бус дифференциал тэгшитгэл ч гэсэн зөвхөн <span class="math inline">\(t = a\)</span> анхны цэгийн орчмын бага завсарт шийдтэй гэж хүлээж болно. Энэ оршин байх завсрын урт нь дифференциал тэгшитгэлээс гадна <span class="math inline">\(\mathbf{x}(a) = \mathbf{b}\)</span> анхны утгаас хамаарч болно. Шалтгаан нь дараах болно: <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> нь (<span class="math inline">\(m + 1\)</span> хэмжээст) огторгуйн <span class="math inline">\((\mathbf{b}, a)\)</span> цэгийн орчинд тасралтгүй дифференциалчлагддаг бол, <a href="#exA-6">Жишээ 6</a>-гийн өмнөх хэлэлцүүлэгт дурдсанчлан, <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> нь <span class="math inline">\((\mathbf{b}, a)\)</span> дээр төвтэй</p>
+<p><span id="eA-38"><span class="math display">\[
+|t - a| &lt; A, \quad |x_i - b_i| &lt; B_i \tag{38}
+\]</span></span></p>
+<p>(<span class="math inline">\(i = 1, 2, \ldots, m\)</span>) хэлбэрийн ямар нэг тэгш өнцөгт <span class="math inline">\(R\)</span> муж дээр Липшицийн нөхцөлийг хангана гэж дүгнэж болно. Теорем 1-ийн баталгаанд</p>
+<p><span id="eA-39"><span class="math display">\[
+\mathbf{x}_{n+1}(t) = \mathbf{b} + \int_a^t \mathbf{f}(\mathbf{x}_n(s), s)\,ds \tag{39}
+\]</span></span></p>
+<p>давталтын томьёог шинжлэхдээ <span class="math inline">\(\mathbf{f}\)</span> функцийн Липшицийн нөхцөлийг хэрэглэх шаардлагатай. <span class="math inline">\(t\)</span>-ийн утгуудыг зохистой хязгаарлаагүй бол <a href="#eA-39">(39)</a>-ийн интеграл доорх функцэд орох <span class="math inline">\((\mathbf{x}_n(t), t)\)</span> цэг, <span class="math inline">\(\mathbf{f}\)</span> нь Липшицийн нөхцөлийг хангадаг нь мэдэгдэж буй <span class="math inline">\(R\)</span> мужид оршихгүй байж болзошгүй нь энд гарч болох хүндрэл юм. Нөгөө талаас, <span class="math inline">\(t = a\)</span> цэгийг агуулсан хангалттай бага <span class="math inline">\(J\)</span> задгай завсарт <a href="#eA-39">(39)</a> дэх томьёогоор давталтаар өгөгдөх <span class="math inline">\(\{\mathbf{x}_n(t)\}\)</span> функцүүдийн график <span class="math inline">\(R\)</span> муж дотор үлддэг болохыг харуулж болно; тэгвэл нийлэлтийн баталгааг Теорем 1-ийн баталгааны адил гүйцэтгэж болно. Дараах <em>локал</em> оршин байх теоремын баталгааг G. Birkhoff ба G.-C. Rota, <em>Ordinary Differential Equations</em>, 4th ed.&nbsp;(New York: John Wiley, 1989) номын 6-р бүлгээс олж болно.</p>
+<div id="tA-3" class="book-theorem">
+<p><strong>Теорем 3. Шийдийн локал оршин байх чанар</strong></p>
+<p><span class="math inline">\(\mathbf{f}\)</span> нь <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(x_m\)</span> ба <span class="math inline">\(t\)</span> гэсэн <span class="math inline">\(m + 1\)</span> бодит хувьсагчийн, (<span class="math inline">\(m\)</span> байгуулагчтай) вектор утгат функц байг. <span class="math inline">\(\mathbf{f}\)</span>-ийн нэгдүгээр эрэмбийн тухайн уламжлалууд бүгд <span class="math inline">\(\mathbf{x} = \mathbf{b}\)</span>, <span class="math inline">\(t = a\)</span> цэгийн ямар нэг орчинд оршин байж, тасралтгүй бол</p>
+<p><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, t), \quad \mathbf{x}(a) = \mathbf{b} \tag{35}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(t = a\)</span> цэгийг агуулсан ямар нэг задгай завсарт шийдтэй.</p>
+</div>
+</section>
+<section id="sA-4" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-4">A.4 Шийд цор ганц байх</h2>
+<p><a href="#eA-35">(35)</a> дахь анхны нөхцөлтэй бодлогын шийд оршин байхыг, <span class="math inline">\(\mathbf{f}(\mathbf{x}, t)\)</span> зөвхөн тасралтгүй гэсэн хамаагүй сул нөхцөлийн дор тогтоох боломжтой; үүнд энэ хэсэгт хэрэглэснээс өөр аргууд шаардлагатай. Харин Теорем 1-ийг батлахад ашигласан Липшицийн нөхцөл нь шийд <em>цор ганц байхын</em> түлхүүр юм. Тухайлбал <a href="#tA-3">Теорем 3</a>-аар өгөгдөх шийд <span class="math inline">\(t = a\)</span> цэгийн ойролцоо цор ганц.</p>
+<div id="tA-4" class="book-theorem">
+<p><strong>Теорем 4. Шийд цор ганц байх</strong></p>
+<p>(<span class="math inline">\(m + 1\)</span> хэмжээст) огторгуйн ямар нэг <span class="math inline">\(R\)</span> муж дээр <a href="#eA-35">(35)</a> дахь <span class="math inline">\(\mathbf{f}\)</span> функц тасралтгүй бөгөөд</p>
+<p><span class="math display">\[
+|\mathbf{f}(\mathbf{x}_1, t) - \mathbf{f}(\mathbf{x}_2, t)| \leq k \cdot |\mathbf{x}_1 - \mathbf{x}_2| \tag{20}
+\]</span></p>
+<p>Липшицийн нөхцөлийг хангадаг гэж үзье. <span class="math inline">\(\mathbf{x}_1(t)\)</span> ба <span class="math inline">\(\mathbf{x}_2(t)\)</span> нь <span class="math inline">\(t = a\)</span>-г агуулсан<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> ямар нэг <span class="math inline">\(I\)</span> задгай завсар дахь <a href="#eA-35">(35)</a>-ын анхны нөхцөлтэй бодлогын хоёр шийд бөгөөд <span class="math inline">\(I\)</span>-ийн бүх <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\((\mathbf{x}_1(t), t)\)</span> ба <span class="math inline">\((\mathbf{x}_2(t), t)\)</span> шийдийн муруйнууд хоёулаа <span class="math inline">\(R\)</span>-д оршдог бол <span class="math inline">\(I\)</span>-ийн бүх <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\(\mathbf{x}_1(t) = \mathbf{x}_2(t)\)</span>.</p>
+</div>
+<p>Бид <a href="#tA-4">Теорем 4</a>-ийн баталгааг <span class="math inline">\(x\)</span> нь бодит хувьсагч байх нэг хэмжээст тохиолдолд тоймлоно. Энэ баталгааны олон хувьсагчийн тохиолдол дахь ерөнхийллийг Birkhoff ба Rota-гийн номын 6-р бүлгээс олж болно.</p>
+<p><span id="eA-40"><span class="math display">\[
+\phi(t) = [x_1(t) - x_2(t)]^2 \tag{40}
+\]</span></span></p>
+<p>функцийг авч үзье; <span class="math inline">\(x_1(a) = x_2(a) = b\)</span> тул <span class="math inline">\(\phi(a) = 0\)</span>. Бид <span class="math inline">\(\phi(t) \equiv 0\)</span>, улмаар <span class="math inline">\(x_1(t) \equiv x_2(t)\)</span> болохыг харуулахыг хүснэ. Зөвхөн <span class="math inline">\(t \geq a\)</span> тохиолдлыг авч үзнэ; <span class="math inline">\(t \leq a\)</span> тохиолдлын нарийн ширийн нь төстэй.</p>
+<p><a href="#eA-40">(40)</a> тэгшитгэлийн хоёр талыг дифференциалчилбал, <span class="math inline">\(f\)</span>-ийн Липшицийн нөхцөлийг ашиглан</p>
+<p><span class="math display">\[
+\begin{aligned} |\phi'(t)| &amp;= \left|2[x_1(t) - x_2(t)] \cdot [x_1'(t) - x_2'(t)]\right| \\ &amp;= \left|2[x_1(t) - x_2(t)] \cdot [f(x_1(t), t) - f(x_2(t), t)]\right| \\ &amp;\leq 2k|x_1(t) - x_2(t)|^2 = 2k\phi(t) \end{aligned}
+\]</span></p>
+<p>гэж олно. Иймээс</p>
+<p><span id="eA-41"><span class="math display">\[
+\phi'(t) \leq 2k\phi(t). \tag{41}
+\]</span></span></p>
+<p>Одоо <span class="math inline">\(\phi(a) = 0\)</span> гэдгийг түр орхиж, <span class="math inline">\(\phi(t)\)</span>-г <span class="math inline">\(\Phi(a) = \phi(a)\)</span> байх</p>
+<p><span id="eA-42"><span class="math display">\[
+\Phi'(t) = 2k\Phi(t) \tag{42}
+\]</span></span></p>
+<p>дифференциал тэгшитгэлийн шийдтэй харьцуулъя;</p>
+<p><span id="eA-43"><span class="math display">\[
+\Phi(t) = \Phi(a)e^{2k(t-a)} \tag{43}
+\]</span></span></p>
+<p>байх нь илт. <a href="#eA-41">(41)</a>-ийг <a href="#eA-42">(42)</a>-той харьцуулахад</p>
+<p><span id="eA-44"><span class="math display">\[
+t \geq a \text{ үед} \quad \phi(t) \leq \Phi(t) \tag{44}
+\]</span></span></p>
+<p>байх нь гарцаагүй мэт бөгөөд үүнийг амархан баталдаг (Бодлого 18). Иймээс</p>
+<p><span class="math display">\[
+0 \leq [x_1(t) - x_2(t)]^2 \leq [x_1(a) - x_2(a)]^2e^{2k(t-a)}.
+\]</span></p>
+<p>Квадрат язгуур авбал</p>
+<p><span id="eA-45"><span class="math display">\[
+0 \leq |x_1(t) - x_2(t)| \leq |x_1(a) - x_2(a)|e^{k(t-a)} \tag{45}
+\]</span></span></p>
+<p>гарна. Гэтэл <span class="math inline">\(x_1(a) - x_2(a) = 0\)</span> тул <a href="#eA-45">(45)</a>-аас <span class="math inline">\(x_1(t) \equiv x_2(t)\)</span> гэж мөрдөнө.</p>
+<div id="exA-8" class="book-example">
+<p><strong>Жишээ 1.</strong></p>
+<p><span id="eA-46"><span class="math display">\[
+\frac{dx}{dt} = 3x^{2/3}, \quad x(0) = 0 \tag{46}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(x_1(t) \equiv 0\)</span> илэрхий шийд ба хувьсагч ялгах аргаар амархан олох <span class="math inline">\(x_2(t) = t^3\)</span> шийдийг хоёуланг нь хангана. Иймээс <span class="math inline">\(f(x, t)\)</span> функц <span class="math inline">\((0, 0)\)</span>-ийн ойролцоо Липшицийн нөхцөлийг хангаж <em>чадахгүй</em>. Үнэхээр, дундаж утгын теоремоор 0 ба <span class="math inline">\(x\)</span>-ийн хоорондох ямар нэг <span class="math inline">\(\overline{x}\)</span>-ийн хувьд</p>
+<p><span class="math display">\[
+|f(x, 0) - f(0, 0)| = |f_x(\overline{x}, 0)| \cdot |x - 0|.
+\]</span></p>
+<p>Гэтэл <span class="math inline">\(x \to 0\)</span> үед <span class="math inline">\(f_x(x, 0) = 2x^{-1/3}\)</span> зааглагдаагүй тул Липшицийн ямар ч нөхцөл биелэх боломжгүй.</p>
+</div>
+</section>
+<section id="sA-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-5">A.5 Зөв тавигдсан бодлого ба математик загвар</h2>
+<p>Шийд цор ганц байхаас гадна <a href="#eA-45">(45)</a> дахь тэнцэтгэл бишийн бас нэг мөрдлөгөө нь</p>
+<p><span id="eA-47"><span class="math display">\[
+\frac{dx}{dt} = f(x, t) \tag{47}
+\]</span></span></p>
+<p>дифференциал тэгшитгэлийн шийдүүд <span class="math inline">\(x(a)\)</span> анхны утгаас <em>тасралтгүй</em> хамаардаг явдал юм. Өөрөөр хэлбэл, <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span> нь <span class="math inline">\(a \leq t \leq T\)</span> завсар дахь <a href="#eA-47">(47)</a>-гийн хоёр шийд бөгөөд <span class="math inline">\(x_1(a)\)</span> ба <span class="math inline">\(x_2(a)\)</span> анхны утгууд нь хоорондоо хангалттай ойр бол <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span>-ийн утгууд хоорондоо ойр хэвээр үлдэнэ. Тухайлбал <span class="math inline">\(|x_1(a) - x_2(a)| \leq \delta\)</span> бол <span class="math inline">\(a \leq t \leq T\)</span> байх бүх <span class="math inline">\(t\)</span>-ийн хувьд</p>
+<p><span id="eA-48"><span class="math display">\[
+|x_1(t) - x_2(t)| \leq \delta e^{k(T-a)} = \epsilon \tag{48}
+\]</span></span></p>
+<p>гэж <a href="#eA-45">(45)</a>-аас мөрдөнө. <span class="math inline">\(\delta\)</span>-г тэгд хангалттай ойр сонгон <span class="math inline">\(\epsilon\)</span>-ийг хүссэнээрээ бага болгож болох нь илт.</p>
+<p><a href="#eA-47">(47)</a>-гийн шийдүүд анхны утгаасаа тасралтгүй хамаарах энэ чанар нь <span class="math inline">\(x_0 = x(a)\)</span> анхны утгыг туйлын нарийн мэдэх боломж бараг байдаггүй практик хэрэглээнд чухал. Жишээлбэл,</p>
+<p><span id="eA-49"><span class="math display">\[
+\frac{dx}{dt} = f(x, t), \quad x(a) = x_0 \tag{49}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого нь анхны тоо толгой нь таамагласан <span class="math inline">\(x_0\)</span> утгаас <span class="math inline">\(\delta &gt; 0\)</span>-ээс илүүгүй зөрдөг гэдгийг л бид мэддэг популяцыг загварчилдаг гэж үзье. Тэгвэл <span class="math inline">\(f(x, t)\)</span> функц үнэн зөв байсан ч <a href="#eA-49">(49)</a>-ийн <span class="math inline">\(x(t)\)</span> шийд бодит популяцын зөвхөн ойролцоолол байна. Гэтэл <a href="#eA-45">(45)</a>-аас <span class="math inline">\(t\)</span> агшин дахь бодит популяц нь <span class="math inline">\(x(t)\)</span> ойролцоо популяцаас <span class="math inline">\(\delta e^{k(T-a)}\)</span>-аас илүүгүй зөрнө гэж мөрдөнө. Ийнхүү өгөгдсөн битүү <span class="math inline">\([a, T]\)</span> завсарт <span class="math inline">\(\delta &gt; 0\)</span> хангалттай бага бол <span class="math inline">\(x(t)\)</span> нь бодит популяцын сайн ойролцоолол байх болно.</p>
+<p>Дифференциал тэгшитгэл нь анхны утгаасаа тасралтгүй хамаарах цорын ганц шийдтэй байж л анхны нөхцөлтэй бодлогыг бодит нөхцөл байдлын математик загвар болохын хувьд <em>зөв тавигдсан</em> гэж ихэвчлэн үздэг. Эс бөгөөс анхны нөхцөлтэй бодлого бодит нөхцөл байдлыг зохих ёсоор тусгах нь юу л бол.</p>
+<p>Шийдүүдийн үүнээс ч хүчтэй «тасралтгүй хамаарал» ихэнхдээ хүсүүштэй байдаг. Анхны утга нарийн бус байж болохоос гадна <span class="math inline">\(f(x, t)\)</span> функц физик нөхцөл байдлыг яг таг загварчлахгүй байж болно. Жишээлбэл, утгыг нь туйлын нарийн хэмжих боломжгүй (эсэргүүцлийн коэффициент зэрэг) физик параметрүүд түүнд орж болно. Birkhoff ба Rota нар <a href="#tA-4">Теорем 4</a>-ийн баталгааг ерөнхийлж дараах үр дүнг тогтоосон.</p>
+<div id="tA-5" class="book-theorem">
+<p><strong>Теорем 5. Шийдийн тасралтгүй хамаарал</strong></p>
+<p><span class="math inline">\(\mathbf{x}(t)\)</span> ба <span class="math inline">\(\mathbf{y}(t)\)</span> нь битүү <span class="math inline">\([a, T]\)</span> завсарт</p>
+<p><span id="eA-50"><span class="math display">\[
+\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, t) \quad \text{ба} \quad \frac{d\mathbf{y}}{dt} = \mathbf{g}(\mathbf{y}, t) \tag{50}
+\]</span></span></p>
+<p>тэгшитгэлүүдийн шийд байг. <span class="math inline">\(\mathbf{f}\)</span> ба <span class="math inline">\(\mathbf{g}\)</span> нь <span class="math inline">\(a \leq t \leq T\)</span> ба <span class="math inline">\(n\)</span> хэмжээст огторгуйн нийтлэг <span class="math inline">\(D\)</span> муж дахь <span class="math inline">\(\mathbf{x}\)</span>, <span class="math inline">\(\mathbf{y}\)</span>-ийн хувьд тасралтгүй, <span class="math inline">\(\mathbf{f}\)</span> нь <span class="math inline">\(D\)</span> муж дээр <a href="#eA-20">(20)</a> дахь Липшицийн нөхцөлийг хангадаг байг. Хэрэв <span class="math inline">\([a, T]\)</span> завсрын бүх <span class="math inline">\(t\)</span> ба <span class="math inline">\(D\)</span>-ийн бүх <span class="math inline">\(\mathbf{z}\)</span>-ийн хувьд</p>
+<p><span id="eA-51"><span class="math display">\[
+|\mathbf{f}(\mathbf{z}, t) - \mathbf{g}(\mathbf{z}, t)| \leq \mu \tag{51}
+\]</span></span></p>
+<p>бол <span class="math inline">\([a, T]\)</span> завсарт</p>
+<p><span id="eA-52"><span class="math display">\[
+\begin{aligned} |\mathbf{x}(t) - \mathbf{y}(t)| \leq {} &amp;|\mathbf{x}(a) - \mathbf{y}(a)| \cdot e^{k(t-a)} \\ &amp;+ \frac{\mu}{k}\left[e^{k(t-a)} - 1\right] \end{aligned} \tag{52}
+\]</span></span></p>
+<p>гэж мөрдөнө.</p>
+</div>
+<p><span class="math inline">\(\mu &gt; 0\)</span> бага бол <a href="#eA-51">(51)</a>-ээс, хоёр дифференциал тэгшитгэлд орох <span class="math inline">\(\mathbf{f}\)</span> ба <span class="math inline">\(\mathbf{g}\)</span> функцүүд ялгаатай ч хоорондоо «ойр» гэж мөрдөнө. <span class="math inline">\(\epsilon &gt; 0\)</span> өгөгдсөн бол <span class="math inline">\(|\mathbf{x}(a) - \mathbf{y}(a)|\)</span> ба <span class="math inline">\(\mu\)</span> хоёулаа хангалттай бага үед <span class="math inline">\([a, T]\)</span>-ийн бүх <span class="math inline">\(t\)</span>-ийн хувьд</p>
+<p><span id="eA-53"><span class="math display">\[
+|\mathbf{x}(t) - \mathbf{y}(t)| \leq \epsilon \tag{53}
+\]</span></span></p>
+<p>болох нь <a href="#eA-52">(52)</a>-оос харагдана. Ийнхүү <a href="#tA-5">Теорем 5</a> нь (бүдүүвчилбэл) хоёр анхны утга болон <a href="#eA-50">(50)</a> дахь хоёр дифференциал тэгшитгэл хоёулаа хоорондоо ойр бол хоёр шийд <span class="math inline">\(a \leq t \leq T\)</span> үед хоорондоо ойр хэвээр үлдэнэ гэж хэлнэ.</p>
+<p>Жишээлбэл, унаж буй биед хүндийн хүчний тогтмол <span class="math inline">\(g\)</span> хурдатгал ба хурдных нь ямар нэг зэрэгт пропорционал эсэргүүцэл хоёулаа үйлчилдэг, тиймээс (эерэг тэнхлэгийг доош чиглүүлбэл) <span class="math inline">\(v\)</span> хурд нь</p>
+<p><span id="eA-54"><span class="math display">\[
+\frac{dv}{dt} = g - cv^\rho \tag{54}
+\]</span></span></p>
+<p>дифференциал тэгшитгэлийг хангадаг гэж үзье. Гэхдээ бодит <span class="math inline">\(c\)</span> эсэргүүцлийн <span class="math inline">\(\overline{c}\)</span> ойролцоолол ба бодит <span class="math inline">\(\rho\)</span> зэргийн илтгэгчийн <span class="math inline">\(\overline{\rho}\)</span> ойролцоолол л мэдэгдэж байгаа гэе. Тэгвэл бидний математик загвар <a href="#eA-54">(54)</a> дэх бодит тэгшитгэлийн оронд</p>
+<p><span id="eA-55"><span class="math display">\[
+\frac{du}{dt} = g - \overline{c}u^{\overline{\rho}} \tag{55}
+\]</span></span></p>
+<p>дифференциал тэгшитгэлд үндэслэнэ. Ийнхүү <a href="#eA-55">(55)</a> тэгшитгэлийг бодвол бодит <span class="math inline">\(v(t)\)</span> хурдны зөвхөн <span class="math inline">\(u(t)\)</span> ойролцооллыг олно. Гэвч <span class="math inline">\(\overline{c}\)</span> ба <span class="math inline">\(\overline{\rho}\)</span> параметрүүд бодит <span class="math inline">\(c\)</span> ба <span class="math inline">\(\rho\)</span> утгуудад хангалттай ойр бол <a href="#eA-54">(54)</a> ба <a href="#eA-55">(55)</a>-ын баруун талууд хоорондоо ойр байна. Тэгвэл Теорем 5-аас бодит ба ойролцоо хурдны <span class="math inline">\(v(t)\)</span> ба <span class="math inline">\(u(t)\)</span> функцүүд хоорондоо ойр гэж мөрдөнө. Энэ тохиолдолд <a href="#eA-55">(55)</a> дахь ойролцоолол бодит физик нөхцөл байдлын сайн загвар болно.</p>
+</section>
+<section id="sA-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sA-problems">A.5 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-A.html#ans-A">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–8-д дараалсан ойролцооллын томьёог хэрэглэж <span class="math inline">\(n \leq 4\)</span> үеийн <span class="math inline">\(y_n(x)\)</span>-ийг бод. Дараа нь эдгээр ойролцоолол нь хэсэгчилсэн нийлбэрүүд нь болох экспоненциал цувааг бич (эхний нэг хоёр гишүүн нь байхгүй байж болно; жишээлбэл</em></p>
+<p><span class="math display">\[
+e^x - 1 = x + \tfrac{1}{2}x^2 + \tfrac{1}{6}x^3 + \tfrac{1}{24}x^4 + \cdots).
+\]</span></p>
+<p><strong>1.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y\)</span>, <span class="math inline">\(y(0) = 3\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(\dfrac{dy}{dx} = -2y\)</span>, <span class="math inline">\(y(0) = 4\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{dy}{dx} = -2xy\)</span>, <span class="math inline">\(y(0) = 1\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 3x^2y\)</span>, <span class="math inline">\(y(0) = 2\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2y + 2\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(\dfrac{dy}{dx} = x + y\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2x(1 + y)\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 4x(y + 2x^2)\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
+<p><em>Бодлого 9–12-т <span class="math inline">\(n \leq 3\)</span> үеийн <span class="math inline">\(y_n(x)\)</span> дараалсан ойролцооллуудыг бод; дараа нь тэдгээрийг нарийн шийдийн Тейлорын цувааны харгалзах хэсэгчилсэн нийлбэрүүдтэй харьцуул.</em></p>
+<p><strong>9.</strong> <span class="math inline">\(\dfrac{dy}{dx} = x + y\)</span>, <span class="math inline">\(y(0) = 1\)</span></p>
+<p><strong>10.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y + e^x\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
+<p><strong>11.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y^2\)</span>, <span class="math inline">\(y(0) = 1\)</span></p>
+<p><strong>12.</strong> <span class="math inline">\(\dfrac{dy}{dx} = \frac{1}{2}y^3\)</span>, <span class="math inline">\(y(0) = 1\)</span></p>
+<p><strong>13.</strong> <a href="#eA-16">(16)</a> дахь давталтын томьёог хэрэглэж</p>
+<p><span class="math display">\[
+\begin{aligned} \frac{dx}{dt} &amp;= 2x - y, &amp; x(0) &amp;= 1; \\ \frac{dy}{dt} &amp;= 3x - 2y, &amp; y(0) &amp;= -1 \end{aligned}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогын шийдийн эхний гурван дараалсан ойролцооллыг бод.</p>
+<p><strong>14.</strong> <a href="#eA-19">(19)</a> дэх матрицын экспоненциал цувааг хэрэглэж</p>
+<p><span class="math display">\[
+\mathbf{x}'(t) = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\mathbf{x}, \quad \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг (битүү хэлбэрээр) бод. (<em>Зөвлөмж:</em> Эхлээд эерэг бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд</p>
+<p><span class="math display">\[
+\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}^n = \begin{bmatrix} 1 &amp; n \\ 0 &amp; 1 \end{bmatrix}
+\]</span></p>
+<p>болохыг харуул.)</p>
+<p><strong>15.</strong> <span class="math inline">\(dy/dx = 1 + y^3\)</span>, <span class="math inline">\(y(1) = 1\)</span> анхны нөхцөлтэй бодлогын Пикарын хоёр дахь ойролцоолол нь</p>
+<p><span class="math display">\[
+\begin{aligned} y_2(x) = {} &amp;1 + 2(x - 1) + 3(x - 1)^2 \\ &amp;+ 4(x - 1)^3 + 2(x - 1)^4 \end{aligned}
+\]</span></p>
+<p>болохыг харуул. Дараа нь <span class="math inline">\(y_2(1.1)\)</span> ба <span class="math inline">\(y_2(1.2)\)</span>-ыг бод. <span class="math inline">\(h = 0.005\)</span> алхамтай дөрөвдүгээр эрэмбийн Рунге–Куттын арга <span class="math inline">\(y(1.1) \approx 1.2391\)</span> ба <span class="math inline">\(y(1.2) \approx 1.6269\)</span> гэж өгнө.</p>
+<p><strong>16.</strong> <span class="math inline">\(dy/dx = x^2 + y^2\)</span>, <span class="math inline">\(y(0) = 0\)</span> анхны нөхцөлтэй бодлогын Пикарын гурав дахь ойролцоолол нь</p>
+<p><span class="math display">\[
+y_3(x) = \frac{1}{3}x^3 + \frac{1}{63}x^7 + \frac{2}{2079}x^{11} + \frac{1}{59535}x^{15}
+\]</span></p>
+<p>болохыг харуул. <span class="math inline">\(y_3(1)\)</span>-ийг бод. Дөрөвдүгээр эрэмбийн Рунге–Куттын арга <span class="math inline">\(h = 0.05\)</span> ба <span class="math inline">\(h = 0.025\)</span> алхмын аль алинд нь <span class="math inline">\(y(1) \approx 0.350232\)</span> гэж өгнө.</p>
+<p><strong>17.</strong> <span class="math inline">\(\mathbf{A}\)</span> нь <span class="math inline">\(\mathbf{a}_1\)</span>, <span class="math inline">\(\mathbf{a}_2\)</span>, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(\mathbf{a}_m\)</span> мөр векторуудтай <span class="math inline">\(m \times m\)</span> матриц, <span class="math inline">\(\mathbf{x}\)</span> нь <span class="math inline">\(m\)</span> хэмжээст вектор бол <span class="math inline">\(|\mathbf{A}\mathbf{x}| \leq \|\mathbf{A}\| \cdot |\mathbf{x}|\)</span> тэнцэтгэл бишийг дараах байдлаар батал. Эхлээд <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> векторын байгуулагчид нь <span class="math inline">\(\mathbf{a}_1 \cdot \mathbf{x}\)</span>, <span class="math inline">\(\mathbf{a}_2 \cdot \mathbf{x}\)</span>, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(\mathbf{a}_m \cdot \mathbf{x}\)</span> тул<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p><span class="math display">\[
+|\mathbf{A}\mathbf{x}| = \left[\sum_{i=1}^m (\mathbf{a}_i \cdot \mathbf{x})^2\right]^{1/2}
+\]</span></p>
+<p>болохыг тэмдэглэ. Дараа нь скаляр үржвэрийн <span class="math inline">\((\mathbf{a} \cdot \mathbf{x})^2 \leq |\mathbf{a}|^2|\mathbf{x}|^2\)</span> Коши–Шварцын тэнцэтгэл бишийг ашигла.</p>
+<p><strong>18.</strong> <span class="math inline">\(\phi(t)\)</span> нь <span class="math inline">\(t \geq a\)</span> үед</p>
+<p><span class="math display">\[
+\phi'(t) \leq k\phi(t) \qquad (k &gt; 0)
+\]</span></p>
+<p>байх дифференциалчлагдах функц гэж үзье. Хоёр талыг <span class="math inline">\(e^{-kt}\)</span>-ээр үржүүлж, гишүүдийг шилжүүлэн <span class="math inline">\(t \geq a\)</span> үед</p>
+<p><span class="math display">\[
+\frac{d}{dt}\left[\phi(t)e^{-kt}\right] \leq 0
+\]</span></p>
+<p>болохыг харуул. Дараа нь дундаж утгын теоремыг хэрэглэж, <span class="math inline">\(t \geq a\)</span> үед</p>
+<p><span class="math display">\[
+\phi(t) \leq \phi(a)e^{k(t-a)}
+\]</span></p>
+<p>гэж дүгнэ.</p>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 718-р хуудсанд Бодлого 31 гэжээ. <span class="math inline">\(y' = -\sqrt{1 - y^2}\)</span> тэгшитгэлийг Бодлого 30-д авч үзсэн; Бодлого 31-ийнх нь <span class="math inline">\(y' = +\sqrt{1 - y^2}\)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 721 ба 723-р хуудсанд <a href="#eA-16">(16)</a>-ийн эхний хэсгийг <span class="math inline">\(\mathbf{x}_0(a) = \mathbf{b}\)</span> гэж хэвлэжээ; анхны ойролцоолол нь бүх <span class="math inline">\(t\)</span>-ийн хувьд тогтмол <span class="math inline">\(\mathbf{x}_0(t) \equiv \mathbf{b}\)</span> функц юм. Мөн 723-р хуудсанд интегралын доод хязгаарыг <span class="math inline">\(a\)</span>-ийн оронд 0 гэж бичсэн; энэ нь <span class="math inline">\(a = 0\)</span> гэж үзсэний дараа л зөв.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 721-р хуудсанд <a href="#eA-18">(18)</a>-ын интегралын дээд хязгаарыг <span class="math inline">\(x\)</span> гэж хэвлэжээ; <span class="math inline">\(t\)</span> байх ёстой.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 722-р хуудсанд <span class="math inline">\(xy\)</span> хавтгай гэжээ; функц <span class="math inline">\(x\)</span> ба <span class="math inline">\(t\)</span>-ээс хамаарна.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 725-р хуудсанд <a href="#eA-28">(28)</a>-ын гишүүнийг <span class="math inline">\(\dfrac{M}{k} \cdot \dfrac{(kT)^{n+1}}{(n + 1)!}\)</span> гэж хэвлэжээ. <a href="#eA-26">(26)</a>-аас <a href="#eA-27">(27)</a>-гийн <span class="math inline">\(n\)</span> дүгээр гишүүн <span class="math inline">\(\dfrac{M}{k} \cdot \dfrac{(kT)^n}{n!}\)</span>-ээр зааглагдах бөгөөд <span class="math inline">\(\dfrac{M}{k}(e^{kT} - 1)\)</span> нийлбэр нь ч энэ хэлбэрт л зөв.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 726-р хуудсанд <a href="#eA-36">(36)</a>-гийн зүүн талыг <span class="math inline">\(dy/dx\)</span> гэж хэвлэжээ; үл мэдэгдэх функц нь <span class="math inline">\(x(t)\)</span> тул <span class="math inline">\(dx/dt\)</span> байх ёстой. Мөн 727-р хуудсанд энэ жишээг «Жишээ 7» гэж нэрлэсэн.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 728-р хуудсанд <span class="math inline">\(x = a\)</span> гэж хэвлэжээ.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 731-р хуудсанд нийлбэрийн индексийг <span class="math inline">\(n = 1\)</span> гэж хэвлэжээ; <span class="math inline">\(i = 1\)</span> байх ёстой.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./10-5.html" class="pagination-link" aria-label="10.5 Олон хэмжээст үзэгдлүүд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">10.5 Олон хэмжээст үзэгдлүүд</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./B-1.html" class="pagination-link" aria-label="B.1 Python-той ажиллах бэлтгэл">
+        <span class="nav-page-text">B.1 Python-той ажиллах бэлтгэл</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5.6 Матрицан экспонент ба шугаман систем – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./5-7.html" rel="next">
+<link href="./5-5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5-1.html">5. Дифференциал тэгшитгэлийн шугаман систем</a></li><li class="breadcrumb-item"><a href="./5-6.html">5.6 Матрицан экспонент ба шугаман систем</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#s5-6-a" id="toc-s5-6-a" class="nav-link active" data-scroll-target="#s5-6-a">Суурь матрицан шийд</a></li>
+  <li><a href="#s5-6-b" id="toc-s5-6-b" class="nav-link" data-scroll-target="#s5-6-b">Экспоненциал матриц</a></li>
+  <li><a href="#s5-6-c" id="toc-s5-6-c" class="nav-link" data-scroll-target="#s5-6-c">Матрицан экспонентийн шийд</a></li>
+  <li><a href="#s5-6-d" id="toc-s5-6-d" class="nav-link" data-scroll-target="#s5-6-d">Ерөнхий матрицан экспонент</a></li>
+  <li><a href="#s5-6-problems" id="toc-s5-6-problems" class="nav-link" data-scroll-target="#s5-6-problems">5.6 Бодлогууд</a></li>
+  <li><a href="#s5-6-app" id="toc-s5-6-app" class="nav-link" data-scroll-target="#s5-6-app">5.6 Хэрэглээ. Матрицан экспонентийн шийдийг автоматжуулах нь</a>
+  <ul class="collapse">
+  <li><a href="#одоо-таны-ээлж" id="toc-одоо-таны-ээлж" class="nav-link" data-scroll-target="#одоо-таны-ээлж">Одоо таны ээлж</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5-1.html">5. Дифференциал тэгшитгэлийн шугаман систем</a></li><li class="breadcrumb-item"><a href="./5-6.html">5.6 Матрицан экспонент ба шугаман систем</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s5-6" class="quarto-section-identifier">5.6 Матрицан экспонент ба шугаман систем</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="math inline">\(n \times n\)</span> хэмжээтэй нэгэн төрлийн шугаман</p>
+<p><span id="e5-6-1"><span class="math display">\[
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{1}
+\]</span></span></p>
+<p>системийн шийд векторуудыг ашиглан <a href="#e5-6-1">(1)</a>-тэй холбоотой</p>
+<p><span id="e5-6-1p"><span class="math display">\[
+\mathbf{X}' = \mathbf{A}\mathbf{X} \tag{1$'$}
+\]</span></span></p>
+<p><em>матрицан дифференциал тэгшитгэлийг</em> хангах <span class="math inline">\(\mathbf{X} = \boldsymbol{\Phi}(t)\)</span> квадрат матрицыг байгуулж болно. <span class="math inline">\(\mathbf{x}_1(t)\)</span>, <span class="math inline">\(\mathbf{x}_2(t)\)</span>, …, <span class="math inline">\(\mathbf{x}_n(t)\)</span> нь <a href="#e5-6-1">(1)</a>-ийн шугаман хамааралгүй <span class="math inline">\(n\)</span> шийд гэж үзье. Тэгвэл эдгээр шийд векторыг багана вектороо болгосон <span class="math inline">\(n \times n\)</span> хэмжээтэй</p>
+<p><span id="e5-6-2"><span class="math display">\[
+\boldsymbol{\Phi}(t) = \begin{bmatrix} | &amp; | &amp; &amp; | \\ \mathbf{x}_1(t) &amp; \mathbf{x}_2(t) &amp; \cdots &amp; \mathbf{x}_n(t) \\ | &amp; | &amp; &amp; | \end{bmatrix} \tag{2}
+\]</span></span></p>
+<p>матрицыг <a href="#e5-6-1">(1)</a> системийн <strong>суурь матриц</strong> (fundamental matrix) гэнэ.</p>
+<section id="s5-6-a" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-a">Суурь матрицан шийд</h2>
+<p><a href="#e5-6-2">(2)</a>-ын <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матрицын <span class="math inline">\(\mathbf{x} = \mathbf{x}_j(t)\)</span> багана вектор бүр <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> дифференциал тэгшитгэлийг хангах тул (матрицын үржвэрийн тодорхойлолтоос) <span class="math inline">\(\mathbf{X} = \boldsymbol{\Phi}(t)\)</span> матриц өөрөө <span class="math inline">\(\mathbf{X}' = \mathbf{A}\mathbf{X}\)</span> матрицан дифференциал тэгшитгэлийг хангана. Багана векторууд нь шугаман хамааралгүй тул <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матриц сингуляр биш, иймээс <span class="math inline">\(\boldsymbol{\Phi}(t)^{-1}\)</span> урвуу матрицтай гэж мөн гарна. Эсрэгээрээ, <a href="#e5-6-1p">(1′)</a>-ийн сингуляр биш дурын <span class="math inline">\(\boldsymbol{\Psi}(t)\)</span> матрицан шийд нь <a href="#e5-6-1">(1)</a>-ийг хангах шугаман хамааралгүй багана векторуудтай тул <span class="math inline">\(\boldsymbol{\Psi}(t)\)</span> нь <a href="#e5-6-1">(1)</a> системийн суурь матриц болно.</p>
+<p><a href="#e5-6-2">(2)</a>-ын <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матрицаар <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн</p>
+<p><span id="e5-6-3"><span class="math display">\[
+\mathbf{x}(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + \cdots + c_n\mathbf{x}_n(t) \tag{3}
+\]</span></span></p>
+<p>ерөнхий шийдийг</p>
+<p><span id="e5-6-4"><span class="math display">\[
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\mathbf{c} \tag{4}
+\]</span></span></p>
+<p>хэлбэрээр бичиж болно. Энд <span class="math inline">\(\mathbf{c} = [\,c_1 \quad c_2 \quad \cdots \quad c_n\,]^T\)</span> нь дурын <em>тогтмол</em> вектор. <span class="math inline">\(\boldsymbol{\Psi}(t)\)</span> нь <a href="#e5-6-1">(1)</a>-ийн өөр дурын суурь матриц бол <span class="math inline">\(\boldsymbol{\Psi}(t)\)</span>-ийн багана вектор бүр <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span>-ийн багана векторуудын шугаман эвлүүлэг болох тул <a href="#e5-6-4">(4)</a>-өөс, ямар нэг тогтмолуудаас тогтох <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{C}\)</span> матрицын хувьд</p>
+<p><span id="e5-6-4p"><span class="math display">\[
+\boldsymbol{\Psi}(t) = \boldsymbol{\Phi}(t)\mathbf{C} \tag{4$'$}
+\]</span></span></p>
+<p>гэж гарна.</p>
+<p><a href="#e5-6-3">(3)</a>-ын <span class="math inline">\(\mathbf{x}(t)\)</span> шийд өгөгдсөн</p>
+<p><span id="e5-6-5"><span class="math display">\[
+\mathbf{x}(0) = \mathbf{x}_0 \tag{5}
+\]</span></span></p>
+<p>анхны нөхцөлийг хангахын тулд <a href="#e5-6-4">(4)</a>-ийн <span class="math inline">\(\mathbf{c}\)</span> коэффициентийн вектор <span class="math inline">\(\boldsymbol{\Phi}(0)\mathbf{c} = \mathbf{x}_0\)</span>, өөрөөр хэлбэл</p>
+<p><span id="e5-6-6"><span class="math display">\[
+\mathbf{c} = \boldsymbol{\Phi}(0)^{-1}\mathbf{x}_0 \tag{6}
+\]</span></span></p>
+<p>байхад хангалттай. <a href="#e5-6-6">(6)</a>-г <a href="#e5-6-4">(4)</a>-д орлуулбал дараах теоремын дүгнэлт гарна.</p>
+<div id="t5-6-1" class="book-theorem">
+<p><strong>Теорем 1. Суурь матрицан шийд</strong></p>
+<p><span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> нь нэгэн төрлийн шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матриц байг. Тэгвэл анхны нөхцөлтэй</p>
+<p><span id="e5-6-7"><span class="math display">\[
+\mathbf{x}' = \mathbf{A}\mathbf{x}, \quad \mathbf{x}(0) = \mathbf{x}_0 \tag{7}
+\]</span></span></p>
+<p>бодлогын [цор ганц] шийд</p>
+<p><span id="e5-6-8"><span class="math display">\[
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1}\mathbf{x}_0 \tag{8}
+\]</span></span></p>
+<p>гэж өгөгдөнө.</p>
+</div>
+<p><span class="math inline">\(n \times n\)</span> хэмжээтэй тогтмол коэффициентийн <span class="math inline">\(\mathbf{A}\)</span> матрицтай</p>
+<p><span id="e5-6-9"><span class="math display">\[
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{9}
+\]</span></span></p>
+<p>системийн суурь матрицыг хэрхэн олохыг, наад зах нь <span class="math inline">\(\mathbf{A}\)</span> (заавал ялгаатай байх албагүй) <span class="math inline">\(\lambda_1\)</span>, <span class="math inline">\(\lambda_2\)</span>, …, <span class="math inline">\(\lambda_n\)</span> хувийн утгуудад харгалзах шугаман хамааралгүй <span class="math inline">\(n\)</span> хувийн векторын <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span>, …, <span class="math inline">\(\mathbf{v}_n\)</span> бүрэн багцтай тохиолдолд, <a href="./5-2.html">5.2-р хэсэг</a> хэлж өгдөг. Энэ үед <a href="#e5-6-9">(9)</a>-ийн харгалзах шийд векторууд <span class="math inline">\(i = 1, 2, \ldots, n\)</span>-ийн хувьд</p>
+<p><span class="math display">\[
+\mathbf{x}_i(t) = \mathbf{v}_ie^{\lambda_it}
+\]</span></p>
+<p>гэж өгөгдөнө. Иймээс <span class="math inline">\(\mathbf{x}_1\)</span>, <span class="math inline">\(\mathbf{x}_2\)</span>, …, <span class="math inline">\(\mathbf{x}_n\)</span> шийдүүдийг багана вектороо болгосон <span class="math inline">\(n \times n\)</span> хэмжээтэй</p>
+<p><span id="e5-6-10"><span class="math display">\[
+\boldsymbol{\Phi}(t) = \begin{bmatrix} | &amp; | &amp; &amp; | \\ \mathbf{v}_1e^{\lambda_1t} &amp; \mathbf{v}_2e^{\lambda_2t} &amp; \cdots &amp; \mathbf{v}_ne^{\lambda_nt} \\ | &amp; | &amp; &amp; | \end{bmatrix} \tag{10}
+\]</span></span></p>
+<p>матриц нь <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матриц болно.</p>
+<p><a href="#e5-6-8">(8)</a>-ыг хэрэглэхийн тулд <span class="math inline">\(\boldsymbol{\Phi}(0)^{-1}\)</span> урвуу матрицыг тооцоолж чаддаг байх ёстой. <a href="./5-1.html">5.1-р хэсэгт</a> тэмдэглэсэнчлэн сингуляр биш <span class="math inline">\(2 \times 2\)</span> хэмжээтэй</p>
+<p><span class="math display">\[
+\mathbf{A} = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}
+\]</span></p>
+<p>матрицын урвуу нь</p>
+<p><span id="e5-6-11"><span class="math display">\[
+\mathbf{A}^{-1} = \frac{1}{\Delta}\left[\begin{array}{rr}d &amp; -b \\ -c &amp; a\end{array}\right], \tag{11}
+\]</span></span></p>
+<p>энд <span class="math inline">\(\Delta = \det(\mathbf{A}) = ad - bc \neq 0\)</span>. Сингуляр биш <span class="math inline">\(3 \times 3\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A} = [a_{ij}]\)</span> матрицын урвуу</p>
+<p><span id="e5-6-12"><span class="math display">\[
+\mathbf{A}^{-1} = \frac{1}{\Delta}\begin{bmatrix} +A_{11} &amp; -A_{12} &amp; +A_{13} \\ -A_{21} &amp; +A_{22} &amp; -A_{23} \\ +A_{31} &amp; -A_{32} &amp; +A_{33} \end{bmatrix}^T \tag{12}
+\]</span></span></p>
+<p>гэж өгөгдөнө. Энд <span class="math inline">\(\Delta = \det(\mathbf{A}) \neq 0\)</span> бөгөөд <span class="math inline">\(A_{ij}\)</span> нь <span class="math inline">\(\mathbf{A}\)</span>-гийн <span class="math inline">\(i\)</span>-р мөр, <span class="math inline">\(j\)</span>-р баганыг хасахад гарах <span class="math inline">\(2 \times 2\)</span> дэд матрицын тодорхойлогчийг тэмдэглэнэ. (<a href="#e5-6-12">(12)</a> дахь <em>хөрвүүлэлтийн</em> <span class="math inline">\(T\)</span> тэмдгийг мартаж болохгүй.) <a href="#e5-6-12">(12)</a>-ын томьёо <span class="math inline">\(n \times n\)</span> матрицад өргөтгөхөд ч хүчинтэй боловч практикт том матрицын урвууг ихэвчлэн мөрөөр хялбарчлах аргаар (шугаман алгебрын дурын номыг үз) эсвэл тооны машин, компьютерийн алгебрын системээр тооцоолдог.</p>
+<div id="ex5-6-1" class="book-example">
+<p><strong>Жишээ 1.</strong></p>
+<p><span id="e5-6-13"><span class="math display">\[
+\begin{aligned}
+x' &amp;= 4x + 2y, \\
+y' &amp;= 3x - y
+\end{aligned} \tag{13}
+\]</span></span></p>
+<p>системийн суурь матрицыг олж, улмаар түүнийг ашиглан <a href="#e5-6-13">(13)</a>-ын <span class="math inline">\(x(0) = 1\)</span>, <span class="math inline">\(y(0) = -1\)</span> анхны нөхцөлийг хангах шийдийг ол.</p>
+<p><strong>Бодолт.</strong> 5.2-р хэсгийн <a href="./5-2.html#ex5-2-1">Жишээ 1</a>-д олсон шугаман хамааралгүй</p>
+<p><span class="math display">\[
+\mathbf{x}_1(t) = \left[\begin{array}{r}e^{-2t} \\ -3e^{-2t}\end{array}\right] \quad \text{ба} \quad \mathbf{x}_2(t) = \left[\begin{array}{r}2e^{5t} \\ e^{5t}\end{array}\right]
+\]</span></p>
+<p>шийдүүд</p>
+<p><span id="e5-6-14"><span class="math display">\[
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right] \tag{14}
+\]</span></span></p>
+<p>суурь матрицыг өгнө. Тэгвэл</p>
+<p><span class="math display">\[
+\boldsymbol{\Phi}(0) = \left[\begin{array}{rr}1 &amp; 2 \\ -3 &amp; 1\end{array}\right]
+\]</span></p>
+<p>бөгөөд <a href="#e5-6-11">(11)</a>-ийн томьёо</p>
+<p><span id="e5-6-15"><span class="math display">\[
+\boldsymbol{\Phi}(0)^{-1} = \frac{1}{7}\left[\begin{array}{rr}1 &amp; -2 \\ 3 &amp; 1\end{array}\right] \tag{15}
+\]</span></span></p>
+<p>урвуу матрицыг өгнө. Иймээс <a href="#e5-6-8">(8)</a>-ын томьёогоор</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{x}(t) &amp;= \left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right]\left(\frac{1}{7}\right)\left[\begin{array}{rr}1 &amp; -2 \\ 3 &amp; 1\end{array}\right]\left[\begin{array}{r}1 \\ -1\end{array}\right] \\
+&amp;= \left(\frac{1}{7}\right)\left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right]\left[\begin{array}{r}3 \\ 2\end{array}\right]
+\end{aligned}
+\]</span></p>
+<p>шийд гарах тул</p>
+<p><span class="math display">\[
+\mathbf{x}(t) = \frac{1}{7}\left[\begin{array}{r}3e^{-2t} + 4e^{5t} \\ -9e^{-2t} + 2e^{5t}\end{array}\right].
+\]</span></p>
+<p>Ийнхүү анхны нөхцөлтэй анхны бодлогын шийд нь</p>
+<p><span class="math display">\[
+x(t) = \tfrac{3}{7}e^{-2t} + \tfrac{4}{7}e^{5t}, \quad y(t) = -\tfrac{9}{7}e^{-2t} + \tfrac{2}{7}e^{5t}.
+\]</span></p>
+</div>
+<p><strong>Тайлбар.</strong> Суурь матрицын аргын нэг давуу тал нь энэ: <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матриц ба <span class="math inline">\(\boldsymbol{\Phi}(0)^{-1}\)</span> урвуу матрицыг нэгэнт мэдсэн бол өөр өөр анхны нөхцөлд харгалзах шийдүүдийг матрицын үржвэрээр хурдан тооцоолж чадна. Жишээ нь <a href="#e5-6-13">(13)</a> системийн шинэ <span class="math inline">\(x(0) = 77\)</span>, <span class="math inline">\(y(0) = 49\)</span> анхны нөхцөлийг хангах шийдийг хайж байна гэж үзье. Тэгвэл <a href="#e5-6-14">(14)</a> ба <a href="#e5-6-15">(15)</a>-ыг <a href="#e5-6-8">(8)</a>-д орлуулахад шинэ тухайн</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{x}(t) &amp;= \frac{1}{7}\left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right]\left[\begin{array}{rr}1 &amp; -2 \\ 3 &amp; 1\end{array}\right]\left[\begin{array}{r}77 \\ 49\end{array}\right] \\
+&amp;= \frac{1}{7}\left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right]\left[\begin{array}{r}-21 \\ 280\end{array}\right] = \left[\begin{array}{r}-3e^{-2t} + 80e^{5t} \\ 9e^{-2t} + 40e^{5t}\end{array}\right]
+\end{aligned}
+\]</span></p>
+<p>шийд гарна.</p>
+</section>
+<section id="s5-6-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-b">Экспоненциал матриц</h2>
+<p>Одоо тогтмол коэффициенттэй шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матрицыг <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матрицаас шууд, өөрөөр хэлбэл эхлээд өмнөх хэсгүүдийн аргаар шугаман хамааралгүй шийд векторуудын багцыг олохгүйгээр байгуулах боломжийг авч үзье.</p>
+<p>Экспоненциал функцүүд шугаман дифференциал тэгшитгэл ба системийн шийдэд гол үүрэгтэйг бид үзсэн: <span class="math inline">\(x' = kx\)</span> скаляр тэгшитгэлийн <span class="math inline">\(x(t) = x_0e^{kt}\)</span> шийдээс эхлээд, коэффициентийн <span class="math inline">\(\mathbf{A}\)</span> матриц нь <span class="math inline">\(\mathbf{v}\)</span> хувийн вектор харгалзах <span class="math inline">\(\lambda\)</span> хувийн утгатай шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн <span class="math inline">\(\mathbf{x}(t) = \mathbf{v}e^{\lambda t}\)</span> вектор шийд хүртэл. Одоо матрицын экспонентийг,</p>
+<p><span class="math display">\[
+\mathbf{X}(t) = e^{\mathbf{A}t}
+\]</span></p>
+<p>нь <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матрицтай</p>
+<p><span class="math display">\[
+\mathbf{X}' = \mathbf{A}\mathbf{X}
+\]</span></p>
+<p>матрицан дифференциал тэгшитгэлийн матрицан шийд байхаар тодорхойлно. Энэ нь ердийн <span class="math inline">\(x(t) = e^{at}\)</span> экспоненциал функц нэгдүгээр эрэмбийн <span class="math inline">\(x' = ax\)</span> дифференциал тэгшитгэлийн скаляр шийд байдагтай адилтгал юм.</p>
+<p><span class="math inline">\(z\)</span> комплекс тооны <span class="math inline">\(e^z\)</span> экспонентийг (<a href="./3-3.html#s3-3-e">3.3-р хэсгийн</a> адил) экспоненциал</p>
+<p><span id="e5-6-16"><span class="math display">\[
+e^z = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \cdots + \frac{z^n}{n!} + \cdots \tag{16}
+\]</span></span></p>
+<p>цуваагаар тодорхойлж болно. Үүнтэй адилаар, <span class="math inline">\(\mathbf{A}\)</span> нь <span class="math inline">\(n \times n\)</span> матриц бол <span class="math inline">\(e^{\mathbf{A}}\)</span> <strong>экспоненциал матриц</strong> гэж</p>
+<p><span id="e5-6-17"><span class="math display">\[
+e^{\mathbf{A}} = \mathbf{I} + \mathbf{A} + \frac{\mathbf{A}^2}{2!} + \cdots + \frac{\mathbf{A}^n}{n!} + \cdots \tag{17}
+\]</span></span></p>
+<p>цуваагаар тодорхойлогдох <span class="math inline">\(n \times n\)</span> матрицыг хэлнэ. Энд <span class="math inline">\(\mathbf{I}\)</span> нэгж матриц. (Экспоненциал цувааг комплекс тооны төдийгүй бүр матрицын экспонентийг тодорхойлоход ашиглаж болдог нь гайхалтай.) <a href="#e5-6-17">(17)</a>-гийн баруун талын төгсгөлгүй цувааны утга</p>
+<p><span id="e5-6-18"><span class="math display">\[
+\sum_{n=0}^{\infty}\frac{\mathbf{A}^n}{n!} = \lim_{k \to \infty}\left(\sum_{n=0}^{k}\frac{\mathbf{A}^n}{n!}\right) \tag{18}
+\]</span></span></p>
+<p>гэж өгөгдөнө. Энд <span class="math inline">\(\mathbf{A}^0 = \mathbf{I}\)</span>, <span class="math inline">\(\mathbf{A}^2 = \mathbf{A}\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{A}^3 = \mathbf{A}\mathbf{A}^2\)</span> гэх мэт; индукцээр <span class="math inline">\(n \geqq 0\)</span> бол <span class="math inline">\(\mathbf{A}^{n+1} = \mathbf{A}\mathbf{A}^n\)</span>. <a href="#e5-6-18">(18)</a>-ын хязгаар <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> квадрат матриц бүрийн хувьд оршин байдгийг харуулж болно. Өөрөөр хэлбэл <span class="math inline">\(e^{\mathbf{A}}\)</span> экспоненциал матриц квадрат <span class="math inline">\(\mathbf{A}\)</span> матриц бүрд (<a href="#e5-6-17">(17)</a>-гоор) тодорхойлогдоно.</p>
+<div id="ex5-6-2" class="book-example">
+<p><strong>Жишээ 2.</strong> <span class="math inline">\(2 \times 2\)</span> хэмжээтэй диагональ</p>
+<p><span class="math display">\[
+\mathbf{A} = \begin{bmatrix} a &amp; 0 \\ 0 &amp; b \end{bmatrix}
+\]</span></p>
+<p>матрицыг авч үзье. Тэгвэл бүхэл <span class="math inline">\(n \geqq 1\)</span> бүрийн хувьд</p>
+<p><span class="math display">\[
+\mathbf{A}^n = \begin{bmatrix} a^n &amp; 0 \\ 0 &amp; b^n \end{bmatrix}
+\]</span></p>
+<p>болох нь илт. Иймээс</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{\mathbf{A}} &amp;= \mathbf{I} + \mathbf{A} + \frac{\mathbf{A}^2}{2!} + \cdots \\
+&amp;= \left[\begin{array}{rr}1 &amp; 0 \\ 0 &amp; 1\end{array}\right] + \left[\begin{array}{cc}a &amp; 0 \\ 0 &amp; b\end{array}\right] + \left[\begin{array}{cc}a^2/2! &amp; 0 \\ 0 &amp; b^2/2!\end{array}\right] + \cdots \\
+&amp;= \left[\begin{array}{cc}1 + a + a^2/2! + \cdots &amp; 0 \\ 0 &amp; 1 + b + b^2/2! + \cdots\end{array}\right]
+\end{aligned}
+\]</span></p>
+<p>гэж гарна. Ийнхүү</p>
+<p><span class="math display">\[
+e^{\mathbf{A}} = \begin{bmatrix} e^a &amp; 0 \\ 0 &amp; e^b \end{bmatrix}
+\]</span></p>
+<p>тул <span class="math inline">\(2 \times 2\)</span> хэмжээтэй <em>диагональ</em> <span class="math inline">\(\mathbf{A}\)</span> матрицын экспонент нь <span class="math inline">\(\mathbf{A}\)</span>-гийн диагоналийн элемент бүрийг экспонентлоход л гарна.</p>
+</div>
+<p><a href="#ex5-6-2">Жишээ 2</a>-ын <span class="math inline">\(2 \times 2\)</span> үр дүнгийн <span class="math inline">\(n \times n\)</span> адилтгалыг яг ийм аргаар тогтооно. <span class="math inline">\(n \times n\)</span> хэмжээтэй диагональ</p>
+<p><span id="e5-6-19"><span class="math display">\[
+\mathbf{D} = \begin{bmatrix} a_1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; a_2 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; a_n \end{bmatrix} \tag{19}
+\]</span></span></p>
+<p>матрицын экспонент нь <span class="math inline">\(\mathbf{D}\)</span>-гийн диагоналийн элемент бүрийг экспонентлоход гарах <span class="math inline">\(n \times n\)</span> хэмжээтэй диагональ</p>
+<p><span id="e5-6-20"><span class="math display">\[
+e^{\mathbf{D}} = \begin{bmatrix} e^{a_1} &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; e^{a_2} &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; e^{a_n} \end{bmatrix} \tag{20}
+\]</span></span></p>
+<p>матриц юм.</p>
+<p><span class="math inline">\(e^{\mathbf{A}}\)</span> экспоненциал матриц нь скаляр илтгэгчийн тохиолдлоос танил экспоненциал харьцаануудын ихэнхийг хангадаг. Жишээлбэл, <span class="math inline">\(\mathbf{0}\)</span> нь <span class="math inline">\(n \times n\)</span> хэмжээтэй тэг матриц бол <a href="#e5-6-17">(17)</a>-гоос</p>
+<p><span id="e5-6-21"><span class="math display">\[
+e^{\mathbf{0}} = \mathbf{I}, \tag{21}
+\]</span></span></p>
+<p>өөрөөр хэлбэл <span class="math inline">\(n \times n\)</span> хэмжээтэй нэгж матриц гарна. Байр сэлгэдэг (коммутатив) <span class="math inline">\(n \times n\)</span> матрицуудын хувьд илтгэгчийн хэрэгтэй нэгэн хууль биелдгийг Бодлого 31-д харуулахыг танаас хүснэ:</p>
+<p><span id="e5-6-22"><span class="math display">\[
+\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A} \quad \text{бол} \quad e^{\mathbf{A}+\mathbf{B}} = e^{\mathbf{A}}e^{\mathbf{B}}. \tag{22}
+\]</span></span></p>
+<p>Бодлого 32-т</p>
+<p><span id="e5-6-23"><span class="math display">\[
+\left(e^{\mathbf{A}}\right)^{-1} = e^{-\mathbf{A}} \tag{23}
+\]</span></span></p>
+<p>гэж дүгнэхийг танаас хүснэ. Тухайлбал, <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> матриц бүрийн хувьд <span class="math inline">\(e^{\mathbf{A}}\)</span> матриц сингуляр биш (энэ нь бүх <span class="math inline">\(z\)</span>-ийн хувьд <span class="math inline">\(e^z \neq 0\)</span> байдгийг санагдуулна). Эндээс энгийн шугаман алгебраар <span class="math inline">\(e^{\mathbf{A}}\)</span>-гийн багана векторууд үргэлж шугаман хамааралгүй гэж гарна.</p>
+<p><span class="math inline">\(t\)</span> нь скаляр хувьсагч бол <a href="#e5-6-17">(17)</a>-д <span class="math inline">\(\mathbf{A}\)</span>-г <span class="math inline">\(\mathbf{A}t\)</span>-ээр орлуулахад</p>
+<p><span id="e5-6-24"><span class="math display">\[
+e^{\mathbf{A}t} = \mathbf{I} + \mathbf{A}t + \mathbf{A}^2\frac{t^2}{2!} + \cdots + \mathbf{A}^n\frac{t^n}{n!} + \cdots \tag{24}
+\]</span></span></p>
+<p>гарна. (Мэдээж <span class="math inline">\(\mathbf{A}t\)</span> нь <span class="math inline">\(\mathbf{A}\)</span>-гийн элемент бүрийг <span class="math inline">\(t\)</span>-ээр үржүүлэхэд л гарна.)</p>
+<div id="ex5-6-3" class="book-example">
+<p><strong>Жишээ 3.</strong> Хэрэв</p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rrr}0 &amp; 3 &amp; 4 \\ 0 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 0\end{array}\right]
+\]</span></p>
+<p>бол</p>
+<p><span class="math display">\[
+\mathbf{A}^2 = \left[\begin{array}{rrr}0 &amp; 0 &amp; 18 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0\end{array}\right] \quad \text{ба} \quad \mathbf{A}^3 = \left[\begin{array}{rrr}0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0\end{array}\right]
+\]</span></p>
+<p>тул <span class="math inline">\(n \geqq 3\)</span> үед <span class="math inline">\(\mathbf{A}^n = \mathbf{0}\)</span>. Иймээс <a href="#e5-6-24">(24)</a>-өөс</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{\mathbf{A}t} &amp;= \mathbf{I} + \mathbf{A}t + \tfrac{1}{2}\mathbf{A}^2t^2 \\
+&amp;= \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1\end{array}\right] + \left[\begin{array}{rrr}0 &amp; 3 &amp; 4 \\ 0 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 0\end{array}\right]t + \tfrac{1}{2}\left[\begin{array}{rrr}0 &amp; 0 &amp; 18 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0\end{array}\right]t^2,
+\end{aligned}
+\]</span></p>
+<p>өөрөөр хэлбэл</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}1 &amp; 3t &amp; 4t + 9t^2 \\ 0 &amp; 1 &amp; 6t \\ 0 &amp; 0 &amp; 1\end{array}\right]
+\]</span></p>
+<p>гэж гарна.</p>
+</div>
+<p><strong>Тайлбар.</strong> Ямар нэг эерэг бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\mathbf{A}^n = \mathbf{0}\)</span> бол <a href="#e5-6-24">(24)</a>-ийн экспоненциал цуваа төгсгөлөг тооны гишүүний дараа тасрах тул <span class="math inline">\(e^{\mathbf{A}}\)</span> (эсвэл <span class="math inline">\(e^{\mathbf{A}t}\)</span>) экспоненциал матрицыг Жишээ 3-ын адил амархан тооцоолно. Ийм, ямар нэг зэрэг нь тэг болдог матрицыг <strong>нильпотент</strong> гэнэ.</p>
+<div id="ex5-6-4" class="book-example">
+<p><strong>Жишээ 4.</strong> Хэрэв</p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rrr}2 &amp; 3 &amp; 4 \\ 0 &amp; 2 &amp; 6 \\ 0 &amp; 0 &amp; 2\end{array}\right]
+\]</span></p>
+<p>бол</p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rrr}2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 2\end{array}\right] + \left[\begin{array}{rrr}0 &amp; 3 &amp; 4 \\ 0 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 0\end{array}\right] = \mathbf{D} + \mathbf{B}.
+\]</span></p>
+<p>Энд <span class="math inline">\(\mathbf{D} = 2\mathbf{I}\)</span> нь диагональ матриц, <span class="math inline">\(\mathbf{B}\)</span> нь <a href="#ex5-6-3">Жишээ 3</a>-ын нильпотент матриц. Иймээс <a href="#e5-6-20">(20)</a> ба <a href="#e5-6-22">(22)</a>-оос</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} = e^{(\mathbf{D}+\mathbf{B})t} = e^{\mathbf{D}t}e^{\mathbf{B}t} = \left[\begin{array}{ccc}e^{2t} &amp; 0 &amp; 0 \\ 0 &amp; e^{2t} &amp; 0 \\ 0 &amp; 0 &amp; e^{2t}\end{array}\right]\left[\begin{array}{ccc}1 &amp; 3t &amp; 4t + 9t^2 \\ 0 &amp; 1 &amp; 6t \\ 0 &amp; 0 &amp; 1\end{array}\right],
+\]</span></p>
+<p>ийнхүү</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^{2t} &amp; 3te^{2t} &amp; (4t + 9t^2)e^{2t} \\ 0 &amp; e^{2t} &amp; 6te^{2t} \\ 0 &amp; 0 &amp; e^{2t}\end{array}\right]
+\]</span></p>
+<p>гарна.</p>
+</div>
+</section>
+<section id="s5-6-c" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-c">Матрицан экспонентийн шийд</h2>
+<p><a href="#e5-6-24">(24)</a>-ийн цувааг гишүүнчлэн дифференциалчилж болдог бөгөөд үр дүн нь</p>
+<p><span class="math display">\[
+\frac{d}{dt}\left(e^{\mathbf{A}t}\right) = \mathbf{A} + \mathbf{A}^2t + \mathbf{A}^3\frac{t^2}{2!} + \cdots = \mathbf{A}\left(\mathbf{I} + \mathbf{A}t + \mathbf{A}^2\frac{t^2}{2!} + \cdots\right),
+\]</span></p>
+<p>өөрөөр хэлбэл энгийн анализын <span class="math inline">\(D_t\left(e^{kt}\right) = ke^{kt}\)</span> томьёотой адилтгах</p>
+<p><span id="e5-6-25"><span class="math display">\[
+\frac{d}{dt}\left(e^{\mathbf{A}t}\right) = \mathbf{A}e^{\mathbf{A}t}. \tag{25}
+\]</span></span></p>
+<p>Ийнхүү матриц утгат</p>
+<p><span class="math display">\[
+\mathbf{X}(t) = e^{\mathbf{A}t}
+\]</span></p>
+<p>функц</p>
+<p><span class="math display">\[
+\mathbf{X}' = \mathbf{A}\mathbf{X}
+\]</span></p>
+<p>матрицан дифференциал тэгшитгэлийг хангана. <span class="math inline">\(e^{\mathbf{A}t}\)</span> матриц сингуляр биш тул <em><span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонент нь шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матриц</em> болно. Тухайлбал, энэ нь <span class="math inline">\(\mathbf{X}(0) = \mathbf{I}\)</span> байх <em>тэр</em> <span class="math inline">\(\mathbf{X}(t)\)</span> суурь матриц юм. Иймээс Теорем 1-ээс дараах үр дүн мөрдөнө.</p>
+<div id="t5-6-2" class="book-theorem">
+<p><strong>Теорем 2. Матрицан экспонентийн шийд</strong></p>
+<p><span class="math inline">\(\mathbf{A}\)</span> нь <span class="math inline">\(n \times n\)</span> матриц бол анхны нөхцөлтэй</p>
+<p><span id="e5-6-26"><span class="math display">\[
+\mathbf{x}' = \mathbf{A}\mathbf{x}, \quad \mathbf{x}(0) = \mathbf{x}_0 \tag{26}
+\]</span></span></p>
+<p>бодлогын шийд</p>
+<p><span id="e5-6-27"><span class="math display">\[
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0 \tag{27}
+\]</span></span></p>
+<p>гэж өгөгдөх бөгөөд энэ шийд цор ганц.</p>
+</div>
+<p>Ийнхүү нэгэн төрлийн шугаман системийг бодох нь экспоненциал матрицыг тооцоолох ажилд шилжинэ. Эсрэгээрээ, шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матрицыг аль хэдийн мэддэг бол <span class="math inline">\(e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\mathbf{C}\)</span> (<a href="#e5-6-4p">(4′)</a>-ээр) ба <span class="math inline">\(e^{\mathbf{A} \cdot 0} = e^{\mathbf{0}} = \mathbf{I}\)</span> (нэгж матриц) гэдгээс</p>
+<p><span id="e5-6-28"><span class="math display">\[
+e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \tag{28}
+\]</span></span></p>
+<p>гарна. Тиймээс шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийг бодож <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонентийг олж болно.</p>
+<div id="ex5-6-5" class="book-example">
+<p><strong>Жишээ 5.</strong> <a href="#ex5-6-1">Жишээ 1</a>-д</p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rr}4 &amp; 2 \\ 3 &amp; -1\end{array}\right]
+\]</span></p>
+<p>матрицтай <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матриц нь</p>
+<p><span class="math display">\[
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right], \quad \boldsymbol{\Phi}(0)^{-1} = \tfrac{1}{7}\left[\begin{array}{rr}1 &amp; -2 \\ 3 &amp; 1\end{array}\right]
+\]</span></p>
+<p>болохыг олсон. Иймээс <a href="#e5-6-28">(28)</a>-аас</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{\mathbf{A}t} &amp;= \tfrac{1}{7}\left[\begin{array}{rr}e^{-2t} &amp; 2e^{5t} \\ -3e^{-2t} &amp; e^{5t}\end{array}\right]\left[\begin{array}{rr}1 &amp; -2 \\ 3 &amp; 1\end{array}\right] \\
+&amp;= \tfrac{1}{7}\left[\begin{array}{cc}e^{-2t} + 6e^{5t} &amp; -2e^{-2t} + 2e^{5t} \\ -3e^{-2t} + 3e^{5t} &amp; 6e^{-2t} + e^{5t}\end{array}\right].
+\end{aligned}
+\]</span></p>
+</div>
+<div id="ex5-6-6" class="book-example">
+<p><strong>Жишээ 6.</strong> Экспоненциал матриц ашиглан анхны нөхцөлтэй</p>
+<p><span id="e5-6-29"><span class="math display">\[
+\mathbf{x}' = \left[\begin{array}{rrr}2 &amp; 3 &amp; 4 \\ 0 &amp; 2 &amp; 6 \\ 0 &amp; 0 &amp; 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}19 \\ 29 \\ 39\end{array}\right] \tag{29}
+\]</span></span></p>
+<p>бодлогыг бод.</p>
+<p><strong>Бодолт.</strong> <a href="#e5-6-29">(29)</a>-ийн <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матриц <span class="math inline">\((2 - \lambda)^3 = 0\)</span> характеристик тэгшитгэлтэй, иймээс гурав давхардсан <span class="math inline">\(\lambda = 2, 2, 2\)</span> хувийн утгатай нь илт. Хувийн векторын</p>
+<p><span class="math display">\[
+(\mathbf{A} - 2\mathbf{I})\mathbf{v} = \left[\begin{array}{rrr}0 &amp; 3 &amp; 4 \\ 0 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right]
+\]</span></p>
+<p>тэгшитгэл (тогтмол үржигдэхүүний нарийвчлалтайгаар) ганцхан <span class="math inline">\(\mathbf{v} = [\,1 \quad 0 \quad 0\,]^T\)</span> шийдтэйг харахад амархан. Ийнхүү <span class="math inline">\(\lambda = 2\)</span> хувийн утгад ганцхан хувийн вектор харгалзах тул суурь матрицад шаардлагатай шугаман хамааралгүй гурван шийд хараахан байхгүй. Гэвч <span class="math inline">\(\mathbf{A}\)</span> нь <a href="#ex5-6-4">Жишээ 4</a>-т</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^{2t} &amp; 3te^{2t} &amp; (4t + 9t^2)e^{2t} \\ 0 &amp; e^{2t} &amp; 6te^{2t} \\ 0 &amp; 0 &amp; e^{2t}\end{array}\right]
+\]</span></p>
+<p>матрицан экспонентийг нь тооцоолсон мөнөөх матриц болохыг анзаарна. Иймээс Теорем 2-ыг ашиглавал <a href="#e5-6-29">(29)</a>-ийн анхны нөхцөлтэй бодлогын шийд нь</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}(0) &amp;= \left[\begin{array}{ccc}e^{2t} &amp; 3te^{2t} &amp; (4t + 9t^2)e^{2t} \\ 0 &amp; e^{2t} &amp; 6te^{2t} \\ 0 &amp; 0 &amp; e^{2t}\end{array}\right]\left[\begin{array}{r}19 \\ 29 \\ 39\end{array}\right] \\
+&amp;= \left[\begin{array}{c}(19 + 243t + 351t^2)e^{2t} \\ (29 + 234t)e^{2t} \\ 39e^{2t}\end{array}\right].
+\end{aligned}
+\]</span></p>
+</div>
+<p><strong>Тайлбар.</strong> Жишээ 6-гийн мөнөөх тухайн <span class="math inline">\(\mathbf{x}(t)\)</span> шийдийг <a href="./5-5.html">5.5-р хэсгийн</a> ерөнхийлсөн хувийн векторын аргаар ч олж болно. Эхлээд <span class="math inline">\(\mathbf{A}\)</span> матрицын гурав давхардсан <span class="math inline">\(\lambda = 2\)</span> хувийн утгад харгалзах ерөнхийлсөн хувийн векторуудын</p>
+<p><span class="math display">\[
+\mathbf{v}_1 = \left[\begin{array}{c}18 \\ 0 \\ 0\end{array}\right], \quad \mathbf{v}_2 = \left[\begin{array}{c}4 \\ 6 \\ 0\end{array}\right], \quad \mathbf{v}_3 = \left[\begin{array}{c}0 \\ 0 \\ 1\end{array}\right]
+\]</span></p>
+<p>хэлхээг олно. Дараа нь (5.5-р хэсгийн <a href="./5-5.html#e5-5-27">(27)</a>-г ашиглан) <a href="#e5-6-29">(29)</a>-ийн <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> дифференциал тэгшитгэлийн шугаман хамааралгүй</p>
+<p><span class="math display">\[
+\mathbf{x}_1(t) = \mathbf{v}_1e^{2t}, \quad \mathbf{x}_2(t) = (\mathbf{v}_1t + \mathbf{v}_2)e^{2t}, \quad \mathbf{x}_3(t) = \left(\tfrac{1}{2}\mathbf{v}_1t^2 + \mathbf{v}_2t + \mathbf{v}_3\right)e^{2t}
+\]</span></p>
+<p>шийдүүдийг бүрдүүлнэ. Сүүлийн алхам нь тухайн <span class="math inline">\(\mathbf{x}(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + c_3\mathbf{x}_3(t)\)</span> шийд <a href="#e5-6-29">(29)</a>-ийн анхны нөхцөлийг хангахаар <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span>, <span class="math inline">\(c_3\)</span> коэффициентийн утгыг тодорхойлох явдал. Ялангуяа <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонент бэлэн байвал (жишээ нь компьютерийн алгебрын системээс) Жишээ 6-д үзүүлсэн арга ерөнхийлсөн хувийн векторын аргаас илүү «тооцооллын хувьд хэвшмэл» байж болох нь одоо тодорхой болсон биз.</p>
+</section>
+<section id="s5-6-d" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-d">Ерөнхий матрицан экспонент</h2>
+<p><a href="#ex5-6-4">Жишээ 4</a>-т хийсэн (<a href="#ex5-6-6">Жишээ 6</a>-д ашигласан) <span class="math inline">\(e^{\mathbf{A}t}\)</span>-ийн харьцангуй энгийн тооцоолол нь, хэрэв</p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rrr}2 &amp; 3 &amp; 4 \\ 0 &amp; 2 &amp; 6 \\ 0 &amp; 0 &amp; 2\end{array}\right]
+\]</span></p>
+<p>бол <span class="math inline">\(\mathbf{A} - 2\mathbf{I}\)</span> нильпотент гэсэн ажиглалтад үндэслэсэн:</p>
+<p><span id="e5-6-30"><span class="math display">\[
+(\mathbf{A} - 2\mathbf{I})^3 = \left[\begin{array}{rrr}0 &amp; 3 &amp; 4 \\ 0 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 0\end{array}\right]^3 = \left[\begin{array}{rrr}0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0\end{array}\right] = \mathbf{0}. \tag{30}
+\]</span></span></p>
+<p>Гурав давхардсан <span class="math inline">\(r\)</span> хувийн утгатай дурын <span class="math inline">\(3 \times 3\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> матрицын хувьд ч үүнтэй төстэй үр дүн биелнэ; энэ үед түүний характеристик тэгшитгэл <span class="math inline">\((\lambda - r)^3 = 0\)</span> болж хялбарчлагдана. Ийм матрицын хувьд <a href="#e5-6-30">(30)</a>-ынхтой төстэй шууд тооцоолол</p>
+<p><span id="e5-6-31"><span class="math display">\[
+(\mathbf{A} - r\mathbf{I})^3 = \mathbf{0} \tag{31}
+\]</span></span></p>
+<p>болохыг харуулна. (Энэ үр дүн нь матриц бүр өөрийн характеристик тэгшитгэлийг хангадаг гэсэн, гүнзгийрүүлсэн шугаман алгебрын Кэли–Гамильтоны теоремын тухайн тохиолдол юм.) Ийнхүү <span class="math inline">\(\mathbf{A} - r\mathbf{I}\)</span> матриц нильпотент бөгөөд эндээс</p>
+<p><span id="e5-6-32"><span class="math display">\[
+\small
+e^{\mathbf{A}t} = e^{(r\mathbf{I}+\mathbf{A}-r\mathbf{I})t} = e^{r\mathbf{I}t} \cdot e^{(\mathbf{A}-r\mathbf{I})t} = e^{rt}\mathbf{I} \cdot \left[\mathbf{I} + (\mathbf{A} - r\mathbf{I})t + \tfrac{1}{2}(\mathbf{A} - r\mathbf{I})^2t^2\right] \tag{32}
+\]</span></span></p>
+<p>гэж гарна; энд экспоненциал цуваа <a href="#e5-6-31">(31)</a>-ийн улмаас тасарна. Ийм замаар ганцхан хувийн утгатай дурын квадрат матрицын <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонентийг нэлээд амархан тооцоолж болно.</p>
+<p><a href="#e5-6-32">(32)</a>-ын тооцоолол нь <span class="math inline">\(n \times n\)</span> хэмжээтэй ямар ч <span class="math inline">\(\mathbf{A}\)</span> матрицын <span class="math inline">\(e^{\mathbf{A}t}\)</span>-г тооцоолох аргыг санал болгоно. <a href="./5-5.html">5.5-р хэсэгт</a> үзсэнээр <span class="math inline">\(\mathbf{A}\)</span> нь шугаман хамааралгүй <span class="math inline">\(n\)</span> ерөнхийлсөн хувийн вектортой: <span class="math inline">\(\mathbf{u}_1\)</span>, <span class="math inline">\(\mathbf{u}_2\)</span>, …, <span class="math inline">\(\mathbf{u}_n\)</span>. Ерөнхийлсөн хувийн вектор <span class="math inline">\(\mathbf{u}\)</span> бүр <span class="math inline">\(\mathbf{A}\)</span>-гийн нэг <span class="math inline">\(\lambda\)</span> хувийн утгад харгалзах бөгөөд</p>
+<p><span id="e5-6-33"><span class="math display">\[
+(\mathbf{A} - \lambda\mathbf{I})^r\mathbf{u} = \mathbf{0} \quad \text{боловч} \quad (\mathbf{A} - \lambda\mathbf{I})^{r-1}\mathbf{u} \neq \mathbf{0} \tag{33}
+\]</span></span></p>
+<p>байх <span class="math inline">\(r \geqq 1\)</span> <em>эрэмбэтэй</em>. (<span class="math inline">\(r = 1\)</span> бол <span class="math inline">\(\mathbf{u}\)</span> нь <span class="math inline">\(\mathbf{A}\mathbf{u} = \lambda\mathbf{u}\)</span> байх ердийн хувийн вектор.)</p>
+<p><span class="math inline">\(e^{\mathbf{A}t}\)</span>-г илээр хараахан мэдэхгүй байсан ч <span class="math inline">\(\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{u}\)</span> функцийг авч үзэж болно. Энэ нь <span class="math inline">\(e^{\mathbf{A}t}\)</span>-ийн багана векторуудын шугаман эвлүүлэг, иймээс <span class="math inline">\(\mathbf{x}(0) = \mathbf{u}\)</span> байх шугаман <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн шийд юм. Үнэхээр ч <span class="math inline">\(\mathbf{x}\)</span>-ийг <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(r\)</span>-ээр илээр тооцоолж болно:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{x}(t) &amp;= e^{\mathbf{A}t}\mathbf{u} = e^{(\lambda\mathbf{I}+\mathbf{A}-\lambda\mathbf{I})t}\mathbf{u} = e^{\lambda\mathbf{I}t}e^{(\mathbf{A}-\lambda\mathbf{I})t}\mathbf{u} \\
+&amp;= e^{\lambda t}\mathbf{I}\left[\mathbf{I} + (\mathbf{A} - \lambda\mathbf{I})t + \cdots + (\mathbf{A} - \lambda\mathbf{I})^{r-1}\frac{t^{r-1}}{(r-1)!} + \cdots\right]\mathbf{u}
+\end{aligned}
+\]</span></p>
+<p>тул <a href="#e5-6-33">(33)</a> ба <span class="math inline">\(e^{\lambda\mathbf{I}t} = e^{\lambda t}\mathbf{I}\)</span> гэдгийг ашиглавал</p>
+<p><span id="e5-6-34"><span class="math display">\[
+\begin{aligned}
+\mathbf{x}(t) = e^{\lambda t}\bigg[\mathbf{u} &amp;+ (\mathbf{A} - \lambda\mathbf{I})\mathbf{u}t + (\mathbf{A} - \lambda\mathbf{I})^2\mathbf{u}\frac{t^2}{2!} + \cdots \\
+&amp;+ (\mathbf{A} - \lambda\mathbf{I})^{r-1}\mathbf{u}\frac{t^{r-1}}{(r-1)!}\bigg]
+\end{aligned} \tag{34}
+\]</span></span></p>
+<p>гарна.</p>
+<p>Хэрэв <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн шугаман хамааралгүй <span class="math inline">\(\mathbf{x}_1(t)\)</span>, <span class="math inline">\(\mathbf{x}_2(t)\)</span>, …, <span class="math inline">\(\mathbf{x}_n(t)\)</span> шийдүүдийг шугаман хамааралгүй <span class="math inline">\(\mathbf{u}_1\)</span>, <span class="math inline">\(\mathbf{u}_2\)</span>, …, <span class="math inline">\(\mathbf{u}_n\)</span> ерөнхийлсөн хувийн векторуудаар <a href="#e5-6-34">(34)</a>-ийг ашиглан тооцоолсон бол <span class="math inline">\(n \times n\)</span> хэмжээтэй</p>
+<p><span id="e5-6-35"><span class="math display">\[
+\boldsymbol{\Phi}(t) = [\,\mathbf{x}_1(t) \quad \mathbf{x}_2(t) \quad \cdots \quad \mathbf{x}_n(t)\,] \tag{35}
+\]</span></span></p>
+<p>матриц нь <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн суурь матриц болно. Эцэст нь тодорхой <span class="math inline">\(\mathbf{X}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1}\)</span> суурь матриц <span class="math inline">\(\mathbf{X}(0) = \mathbf{I}\)</span> анхны нөхцөлийг хангах тул хайж буй <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонент юм. Ингээд бид дараах теоремын баталгааг тоймлон харууллаа.</p>
+<div id="t5-6-3" class="book-theorem">
+<p><strong>Теорем 3. <span class="math inline">\(e^{\mathbf{A}t}\)</span>-г тооцоолох нь</strong></p>
+<p><span class="math inline">\(\mathbf{u}_1\)</span>, <span class="math inline">\(\mathbf{u}_2\)</span>, …, <span class="math inline">\(\mathbf{u}_n\)</span> нь <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> матрицын шугаман хамааралгүй <span class="math inline">\(n\)</span> ерөнхийлсөн хувийн вектор байг. <span class="math inline">\(i\)</span> бүрийн хувьд, <span class="math inline">\(1 \leqq i \leqq n\)</span>, <span class="math inline">\(\mathbf{x}_i(t)\)</span> нь <a href="#e5-6-34">(34)</a>-д <span class="math inline">\(\mathbf{u} = \mathbf{u}_i\)</span> болон <span class="math inline">\(\mathbf{u}_i\)</span> ерөнхийлсөн хувийн векторын харгалзах <span class="math inline">\(\lambda\)</span> хувийн утга, <span class="math inline">\(r\)</span> эрэмбийг орлуулахад гарах <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн шийд байг. <span class="math inline">\(\boldsymbol{\Phi}(t)\)</span> суурь матрицыг <a href="#e5-6-35">(35)</a>-аар тодорхойлбол</p>
+<p><span id="e5-6-36"><span class="math display">\[
+e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \tag{36}
+\]</span></span></p>
+<p>болно.</p>
+</div>
+<div id="ex5-6-7" class="book-example">
+<p><strong>Жишээ 7.</strong> Хэрэв</p>
+<p><span id="e5-6-37"><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rrr}3 &amp; 4 &amp; 5 \\ 0 &amp; 5 &amp; 4 \\ 0 &amp; 0 &amp; 3\end{array}\right] \tag{37}
+\]</span></span></p>
+<p>бол <span class="math inline">\(e^{\mathbf{A}t}\)</span>-г ол.</p>
+<p><strong>Бодолт.</strong> Теорем 3-ыг <span class="math inline">\(\mathbf{A}\)</span> матриц дээд гурвалжин биш байсан ч хэрэглэж болох байсан. Гэвч <span class="math inline">\(\mathbf{A}\)</span> дээд гурвалжин тул характеристик тэгшитгэл нь</p>
+<p><span class="math display">\[
+(5 - \lambda)(3 - \lambda)^2 = 0
+\]</span></p>
+<p>болохыг хурдан харна. Ийнхүү <span class="math inline">\(\mathbf{A}\)</span> нь нэг дахин <span class="math inline">\(\lambda_1 = 5\)</span> хувийн утга ба давхардсан <span class="math inline">\(\lambda_2 = 3\)</span> хувийн утгатай.</p>
+<p><strong>Тохиолдол 1:</strong> <span class="math inline">\(\lambda_1 = 5\)</span>. <span class="math inline">\(\mathbf{u} = [\,a \quad b \quad c\,]^T\)</span>-ийн хувийн векторын <span class="math inline">\((\mathbf{A} - \lambda\mathbf{I})\mathbf{u} = \mathbf{0}\)</span> тэгшитгэл нь</p>
+<p><span class="math display">\[
+(\mathbf{A} - 5\mathbf{I})\mathbf{u} = \left[\begin{array}{rrr}-2 &amp; 4 &amp; 5 \\ 0 &amp; 0 &amp; 4 \\ 0 &amp; 0 &amp; -2\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right].
+\]</span></p>
+<p>Сүүлийн хоёр <span class="math inline">\(4c = 0\)</span>, <span class="math inline">\(-2c = 0\)</span> скаляр тэгшитгэлээс <span class="math inline">\(c = 0\)</span> гарна. Тэгвэл нэгдүгээр <span class="math inline">\(-2a + 4b = 0\)</span> тэгшитгэл <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = 1\)</span> үед биелнэ. Ийнхүү <span class="math inline">\(\lambda_1 = 5\)</span> хувийн утгад (ердийн) <span class="math inline">\(\mathbf{u}_1 = [\,2 \quad 1 \quad 0\,]^T\)</span> хувийн вектор харгалзана. <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн харгалзах шийд нь</p>
+<p><span id="e5-6-38"><span class="math display">\[
+\mathbf{x}_1(t) = e^{5t}\mathbf{u}_1 = e^{5t}[\,2 \quad 1 \quad 0\,]^T. \tag{38}
+\]</span></span></p>
+<p><strong>Тохиолдол 2:</strong> <span class="math inline">\(\lambda_2 = 3\)</span>. <span class="math inline">\(\mathbf{u} = [\,a \quad b \quad c\,]^T\)</span>-ийн хувийн векторын <span class="math inline">\((\mathbf{A} - \lambda\mathbf{I})\mathbf{u} = \mathbf{0}\)</span> тэгшитгэл нь</p>
+<p><span class="math display">\[
+(\mathbf{A} - 3\mathbf{I})\mathbf{u} = \left[\begin{array}{rrr}0 &amp; 4 &amp; 5 \\ 0 &amp; 2 &amp; 4 \\ 0 &amp; 0 &amp; 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right].
+\]</span></p>
+<p>Эхний хоёр <span class="math inline">\(4b + 5c = 0\)</span>, <span class="math inline">\(2b + 4c = 0\)</span> тэгшитгэлээс <span class="math inline">\(b = c = 0\)</span> гарах боловч <span class="math inline">\(a\)</span> дурын хэвээр үлдэнэ. Ийнхүү <span class="math inline">\(\lambda_2 = 3\)</span> хувийн утгад ганц (ердийн) <span class="math inline">\(\mathbf{u}_2 = [\,1 \quad 0 \quad 0\,]^T\)</span> хувийн вектор харгалзана. <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн харгалзах шийд нь</p>
+<p><span id="e5-6-39"><span class="math display">\[
+\mathbf{x}_2(t) = e^{3t}\mathbf{u}_2 = e^{3t}[\,1 \quad 0 \quad 0\,]^T. \tag{39}
+\]</span></span></p>
+<p><a href="#e5-6-33">(33)</a>-ын <span class="math inline">\(r = 2\)</span> эрэмбийн ерөнхийлсөн хувийн векторыг хайхын тулд</p>
+<p><span class="math display">\[
+(\mathbf{A} - 3\mathbf{I})^2\mathbf{u} = \left[\begin{array}{rrr}0 &amp; 8 &amp; 16 \\ 0 &amp; 4 &amp; 8 \\ 0 &amp; 0 &amp; 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right]
+\]</span></p>
+<p>тэгшитгэлийг авч үзнэ. Эхний хоёр <span class="math inline">\(8b + 16c = 0\)</span>, <span class="math inline">\(4b + 8c = 0\)</span> тэгшитгэл <span class="math inline">\(b = 2\)</span>, <span class="math inline">\(c = -1\)</span> үед биелэх боловч <span class="math inline">\(a\)</span> дурын хэвээр үлдэнэ. <span class="math inline">\(a = 0\)</span> гэж авбал <span class="math inline">\(\lambda = 3\)</span> хувийн утгад харгалзах <span class="math inline">\(r = 2\)</span> эрэмбийн ерөнхийлсөн хувийн вектор <span class="math inline">\(\mathbf{u}_3 = [\,0 \quad 2 \quad -1\,]^T\)</span> гарна. <span class="math inline">\((\mathbf{A} - 3\mathbf{I})^2\mathbf{u}_3 = \mathbf{0}\)</span> тул <a href="#e5-6-34">(34)</a>-өөс гурав дахь шийд</p>
+<p><span id="e5-6-40"><span class="math display">\[
+\begin{aligned}
+\mathbf{x}_3(t) &amp;= e^{3t}\left[\mathbf{u}_3 + (\mathbf{A} - 3\mathbf{I})\mathbf{u}_3t\right] \\
+&amp;= e^{3t}\left(\left[\begin{array}{r}0 \\ 2 \\ -1\end{array}\right] + \left[\begin{array}{rrr}0 &amp; 4 &amp; 5 \\ 0 &amp; 2 &amp; 4 \\ 0 &amp; 0 &amp; 0\end{array}\right]\left[\begin{array}{r}0 \\ 2 \\ -1\end{array}\right]t\right) = e^{3t}\left[\begin{array}{r}3t \\ 2 \\ -1\end{array}\right]
+\end{aligned} \tag{40}
+\]</span></span></p>
+<p>гарна.</p>
+<p><a href="#e5-6-38">(38)</a>, <a href="#e5-6-39">(39)</a>, <a href="#e5-6-40">(40)</a>-д<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> жагсаасан шийдүүдээр <a href="#e5-6-35">(35)</a>-аар тодорхойлогдох</p>
+<p><span class="math display">\[
+\boldsymbol{\Phi}(t) = [\,\mathbf{x}_1(t) \quad \mathbf{x}_2(t) \quad \mathbf{x}_3(t)\,]
+\]</span></p>
+<p>суурь матриц нь</p>
+<p><span class="math display">\[
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rrr}2e^{5t} &amp; e^{3t} &amp; 3te^{3t} \\ e^{5t} &amp; 0 &amp; 2e^{3t} \\ 0 &amp; 0 &amp; -e^{3t}\end{array}\right], \quad \boldsymbol{\Phi}(0)^{-1} = \left[\begin{array}{rrr}0 &amp; 1 &amp; 2 \\ 1 &amp; -2 &amp; -4 \\ 0 &amp; 0 &amp; -1\end{array}\right].
+\]</span></p>
+<p>Иймээс Теорем 3 эцэст нь</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{\mathbf{A}t} &amp;= \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \\
+&amp;= \left[\begin{array}{rrr}2e^{5t} &amp; e^{3t} &amp; 3te^{3t} \\ e^{5t} &amp; 0 &amp; 2e^{3t} \\ 0 &amp; 0 &amp; -e^{3t}\end{array}\right]\left[\begin{array}{rrr}0 &amp; 1 &amp; 2 \\ 1 &amp; -2 &amp; -4 \\ 0 &amp; 0 &amp; -1\end{array}\right] \\
+&amp;= \left[\begin{array}{rrr}e^{3t} &amp; 2e^{5t} - 2e^{3t} &amp; 4e^{5t} - (4 + 3t)e^{3t} \\ 0 &amp; e^{5t} &amp; 2e^{5t} - 2e^{3t} \\ 0 &amp; 0 &amp; e^{3t}\end{array}\right]
+\end{aligned}
+\]</span></p>
+<p>үр дүнг өгнө.</p>
+</div>
+<p><strong>Тайлбар.</strong> Жишээ 7-гийн адил, <span class="math inline">\(\mathbf{A}\)</span>-гийн ерөнхийлсөн хувийн векторуудаас тогтсон суурийг олж чаддаг бол <span class="math inline">\(e^{\mathbf{A}t}\)</span>-г тооцоолоход Теорем 3 хангалттай. Эсвэл энэ хэсгийн Хэрэглээнд заасан шиг компьютерийн алгебрын систем ашиглаж болно.</p>
+</section>
+<section id="s5-6-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-problems">5.6 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-5.html#ans-5-6">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–8-ын систем бүрийн суурь матрицыг олж, дараа нь <a href="#e5-6-8">(8)</a>-ыг хэрэглэн өгөгдсөн анхны нөхцөлийг хангах шийдийг ол.</em></p>
+<p><strong>1.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}2 &amp; 1 \\ 1 &amp; 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}3 \\ -2\end{array}\right]\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}2 &amp; -1 \\ -4 &amp; 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ -1\end{array}\right]\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}2 &amp; -5 \\ 4 &amp; -2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 1\end{array}\right]\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}3 &amp; -1 \\ 1 &amp; 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 0\end{array}\right]\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}-3 &amp; -2 \\ 9 &amp; 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ -1\end{array}\right]\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}7 &amp; -5 \\ 4 &amp; 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ 0\end{array}\right]\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}5 &amp; 0 &amp; -6 \\ 2 &amp; -1 &amp; -2 \\ 4 &amp; -2 &amp; -4\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ 1 \\ 0\end{array}\right]\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}3 &amp; 2 &amp; 2 \\ -5 &amp; -4 &amp; -2 \\ 5 &amp; 5 &amp; 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 0 \\ -1\end{array}\right]\)</span></p>
+<p><em>Бодлого 9–20-д өгөгдсөн <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> систем бүрийн <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонентийг тооцоол.</em></p>
+<p><strong>9.</strong> <span class="math inline">\(x_1' = 5x_1 - 4x_2\)</span>, <span class="math inline">\(x_2' = 2x_1 - x_2\)</span></p>
+<p><strong>10.</strong> <span class="math inline">\(x_1' = 6x_1 - 6x_2\)</span>, <span class="math inline">\(x_2' = 4x_1 - 4x_2\)</span></p>
+<p><strong>11.</strong> <span class="math inline">\(x_1' = 5x_1 - 3x_2\)</span>, <span class="math inline">\(x_2' = 2x_1\)</span></p>
+<p><strong>12.</strong> <span class="math inline">\(x_1' = 5x_1 - 4x_2\)</span>, <span class="math inline">\(x_2' = 3x_1 - 2x_2\)</span></p>
+<p><strong>13.</strong> <span class="math inline">\(x_1' = 9x_1 - 8x_2\)</span>, <span class="math inline">\(x_2' = 6x_1 - 5x_2\)</span></p>
+<p><strong>14.</strong> <span class="math inline">\(x_1' = 10x_1 - 6x_2\)</span>, <span class="math inline">\(x_2' = 12x_1 - 7x_2\)</span></p>
+<p><strong>15.</strong> <span class="math inline">\(x_1' = 6x_1 - 10x_2\)</span>, <span class="math inline">\(x_2' = 2x_1 - 3x_2\)</span></p>
+<p><strong>16.</strong> <span class="math inline">\(x_1' = 11x_1 - 15x_2\)</span>, <span class="math inline">\(x_2' = 6x_1 - 8x_2\)</span></p>
+<p><strong>17.</strong> <span class="math inline">\(x_1' = 3x_1 + x_2\)</span>, <span class="math inline">\(x_2' = x_1 + 3x_2\)</span></p>
+<p><strong>18.</strong> <span class="math inline">\(x_1' = 4x_1 + 2x_2\)</span>, <span class="math inline">\(x_2' = 2x_1 + 4x_2\)</span></p>
+<p><strong>19.</strong> <span class="math inline">\(x_1' = 9x_1 + 2x_2\)</span>, <span class="math inline">\(x_2' = 2x_1 + 6x_2\)</span></p>
+<p><strong>20.</strong> <span class="math inline">\(x_1' = 13x_1 + 4x_2\)</span>, <span class="math inline">\(x_2' = 4x_1 + 7x_2\)</span></p>
+<p><em>Бодлого 21–24-т <span class="math inline">\(\mathbf{A}\)</span> матриц нильпотент болохыг харуулж, дараа нь үүнийг ашиглан (<a href="#ex5-6-3">Жишээ 3</a>-ын адил) <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонентийг ол.</em></p>
+<p><strong>21.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rr}1 &amp; -1 \\ 1 &amp; -1\end{array}\right]\)</span></p>
+<p><strong>22.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rr}6 &amp; 4 \\ -9 &amp; -6\end{array}\right]\)</span></p>
+<p><strong>23.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrr}1 &amp; -1 &amp; -1 \\ 1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 0\end{array}\right]\)</span></p>
+<p><strong>24.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrr}3 &amp; 0 &amp; -3 \\ 5 &amp; 0 &amp; 7 \\ 3 &amp; 0 &amp; -3\end{array}\right]\)</span></p>
+<p><em>Бодлого 25–30-ын <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матриц бүр нильпотент матриц ба нэгж матрицын үржвэрийн нийлбэр юм. Үүнийг ашиглан (<a href="#ex5-6-6">Жишээ 6</a>-гийн адил) өгөгдсөн анхны нөхцөлтэй бодлогыг бод.</em></p>
+<p><strong>25.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}2 &amp; 5 \\ 0 &amp; 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 7\end{array}\right]\)</span></p>
+<p><strong>26.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}7 &amp; 0 \\ 11 &amp; 7\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}5 \\ -10\end{array}\right]\)</span></p>
+<p><strong>27.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 5 \\ 6\end{array}\right]\)</span></p>
+<p><strong>28.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}5 &amp; 0 &amp; 0 \\ 10 &amp; 5 &amp; 0 \\ 20 &amp; 30 &amp; 5\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}40 \\ 50 \\ 60\end{array}\right]\)</span></p>
+<p><strong>29.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}1 &amp; 2 &amp; 3 &amp; 4 \\ 0 &amp; 1 &amp; 6 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]\)</span></p>
+<p><strong>30.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}3 &amp; 0 &amp; 0 &amp; 0 \\ 6 &amp; 3 &amp; 0 &amp; 0 \\ 9 &amp; 6 &amp; 3 &amp; 0 \\ 12 &amp; 9 &amp; 6 &amp; 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]\)</span></p>
+<p><strong>31.</strong> <span class="math inline">\(n \times n\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> ба <span class="math inline">\(\mathbf{B}\)</span> матрицууд байр сэлгэдэг, өөрөөр хэлбэл <span class="math inline">\(\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}\)</span> гэж үз. <span class="math inline">\(e^{\mathbf{A}+\mathbf{B}} = e^{\mathbf{A}}e^{\mathbf{B}}\)</span> болохыг батал. (<em>Зөвлөмж:</em> Баруун талын хоёр цувааны үржвэрийн гишүүдийг бүлэглэж, зүүн талын цувааг гарга.)</p>
+<p><strong>32.</strong> Бодлого 31-ийн үр дүнгээс квадрат <span class="math inline">\(\mathbf{A}\)</span> матриц бүрийн хувьд <span class="math inline">\(e^{\mathbf{A}}\)</span> матриц сингуляр биш бөгөөд <span class="math inline">\(\left(e^{\mathbf{A}}\right)^{-1} = e^{-\mathbf{A}}\)</span> болохыг гарга.</p>
+<p><strong>33.</strong></p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rr}0 &amp; 1 \\ 1 &amp; 0\end{array}\right]
+\]</span></p>
+<p>гэж үз. <span class="math inline">\(n\)</span> эерэг бүхэл тоо бол <span class="math inline">\(\mathbf{A}^{2n} = \mathbf{I}\)</span> ба <span class="math inline">\(\mathbf{A}^{2n+1} = \mathbf{A}\)</span> болохыг харуул.</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} = \mathbf{I}\cosh t + \mathbf{A}\sinh t
+\]</span></p>
+<p>гэж дүгнэж, үүнийг ашиглан <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн ерөнхий шийдийг ол. Энэ нь хувийн утгын аргаар олсон ерөнхий шийдтэй эквивалент болохыг шалга.</p>
+<p><strong>34.</strong></p>
+<p><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rr}0 &amp; 2 \\ -2 &amp; 0\end{array}\right]
+\]</span></p>
+<p>гэж үз. <span class="math inline">\(e^{\mathbf{A}t} = \mathbf{I}\cos 2t + \frac{1}{2}\mathbf{A}\sin 2t\)</span> болохыг харуул. Үүнийг ашиглан <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн ерөнхий шийдийг олж, хувийн утгын аргаар олсон шийдтэй эквивалент болохыг шалга.</p>
+<p><em>Теорем 3-ыг хэрэглэн Бодлого 35–40-ийн матриц бүрийн <span class="math inline">\(e^{\mathbf{A}t}\)</span> матрицан экспонентийг тооцоол.</em></p>
+<p><strong>35.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rr}3 &amp; 4 \\ 0 &amp; 3\end{array}\right]\)</span></p>
+<p><strong>36.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrr}1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 4 \\ 0 &amp; 0 &amp; 1\end{array}\right]\)</span></p>
+<p><strong>37.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrr}2 &amp; 3 &amp; 4 \\ 0 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 1\end{array}\right]\)</span></p>
+<p><strong>38.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrr}5 &amp; 20 &amp; 30 \\ 0 &amp; 10 &amp; 20 \\ 0 &amp; 0 &amp; 5\end{array}\right]\)</span></p>
+<p><strong>39.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrrr}1 &amp; 3 &amp; 3 &amp; 3 \\ 0 &amp; 1 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 2 &amp; 3 \\ 0 &amp; 0 &amp; 0 &amp; 2\end{array}\right]\)</span></p>
+<p><strong>40.</strong> <span class="math inline">\(\mathbf{A} = \left[\begin{array}{rrrr}2 &amp; 4 &amp; 4 &amp; 4 \\ 0 &amp; 2 &amp; 4 &amp; 4 \\ 0 &amp; 0 &amp; 2 &amp; 4 \\ 0 &amp; 0 &amp; 0 &amp; 3\end{array}\right]\)</span></p>
+</section>
+<section id="s5-6-app" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s5-6-app">5.6 Хэрэглээ. Матрицан экспонентийн шийдийг автоматжуулах нь</h2>
+<p>(Компьютерийн хэрэгсэл ашигласан нэмэлт материал: <a href="https://bit.ly/319SbRG">bit.ly/319SbRG</a>.)</p>
+<p><span class="math inline">\(\mathbf{A}\)</span> нь <span class="math inline">\(n \times n\)</span> матриц бол компьютерийн алгебрын системийг ашиглан эхлээд</p>
+<p><span id="a5-6-1"><span class="math display">\[
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{1}
+\]</span></span></p>
+<p>системийн <span class="math inline">\(e^{\mathbf{A}t}\)</span> суурь матрицыг, дараа нь <span class="math inline">\(\mathbf{x}(0) = \mathbf{x}_0\)</span> анхны нөхцөлийг хангах шийдийг олохын тулд <span class="math inline">\(\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0\)</span> матрицын үржвэрийг тооцоолж болно. Жишээлбэл, анхны нөхцөлтэй</p>
+<p><span class="math display">\[
+\begin{gathered}
+\begin{aligned}
+x_1' &amp;= 13x_1 + 4x_2, \\
+x_2' &amp;= 4x_1 + 7x_2;
+\end{aligned} \\
+x_1(0) = 11, \quad x_2(0) = 23
+\end{gathered}
+\]</span></p>
+<p>бодлогыг бодохыг хүсэж байна гэе.</p>
+<p><span id="a5-6-2"><span class="math display">\[
+\mathbf{A} = \left[\begin{array}{rr}13 &amp; 4 \\ 4 &amp; 7\end{array}\right], \quad \mathbf{x}_0 = \left[\begin{array}{r}11 \\ 23\end{array}\right] \tag{2}
+\]</span></span></p>
+<p>матрицуудыг оруулсны дараа <em>Maple</em>-ийн</p>
+<pre><code>with(linalg): exponential(A*t)</code></pre>
+<p>команд, <em>Mathematica</em>-гийн</p>
+<pre><code>MatrixExp[A t]</code></pre>
+<p>команд эсвэл MATLAB-ийн</p>
+<pre><code>syms t, expm(A*t)</code></pre>
+<p>команд нь</p>
+<p><span class="math display">\[
+\textbf{expAt} = \tfrac{1}{5}\left[\begin{array}{cc}e^{5t} + 4e^{15t} &amp; -2e^{5t} + 2e^{15t} \\ -2e^{5t} + 2e^{15t} &amp; 4e^{5t} + e^{15t}\end{array}\right]
+\]</span></p>
+<p>матрицан экспонентийг өгнө. Дараа нь <em>Maple</em>-ийн <code>multiply(expAt,x0)</code>, <em>Mathematica</em>-гийн <code>expAt.x0</code> эсвэл MATLAB-ийн <code>expAt*x0</code> үржвэр</p>
+<p><span class="math display">\[
+\mathbf{x} = \left[\begin{array}{r}-7e^{5t} + 18e^{15t} \\ 14e^{5t} + 9e^{15t}\end{array}\right]
+\]</span></p>
+<p>шийд векторыг өгнө. Ингэж л хийх нь зөв болох нь эцэст нь илэрхий боллоо!</p>
+<p>Матрицан экспонент нь <a href="#a5-6-1">(1)</a> системийг интерактив байдлаар судлахад бас тохиромжтой. Жишээлбэл, <em>Mathematica</em>-гийн</p>
+<pre><code>A = {{13, 4}, {4, 7}};
+field = VectorPlot[A.{x, y}, {x, -25, 25},
+   {y, -25, 25}];
+Manipulate[
+   curves = ParametricPlot[
+      MatrixExp[A t, #]&amp;/@pt, {t, -1, 1},
+      PlotRange -&gt; 25];
+   Show[curves, field],
+   {{pt, {{11, 23}, {20, -10}, {-20, -10},
+   {-20, 10}}}, Locator}]</code></pre>
+<p>командуудын нэг хувилбарыг <a href="#f5-6-1">Зураг 5.6.1</a>-ийг үүсгэхэд ашигласан. Энэ зураг <span class="math inline">\(\mathbf{A}\)</span> матрицыг <a href="#a5-6-2">(2)</a>-ынхаар сонгосон <a href="#a5-6-1">(1)</a> системийн дөрвөн шийдийн муруйг харуулна. Шийдийн муруй бүрийн анхны нөхцөлийг (нэг нь манай анхны нөхцөлтэй бодлогын <span class="math inline">\((11, 23)\)</span> цэгийг, нөгөө гурав нь <span class="math inline">\((20, -10)\)</span>, <span class="math inline">\((-20, -10)\)</span>, <span class="math inline">\((-20, 10)\)</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> цэгүүдийг дайрна) «байршуулагч цэгээр» өгсөн бөгөөд түүнийг фазын хавтгайн хүссэн байрлал руу чөлөөтэй чирч болох ба харгалзах шийдийн муруй тэр дороо дахин зурагдана.</p>
+<div id="f5-6-1" class="book-figure">
+<p><img src="images/fig-5-6-1.png" class="img-fluid"></p>
+<p><strong>Зураг 5.6.1.</strong> Шугаман <a href="#a5-6-1">(1)</a> системийн интерактив дэлгэц. «Байршуулагч цэгүүдийг» өөр байрлал руу чирэхэд шийдийн муруйнууд тэр дороо дахин зурагдаж, системийн төрхийг харуулна.</p>
+</div>
+<section id="одоо-таны-ээлж" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="одоо-таны-ээлж">Одоо таны ээлж</h3>
+<p>Ийм интерактив дэлгэцтэй туршилт хийх нь шугаман системийн төрхийг ихээхэн тодруулж чадна. Жишээлбэл, <a href="#f5-6-1">Зураг 5.6.1</a> дэх шулуун шийдийг анзаар; хэрэв харгалзах байршуулагч цэгийг фазын хавтгайгаар чирэх боломжтой байсан бол өөр ямар шулуун шийд олох байсан бэ? Үүнийг <span class="math inline">\(\mathbf{A}\)</span> матрицыг судлаад хэрхэн урьдчилан хэлж болох байсан бэ?</p>
+<p>Гурван хэмжээст жишээ болгож анхны нөхцөлтэй</p>
+<p><span class="math display">\[
+\begin{gathered}
+\begin{alignedat}{4}
+x_1' &amp;= {} &amp; -149x_1 &amp; - {} &amp; 50x_2 &amp; - {} &amp; 154x_3 &amp;, \\
+x_2' &amp;= {} &amp; 537x_1 &amp; + {} &amp; 180x_2 &amp; + {} &amp; 546x_3 &amp;, \\
+x_3' &amp;= {} &amp; -27x_1 &amp; - {} &amp; 9x_2 &amp; - {} &amp; 25x_3 &amp;;
+\end{alignedat} \\
+x_1(0) = 17, \quad x_2(0) = 43, \quad x_3(0) = 79
+\end{gathered}
+\]</span></p>
+<p>бодлогыг бод. Харин дөрвөн хэмжээст бодлого энэ байна:</p>
+<p><span class="math display">\[
+\begin{gathered}
+\begin{alignedat}{5}
+x_1' &amp;= {} &amp; 4x_1 &amp; + {} &amp; x_2 &amp; + {} &amp; x_3 &amp; + {} &amp; 7x_4 &amp;, \\
+x_2' &amp;= {} &amp; x_1 &amp; + {} &amp; 4x_2 &amp; + {} &amp; 10x_3 &amp; + {} &amp; x_4 &amp;, \\
+x_3' &amp;= {} &amp; x_1 &amp; + {} &amp; 10x_2 &amp; + {} &amp; 4x_3 &amp; + {} &amp; x_4 &amp;, \\
+x_4' &amp;= {} &amp; 7x_1 &amp; + {} &amp; x_2 &amp; + {} &amp; x_3 &amp; + {} &amp; 4x_4 &amp;;
+\end{alignedat} \\
+x_1(0) = 15, \quad x_2(0) = 35, \quad x_3(0) = 55, \quad x_4(0) = 75.
+\end{gathered}
+\]</span></p>
+<p>Хэрэв энэ хүрээд матрицан экспонент дэндүү хөгжилтэй санагдаж зогсож чадахгүй бол өөрөө бодлого зохио. Жишээ нь энэ бүлэгт гарсан дурын нэгэн төрлийн шугаман системийг сонгож, өөр өөр анхны нөхцөлөөр туршиж үз. 5.5-р хэсгийн <a href="./5-5.html#s5-5-app">Хэрэглээний</a> сонин <span class="math inline">\(5 \times 5\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> матриц зарим сонирхолтой боломжийг санал болгож магадгүй.</p>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 362-р хуудсанд зөвхөн (39) ба (40)-ийг дурджээ. <span class="math inline">\(\mathbf{x}_1(t)\)</span> нь (38)-д байгаа тул нэмэв.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 365-р хуудсанд сүүлийн цэгийг <span class="math inline">\((20, 10)\)</span> гэж хэвлэжээ. Код болон зурагт <span class="math inline">\((-20, 10)\)</span> байгаа тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./5-5.html" class="pagination-link" aria-label="5.5 Давхардсан хувийн утгын шийд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5.5 Давхардсан хувийн утгын шийд</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./5-7.html" class="pagination-link" aria-label="5.7 Нэгэн төрлийн бус шугаман систем">
+        <span class="nav-page-text">5.7 Нэгэн төрлийн бус шугаман систем</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

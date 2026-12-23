@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./2-6.html" rel="next">
+<link href="./2-4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2-1.html">2. Математик загвар ба тоон арга</a></li><li class="breadcrumb-item"><a href="./2-5.html">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#s2-5-a" id="toc-s2-5-a" class="nav-link active" data-scroll-target="#s2-5-a">Эйлерийн аргын сайжруулалт</a></li>
+  <li><a href="#s2-5-problems" id="toc-s2-5-problems" class="nav-link" data-scroll-target="#s2-5-problems">2.5 Бодлогууд</a>
+  <ul class="collapse">
+  <li><a href="#алхмын-хэмжээг-багасгах" id="toc-алхмын-хэмжээг-багасгах" class="nav-link" data-scroll-target="#алхмын-хэмжээг-багасгах">Алхмын хэмжээг багасгах</a></li>
+  </ul></li>
+  <li><a href="#s2-5-app" id="toc-s2-5-app" class="nav-link" data-scroll-target="#s2-5-app">2.5 Хэрэглээ. Сайжруулсан Эйлерийн аргыг хэрэгжүүлэх</a>
+  <ul class="collapse">
+  <li><a href="#одоо-таны-ээлж" id="toc-одоо-таны-ээлж" class="nav-link" data-scroll-target="#одоо-таны-ээлж">Одоо таны ээлж</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2-1.html">2. Математик загвар ба тоон арга</a></li><li class="breadcrumb-item"><a href="./2-5.html">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s2-5" class="quarto-section-identifier">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="./2-4.html">2.4-р хэсэгт</a> танилцуулсан Эйлерийн аргыг практикт тэр бүр ашигладаггүй. Үүний гол шалтгаан нь илүү нарийвчлалтай аргууд байдагт оршино. Гэвч Эйлерийн арга энгийн байх давуу талтай бөгөөд илүү нарийвчлалтай аргуудын олонх нь Эйлерийн аргын өргөтгөл эсвэл сайжруулалт байдаг тул энэ аргыг анхааралтай судлах нь тэдгээр арга хэрхэн ажилладгийг ойлгоход тусалдаг.</p>
+<p>Тоон ойролцооллын хоёр өөр аргыг харьцуулахын тулд тус бүрийн нарийвчлалыг хэмжих ямар нэг арга хэрэгтэй. <a href="#t2-5-1">Теорем 1</a> нь Эйлерийн аргыг ашиглахад ямар зэргийн нарийвчлал хүлээж болохыг хэлж өгнө.</p>
+<div id="t2-5-1" class="book-theorem">
+<p><strong>Теорем 1. Эйлерийн аргын алдаа</strong></p>
+<p><span id="e2-5-1"><span class="math display">\[
+\frac{dy}{dx} = f(x, y), \quad y(x_0) = y_0 \tag{1}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого <span class="math inline">\(a = x_0\)</span> байх <span class="math inline">\([a, b]\)</span> битүү завсар дээр цор ганц <span class="math inline">\(y(x)\)</span> шийдтэй бөгөөд <span class="math inline">\(y(x)\)</span> нь <span class="math inline">\([a, b]\)</span> дээр тасралтгүй хоёрдугаар эрэмбийн уламжлалтай гэж үзье. (Энэ нь <span class="math inline">\(f\)</span>, <span class="math inline">\(f_x\)</span>, <span class="math inline">\(f_y\)</span> бүгд <span class="math inline">\(a \leqq x \leqq b\)</span>, <span class="math inline">\(c \leqq y \leqq d\)</span> үед тасралтгүй гэсэн таамаглалаас гарна, энд <span class="math inline">\([a, b]\)</span>-ийн бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(c \leqq y(x) \leqq d\)</span>.) Тэгвэл дараах нь үнэн байх <span class="math inline">\(C\)</span> тогтмол оршин байна: Хэрэв <span class="math inline">\([a, b]\)</span>-ийн цэгүүд дээрх <span class="math inline">\(y(x_1)\)</span>, <span class="math inline">\(y(x_2)\)</span>, <span class="math inline">\(y(x_3)\)</span>, …, <span class="math inline">\(y(x_k)\)</span> бодит утгуудын <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span>, <span class="math inline">\(y_3\)</span>, …, <span class="math inline">\(y_k\)</span> ойролцооллыг <span class="math inline">\(h &gt; 0\)</span> алхмын хэмжээтэй Эйлерийн аргаар тооцоолсон бол <span class="math inline">\(n = 1, 2, 3, \ldots, k\)</span> бүрийн хувьд</p>
+<p><span id="e2-5-2"><span class="math display">\[
+|y_n - y(x_n)| \leqq Ch \tag{2}
+\]</span></span></p>
+<p>байна.</p>
+</div>
+<p><strong>Тайлбар.</strong> <a href="#e2-5-2">(2)</a> дахь</p>
+<p><span class="math display">\[
+y_{\text{бодит}} - y_{\text{ойролцоо}} = y(x_n) - y_n
+\]</span></p>
+<p><strong>алдаа</strong> нь тоймлолтын алдааг <em>оруулалгүйгээр</em> (тоймлолтын алдаа гаргадаггүй төгс машин ашиглаж байгаа мэт) ойролцооллын <span class="math inline">\(n\)</span> алхмын дараах Эйлерийн аргын [хуримтлагдсан] алдааг тэмдэглэнэ. Теоремыг <em>Эйлерийн аргын алдаа <span class="math inline">\(h\)</span> эрэмбийн байна</em> гэж товчилж болно. Өөрөөр хэлбэл, алдаа нь [урьдчилан тодорхойлогдсон] <span class="math inline">\(C\)</span> тогтмолыг <span class="math inline">\(h\)</span> алхмын хэмжээгээр үржүүлснээр зааглагдана. Үүнээс жишээлбэл, (өгөгдсөн битүү завсар дээр) алхмын хэмжээг хоёр дахин багасгахад хамгийн их алдаа хоёр дахин багасна гэж гарна. Үүнтэй адил <span class="math inline">\(h/10\)</span> алхмын хэмжээтэй үед <span class="math inline">\(h\)</span> алхмын хэмжээтэй үеийнхээс 10 дахин их нарийвчлал (өөрөөр хэлбэл хамгийн их алдааны <span class="math inline">\(1/10\)</span>) гарна. Тиймээс зарчмын хувьд <span class="math inline">\(h\)</span>-г хангалттай бага сонгосноор хүссэн хэмжээний нарийвчлалд хүрч болно.</p>
+<p>Бид энэ теоремын баталгааг орхино. Баталгааг G. Birkhoff, G.-C. Rota, <em>Ordinary Differential Equations</em>, 4th ed.&nbsp;(New York: John Wiley, 1989) номын 7-р бүлгээс үзэж болно. <span class="math inline">\(C\)</span> тогтмолын талаар зарим зүйлийг хэлэх нь зүйтэй. <span class="math inline">\([a, b]\)</span> дээрх <span class="math inline">\(|y''(x)|\)</span>-ийн хамгийн их утга өсөхөд <span class="math inline">\(C\)</span> өсөх хандлагатай тул <span class="math inline">\(C\)</span> нь <span class="math inline">\(y\)</span>-ээс нэлээд төвөгтэй байдлаар хамаарах нь гарцаагүй бөгөөд <a href="#e2-5-2">(2)</a> тэнцэтгэл биш биелэх <span class="math inline">\(C\)</span>-ийн утгыг бодитоор тооцоолох нь ихэвчлэн практик биш. Практикт дараах төрлийн журмыг түгээмэл хэрэглэдэг.</p>
+<ol type="1">
+<li><a href="#e2-5-1">(1)</a> анхны нөхцөлтэй бодлогод <span class="math inline">\(h\)</span>-ийн зохистой утгаар Эйлерийн аргыг хэрэглэ.</li>
+<li><span class="math inline">\(h/2\)</span>, <span class="math inline">\(h/4\)</span> гэх мэтээр давт. Үе шат бүрд Эйлерийн аргын дараагийн хэрэглээний алхмын хэмжээг хоёр дахин багасга.</li>
+<li>Нэг үе шатанд гарсан үр дүн өмнөх үе шатны үр дүнтэй зохих тооны утгат цифр хүртэл тохиртол үргэлжлүүл. Тэгвэл энэ үе шатанд гарсан ойролцоо утгуудыг заасан тооны утгат цифр хүртэл үнэн зөв байх магадлалтай гэж үздэг.</li>
+</ol>
+<div id="ex2-5-1" class="book-example">
+<p><strong>Жишээ 1.</strong> <strong>Алхмын хэмжээг хоёр дахин багасгах.</strong></p>
+<p><span id="e2-5-3"><span class="math display">\[
+\frac{dy}{dx} = -\frac{2xy}{1 + x^2}, \quad y(0) = 1 \tag{3}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогод энэ журмыг хэрэглэн, <span class="math inline">\(x = 1\)</span> дээрх шийдийн <span class="math inline">\(y(1)\)</span> утгыг нарийвчлалтай ойролцоол.</p>
+<p><strong>Бодолт.</strong> Эйлерийн аргын программ, жишээлбэл <a href="./2-4.html#f2-4-13">Зураг 2.4.13</a> ба <a href="./2-4.html#f2-4-14">2.4.14</a>-т жагсаасны нэгийг ашиглан, <span class="math inline">\(x = 1\)</span> хүрэхэд <span class="math inline">\(n = 25\)</span> алхам шаардах <span class="math inline">\(h = 0.04\)</span> алхмын хэмжээгээр эхэлнэ. <a href="#f2-5-1">Зураг 2.5.1</a>-ийн хүснэгтэд <span class="math inline">\(h\)</span>-ийн дараалан багасах утгуудаар гаргасан <span class="math inline">\(y(1)\)</span>-ийн ойролцоо утгуудыг үзүүлэв. Өгөгдлөөс үзвэл <span class="math inline">\(y(1)\)</span>-ийн бодит утга яг 0.5 бололтой. Үнэхээр <a href="#e2-5-3">(3)</a> анхны нөхцөлтэй бодлогын үнэн зөв шийд нь <span class="math inline">\(y(x) = 1/(1 + x^2)\)</span> тул <span class="math inline">\(y(1)\)</span>-ийн бодит утга яг <span class="math inline">\(\frac{1}{2}\)</span> байна.</p>
+</div>
+<div id="f2-5-1" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(h\)</span></th>
+<th style="text-align: center;">Ойролцоо <span class="math inline">\(y(1)\)</span></th>
+<th style="text-align: center;">Бодит <span class="math inline">\(y(1)\)</span></th>
+<th style="text-align: center;">|Алдаа|<span class="math inline">\(/h\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0.04</td>
+<td style="text-align: center;">0.50451</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.02</td>
+<td style="text-align: center;">0.50220</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.01</td>
+<td style="text-align: center;">0.50109</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.005</td>
+<td style="text-align: center;">0.50054</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.0025</td>
+<td style="text-align: center;">0.50027</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.00125</td>
+<td style="text-align: center;">0.50013</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.000625</td>
+<td style="text-align: center;">0.50007</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.0003125</td>
+<td style="text-align: center;">0.50003</td>
+<td style="text-align: center;">0.50000</td>
+<td style="text-align: center;">0.10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.1.</strong> <a href="#ex2-5-1">Жишээ 1</a>-ийн утгуудын хүснэгт.</p>
+</div>
+<p><a href="#f2-5-1">Зураг 2.5.1</a>-ийн хүснэгтийн сүүлийн баганад алдааны хэмжээг <span class="math inline">\(h\)</span>-д харьцуулсан харьцаа, өөрөөр хэлбэл <span class="math inline">\(|y_{\text{бодит}} - y_{\text{ойролцоо}}|/h\)</span>-ийг үзүүлэв. Энэ баганын өгөгдөл <a href="#t2-5-1">Теорем 1</a>-ийг хэрхэн баталж байгааг ажигла. Энэ тооцоонд <a href="#e2-5-2">(2)</a> дахь алдааны зааг 0.1-ээс бага зэрэг их <span class="math inline">\(C\)</span> утгаар биелж байгаа бололтой.</p>
+<section id="s2-5-a" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-5-a">Эйлерийн аргын сайжруулалт</h2>
+<p><a href="#f2-5-2">Зураг 2.5.2</a>-т үзүүлснээр Эйлерийн арга нэлээд тэгш хэмгүй. Энэ арга <span class="math inline">\([x_n, x_n + h]\)</span> завсрын зүүн төгсгөл дэх шийдийн графикийн таамагласан <span class="math inline">\(k = f(x_n, y_n)\)</span> налууг тэр завсрын туршид шийдийн бодит налуу мэт ашигладаг. Одоо бид нарийвчлалыг хялбархан нэмэгдүүлэх нэг арга замд анхаарлаа хандуулна. Үүнийг <em>сайжруулсан Эйлерийн арга</em> гэдэг.</p>
+<div id="f2-5-2" class="book-figure">
+<p><img src="images/fig-2-5-2.png" class="img-fluid"></p>
+<p><strong>Зураг 2.5.2.</strong> Эйлерийн аргын бодит ба таамагласан утга.</p>
+</div>
+<p><span id="e2-5-4"><span class="math display">\[
+\frac{dy}{dx} = f(x, y), \quad y(x_0) = y_0 \tag{4}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлого өгөгдсөн бөгөөд <span class="math inline">\(h\)</span> алхмын хэмжээтэй <span class="math inline">\(n\)</span> алхам хийсний дараа <span class="math inline">\(x_n = x_0 + nh\)</span> дээрх шийдийн бодит <span class="math inline">\(y(x_n)\)</span> утгын <span class="math inline">\(y_n\)</span> ойролцооллыг тооцоолсон гэж үзье. Бид Эйлерийн аргыг ашиглан <span class="math inline">\(x_{n+1} = x_n + h\)</span> дээрх шийдийн утгын эхний үнэлгээг гаргаж болно. Үүнийг одоо <span class="math inline">\(y_{n+1}\)</span> гэхийн оронд <span class="math inline">\(u_{n+1}\)</span> гэе. Иймд</p>
+<p><span class="math display">\[
+u_{n+1} = y_n + h \cdot f(x_n, y_n) = y_n + h \cdot k_1.
+\]</span></p>
+<p>Одоо <span class="math inline">\(u_{n+1} \approx y(x_{n+1})\)</span> тооцоологдсон тул</p>
+<p><span class="math display">\[
+k_2 = f(x_{n+1}, u_{n+1})
+\]</span></p>
+<p>-ийг <span class="math inline">\(x = x_{n+1}\)</span> дэх <span class="math inline">\(y = y(x)\)</span> шийдийн муруйн налуугийн хоёр дахь үнэлгээ болгон авч болно.</p>
+<p>Мэдээж <span class="math inline">\(x = x_n\)</span> дэх ойролцоо <span class="math inline">\(k_1 = f(x_n, y_n)\)</span> налууг аль хэдийн тооцоолсон. <span class="math inline">\([x_n, x_{n+1}]\)</span> дэд завсрын туршид шийдийн муруйн дундаж налуугийн илүү нарийвчлалтай үнэлгээ гаргахын тулд яагаад энэ хоёр налууг <em>дундажлаж</em> болохгүй гэж? Энэ санаа нь <em>сайжруулсан</em> Эйлерийн аргын мөн чанар юм. <a href="#f2-5-3">Зураг 2.5.3</a>-т энэ аргын геометр утгыг үзүүлэв.</p>
+<div id="m2-5-1" class="book-theorem">
+<p><strong>Алгоритм. Сайжруулсан Эйлерийн арга</strong></p>
+<p><span class="math display">\[
+\frac{dy}{dx} = f(x, y), \quad y(x_0) = y_0
+\]</span></p>
+<p>анхны нөхцөлтэй бодлого өгөгдсөн үед <strong><span class="math inline">\(h\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн арга</strong> нь <span class="math inline">\(y = y(x)\)</span> [үнэн зөв] шийдийн <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, … цэгүүд дээрх харгалзах <span class="math inline">\(y(x_1)\)</span>, <span class="math inline">\(y(x_2)\)</span>, <span class="math inline">\(y(x_3)\)</span>, … [бодит] утгуудын дараалсан <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span>, <span class="math inline">\(y_3\)</span>, … ойролцооллыг тооцоолохын тулд</p>
+<p><span id="e2-5-5"><span class="math display">\[
+\begin{aligned}
+k_1 &amp;= f(x_n, y_n), \\
+u_{n+1} &amp;= y_n + h \cdot k_1, \\
+k_2 &amp;= f(x_{n+1}, u_{n+1}), \\
+y_{n+1} &amp;= y_n + h \cdot \tfrac{1}{2}(k_1 + k_2)
+\end{aligned} \tag{5}
+\]</span></span></p>
+<p>давталтын томьёонуудыг хэрэглэхээс тогтоно.</p>
+</div>
+<div id="f2-5-3" class="book-figure">
+<p><img src="images/fig-2-5-3.png" class="wide img-fluid"></p>
+<p><strong>Зураг 2.5.3.</strong> Сайжруулсан Эйлерийн арга: <span class="math inline">\((x_n, y_n)\)</span> ба <span class="math inline">\((x_{n+1}, u_{n+1})\)</span> дэх шүргэгч шулуунуудын налууг дундажлана.</p>
+</div>
+<p><strong>Тайлбар.</strong> Хэрэв <span class="math inline">\([x_n, x_{n+1}]\)</span> завсар дээрх ойролцоо <em>дундаж налуу</em>-г</p>
+<p><span class="math display">\[
+k = \frac{k_1 + k_2}{2}
+\]</span></p>
+<p>гэж бичвэл <a href="#e2-5-5">(5)</a>-ын сүүлийн томьёо</p>
+<p><span class="math display">\[
+y_{n+1} = y_n + h \cdot k
+\]</span></p>
+<p>гэсэн «Эйлерийн хэлбэр»-тэй болно.</p>
+<p>Сайжруулсан Эйлерийн арга нь <strong>таамаглагч–залруулагч</strong> арга гэж нэрлэгддэг тоон аргуудын ангид хамаарна. Эхлээд дараагийн <span class="math inline">\(y\)</span> утгын <span class="math inline">\(u_{n+1}\)</span> таамаглагчийг тооцоолж, дараа нь түүнийг өөрийг нь залруулахад ашиглана. Ийнхүү <span class="math inline">\(h\)</span> алхмын хэмжээтэй <strong>сайжруулсан Эйлерийн арга</strong> нь <a href="#e2-5-4">(4)</a> анхны нөхцөлтэй бодлогын бодит шийдийн <span class="math inline">\(y(x_1)\)</span>, <span class="math inline">\(y(x_2)\)</span>, <span class="math inline">\(y(x_3)\)</span>, … утгуудын дараалсан <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span>, <span class="math inline">\(y_3\)</span>, … ойролцооллыг давталтаар тооцоолохын тулд</p>
+<p><span id="e2-5-6"><span class="math display">\[
+u_{n+1} = y_n + h \cdot f(x_n, y_n) \tag{6}
+\]</span></span></p>
+<p><strong>таамаглагч</strong> ба</p>
+<p><span id="e2-5-7"><span class="math display">\[
+y_{n+1} = y_n + h \cdot \tfrac{1}{2}[f(x_n, y_n) + f(x_{n+1}, u_{n+1})] \tag{7}
+\]</span></span></p>
+<p><strong>залруулагч</strong>-ийг ашиглахаас тогтоно.</p>
+<p><strong>Тайлбар.</strong> Сайжруулсан Эйлерийн аргын алхам бүр <span class="math inline">\(f(x, y)\)</span> функцийн утгыг хоёр удаа тооцоолохыг шаарддаг бол ердийн Эйлерийн алхамд нэг удаа тооцоолоход хангалттай. Хоёр дахин нэмэгдсэн энэ тооцоо зовлонгоо нөхөх үү гэж бид аяндаа гайхна.</p>
+<p><strong>Хариулт.</strong> <a href="#e2-5-4">(4)</a> анхны нөхцөлтэй бодлогын <span class="math inline">\(y = y(x)\)</span> үнэн зөв шийд тасралтгүй гуравдугаар эрэмбийн уламжлалтай гэсэн таамаглалаар сайжруулсан Эйлерийн аргын алдаа <span class="math inline">\(h^2\)</span> эрэмбийн болохыг баталж болно (Birkhoff ба Rota-гийн номын 7-р бүлгийг үз). Энэ нь өгөгдсөн зааглагдсан <span class="math inline">\([a, b]\)</span> завсар дээр <span class="math inline">\(y_n\)</span> ойролцоо утга бүр</p>
+<p><span id="e2-5-8"><span class="math display">\[
+|y(x_n) - y_n| \leqq Ch^2 \tag{8}
+\]</span></span></p>
+<p>тэнцэтгэл бишийг хангана гэсэн үг. Энд <span class="math inline">\(C\)</span> тогтмол <span class="math inline">\(h\)</span>-аас хамаарахгүй. <span class="math inline">\(h\)</span> өөрөө бага бол <span class="math inline">\(h^2\)</span> нь <span class="math inline">\(h\)</span>-аас хавьгүй бага тул сайжруулсан Эйлерийн арга нь Эйлерийн аргаас өөрөөс нь илүү нарийвчлалтай гэсэн үг. (<a href="#e2-5-8">(8)</a>-ыг Эйлерийн аргын харгалзах <a href="#e2-5-2">(2)</a> алдааны үнэлгээтэй харьцуул.) Ойролцоогоор хоёр дахин их тооцоо шаарддаг нь энэ давуу талыг зарим талаар бууруулна. Гэвч <a href="#e2-5-8">(8)</a> дахь <span class="math inline">\(h^2\)</span> үржигдэхүүн нь алхмын хэмжээг хоёр дахин багасгахад хамгийн их алдаа <span class="math inline">\(1/4\)</span> болж, <span class="math inline">\(h/10\)</span> алхмын хэмжээтэй үед <span class="math inline">\(h\)</span> алхмын хэмжээтэй үеийнхээс 100 дахин их нарийвчлал (өөрөөр хэлбэл хамгийн их алдааны <span class="math inline">\(1/100\)</span>) гарна гэсэн үг.</p>
+<div id="ex2-5-2" class="book-example">
+<p><strong>Жишээ 2.</strong> <strong>Эйлерийн арга ба сайжруулсан Эйлерийн арга.</strong> <a href="./2-4.html#f2-4-8">Зураг 2.4.8</a>-д үнэн зөв шийд нь <span class="math inline">\(y(x) = 2e^x - x - 1\)</span> байх</p>
+<p><span id="e2-5-9"><span class="math display">\[
+\frac{dy}{dx} = x + y, \quad y(0) = 1 \tag{9}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогод Эйлерийн аргыг хэрэглэсний үр дүнг үзүүлсэн. <a href="#e2-5-6">(6)</a> ба <a href="#e2-5-7">(7)</a>-д <span class="math inline">\(f(x, y) = x + y\)</span> гэвэл сайжруулсан Эйлерийн аргын таамаглагч–залруулагч томьёо нь</p>
+<p><span class="math display">\[
+\begin{aligned}
+u_{n+1} &amp;= y_n + h \cdot (x_n + y_n), \\
+y_{n+1} &amp;= y_n + h \cdot \tfrac{1}{2}[(x_n + y_n) + (x_{n+1} + u_{n+1})].
+\end{aligned}
+\]</span></p>
+<p><span class="math inline">\(h = 0.1\)</span> алхмын хэмжээтэйгээр</p>
+<p><span class="math display">\[
+\begin{aligned}
+u_1 &amp;= 1 + (0.1) \cdot (0 + 1) = 1.1, \\
+y_1 &amp;= 1 + (0.05) \cdot [(0 + 1) + (0.1 + 1.1)] = 1.11, \\
+u_2 &amp;= 1.11 + (0.1) \cdot (0.1 + 1.11) = 1.231, \\
+y_2 &amp;= 1.11 + (0.05) \cdot [(0.1 + 1.11) + (0.2 + 1.231)] = 1.24205
+\end{aligned}
+\]</span></p>
+<p>гэх мэтээр тооцоолно. <a href="#f2-5-4">Зураг 2.5.4</a>-ийн хүснэгтэд сайжруулсан Эйлерийн аргаар гаргасан үр дүнг өмнө нь «сайжруулаагүй» Эйлерийн аргаар гаргасан үр дүнтэй харьцуулав. Ижил <span class="math inline">\(h = 0.1\)</span> алхмын хэмжээ ашиглахад <span class="math inline">\(y(1)\)</span>-ийн Эйлерийн ойролцооллын алдаа <span class="math inline">\(7.25\%\)</span> байхад сайжруулсан Эйлерийн ойролцооллын алдаа ердөө <span class="math inline">\(0.24\%\)</span> байна.</p>
+<p>Үнэхээр (энэ жишээнд) <span class="math inline">\(h = 0.1\)</span> байх сайжруулсан Эйлерийн арга нь <span class="math inline">\(h = 0.005\)</span> байх анхны Эйлерийн аргаас илүү нарийвчлалтай. Сүүлийнх нь <span class="math inline">\(f(x, y)\)</span> функцийн утгыг 200 удаа тооцоолохыг шаарддаг бол эхнийх нь ердөө 20 удаа шаардана. Иймээс энэ тохиолдолд сайжруулсан Эйлерийн арга ажлын ойролцоогоор аравны нэгээр л илүү их нарийвчлал өгч байна.</p>
+<p><a href="#f2-5-5">Зураг 2.5.5</a>-д <span class="math inline">\(h = 0.005\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн аргыг <a href="#e2-5-9">(9)</a> анхны нөхцөлтэй бодлогод хэрэглэхэд гарсан үр дүнг үзүүлэв. Хүснэгтээс таван утгат цифрийн нарийвчлал харагдаж байна. Энэ нь анхны Эйлерийн аргаас ялгаатай нь сайжруулсан Эйлерийн арга шийдийн муруй зурах зэрэг тодорхой практик хэрэглээнд хангалттай нарийвчлалтай болохыг илтгэнэ.</p>
+</div>
+<div id="f2-5-4" class="book-figure">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">Эйлерийн арга, <span class="math inline">\(h = 0.1\)</span> үеийн <span class="math inline">\(y\)</span></th>
+<th style="text-align: center;">Эйлерийн арга, <span class="math inline">\(h = 0.005\)</span> үеийн <span class="math inline">\(y\)</span></th>
+<th style="text-align: center;">Сайжруулсан Эйлер, <span class="math inline">\(h = 0.1\)</span> үеийн <span class="math inline">\(y\)</span></th>
+<th style="text-align: center;">Бодит <span class="math inline">\(y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">1.1000</td>
+<td style="text-align: center;">1.1098</td>
+<td style="text-align: center;">1.1100</td>
+<td style="text-align: center;">1.1103</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.2200</td>
+<td style="text-align: center;">1.2416</td>
+<td style="text-align: center;">1.2421</td>
+<td style="text-align: center;">1.2428</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">1.3620</td>
+<td style="text-align: center;">1.3977</td>
+<td style="text-align: center;">1.3985</td>
+<td style="text-align: center;">1.3997</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">1.5282</td>
+<td style="text-align: center;">1.5807</td>
+<td style="text-align: center;">1.5818</td>
+<td style="text-align: center;">1.5836</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">1.7210</td>
+<td style="text-align: center;">1.7933</td>
+<td style="text-align: center;">1.7949</td>
+<td style="text-align: center;">1.7974</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">1.9431</td>
+<td style="text-align: center;">2.0388</td>
+<td style="text-align: center;">2.0409</td>
+<td style="text-align: center;">2.0442</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">2.1974</td>
+<td style="text-align: center;">2.3205</td>
+<td style="text-align: center;">2.3231</td>
+<td style="text-align: center;">2.3275</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">2.4872</td>
+<td style="text-align: center;">2.6422</td>
+<td style="text-align: center;">2.6456</td>
+<td style="text-align: center;">2.6511</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.9</td>
+<td style="text-align: center;">2.8159</td>
+<td style="text-align: center;">3.0082</td>
+<td style="text-align: center;">3.0124</td>
+<td style="text-align: center;">3.0192</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">3.1875</td>
+<td style="text-align: center;">3.4230</td>
+<td style="text-align: center;">3.4282</td>
+<td style="text-align: center;">3.4366</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.4.</strong> <span class="math inline">\(dy/dx = x + y\)</span>, <span class="math inline">\(y(0) = 1\)</span>-ийн шийдийн Эйлерийн ба сайжруулсан Эйлерийн ойролцооллууд.</p>
+</div>
+<div id="f2-5-5" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">Сайжруулсан Эйлер, ойролцоо <span class="math inline">\(y\)</span></th>
+<th style="text-align: center;">Бодит <span class="math inline">\(y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.00000</td>
+<td style="text-align: center;">1.00000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">1.11034</td>
+<td style="text-align: center;">1.11034</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.24280</td>
+<td style="text-align: center;">1.24281</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">1.39971</td>
+<td style="text-align: center;">1.39972</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">1.58364</td>
+<td style="text-align: center;">1.58365</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">1.79744</td>
+<td style="text-align: center;">1.79744</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">2.04423</td>
+<td style="text-align: center;">2.04424</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">2.32749</td>
+<td style="text-align: center;">2.32751</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">2.65107</td>
+<td style="text-align: center;">2.65108</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.9</td>
+<td style="text-align: center;">3.01919</td>
+<td style="text-align: center;">3.01921</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">3.43654</td>
+<td style="text-align: center;">3.43656</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.5.</strong> <a href="#e2-5-9">(9)</a>-ийн шийдийн <span class="math inline">\(h = 0.005\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн ойролцоолол.</p>
+</div>
+<p>Сайжруулсан Эйлерийн аргын программыг (энэ хэсгийн Хэрэглээнд жагсаасантай төстэй) ашиглан <a href="#ex2-5-1">Жишээ 1</a>-ийн</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = -\frac{2xy}{1 + x^2}, \quad y(0) = 1 \tag{3}
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогын <span class="math inline">\(y(x) = 1/(1 + x^2)\)</span> шийдийн <span class="math inline">\(y(1) = 0.5\)</span> үнэн зөв утгын ойролцооллыг тооцоолов. Алхмын хэмжээг дараалан хоёр дахин багасгаж гаргасан үр дүнг <a href="#f2-5-6">Зураг 2.5.6</a>-гийн хүснэгтэд үзүүлэв. Энэ хүснэгтийн сүүлийн багана <a href="#e2-5-8">(8)</a> дахь алдааны заагийн хэлбэрийг гайхалтай сайн баталж байгааг, мөн алдаа <span class="math inline">\(h^2\)</span>-д пропорциональ бол байх ёстойгоор алхмын хэмжээг хоёр дахин багасгах бүрд алдаа бараг яг 4 дахин багасаж байгааг анхаар.</p>
+<div id="f2-5-6" class="book-figure">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(h\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y(1)\)</span>-ийн сайжруулсан Эйлерийн ойролцоолол</th>
+<th style="text-align: center;">Алдаа</th>
+<th style="text-align: center;">|Алдаа|<span class="math inline">\(/h^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0.04</td>
+<td style="text-align: center;">0.500195903</td>
+<td style="text-align: center;">−0.000195903</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.02</td>
+<td style="text-align: center;">0.500049494</td>
+<td style="text-align: center;">−0.000049494</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.01</td>
+<td style="text-align: center;">0.500012437</td>
+<td style="text-align: center;">−0.000012437</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.005</td>
+<td style="text-align: center;">0.500003117</td>
+<td style="text-align: center;">−0.000003117</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.0025</td>
+<td style="text-align: center;">0.500000780</td>
+<td style="text-align: center;">−0.000000780</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.00125</td>
+<td style="text-align: center;">0.500000195</td>
+<td style="text-align: center;">−0.000000195</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.000625</td>
+<td style="text-align: center;">0.500000049</td>
+<td style="text-align: center;">−0.000000049</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.0003125</td>
+<td style="text-align: center;">0.500000012</td>
+<td style="text-align: center;">−0.000000012</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.6.</strong> <span class="math inline">\(dy/dx = -2xy/(1 + x^2)\)</span>, <span class="math inline">\(y(0) = 1\)</span>-ийн <span class="math inline">\(y(1)\)</span>-ийн сайжруулсан Эйлерийн ойролцоолол.</p>
+</div>
+<p>Дараагийн хоёр жишээнд бид алхмын хэмжээг дараалан хоёр дахин багасгах, улмаар шийдийг ойролцоолж буй тогтмол завсрын дэд завсрын тоог хоёр дахин нэмэгдүүлэх энэ стратегийг хэрэглэж гаргасан графикан үр дүнг үзүүлнэ.</p>
+<div id="ex2-5-3" class="book-example">
+<p><strong>Жишээ 3.</strong> <strong>Ойролцоо логистик шийд.</strong> 2.4-р хэсгийн <a href="./2-4.html#ex2-4-3">Жишээ 3</a>-т бид Эйлерийн аргыг логистик</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \tfrac{1}{3}y(8 - y), \quad y(0) = 1
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогод хэрэглэсэн. <a href="./2-4.html#f2-4-9">Зураг 2.4.9</a> нь <span class="math inline">\(0 \leqq x \leqq 5\)</span> дээрх <span class="math inline">\(y(x) = 8/(1 + 7e^{-8x/3})\)</span> үнэн зөв шийд ба <span class="math inline">\(n = 20\)</span> дэд завсартай Эйлерийн ойролцооллын хооронд илт ялгаа байгааг харуулна. <a href="#f2-5-7">Зураг 2.5.7</a>-д сайжруулсан Эйлерийн аргаар зурсан ойролцоо шийдийн муруйнуудыг үзүүлэв.</p>
+<p>Таван дэд завсартай ойролцоолол муу хэвээр, магадгүй бүр муу байна! Энэ нь бодит <span class="math inline">\(M = 8\)</span> хязгаарын популяцаас нэлээд доогуур тогтворжиж байгаа бололтой. Эхний алхамд зохих ёсоор өссөний дараа ойролцоо шийд хоёр дахь алхамдаа (ёстой шигээ) үргэлжлүүлэн өсөхийн оронд яагаад <em>буурч</em> байгааг өөрөө харахын тулд сайжруулсан Эйлерийн дор хаяж эхний хоёр алхмыг гараар гүйцэтгээрэй. Энэ хэсгийн Хэрэглээнд <span class="math inline">\(h = 1\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн ойролцоо шийд <span class="math inline">\(y \approx 4.3542\)</span> дээр тогтворжихыг туршилтаар харуулахыг хүснэ.</p>
+<p>Харин <span class="math inline">\(n = 20\)</span> дэд завсартай ойролцоо шийдийн муруй үнэн зөв шийдийн муруйг нэлээд ойр дагах ба <span class="math inline">\(n = 40\)</span> дэд завсартай үед үнэн зөв ба ойролцоо шийдийн муруйнууд <a href="#f2-5-7">Зураг 2.5.7</a>-д ялгагдахгүй. <a href="#f2-5-8">Зураг 2.5.8</a>-ын хүснэгтээс <span class="math inline">\(n = 200\)</span> дэд завсартай сайжруулсан Эйлерийн ойролцоолол <span class="math inline">\(0 \leqq x \leqq 5\)</span> завсар дээр ойролцоогоор аравтын гурван орны (өөрөөр хэлбэл дөрвөн утгат цифрийн) нарийвчлалтай болох нь харагдана.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Дөрөв дэх утгат цифрийн зөрүү ердийн компьютерийн дэлгэцийн нягтралд нүдэнд харагдахгүй тул (хэдэн зуун дэд завсар ашигласан) сайжруулсан Эйлерийн аргыг график зурах олон зорилгод хангалттай гэж үздэг.</p>
+</div>
+<div id="f2-5-7" class="book-figure">
+<p><img src="images/fig-2-5-7.png" class="img-fluid"></p>
+<p><strong>Зураг 2.5.7.</strong> <span class="math inline">\(n = 5\)</span>, <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(n = 20\)</span>, <span class="math inline">\(n = 40\)</span> дэд завсартай сайжруулсан Эйлерийн аргаар логистик шийдийг ойролцоолсон нь.</p>
+</div>
+<div id="f2-5-8" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">Бодит <span class="math inline">\(y(x)\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(n = 200\)</span> үеийн сайжруулсан Эйлер</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1.0000</td>
+<td style="text-align: center;">1.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5.3822</td>
+<td style="text-align: center;">5.3809</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7.7385</td>
+<td style="text-align: center;">7.7379</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">7.9813</td>
+<td style="text-align: center;">7.9812</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7.9987</td>
+<td style="text-align: center;">7.9987</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7.9999</td>
+<td style="text-align: center;">7.9999</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.8.</strong> <a href="#ex2-5-3">Жишээ 3</a>-ын анхны нөхцөлтэй бодлогын бодит шийдийг сайжруулсан Эйлерийн аргаар ойролцоолсон нь.</p>
+</div>
+<div id="ex2-5-4" class="book-example">
+<p><strong>Жишээ 4.</strong> 2.4-р хэсгийн <a href="./2-4.html#ex2-4-4">Жишээ 4</a>-т бид Эйлерийн аргыг</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = y\cos x, \quad y(0) = 1
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогод хэрэглэсэн. <a href="./2-4.html#f2-4-10">Зураг 2.4.10</a> нь <span class="math inline">\(y(x) = e^{\sin x}\)</span> үелэх үнэн зөв шийд ба <span class="math inline">\(0 \leqq x \leqq 6\pi\)</span> дээрх <span class="math inline">\(n = 400\)</span> хүртэлх дэд завсартай Эйлерийн ойролцооллуудын хооронд нүдэнд илт ялгаа байгааг харуулна.</p>
+<p><a href="#f2-5-9">Зураг 2.5.9</a>-д үнэн зөв шийдийн муруйг <span class="math inline">\(n = 50\)</span>, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(n = 200\)</span> дэд завсартай сайжруулсан Эйлерийн аргаар зурсан ойролцоо шийдийн муруйнуудын хамт үзүүлэв. <span class="math inline">\(n = 200\)</span> үед гарсан ойролцоолол үнэн зөв шийдийн муруйгаас ялгагдахгүй, <span class="math inline">\(n = 100\)</span> үеийн ойролцоолол түүнээс арайхийн ялгагдана.</p>
+</div>
+<div id="f2-5-9" class="book-figure">
+<p><img src="images/fig-2-5-9.png" class="img-fluid"></p>
+<p><strong>Зураг 2.5.9.</strong> <span class="math inline">\(y = e^{\sin x}\)</span> үнэн зөв шийдийг <span class="math inline">\(n = 50\)</span>, 100, 200 дэд завсартай сайжруулсан Эйлерийн аргаар ойролцоолсон нь.</p>
+</div>
+<p><a href="#f2-5-7">Зураг 2.5.7</a> ба <a href="#f2-5-9">2.5.9</a> нь сайжруулсан Эйлерийн арга график зурах олон зорилгод хангалттай нарийвчлал өгч чадахыг харуулж байгаа ч илүү нямбай судалгаанд заримдаа шаардагддаг өндөр нарийвчлалтай тоон үр дүнг өгдөггүй. Жишээлбэл, <a href="#ex2-5-1">Жишээ 1</a>-ийн</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = -\frac{2xy}{1 + x^2}, \quad y(0) = 1
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг дахин авч үзье. <a href="#f2-5-6">Зураг 2.5.6</a>-гийн хүснэгтийн сүүлийн багана нь сайжруулсан Эйлерийн аргыг <span class="math inline">\(0 \leqq x \leqq 1\)</span> завсар дээр <span class="math inline">\(n\)</span> дэд завсар ба <span class="math inline">\(h = 1/n\)</span> алхмын хэмжээтэй ашиглавал эцсийн <span class="math inline">\(y_n \approx y(1)\)</span> ойролцоололд гарах <span class="math inline">\(E\)</span> алдаа</p>
+<p><span class="math display">\[
+E = |y(1) - y_n| \approx (0.12)h^2 = \frac{0.12}{n^2}
+\]</span></p>
+<p>байна гэж үзэхэд хүргэнэ. Хэрэв тийм бол <span class="math inline">\(y(1)\)</span> утгад (жишээ нь) аравтын 12 орны нарийвчлал гаргахын тулд <span class="math inline">\((0.12)n^{-2} &lt; 5 \times 10^{-13}\)</span> байх шаардлагатай ба энэ нь <span class="math inline">\(n \geqq 489\,898\)</span> гэсэн үг. Ийнхүү <span class="math inline">\(h \approx 0.000002\)</span> урттай ойролцоогоор хагас сая алхам шаардагдана. Ийм олон алхам (байгаа тооцооллын нөөцөөр) практик биш байж болохоос гадна ийм олон дараалсан алхмаас үүсэх тоймлолтын алдаа нь онолоор (алхам бүрийн тооцоог үнэн зөв гэж үздэг) таамагласан хуримтлагдсан алдаанаас давж мэднэ. Тиймээс ийм өндөр нарийвчлалтай тооцоонд сайжруулсан Эйлерийн аргаас ч илүү нарийвчлалтай аргууд хэрэгтэй. Ийм аргыг <a href="./2-6.html">2.6-р хэсэгт</a> танилцуулна.</p>
+</section>
+<section id="s2-5-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-5-problems">2.5 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-2.html#ans-2-5">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–10-т гар тооны машин хангалттай. Эдгээрт анхны нөхцөлтэй бодлого ба түүний үнэн зөв шийдийг өгөв. <span class="math inline">\([0, 0.5]\)</span> завсар дээр энэ шийдийг ойролцоолохын тулд <span class="math inline">\(h = 0.1\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн аргыг хэрэглэ. <span class="math inline">\(x = 0.1\)</span>, <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span>, <span class="math inline">\(0.4\)</span>, <span class="math inline">\(0.5\)</span> цэгүүд дээрх ойролцоо шийд ба бодит шийдийн аравтын дөрвөн орны нарийвчлалтай утгыг үзүүлсэн хүснэгт хий.</em></p>
+<p><strong>1.</strong> <span class="math inline">\(y' = -y\)</span>, <span class="math inline">\(y(0) = 2\)</span>; <span class="math inline">\(y(x) = 2e^{-x}\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(y' = 2y\)</span>, <span class="math inline">\(y(0) = \frac{1}{2}\)</span>; <span class="math inline">\(y(x) = \frac{1}{2}e^{2x}\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(y' = y + 1\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(y(x) = 2e^x - 1\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(y' = x - y\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(y(x) = 2e^{-x} + x - 1\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(y' = y - x - 1\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(y(x) = 2 + x - e^x\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(y' = -2xy\)</span>, <span class="math inline">\(y(0) = 2\)</span>; <span class="math inline">\(y(x) = 2e^{-x^2}\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(y' = -3x^2y\)</span>, <span class="math inline">\(y(0) = 3\)</span>; <span class="math inline">\(y(x) = 3e^{-x^3}\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(y' = e^{-y}\)</span>, <span class="math inline">\(y(0) = 0\)</span>; <span class="math inline">\(y(x) = \ln(x + 1)\)</span></p>
+<p><strong>9.</strong> <span class="math inline">\(y' = \frac{1}{4}(1 + y^2)\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(y(x) = \tan\frac{1}{4}(x + \pi)\)</span></p>
+<p><strong>10.</strong> <span class="math inline">\(y' = 2xy^2\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(y(x) = \dfrac{1}{1 - x^2}\)</span></p>
+<p><em><strong>Тэмдэглэл:</strong> Энэ бодлогуудын дараах Хэрэглээнд Бодлого 11–24-т ашиглаж болох тооны машин/компьютерийн жишээ программуудыг жагсаасан.</em></p>
+<p><em>Бодлого 11–16-д программчилж болдог тооны машин эсвэл компьютер хэрэг болно. Бодлого бүрд өгөгдсөн анхны нөхцөлтэй бодлогын үнэн зөв шийдийг ол. Дараа нь өгөгдсөн завсар дээр энэ шийдийг (аравтын таван орны нарийвчлалтай) ойролцоолохын тулд сайжруулсан Эйлерийн аргыг хоёр удаа, эхлээд <span class="math inline">\(h = 0.01\)</span>, дараа нь <span class="math inline">\(h = 0.005\)</span> алхмын хэмжээтэйгээр хэрэглэ. 0.2-ын бүхэл үржвэр байх <span class="math inline">\(x\)</span>-үүдийн хувьд ойролцоо утгууд ба бодит утгыг, мөн илүү нарийвчлалтай ойролцооллын хувиар илэрхийлсэн алдааг үзүүлсэн хүснэгт хий. Штрих нь хаа сайгүй <span class="math inline">\(x\)</span>-ээр авсан уламжлалыг тэмдэглэнэ.</em></p>
+<p><strong>11.</strong> <span class="math inline">\(y' = y - 2\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(0 \leqq x \leqq 1\)</span></p>
+<p><strong>12.</strong> <span class="math inline">\(y' = \frac{1}{2}(y - 1)^2\)</span>, <span class="math inline">\(y(0) = 2\)</span>; <span class="math inline">\(0 \leqq x \leqq 1\)</span></p>
+<p><strong>13.</strong> <span class="math inline">\(yy' = 2x^3\)</span>, <span class="math inline">\(y(1) = 3\)</span>; <span class="math inline">\(1 \leqq x \leqq 2\)</span></p>
+<p><strong>14.</strong> <span class="math inline">\(xy' = y^2\)</span>, <span class="math inline">\(y(1) = 1\)</span>; <span class="math inline">\(1 \leqq x \leqq 2\)</span></p>
+<p><strong>15.</strong> <span class="math inline">\(xy' = 3x - 2y\)</span>, <span class="math inline">\(y(2) = 3\)</span>; <span class="math inline">\(2 \leqq x \leqq 3\)</span></p>
+<p><strong>16.</strong> <span class="math inline">\(y^2y' = 2x^5\)</span>, <span class="math inline">\(y(2) = 3\)</span>; <span class="math inline">\(2 \leqq x \leqq 3\)</span></p>
+<p><em>Бодлого 17–24-т компьютер шаардлагатай. Эдгээр анхны нөхцөлтэй бодлогод <span class="math inline">\(h = 0.1\)</span>, <span class="math inline">\(0.02\)</span>, <span class="math inline">\(0.004\)</span>, <span class="math inline">\(0.0008\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн аргыг ашиглан, өгөгдсөн завсрын тэнцүү зайтай арван цэг дээрх шийдийн утгыг аравтын таван орны нарийвчлалтай ойролцоол. <span class="math inline">\(h\)</span> алхмын хэмжээг өөрчлөхийн нөлөөг хялбар үнэлэхээр, зохих гарчигтай хүснэгт хэлбэрээр үр дүнг үзүүл. Штрих нь хаа сайгүй <span class="math inline">\(x\)</span>-ээр авсан уламжлалыг тэмдэглэнэ.</em></p>
+<p><strong>17.</strong> <span class="math inline">\(y' = x^2 + y^2\)</span>, <span class="math inline">\(y(0) = 0\)</span>; <span class="math inline">\(0 \leqq x \leqq 1\)</span></p>
+<p><strong>18.</strong> <span class="math inline">\(y' = x^2 - y^2\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(0 \leqq x \leqq 2\)</span></p>
+<p><strong>19.</strong> <span class="math inline">\(y' = x + \sqrt{y}\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(0 \leqq x \leqq 2\)</span></p>
+<p><strong>20.</strong> <span class="math inline">\(y' = x + \sqrt[3]{y}\)</span>, <span class="math inline">\(y(0) = -1\)</span>; <span class="math inline">\(0 \leqq x \leqq 2\)</span></p>
+<p><strong>21.</strong> <span class="math inline">\(y' = \ln y\)</span>, <span class="math inline">\(y(1) = 2\)</span>; <span class="math inline">\(1 \leqq x \leqq 2\)</span></p>
+<p><strong>22.</strong> <span class="math inline">\(y' = x^{2/3} + y^{2/3}\)</span>, <span class="math inline">\(y(0) = 1\)</span>; <span class="math inline">\(0 \leqq x \leqq 2\)</span></p>
+<p><strong>23.</strong> <span class="math inline">\(y' = \sin x + \cos y\)</span>, <span class="math inline">\(y(0) = 0\)</span>; <span class="math inline">\(0 \leqq x \leqq 1\)</span></p>
+<p><strong>24.</strong> <span class="math inline">\(y' = \dfrac{x}{1 + y^2}\)</span>, <span class="math inline">\(y(-1) = 1\)</span>; <span class="math inline">\(-1 \leqq x \leqq 1\)</span></p>
+<p><strong>25.</strong> <strong>Унаж буй шүхэрчин.</strong> 2.4-р хэсгийн Бодлого 25-ын адил та нисдэг тэрэгнээс үсэрч шүхрээ шууд нээсэн тул доош чиглэсэн хурд тань</p>
+<p><span class="math display">\[
+\frac{dv}{dt} = 32 - 1.6v, \quad v(0) = 0
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг хангана (<span class="math inline">\(t\)</span> секундээр, <span class="math inline">\(v\)</span> фут/с-ээр). Программчилж болдог тооны машин эсвэл компьютерээр сайжруулсан Эйлерийн аргыг ашиглан <span class="math inline">\(0 \leqq t \leqq 2\)</span> үеийн шийдийг эхлээд <span class="math inline">\(h = 0.01\)</span>, дараа нь <span class="math inline">\(h = 0.005\)</span> алхмын хэмжээтэйгээр ойролцоолж, <span class="math inline">\(v\)</span>-ийн ойролцоо утгыг аравтын гурван орон хүртэл тоймло. <span class="math inline">\(20\ \text{фут/с}\)</span> хязгаарын хурдны хэдэн хувьд 1 секундийн дараа хүрсэн байх вэ? 2 секундийн дараа?</p>
+<p><strong>26.</strong> <strong>Бугын популяц.</strong> 2.4-р хэсгийн Бодлого 26-гийн адил жижиг ойн бугын <span class="math inline">\(P(t)\)</span> популяц анх <span class="math inline">\(25\)</span> байсан бөгөөд логистик</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = 0.0225P - 0.0003P^2
+\]</span></p>
+<p>тэгшитгэлийг (<span class="math inline">\(t\)</span> сараар) хангадаг гэж үзье. Программчилж болдог тооны машин эсвэл компьютерээр сайжруулсан Эйлерийн аргыг ашиглан 10 жилийн шийдийг эхлээд <span class="math inline">\(h = 1\)</span>, дараа нь <span class="math inline">\(h = 0.5\)</span> алхмын хэмжээтэйгээр ойролцоолж, <span class="math inline">\(P\)</span>-ийн ойролцоо утгыг аравтын гурван орон хүртэл тоймло. <span class="math inline">\(75\)</span> бугын хязгаарын популяцын хэдэн хувьд 5 жилийн дараа хүрсэн байх вэ? 10 жилийн дараа?</p>
+<section id="алхмын-хэмжээг-багасгах" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="алхмын-хэмжээг-багасгах">Алхмын хэмжээг багасгах</h3>
+<p><em>Бодлого 27 ба 28-д компьютерийн системээр сайжруулсан Эйлерийн аргыг ашиглан хайж буй шийдийн утгыг ол. <span class="math inline">\(h = 0.1\)</span> алхмын хэмжээгээр эхэлж, <span class="math inline">\(x = 2\)</span> дээрх дараалсан ойролцоо утгууд аравтын дөрвөн орон хүртэл тоймлоход тохирох хүртэл алхмын хэмжээг дараалан багасга.</em></p>
+<p><strong>27.</strong> <span class="math inline">\(y' = x^2 + y^2 - 1\)</span>, <span class="math inline">\(y(0) = 0\)</span>; <span class="math inline">\(y(2) = ?\)</span></p>
+<p><strong>28.</strong> <span class="math inline">\(y' = x + \frac{1}{2}y^2\)</span>, <span class="math inline">\(y(-2) = 0\)</span>; <span class="math inline">\(y(2) = ?\)</span></p>
+<p><em>Бодлого 29 ба 30-д сайжруулсан Эйлерийн аргыг хөндлөвчит нумын сумны хөдөлгөөнд хэрэглэнэ.</em><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><strong>29.</strong> <strong>Хурданд пропорциональ эсэргүүцэл.</strong> Газраас <span class="math inline">\(49\ \text{м/с}\)</span> анхны хурдтай эгц дээш харвасан, 2.3-р хэсгийн <a href="./2-3.html#ex2-3-2">Жишээ 2</a>-ын хөндлөвчит нумын сумыг авч үз. Агаарын шугаман эсэргүүцлээс болж түүний <span class="math inline">\(v(t)\)</span> хурдны функц</p>
+<p><span class="math display">\[
+\frac{dv}{dt} = -(0.04)v - 9.8, \quad v(0) = 49
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг хангах ба үнэн зөв шийд нь <span class="math inline">\(v(t) = 294e^{-t/25} - 245\)</span>. Тооны машин эсвэл компьютер дээрх сайжруулсан Эйлерийн аргын хэрэгжүүлэлтийг ашиглан <span class="math inline">\(0 \leqq t \leqq 10\)</span> үеийн <span class="math inline">\(v(t)\)</span>-г <span class="math inline">\(n = 50\)</span> ба <span class="math inline">\(n = 100\)</span> дэд завсартайгаар ойролцоол. Үр дүнг 1 секундийн завсартайгаар үзүүл. Аравтын хоёр орон хүртэл тоймлосон хоёр ойролцоолол хоорондоо, мөн үнэн зөв шийдтэй тохирч байна уу? Хэрэв үнэн зөв шийд байгаагүй бол <strong>(a)</strong> сум хамгийн дээд цэгтээ хүртэл өгсөх хугацаа (2.3-р хэсэгт <span class="math inline">\(4.56\ \text{с}\)</span> гэж өгсөн) ба <strong>(b)</strong> агаарт <span class="math inline">\(9.41\ \text{с}\)</span> болсны дараах газарт унах хурдыг сайжруулсан Эйлерийн аргаар хэрхэн ойр ойролцоолж болохыг тайлбарла.</p>
+<p><strong>30.</strong> <strong>Квадратад пропорциональ эсэргүүцэл.</strong> Одоо 2.3-р хэсгийн <a href="./2-3.html#ex2-3-3">Жишээ 3</a>-ын хөндлөвчит нумын сумыг авч үз. Түүнийг мөн л газраас <span class="math inline">\(49\ \text{м/с}\)</span> анхны хурдтай эгц дээш харвасан боловч хурдны квадратад пропорциональ агаарын эсэргүүцлээс болж <span class="math inline">\(v(t)\)</span> хурдны функц нь</p>
+<p><span class="math display">\[
+\frac{dv}{dt} = -(0.0011)v|v| - 9.8, \quad v(0) = 49
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг хангана. <a href="./2-3.html">2.3-р хэсэгт</a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> авч үзсэн символ шийд сумны өгсөлт ба уруудалтыг тусад нь судлахыг шаардаж, <span class="math inline">\(v(t)\)</span> нь өгсөхдөө тангенс функцээр, уруудахдаа гиперболлог тангенс функцээр өгөгдсөн. Харин сайжруулсан Эйлерийн арга ийм ялгаа шаарддаггүй. Тооны машин эсвэл компьютер дээрх сайжруулсан Эйлерийн аргын хэрэгжүүлэлтийг ашиглан <span class="math inline">\(0 \leqq t \leqq 10\)</span> үеийн <span class="math inline">\(v(t)\)</span>-г <span class="math inline">\(n = 100\)</span> ба <span class="math inline">\(n = 200\)</span> дэд завсартайгаар ойролцоол. Үр дүнг 1 секундийн завсартайгаар үзүүл. Аравтын хоёр орон хүртэл тоймлосон хоёр ойролцоолол хоорондоо тохирч байна уу? Хэрэв үнэн зөв шийд байгаагүй бол <strong>(a)</strong> сум хамгийн дээд цэгтээ хүртэл өгсөх хугацаа (2.3-р хэсэгт <span class="math inline">\(4.61\ \text{с}\)</span> гэж өгсөн) ба <strong>(b)</strong> агаарт <span class="math inline">\(9.41\ \text{с}\)</span> болсны дараах газарт унах хурдыг сайжруулсан Эйлерийн аргаар хэрхэн ойр ойролцоолж болохыг тайлбарла.</p>
+</section>
+</section>
+<section id="s2-5-app" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-5-app">2.5 Хэрэглээ. Сайжруулсан Эйлерийн аргыг хэрэгжүүлэх</h2>
+<p><a href="#f2-5-10">Зураг 2.5.10</a>-т энэ хэсгийн <a href="#ex2-5-2">Жишээ 2</a>-т авч үзсэн</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = x + y, \quad y(0) = 1
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогын шийдийг ойролцоолохын тулд сайжруулсан Эйлерийн аргыг хэрэгжүүлсэн TI-84 Plus ба Python программыг жагсаав. Сүүлийн баганад өгсөн тайлбар нь та Python болон TI программчлалын хэлийг бараг мэдэхгүй байсан ч эдгээр программыг ойлгомжтой болгох ёстой. (Компьютерийн хэрэгсэл ашигласан нэмэлт материал: <a href="https://bit.ly/3BmRUr5">bit.ly/3BmRUr5</a>.)</p>
+<div id="f2-5-10" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">TI-84 Plus</th>
+<th style="text-align: left;">Python</th>
+<th style="text-align: left;">Тайлбар</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>PROGRAM:IMPEULER</code></td>
+<td style="text-align: left;"><code># Program IMPEULER</code></td>
+<td style="text-align: left;">Программын нэр</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>def F(X, Y): return X + Y</code></td>
+<td style="text-align: left;"><span class="math inline">\(f\)</span> функцийг тодорхойлох</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:10→N</code></td>
+<td style="text-align: left;"><code>N = 10</code></td>
+<td style="text-align: left;">Алхмын тоо</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:0→X</code></td>
+<td style="text-align: left;"><code>X = 0.0</code></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span>-ийн анхны утга</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:1→Y</code></td>
+<td style="text-align: left;"><code>Y = 1.0</code></td>
+<td style="text-align: left;"><span class="math inline">\(y\)</span>-ийн анхны утга</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:1→T</code></td>
+<td style="text-align: left;"><code>X1 = 1.0</code></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span>-ийн эцсийн утга</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:(T-X)/N→H</code></td>
+<td style="text-align: left;"><code>H = (X1-X)/N</code></td>
+<td style="text-align: left;">Алхмын хэмжээ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:For(I,1,N)</code></td>
+<td style="text-align: left;"><code>for I in range(N):</code></td>
+<td style="text-align: left;">Давталтын эхлэл</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:Y→Z</code></td>
+<td style="text-align: left;"><code>Y0 = Y</code></td>
+<td style="text-align: left;">Өмнөх <span class="math inline">\(y\)</span>-ийг хадгалах</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:X+Y→K</code></td>
+<td style="text-align: left;"><code>K1 = F(X, Y)</code></td>
+<td style="text-align: left;">Эхний налуу</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:Z+H*K→Y</code></td>
+<td style="text-align: left;"><code>Y = Y0 + H*K1</code></td>
+<td style="text-align: left;">Таамаглагч</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:X+H→X</code></td>
+<td style="text-align: left;"><code>X = X + H</code></td>
+<td style="text-align: left;">Шинэ <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:X+Y→L</code></td>
+<td style="text-align: left;"><code>K2 = F(X, Y)</code></td>
+<td style="text-align: left;">Хоёр дахь налуу</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:(K+L)/2→K</code></td>
+<td style="text-align: left;"><code>K = (K1 + K2)/2</code></td>
+<td style="text-align: left;">Дундаж налуу</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:Z+H*K→Y</code></td>
+<td style="text-align: left;"><code>Y = Y0 + H*K</code></td>
+<td style="text-align: left;">Залруулагч</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>:Disp X,Y</code></td>
+<td style="text-align: left;"><code>print (X, Y)</code></td>
+<td style="text-align: left;">Үр дүнг харуулах</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>:End</code></td>
+<td style="text-align: left;"><code># END</code></td>
+<td style="text-align: left;">Давталтын төгсгөл</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.5.10.</strong> Сайжруулсан Эйлерийн аргын TI-84 Plus ба Python программ. (Python-д давталтын доторх мөрүүдийг догол мөрөөр бичнэ.)<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+<p>Сайжруулсан Эйлерийн аргыг <span class="math inline">\(dy/dx = f(x, y)\)</span> дифференциал тэгшитгэлд хэрэглэхийн тулд зөвхөн <code>X+Y</code>-ийг хаа сайгүй хүссэн илэрхийллээр солиход хангалттай. Алхмын тоог нэмэгдүүлэхийн тулд (ингэснээр алхмын хэмжээг багасгахын тулд) зөвхөн программын эхэнд заасан <code>N</code>-ийн утгыг өөрчилнө.</p>
+<p><a href="#f2-5-11">Зураг 2.5.11</a>-д сайжруулсан Эйлерийн аргын MATLAB хэрэгжүүлэлтийг үзүүлэв. <code>impeuler</code> функц нь <code>x</code> анхны утга, <code>y</code> анхны утга, <span class="math inline">\(x\)</span>-ийн эцсийн <code>x1</code> утга, хүссэн дэд завсрын <code>n</code> тоог оролт болгон авна. Гаралт болгож <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> утгуудын <code>X</code>, <code>Y</code> багана векторуудыг гаргана. Жишээлбэл, MATLAB-ийн</p>
+<pre><code>[X, Y] = impeuler(0, 1, 1, 10)</code></pre>
+<p>команд <a href="#f2-5-4">Зураг 2.5.4</a>-т үзүүлсэн өгөгдлийн эхний ба дөрөв дэх баганыг гаргана.</p>
+<div id="f2-5-11" class="book-figure">
+<pre><code>function yp = f(x,y)
+yp = x + y;                % yp = y'
+
+function [X,Y] = impeuler(x,y,x1,n)
+h = (x1 - x)/n;            % алхмын хэмжээ
+X = x;                     % x-ийн анхны утга
+Y = y;                     % y-ийн анхны утга
+for i = 1:n;               % давталтын эхлэл
+    k1 = f(x,y);           % эхний налуу
+    k2 = f(x+h,y+h*k1);    % хоёр дахь налуу
+    k = (k1 + k2)/2;       % дундаж налуу
+    x = x + h;             % шинэ x
+    y = y + h*k;           % шинэ y
+    X = [X;x];             % x баганыг шинэчлэх
+    Y = [Y;y];             % y баганыг шинэчлэх
+    end                    % давталтын төгсгөл</code></pre>
+<p><strong>Зураг 2.5.11.</strong> Сайжруулсан Эйлерийн аргын MATLAB хэрэгжүүлэлт.</p>
+</div>
+<p>Та энэ Хэрэглээг өөрийн тооны машин эсвэл компьютерийн системээр сайжруулсан Эйлерийн аргыг хэрэгжүүлэхээс эхлээрэй. Программаа эхлээд <a href="#ex2-5-1">Жишээ 1</a>-ийн анхны нөхцөлтэй бодлогод, дараа нь энэ хэсгийн зарим бодлогод хэрэглэж шалга.</p>
+<section id="одоо-таны-ээлж" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="одоо-таны-ээлж">Одоо таны ээлж</h3>
+<p><strong>Алдартай тоонууд дахин.</strong> Дараах бодлогууд <span class="math inline">\(e \approx 2.7182818\)</span>, <span class="math inline">\(\ln 2 \approx 0.6931472\)</span>, <span class="math inline">\(\pi \approx 3.1415927\)</span> тоог тодорхой анхны нөхцөлтэй бодлогын шийдийн утга болгон дүрсэлнэ. Тохиолдол бүрд сайжруулсан Эйлерийн аргыг <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(40\)</span>, … дэд завсартайгаар (<span class="math inline">\(n\)</span>-ийг бүрд нь хоёр дахин нэмэгдүүлж) хэрэглэ. Зорилтот тооны аравтын таван орон хүртэл тоймлосон зөв утгыг хоёр удаа дараалан гаргахад хэдэн дэд завсар хэрэгтэй вэ?</p>
+<ol type="1">
+<li><span class="math inline">\(e = y(1)\)</span> тоо, энд <span class="math inline">\(y(x)\)</span> нь <span class="math inline">\(dy/dx = y\)</span>, <span class="math inline">\(y(0) = 1\)</span> анхны нөхцөлтэй бодлогын шийд.</li>
+<li><span class="math inline">\(\ln 2 = y(2)\)</span> тоо, энд <span class="math inline">\(y(x)\)</span> нь <span class="math inline">\(dy/dx = 1/x\)</span>, <span class="math inline">\(y(1) = 0\)</span> анхны нөхцөлтэй бодлогын шийд.</li>
+<li><span class="math inline">\(\pi = y(1)\)</span> тоо, энд <span class="math inline">\(y(x)\)</span> нь <span class="math inline">\(dy/dx = 4/(1 + x^2)\)</span>, <span class="math inline">\(y(0) = 0\)</span> анхны нөхцөлтэй бодлогын шийд.</li>
+</ol>
+<p><strong>Логистик популяц.</strong> Сайжруулсан Эйлерийн программаа <a href="#ex2-5-3">Жишээ 3</a>-ын <span class="math inline">\(dy/dx = \frac{1}{3}y(8 - y)\)</span>, <span class="math inline">\(y(0) = 1\)</span> анхны нөхцөлтэй бодлогод хэрэглэ. Тухайлбал, <span class="math inline">\(h = 1\)</span> алхмын хэмжээтэй ойролцоо шийд (дурдсанчлан) үнэн зөв шийдийн <span class="math inline">\(y = 8\)</span> хязгаарын утга дээр биш, <span class="math inline">\(y \approx 4.3542\)</span> дээр тогтворжихыг шалга. <span class="math inline">\(0 \leqq x \leqq 100\)</span> үеийн утгуудын хүснэгт үүнийг тод харуулж магадгүй.</p>
+<p>Өөрийн судлах логистик популяцын хувьд</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{1}{n}y(m - y), \quad y(0) = 1
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогыг авч үз. Энд <span class="math inline">\(m\)</span> ба <span class="math inline">\(n\)</span> нь (жишээлбэл) таны оюутны дугаарын хамгийн их ба хамгийн бага тэгээс ялгаатай цифр. <span class="math inline">\(h = 1\)</span> алхмын хэмжээтэй сайжруулсан Эйлерийн ойролцоолол үнэн зөв шийдийн «зөв» хязгаарын утга дээр тогтворжиж байна уу? Үгүй бол тогтворждог байх <span class="math inline">\(h\)</span>-ийн бага утгыг ол.</p>
+<p><strong>Үелэх агналт ба нөхөн тавилт.</strong></p>
+<p><span class="math display">\[
+\frac{dy}{dt} = ky(M - y) - h\sin\left(\frac{2\pi t}{P}\right)
+\]</span></p>
+<p>дифференциал тэгшитгэл нь <span class="math inline">\(P\)</span> үетэй, хамгийн их агналт/нөхөн тавилтын хурд нь <span class="math inline">\(h\)</span> байхаар үе үе агнаж, нөхөн тавьдаг логистик популяцыг загварчилна. Тоон ойролцооллын программаар <span class="math inline">\(k = M = h = P = 1\)</span> тохиолдлын ердийн шийдийн муруйнуудыг зурж <a href="#f2-5-12">Зураг 2.5.12</a>-т үзүүлэв. Энэ зураг (батлаагүй ч) дараах шинжтэй босго анхны популяц оршин байгааг илтгэнэ:</p>
+<ul>
+<li>Энэ босгоос дээш анхны популяцаас эхэлбэл популяц (агналтгүй үеийн) тогтвортой <span class="math inline">\(y(t) \equiv M\)</span> хязгаарын популяцын орчимд (магадгүй <span class="math inline">\(P\)</span> үетэйгээр?) хэлбэлзэнэ, харин</li>
+<li>энэ босгоос доош анхны популяцаас эхэлбэл популяц мөхнө.</li>
+</ul>
+<p>Зохих график зурах хэрэгсэл ашиглан үелэх агналт, нөхөн тавилттай өөрийн логистик популяцыг (<span class="math inline">\(k\)</span>, <span class="math inline">\(M\)</span>, <span class="math inline">\(h\)</span>, <span class="math inline">\(P\)</span> параметрүүдийн ердийн утгыг сонгож) судал. Энд дурдсан ажиглалтууд таны популяцын хувьд биелж байгаа бололтой юу?</p>
+<div id="f2-5-12" class="book-figure">
+<p><img src="images/fig-2-5-12.png" class="img-fluid"></p>
+<p><strong>Зураг 2.5.12.</strong> <span class="math inline">\(dy/dt = y(1 - y) - \sin 2\pi t\)</span>-ийн шийдийн муруйнууд.</p>
+</div>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 122-р хуудсанд аравтын гурван орон хүртэл тоймлоход үнэн зөв гэжээ. Хүснэгтээс үзвэл хамгийн их зөрүү нь <span class="math inline">\(x = 1\)</span> дээрх <span class="math inline">\(5.3822 - 5.3809 = 0.0013\)</span> тул «ойролцоогоор» гэж орчуулав.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 124-р хуудсанд энд 2.3-р хэсгийн заавар (Бодлого 17 ба 18-д (12)–(17)-г хөндлөвчит нумын сумны хөдөлгөөнд хэрэглэнэ) андуурагдан хэвлэгдсэн тул энэ хэсгийн бодлогуудад тохируулан зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 124-р хуудсанд «Section 3» гэж хэвлэжээ. Энэ шийдийг 2.3-р хэсэгт авч үзсэн тул зассан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 125 ба 135-р хуудасны Python программд <code>PRINT</code> гэж том үсгээр хэвлэжээ. Python том, жижиг үсгийг ялгадаг тул <code>print</code> болгож зассан.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./2-4.html" class="pagination-link" aria-label="2.4 Тоон ойролцоолол: Эйлерийн арга">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./2-6.html" class="pagination-link" aria-label="2.6 Рунге–Куттын арга">
+        <span class="nav-page-text">2.6 Рунге–Куттын арга</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

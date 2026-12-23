@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./9-6.html" rel="next">
+<link href="./9-4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./9-1.html">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</a></li><li class="breadcrumb-item"><a href="./9-5.html">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#халаасан-саваа" id="toc-халаасан-саваа" class="nav-link active" data-scroll-target="#халаасан-саваа">Халаасан саваа</a></li>
+  <li><a href="#захын-нөхцөл" id="toc-захын-нөхцөл" class="nav-link" data-scroll-target="#захын-нөхцөл">Захын нөхцөл</a></li>
+  <li><a href="#шийдүүдийн-суперпозиц" id="toc-шийдүүдийн-суперпозиц" class="nav-link" data-scroll-target="#шийдүүдийн-суперпозиц">Шийдүүдийн суперпозиц</a></li>
+  <li><a href="#хувьсагч-ялгах-арга" id="toc-хувьсагч-ялгах-арга" class="nav-link" data-scroll-target="#хувьсагч-ялгах-арга">Хувьсагч ялгах арга</a></li>
+  <li><a href="#дулаан-тусгаарлагдсан-төгсгөлийн-нөхцөл" id="toc-дулаан-тусгаарлагдсан-төгсгөлийн-нөхцөл" class="nav-link" data-scroll-target="#дулаан-тусгаарлагдсан-төгсгөлийн-нөхцөл">Дулаан тусгаарлагдсан төгсгөлийн нөхцөл</a></li>
+  <li><a href="#s9-5-problems" id="toc-s9-5-problems" class="nav-link" data-scroll-target="#s9-5-problems">9.5 Бодлогууд</a></li>
+  <li><a href="#s9-5-app" id="toc-s9-5-app" class="nav-link" data-scroll-target="#s9-5-app">9.5 Хэрэглээ. Халаасан савааны судалгаа</a>
+  <ul class="collapse">
+  <li><a href="#одоо-таны-ээлж" id="toc-одоо-таны-ээлж" class="nav-link" data-scroll-target="#одоо-таны-ээлж">Одоо таны ээлж</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./9-1.html">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</a></li><li class="breadcrumb-item"><a href="./9-5.html">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s9-5" class="quarto-section-identifier">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Фурьегийн цувааны хамгийн чухал хэрэглээ нь энэ хэсэгт танилцуулах хувьсагч ялгах аргаар тухайн уламжлалт дифференциал тэгшитгэлийг бодох явдал юм. <em>Тухайн уламжлалт дифференциал тэгшитгэл</em> гэдэг нь дор хаяж хоёр үл хамаарах хувьсагчийн функц болох хамааран хувьсагчийн нэг буюу хэд хэдэн <em>тухайн</em> уламжлал агуулсан тэгшитгэл гэдгийг сана. Үүний нэг жишээ нь <strong>нэг хэмжээст дулаан дамжуулалтын тэгшитгэл</strong></p>
+<p><span id="e9-5-1"><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} \tag{1}
+\]</span></span></p>
+<p>бөгөөд энд <span class="math inline">\(u\)</span> хамааран хувьсагч нь <span class="math inline">\(x\)</span> ба <span class="math inline">\(t\)</span>-ийн үл мэдэгдэх функц, <span class="math inline">\(k\)</span> нь өгөгдсөн эерэг тогтмол.</p>
+<section id="халаасан-саваа" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="халаасан-саваа">Халаасан саваа</h2>
+<p><a href="#e9-5-1">(1)</a> тэгшитгэл нь <span class="math inline">\(x\)</span> тэнхлэгийн дагуу байрлах халаасан савааны <span class="math inline">\(u\)</span> температур <span class="math inline">\(x\)</span> байрлал ба <span class="math inline">\(t\)</span> хугацаанаас хэрхэн хамаарч өөрчлөгдөхийг загварчилна. Савааны тэнхлэгт перпендикуляр хөндлөн огтлол нь жигд, <span class="math inline">\(A\)</span> талбайтай, саваа нь нэгэн төрлийн материалаар хийгдсэн гэж үзнэ. Мөн савааны хөндлөн огтлол маш бага тул огтлол бүр дээр <span class="math inline">\(u\)</span> тогтмол, савааны хажуу гадаргуу дулаан тусгаарлагдсан тул түүгээр дулаан нэвтрэхгүй гэж үзнэ. Тэгвэл <span class="math inline">\(u\)</span> үнэхээр <span class="math inline">\(x\)</span> ба <span class="math inline">\(t\)</span>-ийн функц болж, дулаан савааны дагуу зөвхөн <span class="math inline">\(x\)</span> чиглэлд урсана. Ерөнхийдөө бид дулааныг биеийн халуун хэсгээс хүйтэн хэсэг рүү шингэн мэт урсдаг гэж төсөөлдөг.</p>
+<p>Саваан дахь <span class="math inline">\(\phi(x, t)\)</span> <strong>дулааны урсгалын нягт</strong> нь <span class="math inline">\(x\)</span> дэх савааны хөндлөн огтлолын нэгж талбайгаар <span class="math inline">\(t\)</span> агшинд (эерэг <span class="math inline">\(x\)</span> чиглэлд) <em>дулаан урсах хурд</em> юм. <span class="math inline">\(\phi\)</span>-ийн ердийн нэгж нь нэг квадрат сантиметр (талбай) тутамд секундэд ногдох калори (дулаан). <a href="#e9-5-1">(1)</a> тэгшитгэлийн гаргалгаа нь</p>
+<p><span id="e9-5-2"><span class="math display">\[
+\phi = -K\frac{\partial u}{\partial x} \tag{2}
+\]</span></span></p>
+<p>гэсэн туршилтаар тогтоосон зарчимд суурилна; энд эерэг <span class="math inline">\(K\)</span> пропорционалийн тогтмолыг савааны материалын <strong>дулаан дамжуулалтын коэффициент</strong> гэнэ. <span class="math inline">\(u_x &gt; 0\)</span> бол <span class="math inline">\(\phi &lt; 0\)</span>, өөрөөр хэлбэл дулаан сөрөг <span class="math inline">\(x\)</span> чиглэлд урсаж, <span class="math inline">\(u_x &lt; 0\)</span> бол <span class="math inline">\(\phi &gt; 0\)</span> тул дулаан эерэг <span class="math inline">\(x\)</span> чиглэлд урсахыг анхаар. Ийнхүү дулаан урсах <em>хурд</em> нь <span class="math inline">\(|u_x|\)</span>-д пропорционал, дулааны урсгалын <em>чиглэл</em> нь савааны дагуу <span class="math inline">\(u\)</span> температур буурах чиглэлд байна. Товчоор хэлбэл, дулаан халуун газраас хүйтэн газар руу урсахаас биш эсрэгээр урсдаггүй.</p>
+<p>Одоо <a href="#f9-5-1">Зураг 9.5.1</a>-д үзүүлсэн, <span class="math inline">\([x, x + \Delta x]\)</span> завсарт харгалзах савааны бага хэсгийг авч үзье. Энэ хэсэг <em>рүү</em> хоёр үзүүрээр нь дулаан урсан орох <span class="math inline">\(R\)</span> хурд (секундэд калориор) нь</p>
+<p><span id="e9-5-3"><span class="math display">\[
+\begin{aligned} R &amp;= A\phi(x, t) - A\phi(x + \Delta x, t) \\ &amp;= KA[u_x(x + \Delta x, t) - u_x(x, t)]. \end{aligned} \tag{3}
+\]</span></span></p>
+<div id="f9-5-1" class="book-figure">
+<p><img src="images/fig-9-5-1.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.1.</strong> Савааны богино хэсэг рүү орох дулааны нийт урсгал.</p>
+</div>
+<p>Үүнээс үүдэх, тухайн хэсгийн температурын хугацаагаарх <span class="math inline">\(u_t\)</span> өөрчлөлтийн хурд нь хэсгийн <span class="math inline">\(\delta\)</span> нягт (нэг куб сантиметр тутамд граммаар) ба <span class="math inline">\(c\)</span> хувийн дулаан багтаамжаас хамаарна (хоёуланг нь тогтмол гэж үзнэ). <span class="math inline">\(c\)</span> <strong>хувийн дулаан багтаамж</strong> нь 1 г материалын температурыг <span class="math inline">\(1^\circ\)</span>-аар (Цельсээр) нэмэгдүүлэхэд шаардагдах (калориор илэрхийлсэн) дулааны хэмжээ юм. Иймээс 1 см³ материалыг тэг температураас <span class="math inline">\(u\)</span> температур хүртэл халаахад <span class="math inline">\(c\delta u\)</span> калори дулаан шаардагдана. Савааны <span class="math inline">\(dx\)</span> урттай нимгэн зүсмийн эзлэхүүн нь <span class="math inline">\(A\,dx\)</span> тул энэ зүсмийн температурыг 0-ээс <span class="math inline">\(u\)</span> хүртэл нэмэгдүүлэхэд <span class="math inline">\(c\delta uA\,dx\)</span> калори дулаан шаардагдана. Савааны <span class="math inline">\([x, x + \Delta x]\)</span> хэсгийн <strong>дулааны агууламж</strong></p>
+<p><span id="e9-5-4"><span class="math display">\[
+Q(t) = \int_x^{x + \Delta x} c\delta Au(x, t)\,dx \tag{4}
+\]</span></span></p>
+<p>нь энэ хэсгийг тэг температураас өгөгдсөн <span class="math inline">\(u(x, t)\)</span> температур хүртэл халаахад шаардагдах дулааны хэмжээ юм. Дулаан энэ хэсэгт зөвхөн үзүүрүүдээр нь орж гарах бөгөөд <span class="math inline">\(R = dQ/dt\)</span> тул <a href="#e9-5-3">(3)</a> тэгшитгэлээс</p>
+<p><span id="e9-5-5"><span class="math display">\[
+Q'(t) = KA[u_x(x + \Delta x, t) - u_x(x, t)] \tag{5}
+\]</span></span></p>
+<p>болохыг харна. Иймээс <a href="#e9-5-4">(4)</a> тэгшитгэлийг интеграл дотор нь дифференциалчилж, интегралын дундаж утгын теоремыг хэрэглэвэл <span class="math inline">\((x, x + \Delta x)\)</span> доторх ямар нэг <span class="math inline">\(\overline{x}\)</span>-ийн хувьд</p>
+<p><span id="e9-5-6"><span class="math display">\[
+Q'(t) = \int_x^{x + \Delta x} c\delta Au_t(x, t)\,dx = c\delta Au_t(\overline{x}, t)\,\Delta x \tag{6}
+\]</span></span></p>
+<p>болохыг харна. <a href="#e9-5-5">(5)</a> ба <a href="#e9-5-6">(6)</a> тэгшитгэлийн утгуудыг тэнцүүлбэл</p>
+<p><span id="e9-5-7"><span class="math display">\[
+c\delta Au_t(\overline{x}, t)\,\Delta x = KA[u_x(x + \Delta x, t) - u_x(x, t)] \tag{7}
+\]</span></span></p>
+<p>гарах тул</p>
+<p><span id="e9-5-8"><span class="math display">\[
+u_t(\overline{x}, t) = k\frac{u_x(x + \Delta x, t) - u_x(x, t)}{\Delta x}, \tag{8}
+\]</span></span></p>
+<p>энд</p>
+<p><span id="e9-5-9"><span class="math display">\[
+k = \frac{K}{c\delta} \tag{9}
+\]</span></span></p>
+<p>нь материалын <strong>температур дамжуулалтын коэффициент</strong> юм. Одоо <span class="math inline">\(\Delta x \to 0\)</span> үеийн хязгаарт шилжвэл <span class="math inline">\(\overline{x} \to x\)</span> (учир нь <span class="math inline">\(\overline{x}\)</span> нь тогтмол <span class="math inline">\(x\)</span> зүүн үзүүртэй <span class="math inline">\([x, x + \Delta x]\)</span> завсарт оршино). Тэгвэл <a href="#e9-5-8">(8)</a> тэгшитгэлийн хоёр тал нэг хэмжээст дулаан дамжуулалтын</p>
+<p><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} \tag{1}
+\]</span></p>
+<p>тэгшитгэлийн хоёр тал руу дөхнө. Ийнхүү хажуу тал нь дулаан тусгаарлагдсан нарийн саваан дахь <span class="math inline">\(u(x, t)\)</span> температур энэ тухайн уламжлалт дифференциал тэгшитгэлийг хангах ёстой.</p>
+</section>
+<section id="захын-нөхцөл" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="захын-нөхцөл">Захын нөхцөл</h2>
+<p>Одоо саваа <span class="math inline">\(x = 0\)</span>-оос <span class="math inline">\(x = L\)</span> хүртэл үргэлжлэх төгсгөлөг <span class="math inline">\(L\)</span> урттай гэж үзье. Түүний <span class="math inline">\(u(x, t)\)</span> температурын функц нь <a href="#e9-5-1">(1)</a> тэгшитгэлийн бүх боломжит шийдийн дундаас зохих нэмэлт нөхцөлүүдээр тодорхойлогдоно. Үнэндээ ердийн дифференциал тэгшитгэлийн шийдэд дурын <em>тогтмолууд</em> ордог бол тухайн уламжлалт дифференциал тэгшитгэлийн шийдэд ерөнхийдөө дурын <em>функцүүд</em> ордог. Халаасан савааны хувьд <span class="math inline">\(t = 0\)</span> агшин дахь температурын <span class="math inline">\(f(x)\)</span> функцийг нь зааж өгч болно. Үүнээс</p>
+<p><span id="e9-5-10"><span class="math display">\[
+u(x, 0) = f(x) \tag{10}
+\]</span></span></p>
+<p><em>анхны нөхцөл</em> гарна. Мөн савааны хоёр үзүүрт тогтмол температур зааж болно. Жишээлбэл үзүүр бүрийг тэг температуртай том мөсөн блокт шахсан бол</p>
+<p><span id="e9-5-11"><span class="math display">\[
+u(0, t) = u(L, t) = 0 \qquad (\text{бүх } t &gt; 0 \text{ үед}) \tag{11}
+\]</span></span></p>
+<p><em>төгсгөлийн нөхцөлүүд</em> гарна. Энэ бүгдийг нэгтгэвэл</p>
+<p><span id="e9-5-12a"><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} \qquad (0 &lt; x &lt; L, \ \ t &gt; 0); \tag{12a}
+\]</span></span></p>
+<p><span id="e9-5-12b"><span class="math display">\[
+u(0, t) = u(L, t) = 0 \qquad (t &gt; 0), \tag{12b}
+\]</span></span></p>
+<p><span id="e9-5-12c"><span class="math display">\[
+u(x, 0) = f(x) \qquad (0 &lt; x &lt; L) \tag{12c}
+\]</span></span></p>
+<p><strong>захын нөхцөлтэй бодлого</strong> гарна.</p>
+<p><a href="#f9-5-2">Зураг 9.5.2</a>-т (12) дахь захын нөхцөлтэй бодлогын геометр тайлбарыг өгөв: <span class="math inline">\(xt\)</span> хавтгайд будсан хязгааргүй зурвас дээр (хилийг нь оролцуулан) тасралтгүй <span class="math inline">\(u(x, t)\)</span> функцийг олох хэрэгтэй. Энэ функц зурвасын дотоод цэг бүрд <a href="#e9-5-12a">(12a)</a> дифференциал тэгшитгэлийг хангаж, зурвасын хил дээр <a href="#e9-5-12b">(12b)</a> ба <a href="#e9-5-12c">(12c)</a> дэх <em>захын нөхцөлүүдээр</em> заасан утгыг авах ёстой. <span class="math inline">\(f(x)\)</span> боломжийн функц бол ийм <span class="math inline">\(u(x, t)\)</span> функц оршин байх бөгөөд цор ганц байна гэж физик зөн совин сануулна.</p>
+<div id="f9-5-2" class="book-figure">
+<p><img src="images/fig-9-5-2.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.2.</strong> <a href="#e9-5-12a">(12a)</a>–<a href="#e9-5-12c">(12c)</a> тэгшитгэл дэх захын нөхцөлтэй бодлогын геометр тайлбар.</p>
+</div>
+<p>Савааны хоёр үзүүр тогтмол температуртай байхын оронд дулаан тусгаарлагдсан байж болно. Энэ тохиолдолд аль ч үзүүрээр дулаан урсахгүй тул <a href="#e9-5-2">(2)</a> тэгшитгэлээс харахад захын нөхцөлтэй бодлогын <a href="#e9-5-12b">(12b)</a> нөхцөлүүд (бүх <span class="math inline">\(t\)</span>-ийн хувьд)</p>
+<p><span id="e9-5-13"><span class="math display">\[
+u_x(0, t) = u_x(L, t) = 0 \tag{13}
+\]</span></span></p>
+<p>төгсгөлийн нөхцөлүүдээр солигдоно. Эсвэл савааны нэг үзүүр дулаан тусгаарлагдсан, нөгөө үзүүр нь тогтмол температуртай байж болно. Үүнийг болон төгсгөлийн бусад боломжийг Бодлогуудад авч үзнэ.</p>
+</section>
+<section id="шийдүүдийн-суперпозиц" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="шийдүүдийн-суперпозиц">Шийдүүдийн суперпозиц</h2>
+<p><a href="#e9-5-12a">(12a)</a> дахь дулаан дамжуулалтын тэгшитгэл <em>шугаман</em> гэдгийг анхаар. Өөрөөр хэлбэл <a href="#e9-5-12a">(12a)</a>-гийн хоёр шийдийн дурын <span class="math inline">\(u = c_1u_1 + c_2u_2\)</span> шугаман эвлүүлэг мөн <a href="#e9-5-12a">(12a)</a>-гийн шийд болно; энэ нь тухайн дифференциалчлалын шугаман чанараас шууд мөрдөнө. Мөн <span class="math inline">\(u_1\)</span> ба <span class="math inline">\(u_2\)</span> тус бүр <a href="#e9-5-12b">(12b)</a> дэх нөхцөлүүдийг хангадаг бол дурын <span class="math inline">\(u = c_1u_1 + c_2u_2\)</span> шугаман эвлүүлэг нь ч хангана. Иймээс <a href="#e9-5-12b">(12b)</a> дэх нөхцөлүүдийг <strong>нэгэн төрлийн</strong> захын нөхцөл гэнэ (хэдийгээр <em>шугаман</em> захын нөхцөл гэвэл илүү оносон нэр байж магадгүй). Харин <a href="#e9-5-12c">(12c)</a> дэх сүүлийн захын нөхцөл нэгэн төрлийн биш; энэ бол <strong>нэгэн төрлийн бус</strong> захын нөхцөл юм.</p>
+<p>Бидний (12) дахь захын нөхцөлтэй бодлогыг бодох ерөнхий стратеги нь <a href="#e9-5-12a">(12a)</a> тухайн уламжлалт дифференциал тэгшитгэл ба <a href="#e9-5-12b">(12b)</a> нэгэн төрлийн захын нөхцөлийг хоёуланг нь хангах <span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, <span class="math inline">\(u_3\)</span>, … функцүүдийг олж, дараа нь эдгээрийг барилгын блок мэт суперпозицоор нийлүүлэн <a href="#e9-5-12c">(12c)</a> нэгэн төрлийн бус нөхцөлийг ч хангах <span class="math inline">\(u = c_1u_1 + c_2u_2 + \cdots\)</span> шийд гаргахыг оролдох явдал байна. Энэ аргыг <a href="#ex9-5-1">Жишээ 1</a> үзүүлнэ.</p>
+<div id="ex9-5-1" class="book-example">
+<p><strong>Жишээ 1.</strong></p>
+<p><span class="math display">\[
+\begin{aligned} &amp;u_1(x, t) = e^{-t}\sin x, \quad u_2(x, t) = e^{-4t}\sin 2x \\ &amp;\text{ба} \quad u_3(x, t) = e^{-9t}\sin 3x \end{aligned}
+\]</span></p>
+<p>функц тус бүр <span class="math inline">\(u_t = u_{xx}\)</span> тэгшитгэлийг хангадгийг шууд орлуулж амархан шалгаж болно. Эдгээр функцийг ашиглан</p>
+<p><span id="e9-5-14a"><span class="math display">\[
+\frac{\partial u}{\partial t} = \frac{\partial^2u}{\partial x^2} \qquad (0 &lt; x &lt; \pi, \ \ t &gt; 0); \tag{14a}
+\]</span></span></p>
+<p><span id="e9-5-14b"><span class="math display">\[
+u(0, t) = u(\pi, t) = 0, \tag{14b}
+\]</span></span></p>
+<p><span id="e9-5-14c"><span class="math display">\[
+u(x, 0) = 80\sin^3x = 60\sin x - 20\sin 3x \tag{14c}
+\]</span></span></p>
+<p>захын нөхцөлтэй бодлогын шийдийг байгуул.</p>
+<p><strong>Бодолт.</strong></p>
+<p><span class="math display">\[
+\begin{aligned} u(x, t) &amp;= c_1u_1(x, t) + c_2u_2(x, t) + c_3u_3(x, t) \\ &amp;= c_1e^{-t}\sin x + c_2e^{-4t}\sin 2x + c_3e^{-9t}\sin 3x \end{aligned}
+\]</span></p>
+<p>хэлбэрийн дурын шугаман эвлүүлэг <a href="#e9-5-14a">(14a)</a> дифференциал тэгшитгэл ба <a href="#e9-5-14b">(14b)</a> дэх нэгэн төрлийн нөхцөлүүдийг хоёуланг нь хангана.</p>
+<p><span class="math display">\[
+u(x, 0) = c_1\sin x + c_2\sin 2x + c_3\sin 3x
+\]</span></p>
+<p>тул ердөө <span class="math inline">\(c_1 = 60\)</span>, <span class="math inline">\(c_2 = 0\)</span>, <span class="math inline">\(c_3 = -20\)</span> гэж сонгоход <a href="#e9-5-14c">(14c)</a> дэх нэгэн төрлийн бус нөхцөлийг ч хангаж чадахыг харна. Ийнхүү өгөгдсөн захын нөхцөлтэй бодлогын шийд нь</p>
+<p><span class="math display">\[
+u(x, t) = 60e^{-t}\sin x - 20e^{-9t}\sin 3x.
+\]</span></p>
+</div>
+<p>Нэгэн төрлийн бус захын нөхцөлийг суперпозицоор хангахад төгсгөлөг тооны нэгэн төрлийн шийд л хэрэгтэй болдгоороо Жишээ 1-ийн захын нөхцөлтэй бодлого онцгой хялбар. Ихэвчлэн <a href="#e9-5-12a">(12a)</a> ба <a href="#e9-5-12b">(12b)</a>-г хангах функцүүдийн <span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, <span class="math inline">\(u_3\)</span>, … гэсэн төгсгөлгүй дараалал шаардагддаг. Ийм үед бид</p>
+<p><span id="e9-5-15"><span class="math display">\[
+u(x, t) = \sum_{n=1}^\infty c_nu_n(x, t) \tag{15}
+\]</span></span></p>
+<p>гэсэн төгсгөлгүй цуваа бичиж, <a href="#e9-5-12c">(12c)</a>-г ч хангахаар <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span>, <span class="math inline">\(c_3\)</span>, … коэффициентүүдийг тодорхойлохыг оролдоно. (12) дахь захын нөхцөлтэй бодлогын шийд гарсан гэдэгт итгэлтэй байхын тулд энэ төгсгөлгүй цувааны ямар шинжийг шалгах ёстойг дараах зарчимд нэгтгэв.</p>
+<div id="t9-5-d1" class="book-theorem">
+<p><strong>Зарчим. Шийдүүдийн суперпозиц</strong></p>
+<p><span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, <span class="math inline">\(u_3\)</span>, … функц тус бүр (<span class="math inline">\(0 &lt; x &lt; L\)</span> ба <span class="math inline">\(t &gt; 0\)</span> үед) <a href="#e9-5-12a">(12a)</a> дифференциал тэгшитгэл ба <a href="#e9-5-12b">(12b)</a> дэх нэгэн төрлийн нөхцөлүүдийг хоёуланг нь хангадаг гэж үзье. Мөн <a href="#e9-5-15">(15)</a> тэгшитгэлийн коэффициентүүдийг дараах гурван шалгуурыг хангахаар сонгосон гэж үзье:</p>
+<ol type="1">
+<li><span class="math inline">\(0 &lt; x &lt; L\)</span> ба <span class="math inline">\(t &gt; 0\)</span> үед <a href="#e9-5-15">(15)</a> дахь цуваагаар тодорхойлогдох функц тасралтгүй бөгөөд (<span class="math inline">\(t\)</span>-ээр нэг удаа, <span class="math inline">\(x\)</span>-ээр хоёр удаа) гишүүнчлэн дифференциалчлагдана.</li>
+<li><span class="math inline">\(0 &lt; x &lt; L\)</span> үед <span class="math inline">\(\displaystyle\sum_{n=1}^\infty c_nu_n(x, 0) = f(x)\)</span>.</li>
+<li><span class="math inline">\(0 \leq x \leq L\)</span>, <span class="math inline">\(t \geq 0\)</span> зурвасын дотор <a href="#e9-5-15">(15)</a> тэгшитгэлээр, хил дээр нь <a href="#e9-5-12b">(12b)</a> ба <a href="#e9-5-12c">(12c)</a> дэх захын нөхцөлүүдээр тодорхойлогдох <span class="math inline">\(u(x, t)\)</span> функц тасралтгүй.</li>
+</ol>
+<p>Тэгвэл <span class="math inline">\(u(x, t)\)</span> нь (12) дахь захын нөхцөлтэй бодлогын шийд байна.</p>
+</div>
+<p>Дараа тайлбарлах хувьсагч ялгах аргад бид нэгэн төрлийн нөхцөлүүдийг хангах <span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, <span class="math inline">\(u_3\)</span>, … шийдүүдийг олох, <span class="math inline">\(t = 0\)</span> гэж орлуулахад <a href="#e9-5-15">(15)</a> тэгшитгэлийн цуваа нэгэн төрлийн бус нөхцөлийг хангахаар коэффициентүүдийг тодорхойлоход анхаарлаа төвлөрүүлнэ. Энэ үед бид захын нөхцөлтэй бодлогын зөвхөн <em>формал</em> цуваан шийдтэй болно; өөрөөр хэлбэл энэ нь дээр томьёолсон суперпозицын зарчмын (1) хэсэгт өгсөн тасралтгүй, дифференциалчлагдах нөхцөлүүдийг шалгах шаардлагатай шийд юм. <a href="#e9-5-12c">(12c)</a> дэх <span class="math inline">\(f(x)\)</span> функц хэсэгчлэн гөлгөр бол формал цуваан шийд эдгээр шаардлагыг үргэлж хангадаг бөгөөд цаашилбал захын нөхцөлтэй бодлогын цор ганц шийд байдгийг баталж болно. Баталгааг R. V. Churchill ба J. W. Brown, <em>Fourier Series and Boundary Value Problems</em>, 8th ed.&nbsp;(New York: McGraw-Hill, 2011) номын захын нөхцөлтэй бодлогын бүлгээс үз.</p>
+</section>
+<section id="хувьсагч-ялгах-арга" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="хувьсагч-ялгах-арга">Хувьсагч ялгах арга</h2>
+<p>Халаасан савааны (12) захын нөхцөлтэй бодлогыг бодох энэ аргыг <a href="./9-1.html">9.1-р хэсэгт</a> дурдсан дулааны судалгаандаа Фурье анх хэрэглэсэн. Эхлээд бид <span class="math inline">\(u_t = ku_{xx}\)</span> дифференциал тэгшитгэл ба <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> нэгэн төрлийн нөхцөлүүдийг хангах <span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, <span class="math inline">\(u_3\)</span>, … <em>бүрдүүлэгч</em> функцүүдийг хайна; эдгээр функц тус бүр</p>
+<p><span id="e9-5-16"><span class="math display">\[
+u(x, t) = X(x)T(t) \tag{16}
+\]</span></span></p>
+<p>гэсэн тусгай хэлбэртэй бөгөөд энд хувьсагчид нь «ялгагдсан», өөрөөр хэлбэл бүрдүүлэгч функц бүр нь (зөвхөн) <span class="math inline">\(x\)</span> байрлалын функц ба (зөвхөн) <span class="math inline">\(t\)</span> хугацааны функцийн үржвэр юм. <a href="#e9-5-16">(16)</a>-г <span class="math inline">\(u_t = ku_{xx}\)</span>-д орлуулбал <span class="math inline">\(XT' = kX''T\)</span> гарна; энд товчлохын тулд <span class="math inline">\(T'(t)\)</span>-г <span class="math inline">\(T'\)</span>, <span class="math inline">\(X''(x)\)</span>-ийг <span class="math inline">\(X''\)</span> гэж бичив. Хоёр талыг <span class="math inline">\(kXT\)</span>-д хуваавал</p>
+<p><span id="e9-5-17"><span class="math display">\[
+\frac{X''}{X} = \frac{T'}{kT} \tag{17}
+\]</span></span></p>
+<p>болно. <a href="#e9-5-17">(17)</a> тэгшитгэлийн зүүн тал нь зөвхөн <span class="math inline">\(x\)</span>-ийн, харин баруун тал нь зөвхөн <span class="math inline">\(t\)</span>-ийн функц юм. Баруун талд <span class="math inline">\(t\)</span>-г тогтмол барьвал <span class="math inline">\(x\)</span> өөрчлөгдөхөд зүүн талын <span class="math inline">\(X''/X\)</span> тогтмол байх ёстой. Мөн адил зүүн талд <span class="math inline">\(x\)</span>-ийг тогтмол барьвал <span class="math inline">\(t\)</span> өөрчлөгдөхөд баруун талын <span class="math inline">\(T'/kT\)</span> тогтмол байх ёстой. Иймээс энэ хоёр илэрхийлэл тус бүр нэг ижил <em>тогтмол</em> байх үед л тэнцэл биелж чадах бөгөөд бид түүнийг тохиромжтой байх үүднээс <span class="math inline">\(-\lambda\)</span> гэж тэмдэглэнэ. Тэгвэл <a href="#e9-5-17">(17)</a> тэгшитгэл</p>
+<p><span id="e9-5-18"><span class="math display">\[
+\frac{X''}{X} = \frac{T'}{kT} = -\lambda \tag{18}
+\]</span></span></p>
+<p>болох бөгөөд энэ нь</p>
+<p><span id="e9-5-19"><span class="math display">\[
+X''(x) + \lambda X(x) = 0, \tag{19}
+\]</span></span></p>
+<p><span id="e9-5-20"><span class="math display">\[
+T'(t) + \lambda kT(t) = 0 \tag{20}
+\]</span></span></p>
+<p>гэсэн хоёр тэгшитгэлээс бүрдэнэ. Эндээс <span class="math inline">\(X(x)\)</span> ба <span class="math inline">\(T(t)\)</span> нь <span class="math inline">\(\lambda\)</span> тогтмолын ямар нэг (нийтлэг) утганд <a href="#e9-5-19">(19)</a> ба <a href="#e9-5-20">(20)</a> ердийн дифференциал тэгшитгэлийг тус тусдаа хангавал <span class="math inline">\(u(x, t) = X(x)T(t)\)</span> үржвэр функц <span class="math inline">\(u_t = ku_{xx}\)</span> тухайн уламжлалт дифференциал тэгшитгэлийг хангах нь мөрдөнө.</p>
+<p>Эхлээд <span class="math inline">\(X(x)\)</span>-ийг авч үзье. Нэгэн төрлийн төгсгөлийн нөхцөлүүд нь</p>
+<p><span id="e9-5-21"><span class="math display">\[
+u(0, t) = X(0)T(t) = 0, \qquad u(L, t) = X(L)T(t) = 0. \tag{21}
+\]</span></span></p>
+<p><span class="math inline">\(T(t)\)</span> нь <span class="math inline">\(t\)</span>-ийн тривиал бус функц байх ёстой бол <a href="#e9-5-21">(21)</a> нь зөвхөн <span class="math inline">\(X(0) = X(L) = 0\)</span> үед биелж чадна. Ийнхүү <span class="math inline">\(X(x)\)</span> нь</p>
+<p><span id="e9-5-22"><span class="math display">\[
+\begin{aligned} X'' + \lambda X = 0&amp;, \\ X(0) = 0, \quad X(L) = 0&amp; \end{aligned} \tag{22}
+\]</span></span></p>
+<p>төгсгөлийн цэгийн бодлогыг хангах ёстой. Энэ бол үнэндээ <a href="./3-8.html">3.8-р хэсэгт</a> авч үзсэн төрлийн хувийн утгын бодлого юм. Тухайлбал тэр хэсгийн <a href="./3-8.html#ex3-8-3">Жишээ 3</a>-т <span class="math inline">\(\lambda\)</span> нь</p>
+<p><span id="e9-5-23"><span class="math display">\[
+\lambda_n = \frac{n^2\pi^2}{L^2}, \qquad n = 1, 2, 3, \ldots \tag{23}
+\]</span></span></p>
+<p>хувийн утгуудын нэг байх үед, зөвхөн тэр үед <a href="#e9-5-22">(22)</a> тривиал бус шийдтэй бөгөөд <span class="math inline">\(\lambda_n\)</span>-д харгалзах хувийн функц нь</p>
+<p><span id="e9-5-24"><span class="math display">\[
+X_n(x) = \sin\frac{n\pi x}{L}, \qquad n = 1, 2, 3, \ldots \tag{24}
+\]</span></span></p>
+<p>болохыг үзсэн.</p>
+<p><a href="#e9-5-23">(23)</a> ба <a href="#e9-5-24">(24)</a>-ийн цаадах үндэслэл дараах байсныг сана. <span class="math inline">\(\lambda = 0\)</span> бол <a href="#e9-5-22">(22)</a>-оос <span class="math inline">\(X(x) \equiv 0\)</span> гэж илт мөрдөнө. <span class="math inline">\(\lambda = -\alpha^2 &lt; 0\)</span> бол</p>
+<p><span class="math display">\[
+X(x) = A\cosh\alpha x + B\sinh\alpha x
+\]</span></p>
+<p>тул <span class="math inline">\(X(0) = 0 = X(L)\)</span> нөхцөлөөс <span class="math inline">\(A = B = 0\)</span> гэж мөрдөнө. Иймээс тривиал бус хувийн функц байх цорын ганц боломж нь <span class="math inline">\(\lambda = \alpha^2 &gt; 0\)</span>. Тэгвэл</p>
+<p><span class="math display">\[
+X(x) = A\cos\alpha x + B\sin\alpha x
+\]</span></p>
+<p>бөгөөд <span class="math inline">\(X(0) = 0 = X(L)\)</span> нөхцөлөөс <span class="math inline">\(A = 0\)</span> ба ямар нэг эерэг бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\alpha = n\pi/L\)</span> гэж мөрдөнө. (Хувьсагч ялгах явцад танил бус хувийн утгын бодлого гарах бүрд ерөнхийдөө <span class="math inline">\(\lambda = 0\)</span>, <span class="math inline">\(\lambda = -\alpha^2 &lt; 0\)</span>, <span class="math inline">\(\lambda = \alpha^2 &gt; 0\)</span> тохиолдлуудыг тусад нь авч үзэх ёстой.)</p>
+<p>Одоо <span class="math inline">\(\lambda\)</span> тогтмол нь <a href="#e9-5-23">(23)</a>-д жагсаасан хувийн утгуудын нэг байх ёстойг мэдсэн тул <a href="#e9-5-20">(20)</a> тэгшитгэл рүү анхаарлаа хандуулъя. Эдгээр боломжийн <span class="math inline">\(n\)</span> дүгээрийн хувьд <a href="#e9-5-20">(20)</a> тэгшитгэлийг, эерэг бүхэл <span class="math inline">\(n\)</span> бүрд өөр өөр <span class="math inline">\(T_n(t)\)</span> шийд гарна гэж тооцож</p>
+<p><span id="e9-5-25"><span class="math display">\[
+T_n' + \frac{n^2\pi^2k}{L^2}T_n = 0 \tag{25}
+\]</span></span></p>
+<p>гэж бичнэ. Энэ тэгшитгэлийн тривиал бус шийд нь</p>
+<p><span id="e9-5-26"><span class="math display">\[
+T_n(t) = \exp\left(-n^2\pi^2kt/L^2\right). \tag{26}
+\]</span></span></p>
+<p>Интегралчлалын дурын тогтмолыг дараа нь (үндсэндээ) оруулах тул энд орхив.</p>
+<p>Ахицаа дүгнэвэл, бид <a href="#e9-5-24">(24)</a> ба <a href="#e9-5-26">(26)</a>-д өгөгдсөн <span class="math inline">\(\{X_n\}_1^\infty\)</span> ба <span class="math inline">\(\{T_n\}_1^\infty\)</span> гэсэн хоорондоо холбоотой хоёр функцийн дарааллыг оллоо. Эдгээр хамтдаа</p>
+<p><span id="e9-5-27"><span class="math display">\[
+u_n(x, t) = X_n(x)T_n(t) = \exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L} \tag{27}
+\]</span></span></p>
+<p>(<span class="math inline">\(n = 1, 2, 3, \ldots\)</span>) бүрдүүлэгч үржвэр функцүүдийн дарааллыг өгнө. Эдгээр функц тус бүр <span class="math inline">\(u_t = ku_{xx}\)</span> дулаан дамжуулалтын тэгшитгэл ба <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> нэгэн төрлийн нөхцөлүүдийг хоёуланг нь хангана. Одоо бид <span class="math inline">\(u(x, 0) = f(x)\)</span> нэгэн төрлийн бус нөхцөлийг ч хангахыг оролдож, эдгээр функцийг нэгтгэнэ (<em>суперпозиц</em>). Ингэж</p>
+<p><span id="e9-5-28"><span class="math display">\[
+u(x, t) = \sum_{n=1}^\infty c_nu_n(x, t) = \sum_{n=1}^\infty c_n\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L} \tag{28}
+\]</span></span></p>
+<p>төгсгөлгүй цувааг байгуулна. Одоо <span class="math inline">\(0 &lt; x &lt; L\)</span> үед</p>
+<p><span id="e9-5-29"><span class="math display">\[
+u(x, 0) = \sum_{n=1}^\infty c_n\sin\frac{n\pi x}{L} = f(x) \tag{29}
+\]</span></span></p>
+<p>байхаар <span class="math inline">\(\{c_n\}_1^\infty\)</span> тогтмол коэффициентүүдийг тодорхойлох л үлдлээ. Харин <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> бүрд</p>
+<p><span id="e9-5-30"><span class="math display">\[
+c_n = b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx \tag{30}
+\]</span></span></p>
+<p>гэж сонговол энэ нь <span class="math inline">\(f(x)\)</span>-ийн <span class="math inline">\([0, L]\)</span> дээрх Фурьегийн цуваа болно. Ийнхүү дараах үр дүн гарав.</p>
+<div id="t9-5-1" class="book-theorem">
+<p><strong>Теорем 1. Үзүүрүүд нь тэг температуртай халаасан саваа</strong></p>
+<p>Үзүүрүүд нь тэг температуртай халаасан савааны (12) захын нөхцөлтэй бодлого</p>
+<p><span id="e9-5-31"><span class="math display">\[
+u(x, t) = \sum_{n=1}^\infty b_n\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L} \tag{31}
+\]</span></span></p>
+<p>формал цуваан шийдтэй; энд <span class="math inline">\(\{b_n\}\)</span> нь савааны анхны <span class="math inline">\(f(x) = u(x, 0)\)</span> температурын функцийн, <a href="#e9-5-30">(30)</a> тэгшитгэлээр өгөгдөх Фурьегийн синусын коэффициентүүд юм.</p>
+</div>
+<p><strong>Тайлбар.</strong> <a href="#e9-5-31">(31)</a>-д <span class="math inline">\(t \to \infty\)</span> үеийн хязгаарт гишүүнчлэн шилжвэл <span class="math inline">\(u(x, \infty) \equiv 0\)</span> гарах бөгөөд савааны хоёр үзүүрийг тэг температурт барьж байгаа тул энэ нь бидний хүлээж байсан үр дүн юм.</p>
+<p>Сөрөг экспоненциал үржигдэхүүнүүд байгаа учраас <a href="#e9-5-31">(31)</a> тэгшитгэлийн цуваан шийд <span class="math inline">\(t\)</span> маш бага биш л бол ихэвчлэн нэлээд хурдан нийлдэг. Иймээс тоон тооцоонд ашиглахад тохиромжтой. Бодлого, жишээнд ашиглахад зориулж, түгээмэл зарим материалын <span class="math inline">\(k\)</span> температур дамжуулалтын коэффициентийн утгыг <a href="#f9-5-3">Зураг 9.5.3</a>-ын хүснэгтэд жагсаав.</p>
+<div id="f9-5-3" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Материал</th>
+<th style="text-align: center;"><span class="math inline">\(k\)</span> (см²/с)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Мөнгө</td>
+<td style="text-align: center;">1.70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Зэс</td>
+<td style="text-align: center;">1.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Хөнгөн цагаан</td>
+<td style="text-align: center;">0.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Төмөр</td>
+<td style="text-align: center;">0.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Бетон</td>
+<td style="text-align: center;">0.005</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 9.5.3.</strong> Зарим материалын температур дамжуулалтын коэффициент.</p>
+</div>
+<div id="ex9-5-2" class="book-example">
+<p><strong>Жишээ 2. Үзүүрүүд нь мөсөнд байгаа хөрч буй саваа.</strong> <span class="math inline">\(L = 50\)</span> см урттай савааг температур нь хаа сайгүй <span class="math inline">\(u_0 = 100^\circ\)</span>C болтол уурт байлгажээ. <span class="math inline">\(t = 0\)</span> агшинд хажуу гадаргууг нь дулаан тусгаарлаж, хоёр үзүүрийг <span class="math inline">\(0^\circ\)</span>C-ийн мөсөнд суулгав. Саваа (a) төмөр; (b) бетон бол хагас цагийн дараах дунд цэгийн температурыг бод.</p>
+<p><strong>Бодолт.</strong> Энэ савааны <span class="math inline">\(u(x, t)\)</span> температурын функцийн захын нөхцөлтэй бодлого нь</p>
+<p><span class="math display">\[
+\begin{aligned} &amp;u_t = ku_{xx}, \\ &amp;u(0, t) = u(L, t) = 0; \\ &amp;u(x, 0) = u_0. \end{aligned}
+\]</span></p>
+<p><a href="./9-2.html#ex9-2-1">9.2-р хэсгийн Жишээ 1</a>-д гаргасан</p>
+<p><span class="math display">\[
+f(t) = \frac{4}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}\sin\frac{n\pi t}{L} = \begin{cases} +1, &amp; 0 &lt; t &lt; L \text{ бол,} \\ -1, &amp; -L &lt; t &lt; 0 \text{ бол} \end{cases}
+\]</span></p>
+<p>дөрвөлжин долгионы цувааг сана. Эндээс <span class="math inline">\(f(x) \equiv u_0\)</span>-ийн Фурьегийн синусын цуваа <span class="math inline">\(0 &lt; x &lt; L\)</span> үед</p>
+<p><span class="math display">\[
+f(x) = \frac{4u_0}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>гэж мөрдөнө. Иймээс <a href="#e9-5-31">(31)</a> тэгшитгэлийн Фурьегийн коэффициентүүд нь</p>
+<p><span class="math display">\[
+b_n = \begin{cases} \dfrac{4u_0}{n\pi}, &amp; n \text{ сондгой бол,} \\ 0, &amp; n \text{ тэгш бол,} \end{cases}
+\]</span></p>
+<p>савааны температурын функц нь</p>
+<p><span class="math display">\[
+u(x, t) = \frac{4u_0}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}\exp\left(-\frac{n^2\pi^2kt}{L^2}\right)\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>гэж өгөгдөнө. <a href="#f9-5-4">Зураг 9.5.4</a>-т <span class="math inline">\(u_0 = 100\)</span>, <span class="math inline">\(L = 50\)</span> үеийн <span class="math inline">\(u = u(x, t)\)</span>-ийн графикийг үзүүлэв. <span class="math inline">\(t\)</span> өсөхөд савааны хамгийн их температур (илт дунд цэгт нь байгаа) жигд буурахыг харна. <span class="math inline">\(t = 1800\)</span> секундийн дараах <span class="math inline">\(x = 25\)</span> дунд цэгийн температур нь<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span class="math display">\[
+u(25, 1800) = \frac{400}{\pi}\sum_{n \text{ сондгой}}\frac{(-1)^{(n-1)/2}}{n}\exp\left(-\frac{18n^2\pi^2k}{25}\right).
+\]</span></p>
+<p><strong>(a)</strong> <a href="#f9-5-4">Зураг 9.5.4</a>-т ашигласан <span class="math inline">\(k = 0.15\)</span> утганд энэ цуваа</p>
+<p><span class="math display">\[
+u(25, 1800) \approx 43.8519 - 0.0029 + 0.0000 - \cdots \approx 43.85^\circ\text{C}
+\]</span></p>
+<p>гэж өгнө. Энэ <span class="math inline">\(u(25, 1800) \approx 43.85\)</span> утга нь <a href="#f9-5-4">Зураг 9.5.4</a>-т үзүүлсэн температурын гадаргуугийн нэг «үзүүрт» харагдах <span class="math inline">\(u = u(x, 1800)\)</span> босоо огтлолын муруйн (<span class="math inline">\(x = 25\)</span> дунд цэг дэх) хамгийн их өндөр юм.</p>
+<p><strong>(b)</strong> Бетоны <span class="math inline">\(k = 0.005\)</span> утганд</p>
+<p><span class="math display">\[
+\begin{aligned} u(25, 1800) \approx {}&amp; 122.8795 - 30.8257 + 10.4754 - 3.1894 \\ &amp;+ 0.7958 - 0.1572 + 0.0242 - 0.0029 \\ &amp;+ 0.0003 - 0.0000 + \cdots \approx 100.00^\circ\text{C} \end{aligned}
+\]</span></p>
+<p>гэж өгнө. Ийнхүү бетон бол маш үр дүнтэй дулаан тусгаарлагч юм.</p>
+</div>
+<div id="f9-5-4" class="book-figure">
+<p><img src="images/fig-9-5-4.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.4.</strong> Жишээ 2-ын <span class="math inline">\(u(x, t)\)</span> температурын функцийн график.</p>
+</div>
+</section>
+<section id="дулаан-тусгаарлагдсан-төгсгөлийн-нөхцөл" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="дулаан-тусгаарлагдсан-төгсгөлийн-нөхцөл">Дулаан тусгаарлагдсан төгсгөлийн нөхцөл</h2>
+<p>Одоо</p>
+<p><span id="e9-5-32a"><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} \qquad (0 &lt; x &lt; L, \ \ t &gt; 0); \tag{32a}
+\]</span></span></p>
+<p><span id="e9-5-32b"><span class="math display">\[
+u_x(0, t) = u_x(L, t) = 0, \tag{32b}
+\]</span></span></p>
+<p><span id="e9-5-32c"><span class="math display">\[
+u(x, 0) = f(x) \tag{32c}
+\]</span></span></p>
+<p>захын нөхцөлтэй бодлогыг авч үзье. Энэ нь <span class="math inline">\(f(x)\)</span> анхны температуртай, <span class="math inline">\(L\)</span> урттай боловч хоёр үзүүр нь дулаан тусгаарлагдсан саваанд харгалзана. <span class="math inline">\(u(x, t) = X(x)T(t)\)</span> хувьсагч ялгалт <a href="#e9-5-16">(16)</a>–<a href="#e9-5-20">(20)</a> тэгшитгэлийнхтэй яг адил явагдана. Харин <a href="#e9-5-32b">(32b)</a> дэх нэгэн төрлийн төгсгөлийн нөхцөлүүдээс <span class="math inline">\(X'(0) = X'(L) = 0\)</span> гарна. Ийнхүү <span class="math inline">\(X(x)\)</span> нь</p>
+<p><span id="e9-5-33"><span class="math display">\[
+\begin{aligned} X'' + \lambda X = 0&amp;; \\ X'(0) = 0, \quad X'(L) = 0&amp; \end{aligned} \tag{33}
+\]</span></span></p>
+<p>төгсгөлийн цэгийн бодлогыг хангах ёстой. Хувийн утгуудын хувьд <span class="math inline">\(\lambda = 0\)</span>, <span class="math inline">\(\lambda = -\alpha^2 &lt; 0\)</span>, <span class="math inline">\(\lambda = \alpha^2 &gt; 0\)</span> боломжуудыг дахин тусад нь авч үзэх ёстой.</p>
+<p><span class="math inline">\(\lambda = 0\)</span> үед <span class="math inline">\(X'' = 0\)</span>-ийн ерөнхий шийд нь <span class="math inline">\(X(x) = Ax + B\)</span> тул <span class="math inline">\(X'(x) = A\)</span>. Иймээс <a href="#e9-5-33">(33)</a> дахь төгсгөлийн нөхцөлүүд <span class="math inline">\(A = 0\)</span> байхыг шаардах боловч <span class="math inline">\(B\)</span> тэг биш байж болно. Хувийн функцийн тогтмол үржвэр нь хувийн функц тул <span class="math inline">\(B\)</span>-д хүссэн тогтмол утгаа сонгож болно. Ийнхүү <span class="math inline">\(B = 1\)</span> үед тэг хувийн утга ба түүнд харгалзах хувийн функц болох</p>
+<p><span id="e9-5-34"><span class="math display">\[
+\lambda_0 = 0, \quad X_0(x) \equiv 1 \tag{34}
+\]</span></span></p>
+<p>гарна. <a href="#e9-5-20">(20)</a> тэгшитгэлд <span class="math inline">\(\lambda = 0\)</span> гэвэл <span class="math inline">\(T'(t) = 0\)</span> гарах тул мөн <span class="math inline">\(T_0(t) \equiv 1\)</span> гэж авч болно.</p>
+<p><span class="math inline">\(\lambda = -\alpha^2 &lt; 0\)</span> үед <span class="math inline">\(X'' - \alpha^2X = 0\)</span> тэгшитгэлийн ерөнхий шийд нь</p>
+<p><span class="math display">\[
+X(x) = A\cosh\alpha x + B\sinh\alpha x
+\]</span></p>
+<p>бөгөөд зөвхөн <span class="math inline">\(A = B = 0\)</span> үед <span class="math inline">\(X'(0) = X'(L) = 0\)</span> болохыг хялбархан шалгана. Ийнхүү сөрөг хувийн утга байхгүй.</p>
+<p><span class="math inline">\(\lambda = \alpha^2 &gt; 0\)</span> үед <span class="math inline">\(X'' + \alpha^2X = 0\)</span>-ийн ерөнхий шийд нь</p>
+<p><span class="math display">\[
+\begin{aligned} X(x) &amp;= A\cos\alpha x + B\sin\alpha x, \\ X'(x) &amp;= -A\alpha\sin\alpha x + B\alpha\cos\alpha x. \end{aligned}
+\]</span></p>
+<p>Иймээс <span class="math inline">\(X'(0) = 0\)</span>-оос <span class="math inline">\(B = 0\)</span> гэж мөрдөх ба дараа нь</p>
+<p><span class="math display">\[
+X'(L) = -A\alpha\sin\alpha L = 0
+\]</span></p>
+<p>нь <span class="math inline">\(\alpha L\)</span> нь <span class="math inline">\(\pi\)</span>-ийн бүхэл үржвэр байхыг шаардана; учир нь тривиал бус шийд гарахын тулд <span class="math inline">\(\alpha \neq 0\)</span>, <span class="math inline">\(A \neq 0\)</span> байх ёстой. Ийнхүү <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> үед</p>
+<p><span id="e9-5-35"><span class="math display">\[
+\lambda_n = \alpha_n^2 = \frac{n^2\pi^2}{L^2}, \quad X_n(x) = \cos\frac{n\pi x}{L} \tag{35}
+\]</span></span></p>
+<p>гэсэн хувийн утга ба харгалзах хувийн функцүүдийн төгсгөлгүй дараалалтай боллоо. Өмнөхтэй яг адилаар <span class="math inline">\(\lambda = n^2\pi^2/L^2\)</span> үеийн <a href="#e9-5-20">(20)</a> тэгшитгэлийн шийд нь <span class="math inline">\(T_n(t) = \exp\left(-n^2\pi^2kt/L^2\right)\)</span>.</p>
+<p>Иймээс нэгэн төрлийн нөхцөлүүдийг хангах үржвэр функцүүд нь <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> үед</p>
+<p><span id="e9-5-36"><span class="math display">\[
+u_0(x, t) \equiv 1; \quad u_n(x, t) = \exp\left(-n^2\pi^2kt/L^2\right)\cos\frac{n\pi x}{L} \tag{36}
+\]</span></span></p>
+<p>байна.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Иймээс туршилтын шийд нь</p>
+<p><span id="e9-5-37"><span class="math display">\[
+u(x, t) = c_0 + \sum_{n=1}^\infty c_n\exp\left(-n^2\pi^2kt/L^2\right)\cos\frac{n\pi x}{L}. \tag{37}
+\]</span></span></p>
+<p><span class="math inline">\(u(x, 0) = f(x)\)</span> нэгэн төрлийн бус нөхцөлийг хангахын тулд <a href="#e9-5-37">(37)</a> тэгшитгэл <span class="math inline">\(t = 0\)</span> үед</p>
+<p><span id="e9-5-38"><span class="math display">\[
+f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n\cos\frac{n\pi x}{L} \tag{38}
+\]</span></span></p>
+<p>Фурьегийн косинусын цуваа болж хувирахыг бид мэдээж хүснэ; энд <span class="math inline">\(n = 0, 1, 2, \ldots\)</span> үед</p>
+<p><span id="e9-5-39"><span class="math display">\[
+a_n = \frac{2}{L}\int_0^L f(x)\cos\frac{n\pi x}{L}\,dx. \tag{39}
+\]</span></span></p>
+<p>Ийнхүү дараах үр дүн гарав.</p>
+<div id="t9-5-2" class="book-theorem">
+<p><strong>Теорем 2. Үзүүрүүд нь дулаан тусгаарлагдсан халаасан саваа</strong></p>
+<p>Үзүүрүүд нь дулаан тусгаарлагдсан халаасан савааны (32) захын нөхцөлтэй бодлого</p>
+<p><span id="e9-5-40"><span class="math display">\[
+u(x, t) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n\exp\left(-n^2\pi^2kt/L^2\right)\cos\frac{n\pi x}{L} \tag{40}
+\]</span></span></p>
+<p>формал цуваан шийдтэй; энд <span class="math inline">\(\{a_n\}\)</span> нь савааны анхны <span class="math inline">\(f(x) = u(x, 0)\)</span> температурын функцийн, <a href="#e9-5-39">(39)</a>-өөр өгөгдөх Фурьегийн косинусын коэффициентүүд юм.</p>
+</div>
+<p><strong>Тайлбар.</strong></p>
+<p><span id="e9-5-41"><span class="math display">\[
+\lim_{t \to \infty} u(x, t) = \frac{a_0}{2} = \frac{1}{L}\int_0^L f(x)\,dx \tag{41}
+\]</span></span></p>
+<p>буюу анхны температурын дундаж утга болохыг анхаар. Савааны хажуу гадаргуу ба үзүүрүүд хоёулаа дулаан тусгаарлагдсан тул анхны дулааны агууламж нь эцэстээ саваа даяар жигд тархана.</p>
+<div id="ex9-5-3" class="book-example">
+<p><strong>Жишээ 3. Үзүүрүүд нь дулаан тусгаарлагдсан хөрч буй саваа.</strong> Жишээ 2-ынхтай ижил 50 см саваа авч үзье, гэхдээ одоо анхны температурыг нь <a href="#f9-5-5">Зураг 9.5.5</a>-д графикийг нь зурсан «гурвалжин функцээр» өгсөн гэе. <span class="math inline">\(t = 0\)</span> агшинд савааны хажуу гадаргуу <em>болон</em> хоёр үзүүрийг дулаан тусгаарлана. Тэгвэл түүний <span class="math inline">\(u(x, t)\)</span> температурын функц</p>
+<p><span class="math display">\[
+\begin{aligned} &amp;u_t = ku_{xx}, \\ &amp;u_x(0, t) = u_x(50, t) = 0, \\ &amp;u(x, 0) = f(x) \end{aligned}
+\]</span></p>
+<p>захын нөхцөлтэй бодлогыг хангана. Одоо <a href="./9-3.html#e9-3-15">9.3-р хэсгийн (15)</a> тэгшитгэлийн тэгш гурвалжин долгионы цуваанд (завсрын уртыг тэнд <span class="math inline">\(2L\)</span> гэж тэмдэглэсэн) <span class="math inline">\(L = 25\)</span> гэж орлуулж, дараа нь 4-өөр үржүүлбэл бидний анхны температурын функцийн (<span class="math inline">\(0 &lt; x &lt; 50\)</span> үеийн)</p>
+<p><span class="math display">\[
+f(x) = 50 - \frac{400}{\pi^2}\sum_{n \text{ сондгой}}\frac{1}{n^2}\cos\frac{n\pi x}{25}
+\]</span></p>
+<p>Фурьегийн косинусын цуваа гарна. Гэвч <span class="math inline">\(L = 50\)</span> үеийн <a href="#e9-5-40">(40)</a> цувааны гишүүдтэй тааруулахын тулд <span class="math inline">\(\cos(n\pi x/25)\)</span> биш, <span class="math inline">\(\cos(n\pi x/50)\)</span> хэлбэрийн гишүүд гаргах хэрэгтэй. Иймээс бид хаа сайгүй <span class="math inline">\(n\)</span>-ийг <span class="math inline">\(n/2\)</span>-оор сольж, цувааг</p>
+<p><span class="math display">\[
+f(x) = 50 - \frac{1600}{\pi^2}\sum_{n = 2, 6, 10, \ldots}\frac{1}{n^2}\cos\frac{n\pi x}{50}
+\]</span></p>
+<p>хэлбэрээр дахин бичнэ; нийлбэр <span class="math inline">\(4m - 2\)</span> хэлбэрийн бүх эерэг бүхэл тоогоор авагдахыг анхаар. Тэгвэл <a href="#t9-5-2">Теорем 2</a>-оос савааны температурын функц</p>
+<p><span class="math display">\[
+u(x, t) = 50 - \frac{1600}{\pi^2}\sum_{n = 2, 6, 10, \ldots}\frac{1}{n^2}\exp\left(-\frac{n^2\pi^2kt}{2500}\right)\cos\frac{n\pi x}{50}
+\]</span></p>
+<p>гэж мөрдөнө.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <a href="#f9-5-6">Зураг 9.5.6</a>-д эхний 1200 секундийн <span class="math inline">\(u = u(x, t)\)</span> графикийг үзүүлэв. Саваан дахь температур <span class="math inline">\(x = 25\)</span> дунд цэгт хурц максимумтай эхэлж, <span class="math inline">\(t\)</span> өсөхөд саваан дахь дулаан дахин хуваарилагдах тусам хурдан «дундажлагдаж» байгааг харж болно.</p>
+</div>
+<div id="f9-5-5" class="book-figure">
+<p><img src="images/fig-9-5-5.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.5.</strong> Жишээ 3-ын анхны температурын <span class="math inline">\(u(x, 0) = f(x)\)</span> функцийн график.</p>
+</div>
+<div id="f9-5-6" class="book-figure">
+<p><img src="images/fig-9-5-6.png" class="wide img-fluid"></p>
+<p><strong>Зураг 9.5.6.</strong> Жишээ 3-ын <span class="math inline">\(u(x, t)\)</span> температурын функцийн график.</p>
+</div>
+<p>Эцэст нь, бид (12) ба (32) захын нөхцөлтэй бодлогыг <span class="math inline">\(L\)</span> урттай саваанд зориулж томьёолсон боловч эдгээр нь гурван хэмжээст огторгуйн <span class="math inline">\(0 \leq x \leq L\)</span> төгсгөлгүй хавтан доторх <span class="math inline">\(u(x, t)\)</span> температурыг ч загварчилдгийг тэмдэглэе; үүнд түүний анхны <span class="math inline">\(f(x)\)</span> температур зөвхөн <span class="math inline">\(x\)</span>-ээс хамаарах бөгөөд <span class="math inline">\(x = 0\)</span> ба <span class="math inline">\(x = L\)</span> хоёр тал нь хоёулаа дулаан тусгаарлагдсан эсвэл хоёулаа тэг температурт баригдсан байх ёстой.</p>
+</section>
+<section id="s9-5-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s9-5-problems">9.5 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-9.html#ans-9-5">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–12 дахь захын нөхцөлтэй бодлогыг бод.</em></p>
+<p><strong>1.</strong> <span class="math inline">\(u_t = 3u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; \pi\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(\pi, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4\sin 2x\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(u_t = 10u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 5\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u_x(0, t) = u_x(5, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 7\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(u_t = 2u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 1\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(1, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 5\sin\pi x - \frac{1}{5}\sin 3\pi x\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; \pi\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(\pi, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4\sin 4x\cos 2x\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(u_t = 2u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 3\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u_x(0, t) = u_x(3, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4\cos\frac{2}{3}\pi x - 2\cos\frac{4}{3}\pi x\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(2u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 1\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(1, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4\sin\pi x\cos^3\pi x\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(3u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 2\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u_x(0, t) = u_x(2, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = \cos^22\pi x\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 2\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u_x(0, t) = u_x(2, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 10\cos\pi x\cos 3\pi x\)</span></p>
+<p><strong>9.</strong> <span class="math inline">\(10u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 5\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(5, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 25\)</span></p>
+<p><strong>10.</strong> <span class="math inline">\(5u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 10\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(10, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4x\)</span></p>
+<p><strong>11.</strong> <span class="math inline">\(5u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 10\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u_x(0, t) = u_x(10, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = 4x\)</span></p>
+<p><strong>12.</strong> <span class="math inline">\(u_t = u_{xx}\)</span>, <span class="math inline">\(0 &lt; x &lt; 100\)</span>, <span class="math inline">\(t &gt; 0\)</span>; <span class="math inline">\(u(0, t) = u(100, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = x(100 - x)\)</span></p>
+<p><strong>13.</strong> <strong>Халаасан саваа.</strong> Хажуу гадаргуу нь дулаан тусгаарлагдсан, 40 см урттай савааг жигд <span class="math inline">\(100^\circ\)</span>C температур хүртэл халааж, <span class="math inline">\(t = 0\)</span> агшинд хоёр үзүүрийг нь <span class="math inline">\(0^\circ\)</span>C-ийн мөсөнд суулгасан гэж үзье. <strong>(a)</strong> Савааны <span class="math inline">\(u(x, t)\)</span> температурын формал цуваан шийдийг ол. <strong>(b)</strong> Саваа зэс бол 5 минутын дараа дунд цэгийн температур <span class="math inline">\(15^\circ\)</span>C орчим болохыг харуул. <strong>(c)</strong> Саваа бетон бол дунд цэг нь <span class="math inline">\(15^\circ\)</span>C хүртэл хөрөхөд шаардагдах хугацааг цувааны эхний гишүүнийг ашиглан ол.</p>
+<p><strong>14.</strong> <strong>Халаасан саваа.</strong> Хажуу гадаргуу нь дулаан тусгаарлагдсан, 50 см урттай зэс саваа <span class="math inline">\(u(x, 0) = 2x\)</span> анхны температуртай бөгөөд <span class="math inline">\(t = 0\)</span> агшинд хоёр үзүүрийг нь дулаан тусгаарлана. <strong>(a)</strong> <span class="math inline">\(u(x, t)\)</span>-г ол. <strong>(b)</strong> 1 минутын дараа <span class="math inline">\(x = 10\)</span> дахь температур хэд байх вэ? <strong>(c)</strong> Ойролцоогоор хэр удаан хугацааны дараа <span class="math inline">\(x = 10\)</span> дахь температур <span class="math inline">\(45^\circ\)</span>C болох вэ?</p>
+<p><strong>15.</strong> <strong>Хавтан доторх температурын урсгал.</strong> <span class="math inline">\(0 \leq x \leq L\)</span> хавтангийн хоёр талыг тэг температурт барьж байгаа бөгөөд хавтангийн анхны температурыг <span class="math inline">\(0 &lt; x &lt; L/2\)</span> үед <span class="math inline">\(u(x, 0) = A\)</span> (тогтмол), <span class="math inline">\(L/2 &lt; x &lt; L\)</span> үед <span class="math inline">\(u(x, 0) = 0\)</span> гэж өгсөн.</p>
+<p><span class="math display">\[
+u(x, t) = \frac{4A}{\pi}\sum_{n=1}^\infty\frac{\sin^2(n\pi/4)}{n}\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>формал цуваан шийдийг гарга.</p>
+<p><strong>16.</strong> <strong>Хоёр хавтан доторх температурын урсгал.</strong> Хоёр төмөр хавтан тус бүр 25 см зузаан. Анх нэг нь бүхэлдээ <span class="math inline">\(100^\circ\)</span>C, нөгөө нь <span class="math inline">\(0^\circ\)</span>C температуртай. <span class="math inline">\(t = 0\)</span> агшинд тэдгээрийг талаар нь нийлүүлж, гадна талуудыг нь <span class="math inline">\(0^\circ\)</span>C-д барина. <strong>(a)</strong> Бодлого 15-ын үр дүнг ашиглан хагас цагийн дараа нийтлэг талынх нь температур ойролцоогоор <span class="math inline">\(22^\circ\)</span>C болохыг шалга. <strong>(b)</strong> Харин хоёр хавтан бетон гэж үзье. Нийтлэг тал нь <span class="math inline">\(22^\circ\)</span>C температурт хүрэхэд хэр удах вэ?</p>
+<p><strong>17.</strong> <strong>Тогтворжсон ба шилжилтийн температур.</strong> <span class="math inline">\(u(x, 0) = f(x)\)</span> анхны температуртай, хажуу талаараа дулаан тусгаарлагдсан савааны үзүүрүүд <span class="math inline">\(u(0, t) = A\)</span> ба <span class="math inline">\(u(L, t) = B\)</span> тогтмол температуртай байг. <strong>(a)</strong> <span class="math inline">\(t \to +\infty\)</span> үед <span class="math inline">\(u(x, t)\)</span> нь захын нөхцөлтэй бодлогод <span class="math inline">\(u_t = 0\)</span> гэж авахад харгалзах <strong>тогтворжсон температур</strong> <span class="math inline">\(u_{\text{ss}}(x)\)</span> рүү дөхдөг нь туршилтаар ажиглагддаг. Ийнхүү <span class="math inline">\(u_{\text{ss}}(x)\)</span> нь</p>
+<p><span class="math display">\[
+\frac{\partial^2u_{\text{ss}}}{\partial x^2} = 0; \quad u_{\text{ss}}(0) = A, \quad u_{\text{ss}}(L) = B
+\]</span></p>
+<p>төгсгөлийн цэгийн бодлогын шийд юм. <span class="math inline">\(u_{\text{ss}}(x)\)</span>-ийг ол. <strong>(b)</strong> <span class="math inline">\(u_{\text{tr}}(x, t)\)</span> <strong>шилжилтийн температурыг</strong></p>
+<p><span class="math display">\[
+u_{\text{tr}}(x, t) = u(x, t) - u_{\text{ss}}(x)
+\]</span></p>
+<p>гэж тодорхойлдог. <span class="math inline">\(u_{\text{tr}}\)</span> нь</p>
+<p><span class="math display">\[
+\begin{aligned} &amp;\frac{\partial u_{\text{tr}}}{\partial t} = k\frac{\partial^2u_{\text{tr}}}{\partial x^2}; \\ &amp;u_{\text{tr}}(0, t) = u_{\text{tr}}(L, t) = 0, \\ &amp;u_{\text{tr}}(x, 0) = g(x) = f(x) - u_{\text{ss}}(x) \end{aligned}
+\]</span></p>
+<p>захын нөхцөлтэй бодлогыг хангахыг харуул. <strong>(c)</strong> <a href="#e9-5-30">(30)</a> ба <a href="#e9-5-31">(31)</a> томьёоноос</p>
+<p><span class="math display">\[
+\begin{aligned} u(x, t) &amp;= u_{\text{ss}}(x) + u_{\text{tr}}(x, t) \\ &amp;= u_{\text{ss}}(x) + \sum_{n=1}^\infty c_n\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L} \end{aligned}
+\]</span></p>
+<p>гэж дүгнэ; энд</p>
+<p><span class="math display">\[
+c_n = \frac{2}{L}\int_0^L[f(x) - u_{\text{ss}}(x)]\sin\frac{n\pi x}{L}\,dx.
+\]</span></p>
+<p><em>Бодлого 18–21 нь хажуу талаараа дулаан тусгаарлагдсан саваа доторх дулааны урсгалыг судална.</em></p>
+<p><strong>18.</strong> Хажуу талаараа дулаан тусгаарлагдсан, <span class="math inline">\(L = 50\)</span> урттай, <span class="math inline">\(k = 1\)</span> температур дамжуулалтын коэффициенттэй саваа <span class="math inline">\(u(x, 0) = 0\)</span> анхны температуртай, үзүүрүүд нь <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(50, t) = 100\)</span> температуртай гэж үзье. Бодлого 17-гийн үр дүнг хэрэглэж</p>
+<p><span class="math display">\[
+u(x, t) = 2x - \frac{200}{\pi}\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}\exp\left(-n^2\pi^2kt/2500\right)\sin\frac{n\pi x}{50}
+\]</span></p>
+<p>болохыг харуул.</p>
+<p><strong>19.</strong> Хажуу талаараа дулаан тусгаарлагдсан саваа дотор нэг куб сантиметр тутамд секундэд <span class="math inline">\(q(x, t)\)</span> калори хурдтайгаар дулаан үүсдэг гэж үзье. Энэ хэсгийн дулаан дамжуулалтын тэгшитгэлийн гаргалгааг өргөтгөж</p>
+<p><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} + \frac{q(x, t)}{c\delta}
+\]</span></p>
+<p>тэгшитгэлийг гарга.</p>
+<p><strong>20.</strong> Хажуу талаараа дулаан тусгаарлагдсан саваагаар урсах гүйдэл тогтмол хурдтайгаар дулаан үүсгэдэг гэж үзье; тэгвэл Бодлого 19-өөс</p>
+<p><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} + C
+\]</span></p>
+<p>тэгшитгэл гарна. <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> ба <span class="math inline">\(u(x, 0) = f(x)\)</span> захын нөхцөлүүдийг авъя. <strong>(a)</strong></p>
+<p><span class="math display">\[
+0 = k\frac{d^2u_{\text{ss}}}{dx^2} + C, \quad u_{\text{ss}}(0) = u_{\text{ss}}(L) = 0
+\]</span></p>
+<p>гэж тодорхойлогдох <span class="math inline">\(u_{\text{ss}}(x)\)</span> тогтворжсон температурыг ол. <strong>(b)</strong></p>
+<p><span class="math display">\[
+u_{\text{tr}}(x, t) = u(x, t) - u_{\text{ss}}(x)
+\]</span></p>
+<p>шилжилтийн температур</p>
+<p><span class="math display">\[
+\begin{aligned} &amp;\frac{\partial u_{\text{tr}}}{\partial t} = k\frac{\partial^2u_{\text{tr}}}{\partial x^2}; \\ &amp;u_{\text{tr}}(0, t) = u_{\text{tr}}(L, t) = 0, \\ &amp;u_{\text{tr}}(x, 0) = g(x) = f(x) - u_{\text{ss}}(x) \end{aligned}
+\]</span></p>
+<p>захын нөхцөлтэй бодлогыг хангахыг харуул. Иймээс <a href="#e9-5-30">(30)</a> ба <a href="#e9-5-31">(31)</a> томьёоноос<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p><span class="math display">\[
+u(x, t) = u_{\text{ss}}(x) + \sum_{n=1}^\infty c_n\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>гэж дүгнэ; энд</p>
+<p><span class="math display">\[
+c_n = \frac{2}{L}\int_0^L[f(x) - u_{\text{ss}}(x)]\sin\frac{n\pi x}{L}\,dx.
+\]</span></p>
+<p><strong>21.</strong> Бодлого 20-ийн (a) хэсгийн хариу нь</p>
+<p><span class="math display">\[
+u_{\text{ss}}(x) = Cx(L - x)/2k.
+\]</span></p>
+<p>Бодлого 20-д <span class="math inline">\(f(x) \equiv 0\)</span>, өөрөөр хэлбэл халж буй саваа анх тэг температуртай бол (b) хэсгийн үр дүнгээс</p>
+<p><span class="math display">\[
+\begin{aligned} u(x, t) = {}&amp; \frac{Cx}{2k}(L - x) \\ &amp;- \frac{4CL^2}{k\pi^3}\sum_{n \text{ сондгой}}\frac{1}{n^3}\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L} \end{aligned}
+\]</span></p>
+<p>гэж гарга.</p>
+<p><strong>22.</strong> <strong>Нүцгэн утас.</strong> <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> ба <span class="math inline">\(u(x, 0) = f(x)\)</span> байх нүцгэн нарийн утасны <span class="math inline">\(u(x, t)\)</span> температурыг авч үзье. Утас хажуу талаараа дулаан тусгаарлагдаагүй бөгөөд (тогтмол тэг температуртай) хүрээлэн буй орчинд <span class="math inline">\(u(x, t)\)</span>-д пропорционал хурдтайгаар дулаанаа алдана. <strong>(a)</strong> Бодлого 19-өөс</p>
+<p><span class="math display">\[
+\frac{\partial u}{\partial t} = k\frac{\partial^2u}{\partial x^2} - hu
+\]</span></p>
+<p>гэж дүгнэ; энд <span class="math inline">\(h\)</span> эерэг тогтмол. <strong>(b)</strong> Дараа нь</p>
+<p><span class="math display">\[
+u(x, t) = e^{-ht}v(x, t)
+\]</span></p>
+<p>гэж орлуулж, <span class="math inline">\(v(x, t)\)</span> нь <a href="#e9-5-30">(30)</a> ба <a href="#e9-5-31">(31)</a>-ээр өгөгдсөн шийдтэй захын нөхцөлтэй бодлогыг хангахыг харуул. Иймээс</p>
+<p><span class="math display">\[
+u(x, t) = e^{-ht}\sum_{n=1}^\infty c_n\exp\left(-n^2\pi^2kt/L^2\right)\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>гэж дүгнэ; энд</p>
+<p><span class="math display">\[
+c_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx.
+\]</span></p>
+<p><strong>23.</strong> <strong>Хөрч буй хавтан.</strong> <span class="math inline">\(K\)</span> дулаан дамжуулалтын коэффициенттэй, <span class="math inline">\(0 \leq x \leq L\)</span> мужийг эзлэх хавтанг авч үзье. Ньютоны хөрөлтийн хуулийн дагуу хавтангийн тал бүр (тэг температуртай) хүрээлэн буй орчинд нэг квадрат сантиметр тутамд секундэд <span class="math inline">\(Hu\)</span> калори хурдтайгаар дулаан алддаг гэж үзье. <a href="#e9-5-2">(2)</a> тэгшитгэлээс хавтан дахь <span class="math inline">\(u(x, t)\)</span> температур</p>
+<p><span class="math display">\[
+hu(0, t) - u_x(0, t) = 0 = hu(L, t) + u_x(L, t)
+\]</span></p>
+<p>захын нөхцөлүүдийг хангахыг гарга; энд <span class="math inline">\(h = H/K\)</span>.</p>
+<p><strong>24.</strong> <strong>Хажуу талаараа дулаан тусгаарлагдсан саваа.</strong> Хажуу талаараа дулаан тусгаарлагдсан, <span class="math inline">\(L\)</span> урттай, <span class="math inline">\(k\)</span> температур дамжуулалтын коэффициенттэй, <span class="math inline">\(u(x, 0) = f(x)\)</span> анхны температуртай саваа <span class="math inline">\(x = L\)</span> үзүүртээ дулаан тусгаарлагдсан, <span class="math inline">\(x = 0\)</span> үзүүртээ тэг температурт баригдсан гэж үзье. <strong>(a)</strong> Хувьсагчдыг ялгаж, хувийн функцүүд нь <em>сондгой</em> <span class="math inline">\(n\)</span>-ийн хувьд</p>
+<p><span class="math display">\[
+X_n(x) = \sin\frac{n\pi x}{2L}
+\]</span></p>
+<p>болохыг харуул. <strong>(b)</strong> <a href="./9-3.html#s9-3-problems">9.3-р хэсгийн Бодлого 21</a>-ийн сондгой хагас үржвэрт синусын цувааг ашиглан</p>
+<p><span class="math display">\[
+u(x, t) = \sum_{n \text{ сондгой}} c_n\exp\left(-n^2\pi^2kt/4L^2\right)\sin\frac{n\pi x}{2L}
+\]</span></p>
+<p>шийдийг гарга; энд</p>
+<p><span class="math display">\[
+c_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{2L}\,dx.
+\]</span></p>
+</section>
+<section id="s9-5-app" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s9-5-app">9.5 Хэрэглээ. Халаасан савааны судалгаа</h2>
+<p>(Компьютерийн хэрэгсэл ашигласан нэмэлт материал: <a href="https://bit.ly/3bh2F3l">bit.ly/3bh2F3l</a>.)</p>
+<p>Эхлээд <span class="math inline">\(L = 50\)</span> см урттай, жигд <span class="math inline">\(u_0 = 100^\circ\)</span>C анхны температуртай, <span class="math inline">\(k = 0.15\)</span> (төмрийн) температур дамжуулалтын коэффициенттэй, Жишээ 2-ын халаасан савааны</p>
+<p><span class="math display">\[
+u(x, t) = \frac{4u_0}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}\exp\left(-\frac{n^2\pi^2kt}{L^2}\right)\sin\frac{n\pi x}{L}
+\]</span></p>
+<p>температурын функцийг тоогоор судалъя. Дараах MATLAB функц энэ цувааны эхний <span class="math inline">\(N\)</span> тэг биш гишүүнийг нийлбэрлэнэ.</p>
+<pre><code>function u = u(x,t)
+k = 0.15;               % төмрийн температур дамжуулалт
+L = 50;                 % савааны урт
+u0 = 100;               % анхны температур
+S = 0;                  % анхны нийлбэр
+N = 50;                 % гишүүдийн тоо
+for n = 1:2:2*N+1;
+     S = S +(1/n)*exp(-n^2*pi^2*k*t/L^2).*sin(n*pi*x/L);
+end
+u = 4*u0*S/pi;</code></pre>
+<p>Энэ функцийг <a href="#f9-5-7">Зураг 9.5.7</a>–<a href="#f9-5-10">Зураг 9.5.10</a>-ийг зурахад ашигласан. Харгалзах <em>Maple</em> ба <em>Mathematica</em> функцүүдийг энэ номыг дагалдах хэрэглээний гарын авлагад өгсөн. Практикт <span class="math inline">\(N = 50\)</span> гишүүн нь 10 секунд (эсвэл түүнээс удаан хугацаа) өнгөрсний дараах <span class="math inline">\(u(x, t)\)</span>-ийн утгыг <span class="math inline">\(0 \leq x \leq 50\)</span> завсар даяар аравтын хоёр орны нарийвчлалтай өгөхөд хангалттай. (Энэ мэдэгдлийг та хэрхэн шалгах вэ?)</p>
+<p><a href="#f9-5-7">Зураг 9.5.7</a>-гийн <span class="math inline">\(u(x, 30)\)</span>-ийн график нь 30 секундийн дараа саваа зөвхөн хоёр үзүүрийнхээ ойролцоо мэдэгдэхүйц хөрсөн бөгөөд <span class="math inline">\(10 \leq x \leq 40\)</span> үед температур нь <span class="math inline">\(100^\circ\)</span>C орчим хэвээр байгааг харуулна. <a href="#f9-5-8">Зураг 9.5.8</a>-д 30 минутын дараах <span class="math inline">\(u(x, 1800)\)</span>-ийн графикийг үзүүлсэн бөгөөд энэ нь савааны хамгийн их температур үргэлж <span class="math inline">\(x = 25\)</span> дунд цэгт нь байдаг гэсэн баримтыг (?) харуулж байна.</p>
+<p><a href="#f9-5-9">Зураг 9.5.9</a>-д үзүүлсэн хоёр цагийн хугацааны <span class="math inline">\(u(25, t)\)</span>-ийн график нь дунд цэгийн температур <span class="math inline">\(50^\circ\)</span> хүртэл буурахад 1500 секундээс (25 минутаас) арай илүү хугацаа шаардагдахыг илтгэнэ. <a href="#f9-5-10">Зураг 9.5.10</a>-т <span class="math inline">\(u = 50\)</span> хэвтээ шулуунтай огтлолцох цэгийнх нь ойролцоох графикийг томруулж үзүүлсэн бөгөөд үүнд үнэндээ 1578 секунд (26 мин 18 с) орчим шаардагдахыг харуулна.</p>
+<div id="f9-5-7" class="book-figure">
+<p><img src="images/fig-9-5-7.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.7.</strong> 30 секундийн дараах савааны температурыг өгөх <span class="math inline">\(u(x, 30)\)</span>-ийн график. Интерактив хувилбар: <a href="https://bit.ly/3DJrPDT">bit.ly/3DJrPDT</a>.</p>
+</div>
+<div id="f9-5-8" class="book-figure">
+<p><img src="images/fig-9-5-8.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.8.</strong> 30 минутын дараах савааны температурыг өгөх <span class="math inline">\(u(x, 1800)\)</span>-ийн график. Интерактив хувилбар: <a href="https://bit.ly/3DJrPDT">bit.ly/3DJrPDT</a>.</p>
+</div>
+<div id="f9-5-9" class="book-figure">
+<p><img src="images/fig-9-5-9.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.9.</strong> Савааны дунд цэгийн температурыг өгөх <span class="math inline">\(u(25, t)\)</span>-ийн график.</p>
+</div>
+<div id="f9-5-10" class="book-figure">
+<p><img src="images/fig-9-5-10.png" class="img-fluid"></p>
+<p><strong>Зураг 9.5.10.</strong> Савааны дунд цэгийн температурыг өгөх <span class="math inline">\(u(25, t)\)</span>-ийн графикийн томруулсан хэсэг.</p>
+</div>
+<section id="одоо-таны-ээлж" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="одоо-таны-ээлж">Одоо таны ээлж</h3>
+<p>Тогтмол <span class="math inline">\(f(x) = T_0 = 100\)</span> анхны температуртай өөрийн гэсэн савааг ийм байдлаар судлахын тулд</p>
+<p><span class="math display">\[
+L = 100 + 10p \quad \text{ба} \quad k = 1 + (0.1)q
+\]</span></p>
+<p>гэж авъя; энд <span class="math inline">\(p\)</span> нь таны оюутны дугаарын хамгийн их, <span class="math inline">\(q\)</span> нь хамгийн бага тэг биш цифр.</p>
+<ol type="1">
+<li>Савааны хоёр үзүүрийг хоёуланг нь тэг температурт барьж байвал дунд цэгийн температур <span class="math inline">\(50^\circ\)</span> хүртэл буурахад хэр удахыг (секунд хүртэл нарийвчлалтай) тодорхойл.</li>
+<li>Савааны <span class="math inline">\(x = L\)</span> үзүүр дулаан тусгаарлагдсан, харин <span class="math inline">\(x = 0\)</span> үзүүр тэг температурт баригдсан бол <span class="math inline">\(u(x, t)\)</span> температурын функцийг энэ хэсгийн Бодлого 24-ийн цуваагаар өгнө. Савааны аль ч цэг дэх хамгийн их температур <span class="math inline">\(50^\circ\)</span> болоход хэр удахыг тодорхойл.</li>
+</ol>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 621-р хуудсанд <span class="math inline">\((-1)^{n+1}\)</span> гэж хэвлэжээ. Нийлбэр зөвхөн сондгой <span class="math inline">\(n\)</span>-ээр авагдах тул тэр нь үргэлж <span class="math inline">\(+1\)</span> болно; <span class="math inline">\(\sin(n\pi/2) = (-1)^{(n-1)/2}\)</span> байх ёстой бөгөөд дараагийн тоон утгуудын тэмдэг үүнтэй таарна.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 623-р хуудсанд илтгэгчийн хасах тэмдэг орхигдож <span class="math inline">\(\exp\left(n^2\pi^2kt/L^2\right)\)</span> гэж хэвлэжээ.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 624-р хуудсанд нийлбэрийн өмнөх коэффициентийг <span class="math inline">\(1600/n^2\)</span> гэж хэвлэжээ; өмнөх томьёоноос харахад <span class="math inline">\(1600/\pi^2\)</span> байх ёстой.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 626-р хуудсанд (34) ба (35) гэж хэвлэжээ; Бодлого 17-гийн адил <a href="#e9-5-30">(30)</a> ба <a href="#e9-5-31">(31)</a> томьёо байх ёстой.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./9-4.html" class="pagination-link" aria-label="9.4 Фурьегийн цувааны хэрэглээ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">9.4 Фурьегийн цувааны хэрэглээ</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./9-6.html" class="pagination-link" aria-label="9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл">
+        <span class="nav-page-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

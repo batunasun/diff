@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6.4 Шугаман бус механик систем – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./6-5.html" rel="next">
+<link href="./6-3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6-1.html">6. Шугаман бус систем ба үзэгдэл</a></li><li class="breadcrumb-item"><a href="./6-4.html">6.4 Шугаман бус механик систем</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#байрлалхурдны-фазын-хавтгай" id="toc-байрлалхурдны-фазын-хавтгай" class="nav-link active" data-scroll-target="#байрлалхурдны-фазын-хавтгай">Байрлал–хурдны фазын хавтгай</a></li>
+  <li><a href="#замхралтай-шугаман-бус-хэлбэлзэл" id="toc-замхралтай-шугаман-бус-хэлбэлзэл" class="nav-link" data-scroll-target="#замхралтай-шугаман-бус-хэлбэлзэл">Замхралтай шугаман бус хэлбэлзэл</a></li>
+  <li><a href="#шугаман-бус-дүүжин" id="toc-шугаман-бус-дүүжин" class="nav-link" data-scroll-target="#шугаман-бус-дүүжин">Шугаман бус дүүжин</a></li>
+  <li><a href="#замхралгүй-хэлбэлзлийн-үе" id="toc-замхралгүй-хэлбэлзлийн-үе" class="nav-link" data-scroll-target="#замхралгүй-хэлбэлзлийн-үе">Замхралгүй хэлбэлзлийн үе</a></li>
+  <li><a href="#замхралтай-дүүжингийн-хэлбэлзэл" id="toc-замхралтай-дүүжингийн-хэлбэлзэл" class="nav-link" data-scroll-target="#замхралтай-дүүжингийн-хэлбэлзэл">Замхралтай дүүжингийн хэлбэлзэл</a></li>
+  <li><a href="#s6-4-problems" id="toc-s6-4-problems" class="nav-link" data-scroll-target="#s6-4-problems">6.4 Бодлогууд</a>
+  <ul class="collapse">
+  <li><a href="#замхралтай-дүүжингийн-критик-цэг" id="toc-замхралтай-дүүжингийн-критик-цэг" class="nav-link" data-scroll-target="#замхралтай-дүүжингийн-критик-цэг">Замхралтай дүүжингийн критик цэг</a></li>
+  <li><a href="#масс-пүршний-системийн-критик-цэг" id="toc-масс-пүршний-системийн-критик-цэг" class="nav-link" data-scroll-target="#масс-пүршний-системийн-критик-цэг">Масс-пүршний системийн критик цэг</a></li>
+  <li><a href="#физик-системийн-критик-цэг" id="toc-физик-системийн-критик-цэг" class="nav-link" data-scroll-target="#физик-системийн-критик-цэг">Физик системийн критик цэг</a></li>
+  <li><a href="#хэлбэлзлийн-үе" id="toc-хэлбэлзлийн-үе" class="nav-link" data-scroll-target="#хэлбэлзлийн-үе">Хэлбэлзлийн үе</a></li>
+  </ul></li>
+  <li><a href="#s6-4-app" id="toc-s6-4-app" class="nav-link" data-scroll-target="#s6-4-app">6.4 Хэрэглээ. Рэлей, ван дер Пол, ФитцХью–Нагумогийн тэгшитгэл; <em>SIR</em> загвар ба COVID-19</a>
+  <ul class="collapse">
+  <li><a href="#рэлейн-тэгшитгэл" id="toc-рэлейн-тэгшитгэл" class="nav-link" data-scroll-target="#рэлейн-тэгшитгэл">Рэлейн тэгшитгэл</a></li>
+  <li><a href="#ван-дер-полын-тэгшитгэл" id="toc-ван-дер-полын-тэгшитгэл" class="nav-link" data-scroll-target="#ван-дер-полын-тэгшитгэл">Ван дер Полын тэгшитгэл</a></li>
+  <li><a href="#фитцхьюнагумогийн-тэгшитгэлүүд" id="toc-фитцхьюнагумогийн-тэгшитгэлүүд" class="nav-link" data-scroll-target="#фитцхьюнагумогийн-тэгшитгэлүүд">ФитцХью–Нагумогийн тэгшитгэлүүд</a></li>
+  <li><a href="#sir-загвар-ба-covid-19" id="toc-sir-загвар-ба-covid-19" class="nav-link" data-scroll-target="#sir-загвар-ба-covid-19"><em>SIR</em> загвар ба COVID-19</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6-1.html">6. Шугаман бус систем ба үзэгдэл</a></li><li class="breadcrumb-item"><a href="./6-4.html">6.4 Шугаман бус механик систем</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s6-4" class="quarto-section-identifier">6.4 Шугаман бус механик систем</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Одоо 6.1 ба 6.2-р хэсгийн чанарын аргуудыг <a href="#f6-4-1">Зураг 6.4.1</a>-д үзүүлсэн пүршинд холбосон масс зэрэг энгийн механик системийг шинжлэхэд хэрэглэе. <span class="math inline">\(m\)</span> нь тохирох нэгжийн систем дэх масс, <span class="math inline">\(x(t)\)</span> нь <span class="math inline">\(t\)</span> хугацаан дахь массын (пүрш суниагүй байх) тэнцвэрийн байрлалаас шилжсэн шилжилт байг. Өмнө нь бид пүршнээс масст үйлчлэх <span class="math inline">\(F(x)\)</span> хүчийг үргэлж <span class="math inline">\(x\)</span>-ийн <em>шугаман</em> функц, <span class="math inline">\(F(x) = -kx\)</span> гэж үзэж ирсэн (Хукийн хууль). Гэвч бодит байдалд байгаль дахь пүрш бүр (өчүүхэн ч гэсэн) шугаман бус байдаг. Түүгээр ч барахгүй зарим автомашины явах эд ангийн пүршийг зориуд шугаман бусаар зохиодог. Тиймээс энд бид шугаман бус байдлын нөлөөг тусгайлан сонирхоно.</p>
+<div id="f6-4-1" class="book-figure">
+<p><img src="images/fig-6-4-1.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.1.</strong> Пүршинд холбосон масс.</p>
+</div>
+<p>Иймд одоо <span class="math inline">\(F(x)\)</span> хүчний функцийг шугаман бус байж болно гэж үзье. <span class="math inline">\(x = 0\)</span> тэнцвэрийн байрлалд <span class="math inline">\(F(0) = 0\)</span> тул <span class="math inline">\(F\)</span>-ийг</p>
+<p><span id="e6-4-1"><span class="math display">\[
+F(x) = -kx + \alpha x^2 + \beta x^3 + \cdots \tag{1}
+\]</span></span></p>
+<p>хэлбэрийн зэрэгт цуваанд задардаг гэж үзэж болно. <span class="math inline">\(x\)</span> хангалттай бага үед пүршний хариу үйлчлэл шилжилтийн эсрэг чиглэлтэй байхаар <span class="math inline">\(k &gt; 0\)</span> гэж авна. Мөн ижил зайн эерэг, сөрөг шилжилтийн хувьд пүршний хариу үйлчлэл тэгш хэмтэй гэж үзвэл <span class="math inline">\(F(-x) = -F(x)\)</span>, өөрөөр хэлбэл <span class="math inline">\(F\)</span> нь <em>сондгой</em> функц болно. Энэ тохиолдолд <a href="#e6-4-1">(1)</a>-ийн <span class="math inline">\(x^n\)</span>-ийн коэффициент <span class="math inline">\(n\)</span> тэгш үед тэг байх тул эхний шугаман бус гишүүн нь <span class="math inline">\(x^3\)</span> агуулсан гишүүн болно.</p>
+<p>Иймээс шугаман бус пүршний энгийн математик загвар болгож, <a href="#e6-4-1">(1)</a>-ийн 3-аас их зэргийн бүх гишүүнийг орхин</p>
+<p><span id="e6-4-2"><span class="math display">\[
+F(x) = -kx + \beta x^3 \tag{2}
+\]</span></span></p>
+<p>гэж авъя. Тэгвэл <span class="math inline">\(m\)</span> массын хөдөлгөөний тэгшитгэл нь</p>
+<p><span id="e6-4-3"><span class="math display">\[
+mx'' = -kx + \beta x^3 \tag{3}
+\]</span></span></p>
+<p>болно.</p>
+<section id="байрлалхурдны-фазын-хавтгай" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="байрлалхурдны-фазын-хавтгай">Байрлал–хурдны фазын хавтгай</h2>
+<p><span class="math inline">\(x(t)\)</span> <em>байрлалтай</em> массын</p>
+<p><span id="e6-4-4"><span class="math display">\[
+y(t) = x'(t) \tag{4}
+\]</span></span></p>
+<p><em>хурдыг</em> оруулбал <a href="#e6-4-3">(3)</a>-аас нэгдүгээр эрэмбийн эквивалент</p>
+<p><span id="e6-4-5"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= y, \\
+m\frac{dy}{dt} &amp;= -kx + \beta x^3
+\end{aligned} \tag{5}
+\]</span></span></p>
+<p>систем гарна. Энэ системийн фазын хавтгайн траектори нь пүршинд холбосон массын хөдөлгөөнийг дүрслэх байрлал–хурдны график юм. Энэ системийн траекториудыг илээр олохын тулд</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{-kx + \beta x^3}{my}
+\]</span></p>
+<p>гэж бичвэл<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span class="math display">\[
+my\,dy + (kx - \beta x^3)\,dx = 0
+\]</span></p>
+<p>болно. Интегралчилбал ердийн траекторын</p>
+<p><span id="e6-4-6"><span class="math display">\[
+\tfrac{1}{2}my^2 + \tfrac{1}{2}kx^2 - \tfrac{1}{4}\beta x^4 = E \tag{6}
+\]</span></span></p>
+<p>тэгшитгэл гарна. <span class="math inline">\(K.E. = \frac{1}{2}my^2\)</span> нь <span class="math inline">\(y\)</span> хурдтай массын кинетик энерги тул интегралчлалын дурын тогтмолыг <span class="math inline">\(E\)</span> гэж бичсэн бөгөөд пүршний потенциал энергийг</p>
+<p><span id="e6-4-7"><span class="math display">\[
+P.E. = \tfrac{1}{2}kx^2 - \tfrac{1}{4}\beta x^4 \tag{7}
+\]</span></span></p>
+<p>гэж тодорхойлох нь зүй ёсны хэрэг. Тэгвэл <a href="#e6-4-6">(6)</a> нь <span class="math inline">\(K.E. + P.E. = E\)</span> хэлбэртэй болох тул <span class="math inline">\(E\)</span> тогтмол нь масс-пүршний системийн бүрэн энерги болж таарна. Ийнхүү <a href="#e6-4-6">(6)</a> нь пүршинд холбосон массын <em>замхралгүй</em> хөдөлгөөний энерги хадгалагдахыг илэрхийлнэ.</p>
+<p>Массын төлөв байдал <a href="#e6-4-2">(2)</a>-ын шугаман бус гишүүний тэмдгээс хамаарна. Пүршийг</p>
+<ul>
+<li><span class="math inline">\(\beta &lt; 0\)</span> бол <em>хатуу</em>,</li>
+<li><span class="math inline">\(\beta &gt; 0\)</span> бол <em>зөөлөн</em></li>
+</ul>
+<p>гэнэ. Хоёр тохиолдлыг тус тусад нь авч үзье.</p>
+<p><strong>Хатуу пүршний хэлбэлзэл:</strong> <span class="math inline">\(\beta &lt; 0\)</span> бол <a href="#e6-4-5">(5)</a>-ын хоёр дахь тэгшитгэл <span class="math inline">\(my' = -x\left(|\beta|x^2 + k\right)\)</span> хэлбэртэй болох тул системийн цорын ганц критик цэг нь координатын эх <span class="math inline">\((0, 0)\)</span> гэж гарна. Траектори бүр</p>
+<p><span id="e6-4-8"><span class="math display">\[
+\tfrac{1}{2}my^2 + \tfrac{1}{2}kx^2 + \tfrac{1}{4}|\beta|x^4 = E &gt; 0 \tag{8}
+\]</span></span></p>
+<p>нь <a href="#f6-4-2">Зураг 6.4.2</a>-т үзүүлсэнтэй адил зууван битүү муруй бөгөөд иймээс <span class="math inline">\((0, 0)\)</span> тогтвортой төв юм. <span class="math inline">\((x(t), y(t))\)</span> цэг траекторыг цагийн зүүний дагуу тойроход массын <span class="math inline">\(x(t)\)</span> байрлал ба <span class="math inline">\(y(t)\)</span> хурд <a href="#f6-4-3">Зураг 6.4.3</a>-д дүрсэлснээр ээлжлэн хэлбэлзэнэ. <span class="math inline">\(y &gt; 0\)</span> үед масс баруун тийш (<span class="math inline">\(x\)</span> өснө), <span class="math inline">\(y &lt; 0\)</span> үед зүүн тийш хөдөлнө. Ийнхүү шугаман бус хатуу пүршинд холбосон массын төлөв байдал <span class="math inline">\(\beta = 0\)</span> шугаман пүршинд холбосон массынхтай (6.1-р хэсгийн <a href="./6-1.html#ex6-1-3">Жишээ 3</a>-ынх шиг) чанарын хувьд төстэй. Харин шугаман ба шугаман бус тохиолдлын нэг ялгаа нь шугаман пүршинд холбосон массын хэлбэлзлийн <span class="math inline">\(T = 2\pi\sqrt{m/k}\)</span> үе анхны нөхцөлөөс хамаардаггүй бол шугаман бус пүршинд холбосон массын үе <span class="math inline">\(x(0)\)</span> анхны байрлал ба <span class="math inline">\(y(0)\)</span> анхны хурднаас хамаардаг явдал юм (Бодлого 21–26).</p>
+<div id="f6-4-2" class="book-figure">
+<p><img src="images/fig-6-4-2.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.2.</strong> <span class="math inline">\(m = k = 2\)</span>, <span class="math inline">\(\beta = -4 &lt; 0\)</span> байх хатуу масс-пүршний системийн байрлал–хурдны фазын хавтгайн зураг.</p>
+</div>
+<div id="f6-4-3" class="book-figure">
+<p><img src="images/fig-6-4-3.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.3.</strong> <span class="math inline">\(m = k = 2\)</span>, <span class="math inline">\(\beta = -4 &lt; 0\)</span> байх хатуу масс-пүршний системийн байрлал ба хурдны шийдийн муруйнууд.</p>
+</div>
+<p><strong>Тайлбар.</strong> Хатуу пүршний <span class="math inline">\(mx'' = -kx - |\beta|x^3\)</span> тэгшитгэл нэгдүгээр эрэмбийн эквивалент</p>
+<p><span class="math display">\[
+x' = y, \quad y' = -\frac{k}{m}x - \frac{|\beta|}{m}x^3
+\]</span></p>
+<p>системтэй ба Якобийн матриц нь</p>
+<p><span class="math display">\[
+\mathbf{J}(x, y) = \begin{bmatrix} 0 &amp; 1 \\[1ex] -\dfrac{k}{m} - \dfrac{3|\beta|}{m}x^2 &amp; 0 \end{bmatrix}, \quad \text{иймд} \quad \mathbf{J}(0, 0) = \left[\begin{array}{cc}0 &amp; 1 \\ -\omega^2 &amp; 0\end{array}\right]
+\]</span></p>
+<p>(ердийн адил <span class="math inline">\(k/m = \omega^2\)</span> гэж бичив). Сүүлчийн матриц <span class="math inline">\(\lambda^2 + \omega^2 = 0\)</span> характеристик тэгшитгэлтэй, <span class="math inline">\(\lambda_1, \lambda_2 = \pm\omega i\)</span> цэвэр хуурмаг хувийн утгуудтай. Ийнхүү 6.1-р хэсгийн <a href="./6-1.html#ex6-1-3">Жишээ 3</a>-т<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> ажигласанчлан, шугаманчилсан <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2x\)</span> систем <span class="math inline">\((0, 0)\)</span> критик цэг дээр тогтвортой төвтэй. Гэвч дифференциал тэгшитгэлийн шугаман бус куб гишүүн нь шугаман системийн (<a href="./6-1.html#f6-1-8">Зураг 6.1.8</a>-ынх шиг) эллипс траекториудыг <a href="#f6-4-2">Зураг 6.4.2</a>-т харагдах «илүү хавтгай» дөрөвдүгээр зэргийн зууванаар (үр дүндээ) сольжээ.</p>
+<p><strong>Зөөлөн пүршний хэлбэлзэл:</strong> <span class="math inline">\(\beta &gt; 0\)</span> бол <a href="#e6-4-5">(5)</a>-ын хоёр дахь тэгшитгэл <span class="math inline">\(my' = x\left(\beta x^2 - k\right)\)</span> хэлбэртэй болох тул систем <span class="math inline">\((0, 0)\)</span> критик цэгээс гадна <span class="math inline">\(\left(\pm\sqrt{k/\beta}, 0\right)\)</span> хоёр критик цэгтэй болно. Эдгээр гурван критик цэг нь масс тайван үлдэж чадах цорын ганц шийдүүдийг өгнө. Зөөлөн пүршинд холбосон массын боломжит төлөв байдал илүү олон янз болохыг дараах жишээ харуулна.</p>
+<div id="ex6-4-1" class="book-example">
+<p><strong>Жишээ 1. Замхралгүй зөөлөн пүрш.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(k = 4\)</span>, <span class="math inline">\(\beta = 1\)</span> бол массын хөдөлгөөний тэгшитгэл нь</p>
+<p><span id="e6-4-9"><span class="math display">\[
+\frac{d^2x}{dt^2} + 4x - x^3 = 0 \tag{9}
+\]</span></span></p>
+<p>бөгөөд <a href="#e6-4-6">(6)</a>-аас траекториуд</p>
+<p><span id="e6-4-10"><span class="math display">\[
+\tfrac{1}{2}y^2 + 2x^2 - \tfrac{1}{4}x^4 = E \tag{10}
+\]</span></span></p>
+<p>хэлбэрт гарна. Эндээс</p>
+<p><span class="math display">\[
+y = \pm\sqrt{2E - 4x^2 + \tfrac{1}{2}x^4} \tag{10'}
+\]</span></p>
+<p>гэж олоод, <span class="math inline">\(E\)</span> тогтмол энергийн тодорхой утгыг сонгож, компьютероор байгуулсан <a href="#f6-4-4">Зураг 6.4.4</a>-ийн байрлал–хурдны фазын хавтгайн зурагт үзүүлсэнтэй адил траекторыг гараар зурж болно.</p>
+<p>Фазын хавтгайн траекторын янз бүрийн төрөл <span class="math inline">\(E\)</span> энергийн янз бүрийн утгад харгалзана. <a href="#e6-4-6">(6)</a>-д <span class="math inline">\(x = \pm\sqrt{k/\beta}\)</span>, <span class="math inline">\(y = 0\)</span> гэж орлуулбал (<span class="math inline">\(k = 4\)</span>, <span class="math inline">\(\beta = 1\)</span> тул) <span class="math inline">\(x\)</span> тэнхлэгийг тривиал бус <span class="math inline">\((-2, 0)\)</span> ба <span class="math inline">\((2, 0)\)</span> критик цэгүүд дээр огтлох траекториудад харгалзах <span class="math inline">\(E = k^2/(4\beta) = 4\)</span> энергийн утга гарна. Тодруулж зурсан эдгээр траекторийг <strong>сепаратрис</strong> гэнэ, учир нь тэд фазын хавтгайн ялгаатай төлөв байдалтай мужуудыг тусгаарлана.</p>
+<p>Массын хөдөлгөөний шинжийг анхны нөхцөл нь ямар төрлийн траектори тодорхойлж байгаа нь шийднэ. Сепаратрисуудаар хүрээлэгдсэн мужид <span class="math inline">\((0, 0)\)</span>-г тойрсон энгийн битүү траекториуд <span class="math inline">\(0 &lt; E &lt; 4\)</span> муж дахь энергид харгалзана. Эдгээр битүү траекториуд нь массын <span class="math inline">\(x = 0\)</span> тэнцвэрийн цэгийг тойрсон нааш цааш <em>үелэх</em> хэлбэлзлийг илэрхийлнэ.</p>
+<p>Сепаратрисуудын дээд ба доод мужид орших зааглагдаагүй траекториуд <span class="math inline">\(E\)</span>-ийн 4-өөс их утгад харгалзана. Эдгээр нь масс <span class="math inline">\(x = 0\)</span> рүү хангалттай энергитэй дөхөж, тэнцвэрийн цэгийг дайран үргэлжлээд хэзээ ч эргэж ирдэггүй хөдөлгөөнийг илэрхийлнэ (<a href="#f6-4-5">Зураг 6.4.5</a>-д үзүүлснээр).</p>
+<p>Баруун, зүүн тийш нээгдэх зааглагдаагүй траекториуд <span class="math inline">\(E\)</span>-ийн 4-өөс бага утгад харгалзана. Эдгээр нь масс эхлээд <span class="math inline">\(x = 0\)</span> тэнцвэрийн цэг рүү чиглэсэн боловч түүнд хүрэх энерги хүрэлцэхгүй хөдөлгөөнийг илэрхийлнэ. Ямар нэг цэг дээр масс чиглэлээ эсрэг болгож, ирсэн зүг рүүгээ буцна.</p>
+<p><a href="#f6-4-4">Зураг 6.4.4</a>-өөс харахад <span class="math inline">\((0, 0)\)</span> критик цэг тогтвортой төв, харин <span class="math inline">\((\pm2, 0)\)</span> критик цэгүүд нь нэгдүгээр эрэмбийн эквивалент</p>
+<p><span id="e6-4-11"><span class="math display">\[
+x' = y, \quad y' = -4x + x^3 \tag{11}
+\]</span></span></p>
+<p>системийн эмээлийн цэг бололтой. Якобийн матриц нь</p>
+<p><span class="math display">\[
+\mathbf{J}(x, y) = \left[\begin{array}{cc}0 &amp; 1 \\ -4 + 3x^2 &amp; 0\end{array}\right].
+\]</span></p>
+<p>Эдгээр ажиглалтыг критик цэгийн ердийн шинжилгээгээр шалгахын тулд эхлээд <span class="math inline">\((0, 0)\)</span> критик цэг дэх</p>
+<p><span class="math display">\[
+\mathbf{J}(0, 0) = \left[\begin{array}{rr}0 &amp; 1 \\ -4 &amp; 0\end{array}\right]
+\]</span></p>
+<p>Якобийн матриц <span class="math inline">\(\lambda^2 + 4 = 0\)</span> характеристик тэгшитгэлтэй ба тогтвортой төвтэй нийцэх <span class="math inline">\(\lambda_1, \lambda_2 = \pm2i\)</span> цэвэр хуурмаг хувийн утгуудтайг тэмдэглэе. Түүнчлэн бусад хоёр критик цэгт харгалзах</p>
+<p><span class="math display">\[
+\mathbf{J}(\pm2, 0) = \left[\begin{array}{rr}0 &amp; 1 \\ 8 &amp; 0\end{array}\right]
+\]</span></p>
+<p>Якобийн матриц <span class="math inline">\(\lambda^2 - 8 = 0\)</span> характеристик тэгшитгэлтэй ба эсрэг тэмдэгтэй бодит <span class="math inline">\(\lambda_1, \lambda_2 = \pm\sqrt{8}\)</span> хувийн утгуудтай нь <span class="math inline">\((-2, 0)\)</span> ба <span class="math inline">\((+2, 0)\)</span>-ын орчимд ажиглагдах эмээлийн цэгийн төлөв байдалтай нийцнэ.</p>
+</div>
+<div id="f6-4-4" class="book-figure">
+<p><img src="images/fig-6-4-4.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.4.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(k = 4\)</span>, <span class="math inline">\(\beta = 1 &gt; 0\)</span> байх зөөлөн масс-пүршний системийн байрлал–хурдны фазын хавтгайн зураг. Сепаратрисуудыг тодруулав.</p>
+</div>
+<div id="f6-4-5" class="book-figure">
+<p><img src="images/fig-6-4-5.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.5.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(k = 4\)</span>, <span class="math inline">\(\beta = 1 &gt; 0\)</span>, энерги нь <span class="math inline">\(E = 8\)</span> байх зөөлөн масс-пүршний системийн байрлал ба хурдны шийдийн муруйнууд. Энерги хангалттай их тул масс координатын эх рүү зүүнээс дөхөж, баруун тийш хязгааргүй үргэлжилнэ.</p>
+</div>
+<p><strong>Тайлбар.</strong> <a href="#f6-4-2">Зураг 6.4.2</a> ба <a href="#f6-4-4">Зураг 6.4.4</a> нь шугаман бус <span class="math inline">\(mx'' = -kx + \beta x^3\)</span> тэгшитгэлийн<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <span class="math inline">\(\beta &lt; 0\)</span> хатуу ба <span class="math inline">\(\beta &gt; 0\)</span> зөөлөн пүршний чанарын чухал ялгааг харуулна. Хатуу пүршний фазын хавтгайн траекториуд бүгд зааглагдсан байхад зөөлөн пүрш зааглагдаагүй (бас зааглагдсан) траекториудтай. Гэхдээ зөөлөн пүршний зааглагдаагүй траекториуд пүрш тасрахгүйгээр сунах чадварыг давсан үедээ физикийн бодит хөдөлгөөнийг үнэн зөв илэрхийлэхээ больдгийг ойлгох хэрэгтэй.</p>
+</section>
+<section id="замхралтай-шугаман-бус-хэлбэлзэл" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="замхралтай-шугаман-бус-хэлбэлзэл">Замхралтай шугаман бус хэлбэлзэл</h2>
+<p>Одоо пүршинд холбосон масс бас түүний <span class="math inline">\(y = dx/dt\)</span> хурдтай пропорционал эсэргүүцлийн хүч үүсгэх замхруулагчид холбогдсон гэж үзье. Пүршийг <a href="#e6-4-2">(2)</a>-ынх шиг шугаман бус хэвээр гэвэл массын хөдөлгөөний тэгшитгэл нь</p>
+<p><span id="e6-4-12"><span class="math display">\[
+mx'' = -cx' - kx + \beta x^3 \tag{12}
+\]</span></span></p>
+<p>болно. Энд <span class="math inline">\(c &gt; 0\)</span> нь эсэргүүцлийн тогтмол. <span class="math inline">\(\beta &gt; 0\)</span> бол нэгдүгээр эрэмбийн эквивалент</p>
+<p><span id="e6-4-13"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= y, \\
+\frac{dy}{dt} &amp;= \frac{-kx - cy + \beta x^3}{m} = -\frac{c}{m}y - \frac{k}{m}x\left(1 - \frac{\beta}{k}x^2\right)
+\end{aligned} \tag{13}
+\]</span></span></p>
+<p>систем <span class="math inline">\((0, 0)\)</span> ба <span class="math inline">\(\left(\pm\sqrt{k/\beta}, 0\right)\)</span> критик цэгүүдтэй, Якобийн матриц нь</p>
+<p><span class="math display">\[
+\mathbf{J}(x, y) = \begin{bmatrix} 0 &amp; 1 \\[1ex] -\dfrac{k}{m} + \dfrac{3\beta}{m}x^2 &amp; -\dfrac{c}{m} \end{bmatrix}.
+\]</span></p>
+<p>Одоо координатын эх дэх критик цэг хамгийн сонирхолтой. Якобийн</p>
+<p><span class="math display">\[
+\mathbf{J}(0, 0) = \begin{bmatrix} 0 &amp; 1 \\[1ex] -\dfrac{k}{m} &amp; -\dfrac{c}{m} \end{bmatrix}
+\]</span></p>
+<p>матриц</p>
+<p><span class="math display">\[
+(-\lambda)\left(-\frac{c}{m} - \lambda\right) + \frac{k}{m} = \frac{1}{m}(m\lambda^2 + c\lambda + k) = 0
+\]</span></p>
+<p>характеристик тэгшитгэлтэй, хувийн утгууд нь</p>
+<p><span class="math display">\[
+\lambda_1, \lambda_2 = \frac{-c \pm \sqrt{c^2 - 4km}}{2m}.
+\]</span></p>
+<p>6.2-р хэсгийн <a href="./6-2.html#t6-2-2">Теорем 2</a>-оос <a href="#e6-4-13">(13)</a> системийн <span class="math inline">\((0, 0)\)</span> критик цэг нь</p>
+<ul>
+<li>эсэргүүцэл <span class="math inline">\(c^2 &gt; 4km\)</span> байхаар их бол (хувийн утгууд сөрөг, тэнцүү биш) зангилаат шингээгч, харин</li>
+<li><span class="math inline">\(c^2 &lt; 4km\)</span> бол (хувийн утгууд сөрөг бодит хэсэгтэй комплекс хосмог) мушгиа шингээгч</li>
+</ul>
+<p>болно гэж гарна. Дараах жишээ сүүлчийн тохиолдлыг дүрсэлнэ. (Хувийн утгууд тэнцүү, сөрөг байх хилийн тохиолдолд координатын эх зангилаат эсвэл мушгиа шингээгчийн аль нь ч байж болно.)</p>
+<div id="ex6-4-2" class="book-example">
+<p><strong>Жишээ 2. Замхралтай зөөлөн пүрш.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 2\)</span>, <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(\beta = \frac{5}{4}\)</span> гэж үзье. Тэгвэл шугаман бус <a href="#e6-4-13">(13)</a> систем нь</p>
+<p><span id="e6-4-14"><span class="math display">\[
+\frac{dx}{dt} = y, \quad \frac{dy}{dt} = -5x - 2y + \tfrac{5}{4}x^3 = -2y - 5x\left(1 - \tfrac{1}{4}x^2\right). \tag{14}
+\]</span></span></p>
+<p>Энэ нь <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((\pm2, 0)\)</span> критик цэгүүдтэй ба Якобийн матриц нь</p>
+<p><span class="math display">\[
+\mathbf{J}(x, y) = \left[\begin{array}{cc}0 &amp; 1 \\ -5 + \tfrac{15}{4}x^2 &amp; -2\end{array}\right].
+\]</span></p>
+<p><strong><span class="math inline">\((0, 0)\)</span> дээр:</strong> Якобийн</p>
+<p><span class="math display">\[
+\mathbf{J}(0, 0) = \left[\begin{array}{rr}0 &amp; 1 \\ -5 &amp; -2\end{array}\right]
+\]</span></p>
+<p>матриц <span class="math inline">\(\lambda^2 + 2\lambda + 5 = 0\)</span> характеристик тэгшитгэлтэй, сөрөг бодит хэсэгтэй <span class="math inline">\(\lambda_1, \lambda_2 = -1 \pm 2i\)</span> комплекс хосмог хувийн утгуудтай. Иймээс <span class="math inline">\((0, 0)\)</span> нь <a href="#e6-4-14">(14)</a> шугаман бус системийн мушгиа шингээгч бөгөөд массын шугаманчилсан байрлалын функц нь</p>
+<p><span class="math display">\[
+x(t) = e^{-t}(A\cos 2t + B\sin 2t)
+\]</span></p>
+<p>хэлбэртэй; энэ нь <span class="math inline">\(x = 0\)</span> тэнцвэрийн байрлалыг тойрсон, экспоненциалаар замхрах хэлбэлзэлд харгалзана.</p>
+<p><strong><span class="math inline">\((\pm2, 0)\)</span> дээр:</strong> Якобийн</p>
+<p><span class="math display">\[
+\mathbf{J}(\pm2, 0) = \left[\begin{array}{rr}0 &amp; 1 \\ 10 &amp; -2\end{array}\right]
+\]</span></p>
+<p>матриц <span class="math inline">\(\lambda^2 + 2\lambda - 10 = 0\)</span> характеристик тэгшитгэлтэй, эсрэг тэмдэгтэй <span class="math inline">\(\lambda_1 = -1 - \sqrt{11} &lt; 0\)</span> ба <span class="math inline">\(\lambda_2 = -1 + \sqrt{11} &gt; 0\)</span> бодит хувийн утгуудтай. Эндээс <span class="math inline">\((-2, 0)\)</span> ба <span class="math inline">\((+2, 0)\)</span> хоёул <a href="#e6-4-14">(14)</a> системийн эмээлийн цэг болно.</p>
+<p><a href="#f6-4-6">Зураг 6.4.6</a>-ийн байрлал–хурдны фазын хавтгайн зурагт <a href="#e6-4-14">(14)</a>-ийн траекториуд ба <span class="math inline">\((0, 0)\)</span> дахь мушгиа шингээгч, мөн <span class="math inline">\((-2, 0)\)</span> ба <span class="math inline">\((2, 0)\)</span> дахь тогтворгүй эмээлийн цэгүүдийг үзүүлэв. Тодруулж зурсан сепаратрисууд фазын хавтгайг ялгаатай төлөв байдалтай мужуудад хуваана. Массын төлөв байдал түүний <span class="math inline">\((x_0, y_0)\)</span> анхны цэг аль мужид байгаагаас хамаарна. Хэрэв энэ анхны цэг</p>
+<ul>
+<li>сепаратрисуудын хоорондох I мужид оршвол <span class="math inline">\(t \to +\infty\)</span> үед траектори координатын эх рүү мушгирч орох ба ийнхүү замхралгүй тохиолдлын (<a href="#f6-4-4">Зураг 6.4.4</a>) үелэх хэлбэлзэл одоо <span class="math inline">\(x = 0\)</span> тогтвортой тэнцвэрийн байрлалыг тойрсон замхрах хэлбэлзлээр солигдоно;</li>
+<li>II мужид оршвол масс <span class="math inline">\(x = 0\)</span>-ийг зүүнээс баруун тийш (<span class="math inline">\(x\)</span> өсөж) дайрна;</li>
+<li>III мужид оршвол масс <span class="math inline">\(x = 0\)</span>-ийг баруунаас зүүн тийш (<span class="math inline">\(x\)</span> буурч) дайрна;</li>
+<li>IV мужид оршвол масс <span class="math inline">\(x = -2\)</span> тогтворгүй тэнцвэрийн байрлал руу зүүнээс дөхөх (боловч хүрэхгүй), зогсоод зүүн тийш буцна;</li>
+<li>V мужид оршвол масс <span class="math inline">\(x = 2\)</span> тогтворгүй тэнцвэрийн байрлал руу баруунаас дөхөх (боловч хүрэхгүй), зогсоод баруун тийш буцна.</li>
+</ul>
+<p><span class="math inline">\((x_0, y_0)\)</span> анхны цэг яг сепаратрисын аль нэг дээр оршвол <span class="math inline">\(t \to +\infty\)</span> үед харгалзах траектори тогтвортой мушгиа цэг рүү дөхөх, эмээлийн цэгээс хязгааргүй рүү холдох, эсвэл эмээлийн цэг рүү дөхнө.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+<div id="f6-4-6" class="book-figure">
+<p><img src="images/fig-6-4-6.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.6.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(\beta = \frac{5}{4}\)</span>, эсэргүүцлийн тогтмол нь <span class="math inline">\(c = 2\)</span> байх зөөлөн масс-пүршний системийн байрлал–хурдны фазын хавтгайн зураг. (Ногоон)<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> сепаратрисуудыг тодруулав.</p>
+</div>
+</section>
+<section id="шугаман-бус-дүүжин" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="шугаман-бус-дүүжин">Шугаман бус дүүжин</h2>
+<p><a href="./3-4.html">3.4-р хэсэгт</a> бид <a href="#f6-4-7">Зураг 6.4.7</a>-д үзүүлсэн энгийн дүүжингийн замхралгүй хэлбэлзлийн</p>
+<p><span id="e6-4-15"><span class="math display">\[
+\frac{d^2\theta}{dt^2} + \frac{g}{L}\sin\theta = 0 \tag{15}
+\]</span></span></p>
+<p>тэгшитгэлийг гаргасан. Тэнд <span class="math inline">\(\theta\)</span> тэгд ойр үеийн <span class="math inline">\(\sin\theta \approx \theta\)</span> ойролцооллыг ашиглан <a href="#e6-4-15">(15)</a>-ыг</p>
+<p><span id="e6-4-16"><span class="math display">\[
+\frac{d^2\theta}{dt^2} + \omega^2\theta = 0 \tag{16}
+\]</span></span></p>
+<p>шугаман загвараар сольсон. Энд <span class="math inline">\(\omega^2 = g/L\)</span>. <a href="#e6-4-16">(16)</a>-гийн</p>
+<p><span id="e6-4-17"><span class="math display">\[
+\theta(t) = A\cos\omega t + B\sin\omega t \tag{17}
+\]</span></span></p>
+<p>ерөнхий шийд нь <span class="math inline">\(\theta = 0\)</span> тэнцвэрийн байрлалыг тойрсон, <span class="math inline">\(\omega\)</span> өнцөг давтамжтай, <span class="math inline">\(C = (A^2 + B^2)^{1/2}\)</span> далайцтай хэлбэлзлийг дүрсэлнэ.</p>
+<div id="f6-4-7" class="book-figure">
+<p><img src="images/fig-6-4-7.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.7.</strong> Энгийн дүүжин.</p>
+</div>
+<p>Шугаман загвар нь <span class="math inline">\(\theta\)</span>-гийн том утгад дүүжингийн боломжит хөдөлгөөнийг хангалттай дүрсэлдэггүй. Жишээлбэл, дүүжин эгц дээшээ байх, <a href="#e6-4-15">(15)</a>-ын <span class="math inline">\(\theta(t) \equiv \pi\)</span> тэнцвэрийн шийд нь <a href="#e6-4-16">(16)</a> шугаман тэгшитгэлийг хангахгүй. Мөн дүүжин «оройг давж» дахин дахин эргэх, өөрөөр хэлбэл <span class="math inline">\(\theta(t)\)</span> нь <span class="math inline">\(t\)</span>-ийн хэлбэлзэх биш тасралтгүй өсөх функц байх тохиолдлыг <a href="#e6-4-17">(17)</a> багтаадаггүй. Эдгээр үзэгдлийг судлахын тулд <span class="math inline">\(\theta'' + \omega^2\theta = 0\)</span> шугаманчлалыг бус, шугаман бус <span class="math inline">\(\theta'' + \omega^2\sin\theta = 0\)</span> тэгшитгэлийг шинжлэх ёстой. Мөн хурдтай пропорционал эсэргүүцлийн боломжийг оруулахыг хүсэж байгаа тул <em>шугаман бус дүүжингийн</em> ерөнхий</p>
+<p><span id="e6-4-18"><span class="math display">\[
+\frac{d^2\theta}{dt^2} + c\frac{d\theta}{dt} + \omega^2\sin\theta = 0 \tag{18}
+\]</span></span></p>
+<p><em>тэгшитгэлийг</em> авч үзье.</p>
+<p><span class="math inline">\(c &gt; 0\)</span> тохиолдол нь (өнцөг) хурдтай пропорционал эсэргүүцэл үнэхээр <em>байдаг</em> замхралтай хөдөлгөөнд харгалзана. Харин бид эхлээд <span class="math inline">\(c = 0\)</span> замхралгүй тохиолдлыг судална. <span class="math inline">\(x(t) = \theta(t)\)</span>, <span class="math inline">\(y(t) = \theta'(t)\)</span> гэвэл нэгдүгээр эрэмбийн эквивалент систем нь</p>
+<p><span id="e6-4-19"><span class="math display">\[
+\frac{dx}{dt} = y, \quad \frac{dy}{dt} = -\omega^2\sin x. \tag{19}
+\]</span></span></p>
+<p>Үүнийг</p>
+<p><span id="e6-4-20"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= y, \\
+\frac{dy}{dt} &amp;= -\omega^2x + g(x)
+\end{aligned} \tag{20}
+\]</span></span></p>
+<p>хэлбэрт бичвэл систем бараг шугаман болох нь харагдана. Энд</p>
+<p><span class="math display">\[
+g(x) = -\omega^2(\sin x - x) = \omega^2\left(\frac{x^3}{3!} - \frac{x^5}{5!} + \cdots\right)
+\]</span></p>
+<p>нь зөвхөн өндөр зэргийн гишүүдтэй.</p>
+<p><a href="#e6-4-19">(19)</a> системийн критик цэгүүд нь <span class="math inline">\(n\)</span> бүхэл байх <span class="math inline">\((n\pi, 0)\)</span> цэгүүд бөгөөд Якобийн матриц нь</p>
+<p><span id="e6-4-21"><span class="math display">\[
+\mathbf{J}(x, y) = \left[\begin{array}{cc}0 &amp; 1 \\ -\omega^2\cos x &amp; 0\end{array}\right] \tag{21}
+\]</span></span></p>
+<p>гэж өгөгдөнө. <span class="math inline">\((n\pi, 0)\)</span> критик цэгийн шинж <span class="math inline">\(n\)</span> тэгш эсвэл сондгой эсэхээс хамаарна.</p>
+<p><strong>Тэгш тохиолдол:</strong> <span class="math inline">\(n = 2m\)</span> тэгш бүхэл тоо бол <span class="math inline">\(\cos n\pi = +1\)</span> тул <a href="#e6-4-21">(21)</a>-ээс</p>
+<p><span class="math display">\[
+\mathbf{J}(2m\pi, 0) = \left[\begin{array}{cc}0 &amp; 1 \\ -\omega^2 &amp; 0\end{array}\right]
+\]</span></p>
+<p>матриц гарах ба характеристик тэгшитгэл нь <span class="math inline">\(\lambda^2 + \omega^2 = 0\)</span>, цэвэр хуурмаг хувийн утгууд нь <span class="math inline">\(\lambda_1, \lambda_2 = \pm\omega i\)</span>. Иймээс <a href="#e6-4-19">(19)</a>-ийн <span class="math inline">\((n\pi, 0)\)</span> дахь шугаманчлал нь</p>
+<p><span id="e6-4-22"><span class="math display">\[
+\frac{du}{dt} = v, \quad \frac{dv}{dt} = -\omega^2u \tag{22}
+\]</span></span></p>
+<p>систем бөгөөд түүний хувьд <span class="math inline">\((0, 0)\)</span> нь (6.1-р хэсгийн <a href="./6-1.html#ex6-1-3">Жишээ 3</a>-ынх шиг) эллипс траекториудаар хүрээлэгдсэн, бидний мэдэх тогтвортой төв юм. Энэ нь 6.2-р хэсгийн <a href="./6-2.html#t6-2-2">Теорем 2</a>-оор шийдэгдэхгүй эмзэг тохиолдол боловч <span class="math inline">\((2m\pi, 0)\)</span> нь дүүжингийн анхны <a href="#e6-4-19">(19)</a> шугаман бус системийн ч тогтвортой төв болохыг удахгүй харна.</p>
+<p><strong>Сондгой тохиолдол:</strong> <span class="math inline">\(n = 2m + 1\)</span> сондгой бүхэл тоо бол <span class="math inline">\(\cos n\pi = -1\)</span> тул <a href="#e6-4-21">(21)</a>-ээс</p>
+<p><span class="math display">\[
+\mathbf{J}((2m + 1)\pi, 0) = \left[\begin{array}{cc}0 &amp; 1 \\ \omega^2 &amp; 0\end{array}\right]
+\]</span></p>
+<p>матриц гарах ба характеристик тэгшитгэл нь <span class="math inline">\(\lambda^2 - \omega^2 = 0\)</span>, эсрэг тэмдэгтэй бодит хувийн утгууд нь <span class="math inline">\(\lambda_1, \lambda_2 = \pm\omega\)</span>. Иймээс <a href="#e6-4-19">(19)</a>-ийн <span class="math inline">\(((2m + 1)\pi, 0)\)</span> дахь шугаманчлал нь</p>
+<p><span id="e6-4-23"><span class="math display">\[
+\frac{du}{dt} = v, \quad \frac{dv}{dt} = \omega^2u \tag{23}
+\]</span></span></p>
+<p>систем бөгөөд түүний хувьд <span class="math inline">\((0, 0)\)</span> эмээлийн цэг юм. 6.2-р хэсгийн <a href="./6-2.html#t6-2-2">Теорем 2</a>-оос <span class="math inline">\(((2m + 1)\pi, 0)\)</span> критик цэг нь дүүжингийн анхны <a href="#e6-4-19">(19)</a> шугаман бус системийн мөн адил эмээлийн цэг гэж гарна.</p>
+<p><strong>Траекториуд:</strong> <a href="#e6-4-19">(19)</a> системийн фазын хавтгайн траекториудыг илээр олбол эдгээр «тэгш төв», «сондгой эмээлийн цэгүүд» хоорондоо хэрхэн зохицдогийг харж болно.</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = -\frac{\omega^2\sin x}{y}
+\]</span></p>
+<p>гэж бичээд хувьсагчийг ялгаж</p>
+<p><span class="math display">\[
+y\,dy + \omega^2\sin x\,dx = 0,
+\]</span></p>
+<p><span class="math inline">\(x = 0\)</span>-ээс <span class="math inline">\(x = x\)</span> хүртэл интегралчилбал</p>
+<p><span id="e6-4-24"><span class="math display">\[
+\tfrac{1}{2}y^2 + \omega^2(1 - \cos x) = E \tag{24}
+\]</span></span></p>
+<p>гарна. Физик нэгжийг <span class="math inline">\(m = L = 1\)</span> байхаар сонговол зүүн талын эхний гишүүн нь дүүжингийн үзүүр дэх массын кинетик энерги, хоёр дахь нь потенциал энерги байх тул интегралчлалын дурын тогтмолыг <span class="math inline">\(E\)</span> гэж бичэв. Тэгвэл <span class="math inline">\(E\)</span> нь бүрэн механик энерги; ийнхүү <a href="#e6-4-24">(24)</a> нь замхралгүй дүүжингийн механик энерги хадгалагдахыг илэрхийлнэ.</p>
+<p><a href="#e6-4-24">(24)</a>-ийг <span class="math inline">\(y\)</span>-ийн хувьд бодож, хагас өнцгийн адилтгал ашиглавал фазын хавтгайн траекториудыг тодорхойлох</p>
+<p><span id="e6-4-25"><span class="math display">\[
+y = \pm\sqrt{2E - 4\omega^2\sin^2\tfrac{1}{2}x} \tag{25}
+\]</span></span></p>
+<p>тэгшитгэл гарна. <span class="math inline">\(E &gt; 2\omega^2\)</span> бол <a href="#e6-4-25">(25)</a>-ын язгуур доторх илэрхийлэл эерэг хэвээр байхыг тэмдэглэе. <a href="#f6-4-8">Зураг 6.4.8</a>-д <span class="math inline">\(E\)</span> энергийн янз бүрийн утгад эдгээр траекториудыг (чиглэлийн орны хамт) байгуулсан үр дүнг үзүүлэв.</p>
+<div id="f6-4-8" class="book-figure">
+<p><img src="images/fig-6-4-8.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.8.</strong> Замхралгүй дүүжингийн <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\sin x\)</span> системийн байрлал–хурдны фазын хавтгайн зураг. (Ногоон) сепаратрисуудыг тодруулав.</p>
+</div>
+<p><a href="#f6-4-8">Зураг 6.4.8</a>-ын тодруулсан сепаратрисууд энергийн <span class="math inline">\(E = 2\omega^2\)</span> критик утгад харгалзана; тэдгээр нь <span class="math inline">\(n\)</span> сондгой бүхэл байх тогтворгүй <span class="math inline">\((n\pi, 0)\)</span> критик цэгүүдэд орж, гарна. Сепаратрисын дагуу сумыг дагавал дүүжин онолын хувьд <span class="math inline">\(\theta = x = (2m + 1)\pi\)</span> тэнцвэртэй босоо байрлал руу яг хүрэх төдий, гэхдээ «оройг давахад» хүрэлцэхгүй энергитэй дөхнө. Энэ тэнцвэрийн байрлал тогтворгүй тул ийм төлөв байдал практикт хэзээ ч ажиглагдахгүй байж магадгүй!</p>
+<p>Бүгд дүүжингийн доош чиглэсэн <span class="math inline">\(\theta = 2m\pi\)</span> байрлалд харгалзах тогтвортой критик цэгүүдийг хүрээлсэн энгийн битүү траекториуд нь дүүжингийн <span class="math inline">\(\theta = 0\)</span> тогтвортой тэнцвэрийн байрлалыг тойрсон нааш цааш үелэх хэлбэлзлийг илэрхийлнэ. Эдгээр нь дүүжин эгц дээш байрлалд хүрэхэд хүрэлцэхгүй <span class="math inline">\(E &lt; 2\omega^2\)</span> энергид харгалзах тул түүний нааш цааш хөдөлгөөн нь бидний ердийн «савлаж буй дүүжин» гэж төсөөлдөг хөдөлгөөн юм.</p>
+<p><span class="math inline">\(E &gt; 2\omega^2\)</span> байх зааглагдаагүй траекториуд нь дүүжин оройг дахин дахин давж эргэлдэх хөдөлгөөнийг илэрхийлнэ; <span class="math inline">\(y(t)\)</span> эерэг хэвээр бол цагийн зүүний эсрэг, <span class="math inline">\(y(t)\)</span> сөрөг бол цагийн зүүний дагуу эргэнэ.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</section>
+<section id="замхралгүй-хэлбэлзлийн-үе" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="замхралгүй-хэлбэлзлийн-үе">Замхралгүй хэлбэлзлийн үе</h2>
+<p>Дүүжинг тайван байдлаас</p>
+<p><span id="e6-4-26"><span class="math display">\[
+x(0) = \theta(0) = \alpha, \quad y(0) = \theta'(0) = 0 \tag{26}
+\]</span></span></p>
+<p>анхны нөхцөлтэй тавьбал <a href="#e6-4-24">(24)</a> нь <span class="math inline">\(t = 0\)</span> үед</p>
+<p><span id="e6-4-27"><span class="math display">\[
+\omega^2(1 - \cos\alpha) = E \tag{27}
+\]</span></span></p>
+<p>болно. Иймээс <span class="math inline">\(0 &lt; \alpha &lt; \pi\)</span> бол <span class="math inline">\(E &lt; 2\omega^2\)</span> тул дүүжин үелэн хэлбэлзэнэ. Энэ хэлбэлзлийн <em>үеийг</em> тодорхойлохын тулд <a href="#e6-4-24">(24)</a>-өөс <a href="#e6-4-27">(27)</a>-г хасаж, үр дүнг (<span class="math inline">\(x = \theta\)</span>, <span class="math inline">\(y = d\theta/dt\)</span>)</p>
+<p><span id="e6-4-28"><span class="math display">\[
+\tfrac{1}{2}\left(\frac{d\theta}{dt}\right)^2 = \omega^2(\cos\theta - \cos\alpha) \tag{28}
+\]</span></span></p>
+<p>хэлбэрт бичье.</p>
+<p>Нэг бүтэн хэлбэлзэлд шаардагдах <span class="math inline">\(T\)</span> хугацааны үе нь <span class="math inline">\(\theta\)</span> өнцөг <span class="math inline">\(\theta = \alpha\)</span>-аас <span class="math inline">\(\theta = 0\)</span> хүртэл буурах, өөрөөр хэлбэл хэлбэлзлийн дөрөвний нэгд шаардагдах хугацааг дөрөв дахин авсантай тэнцүү. Иймээс <a href="#e6-4-28">(28)</a>-ыг <span class="math inline">\(dt/d\theta\)</span>-гийн хувьд бодож интегралчилбал</p>
+<p><span id="e6-4-29"><span class="math display">\[
+T = \frac{4}{\omega\sqrt{2}}\int_0^\alpha \frac{d\theta}{\sqrt{\cos\theta - \cos\alpha}} \tag{29}
+\]</span></span></p>
+<p>гарна. Энэ интегралыг бодохын тулд эхлээд <span class="math inline">\(\cos\theta = 1 - 2\sin^2(\theta/2)\)</span> адилтгалыг ашиглавал</p>
+<p><span class="math display">\[
+T = \frac{2}{\omega}\int_0^\alpha \frac{d\theta}{\sqrt{k^2 - \sin^2(\theta/2)}}
+\]</span></p>
+<p>болно. Энд</p>
+<p><span class="math display">\[
+k = \sin\frac{\alpha}{2}.
+\]</span></p>
+<p>Дараа нь <span class="math inline">\(u = (1/k)\sin(\theta/2)\)</span> орлуулга</p>
+<p><span class="math display">\[
+T = \frac{4}{\omega}\int_0^1 \frac{du}{\sqrt{(1 - u^2)(1 - k^2u^2)}}
+\]</span></p>
+<p>гэж өгнө. Эцэст нь <span class="math inline">\(u = \sin\phi\)</span> орлуулгаар</p>
+<p><span id="e6-4-30"><span class="math display">\[
+T = \frac{4}{\omega}\int_0^{\pi/2} \frac{d\phi}{\sqrt{1 - k^2\sin^2\phi}} \tag{30}
+\]</span></span></p>
+<p>гарна.</p>
+<p><a href="#e6-4-30">(30)</a>-ын интеграл нь ихэвчлэн <span class="math inline">\(F(k, \pi/2)\)</span> гэж тэмдэглэдэг <em>нэгдүгээр төрлийн эллипс интеграл</em> юм. Эллипс интегралыг ерөнхийдөө төгсгөлөг хэлбэрээр бодож болдоггүй ч энэ интегралыг дараах байдлаар тоон аргаар ойролцоолж болно. Эхлээд <a href="#e6-4-30">(30)</a>-ын интеграл доорх функцийг задлахын тулд</p>
+<p><span id="e6-4-31"><span class="math display">\[
+\frac{1}{\sqrt{1 - x}} = 1 + \sum_{n=1}^\infty \frac{1 \cdot 3 \cdots (2n - 1)}{2 \cdot 4 \cdots (2n)}x^n \tag{31}
+\]</span></span></p>
+<p>биномын цувааг <span class="math inline">\(x = k^2\sin^2\phi &lt; 1\)</span> гэж авч ашиглана. Дараа нь хүснэгтийн</p>
+<p><span id="e6-4-32"><span class="math display">\[
+\int_0^{\pi/2}\sin^{2n}\phi\,d\phi = \frac{\pi}{2} \cdot \frac{1 \cdot 3 \cdots (2n - 1)}{2 \cdot 4 \cdots (2n)} \tag{32}
+\]</span></span></p>
+<p>интегралын томьёог ашиглан гишүүнчлэн интегралчилна. Эцсийн үр дүн нь тайван байдлаас <span class="math inline">\(\theta(0) = \alpha\)</span> анхны өнцөгтэй тавьсан шугаман бус дүүжингийн <span class="math inline">\(T\)</span> үеийг шугаманчилсан <span class="math inline">\(T_0 = 2\pi/\omega\)</span> үе ба <span class="math inline">\(k = \sin(\alpha/2)\)</span>-аар илэрхийлсэн</p>
+<p><span id="e6-4-33"><span class="math display">\[
+\begin{aligned}
+T &amp;= \frac{2\pi}{\omega}\left[1 + \sum_{n=1}^\infty\left(\frac{1 \cdot 3 \cdots (2n - 1)}{2 \cdot 4 \cdots (2n)}\right)^2k^{2n}\right] \\
+&amp;= T_0\left[1 + \left(\frac{1}{2}\right)^2k^2 + \left(\frac{1 \cdot 3}{2 \cdot 4}\right)^2k^4 + \left(\frac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6}\right)^2k^6 + \cdots\right]
+\end{aligned} \tag{33}
+\]</span></span></p>
+<p>томьёо юм.</p>
+<p><a href="#e6-4-33">(33)</a>-ын хоёр дахь хаалт доторх төгсгөлгүй цуваа нь шугаман бус <span class="math inline">\(T\)</span> үе шугаманчилсан үеэс хэд дахин урт болохыг заах <span class="math inline">\(T/T_0\)</span> үржигдэхүүнийг өгнө. Энэ цувааг тоон аргаар нийлбэрчилж гаргасан <a href="#f6-4-9">Зураг 6.4.9</a>-ийн хүснэгт <span class="math inline">\(\alpha\)</span> өсөхөд <span class="math inline">\(T/T_0\)</span> хэрхэн өсөхийг харуулна. Тухайлбал <span class="math inline">\(\alpha = 10^\circ\)</span> бол <span class="math inline">\(T\)</span> нь <span class="math inline">\(T_0\)</span>-оос 0.19% их, харин <span class="math inline">\(\alpha = 90^\circ\)</span> бол 18.03% их. Гэвч 0.19%-ийн зөрүү ч ач холбогдолтой:</p>
+<p><span class="math display">\[
+\begin{aligned}
+(0.0019) &amp;\times 3600\,\frac{\text{секунд}}{\text{цаг}} \times 24\,\frac{\text{цаг}}{\text{хоног}} \times 7\,\frac{\text{хоног}}{\text{долоо хоног}} \\
+&amp;\approx 1149 \text{ (секунд/долоо хоног)}
+\end{aligned}
+\]</span></p>
+<p>гэсэн тооцоо нь шугаманчилсан загвар дүүжинт цагт огт хангалтгүй болохыг харуулна; ердөө долоо хоногийн дараа гарах 19 мин 9 с зөрүүг хүлээн зөвшөөрөх аргагүй.</p>
+<div id="f6-4-9" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(T/T_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(10^\circ\)</span></td>
+<td style="text-align: center;">1.0019</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(20^\circ\)</span></td>
+<td style="text-align: center;">1.0077</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(30^\circ\)</span></td>
+<td style="text-align: center;">1.0174</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(40^\circ\)</span></td>
+<td style="text-align: center;">1.0313</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(50^\circ\)</span></td>
+<td style="text-align: center;">1.0498</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(60^\circ\)</span></td>
+<td style="text-align: center;">1.0732</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(70^\circ\)</span></td>
+<td style="text-align: center;">1.1021</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(80^\circ\)</span></td>
+<td style="text-align: center;">1.1375</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(90^\circ\)</span></td>
+<td style="text-align: center;">1.1803</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 6.4.9.</strong> Шугаман бус дүүжингийн <span class="math inline">\(T\)</span> үе <span class="math inline">\(\alpha\)</span> анхны өнцгөөс хамаарах нь.</p>
+</div>
+</section>
+<section id="замхралтай-дүүжингийн-хэлбэлзэл" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="замхралтай-дүүжингийн-хэлбэлзэл">Замхралтай дүүжингийн хэлбэлзэл</h2>
+<p>Эцэст нь <em>замхралтай</em> шугаман бус дүүжинг товч авч үзье. <a href="#e6-4-18">(18)</a>-тай<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> эквивалент, нэгдүгээр эрэмбийн бараг шугаман систем нь</p>
+<p><span id="e6-4-34"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= y, \\
+\frac{dy}{dt} &amp;= -\omega^2\sin x - cy
+\end{aligned} \tag{34}
+\]</span></span></p>
+<p>бөгөөд критик цэгүүд нь мөн л <span class="math inline">\(n\)</span> бүхэл байх <span class="math inline">\((n\pi, 0)\)</span> хэлбэртэй. Бодлого 9–11-д дараахыг шалгахыг танаас хүснэ:</p>
+<ul>
+<li><span class="math inline">\(n\)</span> сондгой бол <span class="math inline">\((n\pi, 0)\)</span> нь замхралгүй тохиолдлын адил <a href="#e6-4-34">(34)</a>-ийн тогтворгүй эмээлийн цэг; харин</li>
+<li><span class="math inline">\(n\)</span> тэгш, <span class="math inline">\(c^2 &gt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> зангилаат шингээгч;</li>
+<li><span class="math inline">\(n\)</span> тэгш, <span class="math inline">\(c^2 &lt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> мушгиа шингээгч.</li>
+</ul>
+<p><a href="#f6-4-10">Зураг 6.4.10</a>-т илүү сонирхолтой, <span class="math inline">\(c^2 &lt; 4\omega^2\)</span> байх дутуу замхралтай тохиолдлын фазын хавтгайн траекториудыг дүрслэв. Тогтворгүй эмээлийн цэгүүдэд орох, физикийн хувьд хүрэх боломжгүй сепаратрис траекториудаас бусад траектори бүр эцэстээ <span class="math inline">\(n\)</span> тэгш бүхэл байх тогтвортой <span class="math inline">\((n\pi, 0)\)</span> мушгиа цэгийн аль нэгэнд «баригдана». Энэ нь дүүжин оройг давах хангалттай энергитэй эхэлсэн ч тодорхой (төгсгөлөг) тооны эргэлтийн дараа энергиэ хангалттай алдаж, цаашид тогтвортой (доод) тэнцвэрийн байрлалаа тойрон замхрах хэлбэлзэл хийнэ гэсэн үг юм.</p>
+<div id="f6-4-10" class="book-figure">
+<p><img src="images/fig-6-4-10.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.10.</strong> Замхралтай дүүжингийн <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\sin x - \frac{1}{4}y\)</span> системийн байрлал–хурдны фазын хавтгайн зураг. (Ногоон) сепаратрисуудыг тодруулав.</p>
+</div>
+</section>
+<section id="s6-4-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s6-4-problems">6.4 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-6.html#ans-6-4">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–4-т өгөгдсөн систем <span class="math inline">\((0, 0)\)</span> критик цэгтэй бараг шугаман систем болохыг харуулж, энэ критик цэгийг төрөл, тогтвортой байдлаар нь ангил. Компьютерийн систем эсвэл график тооны машинаар дүгнэлтээ дүрслэх фазын хавтгайн зургийг байгуул.</em></p>
+<p><strong>1.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^x + 2y, \quad \dfrac{dy}{dt} = -x - 4\sin y\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 2\sin x + \sin y, \quad \dfrac{dy}{dt} = \sin x + 2\sin y\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{dx}{dt} = e^x + 2y - 1, \quad \dfrac{dy}{dt} = 8x + e^y - 1\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(\dfrac{dx}{dt} = \sin x\cos y - 2y, \quad \dfrac{dy}{dt} = 4x - 3\cos x\sin y\)</span></p>
+<div id="f6-4-11" class="book-figure">
+<p><img src="images/fig-6-4-11.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.11.</strong> Бодлого 2-ын системийн траекториуд.</p>
+</div>
+<p><em>Бодлого 5–8-ын бараг шугаман системийн критик цэг бүрийг олж ангил. Компьютерийн систем эсвэл график тооны машинаар үр дүнгээ дүрслэх фазын хавтгайн зургийг байгуул.</em></p>
+<p><strong>5.</strong> <span class="math inline">\(\dfrac{dx}{dt} = -x + \sin y, \quad \dfrac{dy}{dt} = 2x\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(\dfrac{dx}{dt} = y, \quad \dfrac{dy}{dt} = \sin\pi x - y\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^{x-y}, \quad \dfrac{dy}{dt} = 2\sin x\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 3\sin x + y, \quad \dfrac{dy}{dt} = \sin x + 2y\)</span></p>
+<section id="замхралтай-дүүжингийн-критик-цэг" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="замхралтай-дүүжингийн-критик-цэг">Замхралтай дүүжингийн критик цэг</h3>
+<p><em>Бодлого 9–11 нь замхралтай дүүжингийн <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2\sin x - cy\)</span> системд хамаарна.</em></p>
+<p><strong>9.</strong> <span class="math inline">\(n\)</span> сондгой бүхэл тоо бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн эмээлийн цэг болохыг харуул.</p>
+<p><strong>10.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &gt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн зангилаат шингээгч болохыг харуул.</p>
+<p><strong>11.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &lt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн мушгиа шингээгч болохыг харуул.</p>
+</section>
+<section id="масс-пүршний-системийн-критик-цэг" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="масс-пүршний-системийн-критик-цэг">Масс-пүршний системийн критик цэг</h3>
+<p><em>Бодлого 12–16 тус бүрд тодорхой масс-пүршний системд харгалзах, хоёрдугаар эрэмбийн <span class="math inline">\(x'' + f(x, x') = 0\)</span> хэлбэрийн тэгшитгэл өгөгдсөн. Нэгдүгээр эрэмбийн эквивалент системийн критик цэгүүдийг олж ангил.</em></p>
+<p><strong>12.</strong> <span class="math inline">\(x'' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-4">Зураг 6.4.4</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
+<p><strong>13.</strong> <span class="math inline">\(x'' + 2x' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-6">Зураг 6.4.6</a>-д үзүүлсэнтэй төстэй болохыг шалга.</p>
+<p><strong>14.</strong> <span class="math inline">\(x'' - 8x + 2x^3 = 0\)</span>: Энд хүчний шугаман хэсэг (ердийн пүршнийх шиг) татах биш түлхэх үйлчлэлтэй. Критик цэгүүд <a href="#f6-4-12">Зураг 6.4.12</a>-т үзүүлсэнтэй төстэй болохыг шалга. Ийнхүү хоёр тогтвортой тэнцвэрийн цэг, гурван төрлийн үелэх хэлбэлзэл байна.</p>
+<p><strong>15.</strong> <span class="math inline">\(x'' + 4x - x^2 = 0\)</span>: Энд хүчний функц тэгш хэмтэй биш. Критик цэгүүд <a href="#f6-4-13">Зураг 6.4.13</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
+<p><strong>16.</strong> <span class="math inline">\(x'' + 4x - 5x^3 + x^5 = 0\)</span>: Энд сондгой хүчний функцийн тавдугаар зэрэг хүртэлх гишүүдийг үлдээсэн гэсэн санаа юм. Критик цэгүүд <a href="#f6-4-14">Зураг 6.4.14</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
+<div id="f6-4-12" class="book-figure">
+<p><img src="images/fig-6-4-12.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.12.</strong> Бодлого 14-ийн фазын зураг.</p>
+</div>
+<div id="f6-4-13" class="book-figure">
+<p><img src="images/fig-6-4-13.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.13.</strong> Бодлого 15-ын фазын зураг.</p>
+</div>
+<div id="f6-4-14" class="book-figure">
+<p><img src="images/fig-6-4-14.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.14.</strong> Бодлого 16-гийн фазын зураг.</p>
+</div>
+</section>
+<section id="физик-системийн-критик-цэг" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="физик-системийн-критик-цэг">Физик системийн критик цэг</h3>
+<p><em>Бодлого 17–20-д заасан системийн критик цэгүүдийг шинжилж, компьютерийн системээр байрлал–хурдны фазын хавтгайн дүрслэх зургийг байгуулж, үүсэх хэлбэлзлийг тайлбарла.</em></p>
+<p><strong>17.</strong> Энэ хэсгийн <a href="#ex6-4-2">Жишээ 2</a> нь зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, зөвхөн <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> байх хатуу масс-пүршний системийн замхралтай хэлбэлзлийн жишээг судал.</p>
+<p><strong>18.</strong> <a href="#ex6-4-2">Жишээ 2</a> нь эсэргүүцэл нь хурдтай пропорционал, зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, харин <a href="#e6-4-12">(12)</a>-ын <span class="math inline">\(-cx'\)</span>-ийн оронд <span class="math inline">\(-cx'|x'|\)</span> эсэргүүцлийн гишүүнтэй, өөрөөр хэлбэл эсэргүүцэл нь хурдны <em>квадраттай</em> пропорционал байх жишээг судал.</p>
+<p><strong>19.</strong> Одоо <a href="#ex6-4-2">Жишээ 2</a>-ыг Бодлого 17 ба 18-д харгалзах хоёр өөрчлөлттэйгөөр давт. Өөрөөр хэлбэл <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> гэж авч, <em>бас</em> <a href="#e6-4-12">(12)</a>-ын эсэргүүцлийн гишүүнийг <span class="math inline">\(-cx'|x'|\)</span>-аар соль.</p>
+<p><strong>20.</strong> <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\sin x - \frac{1}{4}y|y|\)</span> тэгшитгэлүүд нь <a href="#e6-4-34">(34)</a> ба <a href="#f6-4-10">Зураг 6.4.10</a>-ынх шиг замхралтай дүүжингийн системийг загварчилна. Харин одоо эсэргүүцэл дүүжингийн өнцөг хурдны <em>квадраттай</em> пропорционал. Үүсэх хэлбэлзлийг эсэргүүцэл өнцөг хурдтай өөртэй нь пропорционал үеийн хэлбэлзэлтэй харьцуул.</p>
+</section>
+<section id="хэлбэлзлийн-үе" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="хэлбэлзлийн-үе">Хэлбэлзлийн үе</h3>
+<p><em>Бодлого 21–26-д</em></p>
+<p><span id="e6-4-35"><span class="math display">\[
+\frac{d^2x}{dt^2} + \phi(x) = 0 \tag{35}
+\]</span></span></p>
+<p><em>хөдөлгөөний тэгшитгэлтэй, шугаман бус пүршинд холбосон массын хэлбэлзлийн <span class="math inline">\(T\)</span> үеийн судалгааг тоймлов. <span class="math inline">\(k &gt; 0\)</span> үед <span class="math inline">\(\phi(x) = kx\)</span> бол пүрш үнэндээ шугаман бөгөөд үе нь <span class="math inline">\(T_0 = 2\pi/\sqrt{k}\)</span>.</em></p>
+<p><strong>21.</strong> (<a href="#e6-4-6">(6)</a>-гийн адил) нэг удаа интегралчилж</p>
+<p><span id="e6-4-36"><span class="math display">\[
+\tfrac{1}{2}y^2 + V(x) = E \tag{36}
+\]</span></span></p>
+<p>энергийн тэгшитгэлийг гарга. Энд <span class="math inline">\(y = dx/dt\)</span> ба</p>
+<p><span id="e6-4-37"><span class="math display">\[
+V(x) = \int_0^x \phi(u)\,du. \tag{37}
+\]</span></span></p>
+<p><strong>22.</strong> Массыг тайван байдлаас <span class="math inline">\(x(0) = x_0\)</span>, <span class="math inline">\(y(0) = 0\)</span> анхны нөхцөлтэй тавихад үелэх хэлбэлзэл үүсдэг бол <a href="#e6-4-36">(36)</a>-аас <span class="math inline">\(E = V(x_0)\)</span> бөгөөд нэг бүтэн хэлбэлзэлд шаардагдах <span class="math inline">\(T\)</span> хугацаа нь</p>
+<p><span id="e6-4-38"><span class="math display">\[
+T = \frac{4}{\sqrt{2}}\int_0^{x_0} \frac{du}{\sqrt{V(x_0) - V(u)}} \tag{38}
+\]</span></span></p>
+<p>гэж дүгнэ.</p>
+<p><strong>23.</strong> Эх бичвэрийнх шиг <span class="math inline">\(\phi(x) = kx - \beta x^3\)</span> бол <a href="#e6-4-37">(37)</a> ба <a href="#e6-4-38">(38)</a>-аас</p>
+<p><span id="e6-4-39"><span class="math display">\[
+T = 4\sqrt{2}\int_0^{x_0} \frac{du}{\sqrt{(x_0^2 - u^2)(2k - \beta x_0^2 - \beta u^2)}} \tag{39}
+\]</span></span></p>
+<p>гэж<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> гарга.</p>
+<p><strong>24.</strong> <a href="#e6-4-39">(39)</a>-д <span class="math inline">\(u = x_0\cos\phi\)</span> гэж орлуулж</p>
+<p><span id="e6-4-40"><span class="math display">\[
+T = \frac{2T_0}{\pi\sqrt{1 - \epsilon}}\int_0^{\pi/2} \frac{d\phi}{\sqrt{1 - \mu\sin^2\phi}} \tag{40}
+\]</span></span></p>
+<p>болохыг харуул. Энд <span class="math inline">\(T_0 = 2\pi/\sqrt{k}\)</span> шугаман үе,</p>
+<p><span id="e6-4-41"><span class="math display">\[
+\epsilon = \frac{\beta}{k}x_0^2 \quad \text{ба} \quad \mu = -\frac{1}{2} \cdot \frac{\epsilon}{1 - \epsilon}. \tag{41}
+\]</span></span></p>
+<p><strong>25.</strong> Эцэст нь <a href="#e6-4-31">(31)</a> биномын цуваа ба <a href="#e6-4-32">(32)</a> интегралын томьёог ашиглан <a href="#e6-4-40">(40)</a>-ийн эллипс интегралыг бодож, хэлбэлзлийн <span class="math inline">\(T\)</span> үе</p>
+<p><span id="e6-4-42"><span class="math display">\[
+T = \frac{T_0}{\sqrt{1 - \epsilon}}\left(1 + \frac{1}{4}\mu + \frac{9}{64}\mu^2 + \frac{25}{256}\mu^3 + \cdots\right) \tag{42}
+\]</span></span></p>
+<p>гэж өгөгдөхийг харуул.</p>
+<p><strong>26.</strong> <span class="math inline">\(\epsilon = \beta x_0^2/k\)</span> хангалттай бага, өөрөөр хэлбэл <span class="math inline">\(\epsilon^2\)</span>-ийг тооцохгүй байж болох бол <a href="#e6-4-41">(41)</a> ба <a href="#e6-4-42">(42)</a>-оос</p>
+<p><span id="e6-4-43"><span class="math display">\[
+T \approx T_0\left(1 + \frac{3}{8}\epsilon\right) = T_0\left(1 + \frac{3\beta}{8k}x_0^2\right) \tag{43}
+\]</span></span></p>
+<p>гэж гарга. Эндээс:</p>
+<ul>
+<li><span class="math inline">\(\beta &gt; 0\)</span>, өөрөөр хэлбэл пүрш <em>зөөлөн</em> бол <span class="math inline">\(T &gt; T_0\)</span> бөгөөд <span class="math inline">\(x_0\)</span> өсөхөд <span class="math inline">\(T\)</span> өсөх тул <a href="#f6-4-4">Зураг 6.4.4</a>-ийн илүү том зуванууд илүү бага давтамжид харгалзана.</li>
+<li><span class="math inline">\(\beta &lt; 0\)</span>, өөрөөр хэлбэл пүрш <em>хатуу</em> бол <span class="math inline">\(T &lt; T_0\)</span> бөгөөд <span class="math inline">\(x_0\)</span> өсөхөд <span class="math inline">\(T\)</span> буурах тул <a href="#f6-4-2">Зураг 6.4.2</a>-ын илүү том зуванууд илүү их давтамжид харгалзана.</li>
+</ul>
+</section>
+</section>
+<section id="s6-4-app" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s6-4-app">6.4 Хэрэглээ. Рэлей, ван дер Пол, ФитцХью–Нагумогийн тэгшитгэл; <em>SIR</em> загвар ба COVID-19</h2>
+<p>(Компьютерийн хэрэгсэл ашигласан нэмэлт материал: <a href="https://bit.ly/3BlvMNE">bit.ly/3BlvMNE</a>.)</p>
+<p>Энд акустик, цахилгааны инженерчлэл, мэдрэл судлал, тархвар судлалын салбараас авсан шугаман бус дифференциал тэгшитгэл, системийн цувралыг танилцуулна. Эдгээр загвар бүр салбартаа суурь ач холбогдолтой байсан бөгөөд хамтдаа шугаман бус тэгшитгэл олон янзын хэрэглээнд ямар чухал болохыг тодорхой хэмжээнд харуулна.</p>
+<section id="рэлейн-тэгшитгэл" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="рэлейн-тэгшитгэл">Рэлейн тэгшитгэл</h3>
+<p>Британийн математикч, физикч лорд Рэлей (Жон Уильям Стретт, 1842–1919) кларнетын хэлийн хэлбэлзлийг загварчлахын тулд</p>
+<p><span id="a6-4-1"><span class="math display">\[
+mx'' + kx = ax' - b(x')^3 \tag{1}
+\]</span></span></p>
+<p>хэлбэрийн тэгшитгэлийг оруулсан. <span class="math inline">\(y = x'\)</span> гэвэл</p>
+<p><span id="a6-4-2"><span class="math display">\[
+\begin{aligned}
+x' &amp;= y, \\
+y' &amp;= \frac{-kx + ay - by^3}{m}
+\end{aligned} \tag{2}
+\]</span></span></p>
+<p>автоном систем гарах ба фазын хавтгайн зургийг нь <a href="#f6-4-15">Зураг 6.4.15</a>-д (<span class="math inline">\(m = k = a = b = 1\)</span> тохиолдолд) үзүүлэв. Гадагш, дотогш мушгирах траекториуд кларнетын хэлийн үелэх хэлбэлзэлд харгалзах «хязгаарын цикл» шийд рүү нийлнэ. Эдгээр хэлбэлзлийн <span class="math inline">\(T\)</span> үеийг (улмаар давтамжийг) <a href="#f6-4-16">Зураг 6.4.16</a>-д байгуулсан шиг <span class="math inline">\(tx\)</span> шийдийн муруй дээр хэмжиж болно. Хэлбэлзлийн энэ үе зөвхөн <a href="#a6-4-1">(1)</a>-ийн <span class="math inline">\(m\)</span>, <span class="math inline">\(k\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> параметрээс хамаарах бөгөөд анхны нөхцөлөөс хамаардаггүй (яагаад?).</p>
+<div id="f6-4-15" class="book-figure">
+<p><img src="images/fig-6-4-15.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.15.</strong> <span class="math inline">\(m = k = a = b = 1\)</span> үеийн <a href="#a6-4-2">(2)</a> Рэлейн системийн фазын хавтгайн зураг.</p>
+</div>
+<div id="f6-4-16" class="book-figure">
+<p><img src="images/fig-6-4-16.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.16.</strong> <span class="math inline">\(x(0) = 0.01\)</span>, <span class="math inline">\(x'(0) = 0\)</span> анхны нөхцөлтэй <span class="math inline">\(tx\)</span> шийдийн муруй.</p>
+</div>
+<p><strong>Одоо таны ээлж. Рэлейн тэгшитгэл.</strong> Өөрийн <span class="math inline">\(m\)</span>, <span class="math inline">\(k\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> параметрийг сонгож (оюутны дугаарынхаа хамгийн бага тэг биш дөрвөн цифр байж болно), ЕДТ-ийн график зурах боломжит програмаар <a href="#f6-4-15">Зураг 6.4.15</a> ба <a href="#f6-4-16">Зураг 6.4.16</a>-гийнх шиг траектори, шийдийн муруйнуудыг байгуул. Параметрүүдийнхээ <em>нэгийг</em> өөрчилж, үүсэх үелэх хэлбэлзлийн далайц, давтамж хэрхэн өөрчлөгдөхийг ажигла.</p>
+</section>
+<section id="ван-дер-полын-тэгшитгэл" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ван-дер-полын-тэгшитгэл">Ван дер Полын тэгшитгэл</h3>
+<p><a href="#f6-4-17">Зураг 6.4.17</a>-д ердийн (идэвхгүй) <span class="math inline">\(R\)</span> эсэргүүцлийг, хүчдэлийн <span class="math inline">\(V\)</span> уналт нь <span class="math inline">\(I\)</span> гүйдлийн мэдэгдэж буй <span class="math inline">\(f(I)\)</span> функцээр өгөгдөх идэвхтэй элементээр (вакуум чийдэн эсвэл хагас дамжуулагч гэх мэт) сольсон энгийн <em>RLC</em> хэлхээг үзүүлэв. Мэдээж, резисторын хувьд <span class="math inline">\(V = f(I) = IR\)</span>. <a href="./3-7.html">3.7-р хэсгийн</a> танил <em>RLC</em> хэлхээний <span class="math inline">\(LI' + RI + Q/C = 0\)</span> тэгшитгэлд <span class="math inline">\(RI\)</span>-ийн оронд <span class="math inline">\(f(I)\)</span>-г орлуулж дифференциалчилбал хоёрдугаар эрэмбийн</p>
+<p><span id="a6-4-3"><span class="math display">\[
+LI'' + f'(I)I' + \frac{I}{C} = 0 \tag{3}
+\]</span></span></p>
+<p>тэгшитгэл гарна.</p>
+<div id="f6-4-17" class="book-figure">
+<p><img src="images/fig-6-4-17.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.17.</strong> Идэвхтэй элементтэй энгийн хэлхээ.</p>
+</div>
+<p>Балтазар ван дер Пол (1889–1959) анхны арилжааны радиогийн осцилляторын хэлхээг судалсан 1924 оны ажилдаа хүчдэлийн уналтыг шугаман бус <span class="math inline">\(f(I) = bI^3 - aI\)</span> хэлбэрийн функцээр өгөгддөг гэж үзсэн бөгөөд үүгээр <a href="#a6-4-3">(3)</a> нь</p>
+<p><span id="a6-4-4"><span class="math display">\[
+LI'' + (3bI^2 - a)I' + \frac{I}{C} = 0 \tag{4}
+\]</span></span></p>
+<p>болно. Энэ тэгшитгэл Рэлейн тэгшитгэлтэй нягт холбоотой бөгөөд <a href="#f6-4-15">Зураг 6.4.15</a>-тай төстэй фазын зурагтай. Үнэхээр ч <a href="#a6-4-2">(2)</a>-ын хоёр дахь тэгшитгэлийг дифференциалчилж, <span class="math inline">\(x' = y\)</span>-ийг буцааж орлуулбал <a href="#a6-4-4">(4)</a>-тэй ижил хэлбэртэй</p>
+<p><span id="a6-4-5"><span class="math display">\[
+my'' + (3by^2 - a)y' + ky = 0 \tag{5}
+\]</span></span></p>
+<p>тэгшитгэл гарна.</p>
+<p><a href="#a6-4-4">(4)</a>-ийн хугацааны хувьсагчийг <span class="math inline">\(\tau\)</span> гэж тэмдэглээд <span class="math inline">\(I = px\)</span>, <span class="math inline">\(t = \tau/\sqrt{LC}\)</span> орлуулга хийвэл</p>
+<p><span class="math display">\[
+\frac{d^2x}{dt^2} + \left(3bp^2x^2 - a\right)\sqrt{\frac{C}{L}}\,\frac{dx}{dt} + x = 0
+\]</span></p>
+<p>гарна. <span class="math inline">\(p = \sqrt{a/(3b)}\)</span>, <span class="math inline">\(\mu = a\sqrt{C/L}\)</span> гэвэл энэ нь <em>ван дер Полын тэгшитгэлийн</em> стандарт</p>
+<p><span id="a6-4-6"><span class="math display">\[
+x'' + \mu(x^2 - 1)x' + x = 0 \tag{6}
+\]</span></span></p>
+<p>хэлбэрийг өгнө.</p>
+<p><span class="math inline">\(\mu\)</span> параметрийн сөрөг биш утга бүрийн хувьд ван дер Полын тэгшитгэлийн <span class="math inline">\(x(0) = 2\)</span>, <span class="math inline">\(x'(0) = 0\)</span> байх шийд (маш сайн ойролцооллоор)<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> үелэх бөгөөд харгалзах фазын хавтгайн траектори нь (<a href="#f6-4-15">Зураг 6.4.15</a>-ынх шиг) бусад траектори нийлэх хязгаарын цикл юм. Ван дер Полын тэгшитгэлийг тоон аргаар бодож, энэ үелэх траекторийг <span class="math inline">\(\mu = 0\)</span>-ээс <span class="math inline">\(\mu = 1000\)</span> ба түүнээс их хүртэлх сонгосон утгуудад байгуулах нь танд сургамжтай байх болно. <span class="math inline">\(\mu = 0\)</span> үед энэ нь 2 радиустай тойрог (яагаад?). <a href="#f6-4-18">Зураг 6.4.18</a>-д <span class="math inline">\(\mu = 1\)</span> үеийн үелэх траекторийг, <a href="#f6-4-19">Зураг 6.4.19</a>-д харгалзах <span class="math inline">\(x(t)\)</span> ба <span class="math inline">\(y(t)\)</span> шийдийн муруйнуудыг үзүүлэв. <span class="math inline">\(\mu\)</span> их үед ван дер Полын тэгшитгэл нэлээд «хөшүүн» (stiff) бөгөөд үелэх траектори нь <a href="#f6-4-20">Зураг 6.4.20</a>-ынх шиг илүү сунасан байдаг; энэ зургийг MATLAB-ийн хөшүүн ЕДТ бодогч <code>ode15s</code>-ээр байгуулсан. <a href="#f6-4-21">Зураг 6.4.21</a> ба <a href="#f6-4-22">Зураг 6.4.22</a> дахь харгалзах <span class="math inline">\(x(t)\)</span> ба <span class="math inline">\(y(t)\)</span> шийдийн муруй эдгээр байгуулагч функцийн гайхалтай төлөв байдлыг илрүүлнэ. Аль аль нь маш удаан өөрчлөгдөх урт завсар, маш богино хугацаанд огцом өөрчлөгдөх үеийг ээлжлүүлэх бөгөөд сүүлчийнх нь <a href="#f6-4-21">Зураг 6.4.21</a> ба <a href="#f6-4-22">Зураг 6.4.22</a>-т харагдах «бараг тасралтуудад» харгалзана. Жишээлбэл, <a href="#f6-4-23">Зураг 6.4.23</a>-аас харахад <span class="math inline">\(t = 1614.28\)</span> ба <span class="math inline">\(t = 1614.29\)</span>-ийн хооронд <span class="math inline">\(y(t)\)</span>-ийн утга бараг тэгээс 1300 гаруй хүртэл огцом өсөөд буцаж буурна. <span class="math inline">\(x\)</span> эсвэл <span class="math inline">\(y\)</span> тэнхлэгийн огтлолцлуудын хоорондох зайг хэмжиж, <a href="#f6-4-20">Зураг 6.4.20</a>-ийн циклийг тойрох үе ойролцоогоор <span class="math inline">\(T = 1614\)</span> болохыг харуулж болох юм. Үнэхээр ч энэ тооцоо, энд үзүүлсэнтэй адил зургуудыг байгуулах нь таны компьютерийн системийн ЕДТ бодогчийн найдвартай байдлын сайн шалгуур болж чадна.</p>
+<div id="f6-4-18" class="book-figure">
+<p><img src="images/fig-6-4-18.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.18.</strong> <span class="math inline">\(\mu = 1\)</span> үеийн ван дер Полын тэгшитгэлийн үелэх шийдийн фазын хавтгайн траектори, мөн дотогш, гадагш мушгирах зарим траектори.</p>
+</div>
+<div id="f6-4-19" class="book-figure">
+<p><img src="images/fig-6-4-19.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.19.</strong> <span class="math inline">\(\mu = 1\)</span> үеийн ван дер Полын тэгшитгэлийн үелэх шийдийг тодорхойлох <span class="math inline">\(x(t)\)</span> ба <span class="math inline">\(y(t)\)</span> шийдийн муруйнууд.</p>
+</div>
+<div id="f6-4-20" class="book-figure">
+<p><img src="images/fig-6-4-20.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.20.</strong> <span class="math inline">\(\mu = 1000\)</span> үеийн ван дер Полын тэгшитгэлийн үелэх шийдийн фазын хавтгайн траектори.</p>
+</div>
+<div id="f6-4-21" class="book-figure">
+<p><img src="images/fig-6-4-21.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.21.</strong> <span class="math inline">\(\mu = 1000\)</span> үеийн <span class="math inline">\(x(t)\)</span>-ийн график.</p>
+</div>
+<div id="f6-4-22" class="book-figure">
+<p><img src="images/fig-6-4-22.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.22.</strong> <span class="math inline">\(\mu = 1000\)</span> үеийн <span class="math inline">\(y(t)\)</span>-ийн график.</p>
+</div>
+<div id="f6-4-23" class="book-figure">
+<p><img src="images/fig-6-4-23.png" class="img-fluid"></p>
+<p><strong>Зураг 6.4.23.</strong> <span class="math inline">\(y(t)\)</span>-ийн график дахь дээд огцом оргил.</p>
+</div>
+<p><strong>Одоо таны ээлж. Ван дер Полын тэгшитгэл.</strong> <span class="math inline">\(\mu = 10\)</span>, 100, 1000 үед (<a href="#f6-4-18">Зураг 6.4.18</a>-ын траекториуд шиг) хязгаарын циклд дотроос ба гаднаас «татагдах» бусад траекторийг бас байгуулж болно. <a href="#f6-4-18">Зураг 6.4.18</a>-д координатын эх мушгиа цэг мэт харагдана. Үнэхээр ч <span class="math inline">\(0 &lt; \mu &lt; 2\)</span> бол <span class="math inline">\((0, 0)\)</span> нь ван дер Полын тэгшитгэлийн мушгиа үүсгэгч, харин <span class="math inline">\(\mu \geq 2\)</span> бол зангилаат үүсгэгч болохыг харуул.</p>
+</section>
+<section id="фитцхьюнагумогийн-тэгшитгэлүүд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="фитцхьюнагумогийн-тэгшитгэлүүд">ФитцХью–Нагумогийн тэгшитгэлүүд</h3>
+<p>Цахилгаан цочроолоор үхсэн мэлхийн хөлийн булчинг татвалзуулсан Луижи Галванийн (1737–1798) эртний туршилтуудаас хойш мэдрэлийн системийн үндсэн нэгж болох <em>нейрон</em> эсийн цахилгаан шинж чанарыг эрчимтэй судалж ирсэн. Эдгээр шинжийн хамгийн чухлын нэг нь <em>үйлдлийн потенциал</em> (action potential), өөрөөр хэлбэл нейроны биеэс аксоныг даган дамжих цахилгаан дохио юм (<a href="#f6-4-24">Зураг 6.4.24</a>). Үйлдлийн потенциал нь мэдрэлийн системийн мэдээллийн нэгж юм; үйлдлийн потенциал аксоны төгсгөлд хүрэхэд аксоны төгсгөлүүдээс нейротрансмиттер гэгдэх химийн бодис ялгарна. Эдгээр нейротрансмиттер бусад мэдрэлийн эсийн дендрит дэх рецепторыг олж, тэдгээр «бай» нейронд үйлдлийн потенциал үүсгэн «мэдээг» цааш дамжуулна. Үйлдлийн потенциал нейроноор маш хурдан дамждаг тул дохиог мэдрэлийн системээр түргэн дамжуулах механизм болдог.</p>
+<p>Үйлдлийн потенциал ялангуяа «бүгд эсвэл юу ч үгүй» (all-or-none) шинжээрээ алдартай. Бай нейроны хүлээн авсан цочроол тодорхой босгоос доогуур бол үйлдлийн потенциал үүсдэггүй. Харин энэ босгыг давбал нейрон нэг үйлдлийн потенциал, эсвэл (цочроол хангалттай хүчтэй бол) хэд хэдэн үйлдлийн потенциалыг дараалан «гаргана». Ийнхүү мэдрэлийн системийн цахилгаан дохиоллын арга компьютерийн хоёртын кодтой төстэй.</p>
+<div id="f6-4-24" class="book-figure">
+<p><img src="images/fig-6-4-24.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.24.</strong> Ердийн нейроны бүтэц.</p>
+</div>
+<p>1950-иад оны эхээр Э. Ф. Хаксли (1917–2012) ба А. Л. Хожкин (1914–1998) далайн амьтан кальмарын аварга аксон дахь үйлдлийн потенциалыг цахилгаан хэлхээ болгон загварчилсан, түүхэн ач холбогдолтой цуврал өгүүлэл хэвлүүлжээ. Энэ загварын гол зүйл нь нейроны <em>мембраны потенциал</em>, өөрөөр хэлбэл мэдрэлийн эсийн дотор ба гадна талын хүчдэлийн зөрүү байв. Тайван төлөвт ердийн нейрон сөрөг мембраны потенциалтай, өөрөөр хэлбэл эсийн дотор тал хүрээлэн буй орчноосоо бага хүчдэлтэй байдаг. (Энэ хүчдэлийн зөрүү голчлон эсийн мембран дахь «ионы шахуургаас» үүсдэгийг бид одоо мэднэ; эдгээр нь эсийн доторх эерэг цэнэгтэй натрийн ионы концентрацийг хүрээлэн буй орчныхоос бага байлгадаг. Эдгээр шахуурга энерги шаарддаг бөгөөд үнэхээр ч биеийн бодисын солилцооны энергийн нэлээд хэсэг үүнд зарцуулагддаг.) Калийн ион ч нейроны цахилгаан идэвхжилд чухал үүрэгтэй.</p>
+<p>Үйлдлийн потенциалын үед, цахилгаан дохио нейроноор дамжихад, мембраны потенциал эерэг, сөрөг утгуудаар дамжин гэнэт, хурдан өөрчлөгдөх өвөрмөц хэв маягийг үзүүлнэ. Хожкин, Хаксли нарын ажлын гол зорилго нь эдгээр өөрчлөлтийг нейроны мембраны натри, калийн <em>дамжуулалтаар</em> (conductance) тайлбарлах байв. Эсэргүүцлийн урвуу болох дамжуулалт нь мембраны цэнэгтэй ионыг нэвтрүүлэх чадварын хэмжүүр юм. Жишээлбэл, натрийн дамжуулалт нэмэгдвэл натрийн ион концентраци ихтэй хэсгээс багатай руу мембранаар илүү чөлөөтэй урсах боломжтой болно. Үйлдлийн потенциалын үед (жишээ нь «дээд урсгалын» өөр нейроноос ирэх) цахилгаан цочроол нейроны мембраны натри, калийн дамжуулалтыг өөрчилдөг гэж Хожкин, Хаксли нар дэвшүүлсэн. Үүний үр дүнд эсийн мембранаар цэнэгтэй ионы цуврал урсгал, улмаар цахилгаан гүйдэл үүснэ.</p>
+<p>Судлаачид эдгээр гүйдлийг загварчлахдаа <a href="./3-7.html">3.7-р хэсэгт</a> хэлэлцсэн зарим үндсэн зарчмыг оролцуулан хэлхээний онолыг хэрэглэсэн. Үр дүнд нь нейроны мембраны потенциал ба мембраны натри, калийн дамжуулалттай холбоотой өөр гурван хэмжигдэхүүн хувьсагчтай, шугаман бус дөрвөн дифференциал тэгшитгэлийн систем гарчээ. Энэ загварын таамаглал туршилтын үр дүнтэй гайхалтай нийцээд зогсохгүй, мэдрэлийн физиологийн дараагийн нээлтүүдийн замыг заахад тусалсан. Хожкин–Хакслийн загвар туршилтын арга, онолын шинжилгээний аль алиных нь ялалт байсан бөгөөд өнөөдөр ч үйлдлийн потенциалын математик загварчлалын эхлэл цэг хэвээр байна. Хожкин, Хаксли нар Жон Экклсийн хамт энэ ажлаараа 1963 оны Физиологи буюу анагаах ухааны Нобелийн шагнал хүртжээ.</p>
+<p>Гэвч Хожкин–Хакслийн загварын фазын огторгуй дөрвөн хэмжээст тул шийдийн муруй зэрэг шинжийг дүрслэхэд хэцүү, шинжлэхэд төвөгтэй байж болно. Энэ шалтгаанаар 1961 онд Ричард ФитцХью (1922–2007) Хожкин–Хакслийн загварын хоёр хэмжээст хялбарчлалыг санал болгосон ба дараа нь Ж. Нагумо болон бусад судлаачид үүнийг цахилгаан хэлхээний үүднээс шинжилжээ. <em>ФитцХью–Нагумогийн тэгшитгэлүүд</em> нь нейроны физиологийн шинжийг анхны Хожкин–Хакслийн тэгшитгэлүүд шиг шууд тусгах зорилгогүй боловч, нейроны цахилгаан идэвхжилд өвөрмөц <em>чанарын</em> төлөв байдлын ихэнхийг харуулахын зэрэгцээ судлахад хамаагүй хялбар давуу талтай тул энэ хялбаршуулсан загвар чухал юм.</p>
+<p>ФитцХьюгийн загвар үнэндээ ван дер Полын <a href="#a6-4-6">(6)</a> тэгшитгэлийн ерөнхийлөлт юм. Ван дер Полын тэгшитгэлд <span class="math inline">\(y = \frac{1}{\mu}x' + \frac{1}{3}x^3 - x\)</span> хувьсагчийг оруулбал (энэ нь зүгээр л <span class="math inline">\(y = x'\)</span> гэж авахаас илүү сайн фазын хавтгайн шинжилгээ өгдөг)</p>
+<p><span class="math display">\[
+\begin{aligned}
+x' &amp;= \mu\left(y + x - \frac{1}{3}x^3\right), \\
+y' &amp;= -\frac{1}{\mu}x
+\end{aligned}
+\]</span></p>
+<p>систем гарахыг та харуулж чадна. ФитцХью үүнийг гишүүд нэмж ерөнхийлсөн:</p>
+<p><span id="a6-4-7"><span class="math display">\[
+\begin{aligned}
+x' &amp;= \mu\left(y + x - \frac{1}{3}x^3 + I\right), \\
+y' &amp;= -\frac{1}{\mu}(x - a + by).
+\end{aligned} \tag{7}
+\]</span></span></p>
+<p>Энд <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> тогтмол, <span class="math inline">\(I\)</span> нь <span class="math inline">\(t\)</span> хугацааны функц. Чөлөөтэй хэлбэл, <span class="math inline">\(x(t)\)</span> нь нейроны мембраны потенциалтай төстэй төлөв байдалтай, <span class="math inline">\(I(t)\)</span> нь нейронд өгөх цахилгаан цочроол, <span class="math inline">\(y(t)\)</span> нь Хожкин–Хакслийн загварын бусад гурван хувьсагчийн нийлмэл юм. Нейроны цахилгаан идэвхжилийг дууриалгахын тулд ФитцХьюгийн <span class="math inline">\(a = 0.7\)</span>, <span class="math inline">\(b = 0.8\)</span>, <span class="math inline">\(\mu = 3\)</span> утгуудыг ашиглаж, <span class="math inline">\(I(t)\)</span> цочроолд янз бүрийн тогтмол утга өгье.</p>
+<p>Эхлээд <span class="math inline">\(I(t) \equiv 0\)</span> үед (нейроны тайван төлөвт харгалзана) <a href="#a6-4-7">(7)</a> систем ойролцоогоор <span class="math inline">\(x = 1.1994\)</span>, <span class="math inline">\(y = -0.6243\)</span> дээр яг нэг тэнцвэрийн цэгтэй болохыг шалгаж болно. Гайхалтай нь <span class="math inline">\(I\)</span> тэгээс ялгаатай болоход (нейроныг цахилгаанаар цочрооход харгалзана) систем хэрхэн хариу үзүүлдэгт байгаа юм. <a href="#f6-4-25">Зураг 6.4.25</a>-д <span class="math inline">\(I(t) \equiv -0.15\)</span>, <span class="math inline">\(I(t) \equiv -0.17\)</span>, <span class="math inline">\(I(t) \equiv -0.5\)</span> гурван тогтмол утгад харгалзах системийн шийдийн муруйг үзүүлэв. Зүүн талын график <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн фазын хавтгайг, баруун талынх <span class="math inline">\(x(t)\)</span>-г <span class="math inline">\(t\)</span>-ийн функц болгон харуулна. Бүх муруй <span class="math inline">\(t = 0\)</span> үед зүүн талын графикт заасан анхны <span class="math inline">\((1.1994, -0.6243)\)</span> тэнцвэрийн цэгээс эхэлнэ.</p>
+<div id="f6-4-25" class="book-figure">
+<p><img src="images/fig-6-4-25.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.25.</strong> <span class="math inline">\(a = 0.7\)</span>, <span class="math inline">\(b = 0.8\)</span>, <span class="math inline">\(\mu = 3\)</span> үед <span class="math inline">\(I(t)\)</span> цахилгаан цочроолын гурван тогтмол утгатай <a href="#a6-4-7">(7)</a> ФитцХью–Нагумогийн тэгшитгэлүүдийн шийдүүд.</p>
+</div>
+<p><span class="math inline">\(I(t)\)</span> цочроолыг <span class="math inline">\(-0.15\)</span> тогтмол утганд барихад <span class="math inline">\(x\)</span> (нейроны мембраны потенциалтай адилсах хэмжигдэхүүн) тайван утгаасаа бага зэрэг хазайх боловч удалгүй шинэ «хөндөгдсөн» тэнцвэр олж, тэндээ үлдэнэ (цэгэн муруй)<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>; энэ нь нейрон үйлдлийн потенциал үүсгэхэд хүрэлцэхгүй цочроол авах үеийн мембраны потенциалын төлөв байдлыг тусгана. Харин тогтмол цочроолыг бага зэрэг бууруулж <span class="math inline">\(-0.17\)</span> болгоход системийн хариу эрс өөрчлөгдөнө: <span class="math inline">\(x\)</span> дахин шинэ тэнцвэр олох боловч зөвхөн доош, буцаж дээш их савалсны дараа олно (тасархай муруй); энэ нь нэг үйлдлийн потенциал гарахыг санагдуулна. Эцэст нь <span class="math inline">\(I(t) \equiv -0.5\)</span> үед <span class="math inline">\(x\)</span> нь Рэлейн ба ван дер Полын системийг санагдуулах байдлаар дахин дахин хэлбэлзэнэ (бүдүүн хөх муруй); энэ нь нейрон давтан цэнэг гаргахад харгалзана.</p>
+<p><strong>Одоо таны ээлж. ФитцХью–Нагумогийн тэгшитгэлүүд.</strong> Өөрийн компьютерийн системийн ЕДТ бодогчоор эдгээр төлөв байдлыг шалгасны дараа <span class="math inline">\(I(t)\)</span> цочроолын бусад тэг биш тогтмол утгад юу болохыг судалж болно. Ийм бүх утга хэлбэлзэх фазын хавтгайн шийд эсвэл нэг л хөндөгдсөн тэнцвэрийн цэг рүү нийлэх шийдэд хүргэдэг үү? Эсвэл зарим өөр утга өөр хөндөгдсөн тэнцвэрийн цэгт хүргэдэг үү? Хэлбэлзэх бүх шийд нэг хязгаарын цикл рүү нийлэх мэт фазын хавтгайн муруйд харгалздаг уу?</p>
+<p>ФитцХью–Нагумогийн систем нь Хожкин–Хакслийн системийн маш ашигтай хялбарчлал болох нь батлагдсан бөгөөд нейроны цахилгаан идэвхжилийн олон шинжийг харуулдаг. Илүү дэлгэрэнгүй хэлэлцүүлгийг Лиа Эдельштейн-Кешетийн сонгодог бүтээл <em>Mathematical Models in Biology</em> (Society for Industrial and Applied Mathematics, 2005)-оос үз.</p>
+</section>
+<section id="sir-загвар-ба-covid-19" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="sir-загвар-ба-covid-19"><em>SIR</em> загвар ба COVID-19</h3>
+<p>Халдварт өвчний тархалтыг загварчлахад дифференциал тэгшитгэлийг эртнээс ашиглаж ирсэн. Үнэхээр ч энэ сэдэв 20-р зууны эхэн үед математик тархвар судлалын чухал хэрэгсэл болсон бөгөөд өнөөдөр ч гол үүрэг гүйцэтгэсээр байна. Энэ хөгжлийн эхэн үеийн нэг чухал үе шат нь У. О. Кермак (1898–1970) ба А. Г. МакКендрик (1876–1943) нарын 1927–1939 онд хэвлүүлсэн цуврал өгүүлэл байв. Тэдний нэг дүгнэлт нь (тухайн үеийн түгээмэл ойлголтоос ялгаатай нь) тахлыг зогсооход өвчлөмтгий хүн амыг бүрэн шавхах шаардлагагүй гэсэн явдал байлаа. Харин өвчлөмтгий хүний тоо критик босгоос доогуур байвал тахлыг хяналтад авах эсвэл огт гаргахгүй байж болно. Энэ ойлголт өнөөдөр тархвар судлалд байнга гардаг сэдэв бөгөөд «сүргийн дархлаа»-ны санааны үндэс юм.</p>
+<p>Кермак, МакКендрик нар өвчний тархалтыг дүрслэхийн тулд одоо <em>хэсэгчилсэн загвар</em> (compartmental model) гэж нэрлэгддэг загварыг санал болгосон. Тэд хүн амыг гурван ялгаатай ангилалд хуваахаас эхэлсэн:</p>
+<ul>
+<li>өвчинд <em>өртөмтгий</em> (susceptible) хүний <span class="math inline">\(S(t)\)</span> тоо;</li>
+<li>одоо <em>халдвартай</em> (infected, улмаар бусдад халдааж чадах) хүний <span class="math inline">\(I(t)\)</span> тоо;</li>
+<li><em>эдгэрсэн</em> (recovered) хүний <span class="math inline">\(R(t)\)</span> тоо.</li>
+</ul>
+<p>Дараа нь тэд үл мэдэгдэх <span class="math inline">\(S(t)\)</span>, <span class="math inline">\(I(t)\)</span>, <span class="math inline">\(R(t)\)</span> функцийн шугаман бус дифференциал тэгшитгэлийн системийг боловсруулсан; энэ системийн шийдээр тахлын явцыг урьдчилан таамаглаж болно. Кермак, МакКендрикийн судалгаа математикийн хувьд нэлээд гүнзгий боловч тэдний судалсан нэг тухайн тохиолдол <em>SIR загварт</em> хүргэнэ:</p>
+<p><span id="a6-4-8a"><span class="math display">\[
+\frac{dS}{dt} = -\beta SI, \tag{8a}
+\]</span></span></p>
+<p><span id="a6-4-8b"><span class="math display">\[
+\frac{dI}{dt} = \beta SI - \nu I, \tag{8b}
+\]</span></span></p>
+<p><span id="a6-4-8c"><span class="math display">\[
+\frac{dR}{dt} = \nu I. \tag{8c}
+\]</span></span></p>
+<p>Энд <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\nu\)</span> тогтмолууд.</p>
+<p>Эдгээр тэгшитгэлийн үндэслэл нь одоо <em>масс үйлчлэлийн хууль</em> гэж нэрлэгддэг ерөнхий зарчимд тулгуурладаг. Энэ хуулиар халдвартай хүний <span class="math inline">\(I\)</span> тооны өсөлтийн хурд өртөмтгий хүмүүс ба одоо халдвартай хүмүүсийн хоорондын хавьтлын хурдаас хамаарна. Үүнээс <a href="#a6-4-8b">(8b)</a>-ийн <span class="math inline">\(\beta SI\)</span> гишүүн гарна: өртөмтгий, халдвартай хүмүүсийн хавьтлын түвшин, улмаар өвчний тархалтын хурд нь эдгээр хоёр бүлгийн хэмжээний үржвэртэй пропорционал. (Энгийн байлгахын тулд төгс «холилдолт» байна, өөрөөр хэлбэл хүн амын өртөмтгий, халдвартай гишүүд бүгд өөр хоорондоо ижил магадлалтай хавьтдаг гэж үзнэ.) Масс үйлчлэлийн хууль өөрөө Рональд Росс (1857–1932), Хильда П. Хадсон (1881–1965) зэрэг өмнөх судлаачдын ажлаас гарсан бөгөөд тэдний ажил Кермак, МакКендрикийн судалгааны үндэс болжээ. (Росс нь хумхаа дамжихад шумуулын гүйцэтгэх үүргийг нээснээрээ хамгийн алдартай.)</p>
+<p><a href="#a6-4-8b">(8b)</a>-д мөн <span class="math inline">\(-\nu I\)</span> гишүүн байгаа бөгөөд <span class="math inline">\(\nu\)</span> тогтмол нь халдвараас эдгэрэх хурдыг илэрхийлнэ. Энэ <em>SIR</em> загвар нь (i) төрөлт, нас баралт байхгүй, (ii) халдвар байнгын дархлаа тогтоодог, өөрөөр хэлбэл хэн ч хоёр удаа халдвар авахгүй гэж үзнэ. Иймээс <a href="#a6-4-8b">(8b)</a> нь халдвартай хүний <span class="math inline">\(I\)</span> тооны өөрчлөлтийн хурд нь шинэ халдвар гарах хурдаас одоо байгаа халдвар алга болох хурдыг хассантай тэнцүү гэж л хэлж байна. (Энэ нь жишээ нь <a href="./1-5.html">1.5-р хэсгийн</a><a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> холимгийн бодлогыг бодоход ашигласан сэтгэлгээтэй ижил.) Цаашилбал, өвчнөөс эдгэрэх бүрд <span class="math inline">\(I\)</span> буурч, <span class="math inline">\(R\)</span> ижил хэмжээгээр өсөх тул <a href="#a6-4-8c">(8c)</a> гарна. Эцэст нь хүн амын өртөмтгий гишүүдийн <span class="math inline">\(S\)</span> тоо зөвхөн шинэ халдварын улмаас буурах замаар өөрчлөгдөж чадах ба шинэ халдвар, дээр хэлсэнчлэн, <span class="math inline">\(\beta SI\)</span> хурдаар гарна. Эндээс <a href="#a6-4-8a">(8a)</a> гарна.</p>
+<p>Төрөлт ч, нас баралт ч байхгүй гэсэн таамаглалаас нийт <span class="math inline">\(N = S + I + R\)</span> хүн ам тогтмол байна гэж гарна. Үүнийг <a href="#a6-4-8a">(8a)</a>–<a href="#a6-4-8c">(8c)</a>-ийн дагуу</p>
+<p><span class="math display">\[
+\frac{dS}{dt} + \frac{dI}{dt} + \frac{dR}{dt} = 0
+\]</span></p>
+<p>байгаа нь баталж байна. Үүний үр дүнд <a href="#a6-4-8a">(8a)</a>–<a href="#a6-4-8c">(8c)</a> <em>гурван</em> тэгшитгэлийг</p>
+<p><span class="math display">\[
+\frac{dS}{dt} = -\beta SI, \tag{8a}
+\]</span></p>
+<p><span class="math display">\[
+\frac{dI}{dt} = \beta SI - \nu I \tag{8b}
+\]</span></p>
+<p><em>хоёр</em> тэгшитгэлийн системээр сольж болно, учир нь эдгэрсэн хүний <span class="math inline">\(R(t)\)</span> тоог үргэлж <span class="math inline">\(R = N - S - I\)</span>-ээс олж болно. Системийн хэмжээ ийнхүү багассан нь нэлээд ач холбогдолтой, учир нь загварыг шинжлэхэд фазын хавтгайн хэрэгслийг ашиглах үүд нээгдэнэ.</p>
+<p>Энэ хандлагаас юу олж болохыг харуулахын тулд Х. У. Хеткотийн <em>Mathematical Biosciences</em> сэтгүүлд 1976 онд хэвлүүлсэн «Qualitative Analyses of Communicable Disease Models» өгүүлэлд тодорхойлсон <em>SIR</em> загварын хувилбарыг ашиглая. Энэ хувилбарыг <em>SIRS</em> загвар гэвэл илүү зөв байж магадгүй, учир нь өмнөх халдвараас олсон дархлаа зөвхөн түр зуурынх гэж үздэг; ийнхүү тодорхой хугацааны дараа эдгэрсэн <span class="math inline">\(R\)</span> ангиллын гишүүд өртөмтгий <span class="math inline">\(S\)</span> ангилалд буцаж шилжинэ. Мөн энэ загвар төрөлт, нас баралт гардаг гэж үзэх бөгөөд үүнийг загвар <em>хүн амын хөдөлгөөнийг</em> (vital dynamics) багтаасан гэж хэлэх нь элбэг. Гэхдээ бид хүн амыг тогтмол, өөрөөр хэлбэл төрөлт, нас баралт тэнцүү тоогоор гардаг гэж үзсээр байна.</p>
+<p>Энэ загварыг томьёолохын тулд <a href="#a6-4-8a">(8a)</a> ба <a href="#a6-4-8b">(8b)</a>-ээс эхэлж, шинэ таамаглалуудаа тусгах цуврал өөрчлөлт хийе. Эхлээд нас баралт өвчний улмаас биш, нийт хүн амд зүгээр л тогтмол хурдаар гардаг гэж үзье. Нас баралтын <span class="math inline">\(\delta\)</span> коэффициентийг нэгж хүн ам, нэгж хугацаанд ногдох нас баралтаар хэмжвэл <span class="math inline">\(dS/dt\)</span>-ээс <span class="math inline">\(\delta S\)</span>-ийг, мөн <span class="math inline">\(dI/dt\)</span>-ээс <span class="math inline">\(\delta I\)</span>-г хасаж эдгээр нас баралтыг тооцож болно. (Энэ бол <a href="./2-1.html">2.1-р хэсгийн</a> популяцын загварын өмнөх судалгаанд ашигласан арга юм.) Нөгөө талаас, нэгж хугацаан дахь нийт нас баралт <span class="math inline">\(\delta N\)</span> бөгөөд эдгээрийг төрөлтөөр нөхөх ёстой. Шинэ төрсөн хүүхдүүд бүгд өртөмтгий гэж үзвэл систем маань</p>
+<p><span id="a6-4-9a"><span class="math display">\[
+\frac{dS}{dt} = -\beta SI - \delta S + \delta N, \tag{9a}
+\]</span></span></p>
+<p><span id="a6-4-9b"><span class="math display">\[
+\frac{dI}{dt} = \beta SI - \nu I - \delta I \tag{9b}
+\]</span></span></p>
+<p>болно.</p>
+<p>Дараа нь халдвараас олсон дархлааны түр зуурын шинжийг тооцохын тулд нэгж хүн ам, нэгж хугацаанд дархлаагаа алдах хүний (тогтмол) тоог <span class="math inline">\(\alpha\)</span> гэж тэмдэглэе. Тэгвэл нэгж хугацаанд эдгэрсэн ангиллаас өртөмтгий ангилалд шилжих хүний тоо <span class="math inline">\(\alpha R\)</span> байна. Үүнийг <a href="#a6-4-9a">(9a)</a>-ийн баруун талд нэмбэл</p>
+<p><span id="a6-4-10a"><span class="math display">\[
+\frac{dS}{dt} = -\beta SI - \delta S + \delta N + \alpha R, \tag{10a}
+\]</span></span></p>
+<p><span id="a6-4-10b"><span class="math display">\[
+\frac{dI}{dt} = \beta SI - \nu I - \delta I \tag{10b}
+\]</span></span></p>
+<p>систем гарна. Эцэст нь <a href="#a6-4-10a">(10a)</a>-аас <span class="math inline">\(R\)</span>-ийг <span class="math inline">\(N - S - I\)</span>-ээр сольж зайлуулаад хялбарчилбал:<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dS}{dt} &amp;= -\beta SI - \delta S + \delta N + \alpha(N - S - I) \\
+&amp;= -\beta SI + (\delta + \alpha)N - (\delta + \alpha)S - \alpha I.
+\end{aligned}
+\]</span></p>
+<p>Тохиромжтой байхын үүднээс нийт <span class="math inline">\(N\)</span> хүн амыг 1 гэж авбал (сая хүн гэх мэт ямар ч нэгжээр хэмжиж болно) гишүүдийг эмхэтгэснээр эцэст нь хүссэн тэгшитгэлийн систем маань гарна:</p>
+<p><span id="a6-4-11"><span class="math display">\[
+\begin{aligned}
+\frac{dS}{dt} &amp;= -\beta SI + (\delta + \alpha)(1 - S) - \alpha I, \\
+\frac{dI}{dt} &amp;= \beta SI - \nu I - \delta I.
+\end{aligned} \tag{11}
+\]</span></span></p>
+<p><span class="math inline">\(S + I + R\)</span> нь 1 хэвээр тогтмол байгаагаас бүх <span class="math inline">\(t\)</span>-д <span class="math inline">\(S + I \leq 1\)</span> гэж гарна. Мэдээж <span class="math inline">\(S\)</span> ба <span class="math inline">\(I\)</span> үргэлж сөрөг биш тул <a href="#a6-4-11">(11)</a> системийн фазын хавтгайн траекториуд</p>
+<p><span id="a6-4-12"><span class="math display">\[
+S + I \leq 1, \quad 0 \leq S \leq 1, \quad 0 \leq I \leq 1 \tag{12}
+\]</span></span></p>
+<p>гурвалжин мужид агуулагдана.</p>
+<p><a href="#a6-4-11">(11)</a> систем үелэх шийдгүй, өөрөөр хэлбэл фазын хавтгайд битүү траекторигүй болохыг илүү гүнзгий аргаар харуулж болно. Иймээс <a href="./6-1.html">6.1-р хэсэгт</a> жагсаасан «дөрвөн боломжийн» дагуу <span class="math inline">\(t \to \infty\)</span> үед <a href="#a6-4-11">(11)</a>-ийн бүх траектори критик цэг рүү дөхөх ёстой. Ийнхүү бидний анхаарал <a href="#a6-4-11">(11)</a>-ийн критик цэг(үүд)-ийг олоход чиглэнэ.</p>
+<p><a href="#a6-4-11">(11)</a>-д <span class="math inline">\(dS/dt\)</span> ба <span class="math inline">\(dI/dt\)</span>-г тэгтэй тэнцүүлбэл алгебрын</p>
+<p><span id="a6-4-13a"><span class="math display">\[
+-\beta SI + (\delta + \alpha)(1 - S) - \alpha I = 0, \tag{13a}
+\]</span></span></p>
+<p><span id="a6-4-13b"><span class="math display">\[
+(\beta S - \nu - \delta)I = 0 \tag{13b}
+\]</span></span></p>
+<p>систем гарна. <span class="math inline">\(S = 1\)</span>, <span class="math inline">\(I = 0\)</span> бол энэ систем биелэх нь тодорхой тул <span class="math inline">\((1, 0)\)</span> нь <a href="#a6-4-11">(11)</a> системийн критик цэг юм. Энэ цэг хүн ам бүхэлдээ өртөмтгий байхад харгалзана; хэн ч халдвартай, эдгэрч байгаа биш, иймд өвчин бүрэн арилсан эсвэл анхнаасаа байгаагүй.</p>
+<p>Харин <a href="#a6-4-13b">(13b)</a> нь</p>
+<p><span id="a6-4-14"><span class="math display">\[
+S = \frac{\nu + \delta}{\beta} \tag{14}
+\]</span></span></p>
+<p>үед бас биелнэ. Энэ тооны урвууг <span class="math inline">\(\sigma\)</span> гэж тодорхойлъё, өөрөөр хэлбэл</p>
+<p><span class="math display">\[
+\sigma = \frac{\beta}{\nu + \delta}.
+\]</span></p>
+<p>Энэ харьцааны <span class="math inline">\(\beta\)</span> хүртвэр нь өртөмтгий, халдвартай хүний хавьтлаас өвчин дамжих магадлалыг, <span class="math inline">\(\nu + \delta\)</span> хуваарь нь эдгэрэх эсвэл нас барах замаар нэгж хугацаанд халдвартай ангиллаас гарах хүний тоог хэмжинэ. Ийнхүү <span class="math inline">\(\sigma\)</span> өөрөө тахлын тархалтын хурдны хэмжүүр бөгөөд өвчин хэр халдвартай, халдвартай хүмүүс хэр хурдан эдгэрэх буюу нас барах хоёрын өрсөлдөөнийг тусгана. (<span class="math inline">\(\sigma\)</span> тогтмолыг заримдаа <em>халдварт хавьтлын тоо</em> гэдэг; өгөгдсөн халдвартай нэг хүнээс өвчин авах өртөмтгий хүний дундаж тоо <span class="math inline">\(\sigma S\)</span> болохыг харуулж болно.)</p>
+<p><span class="math inline">\(\sigma &lt; 1\)</span> бол <a href="#a6-4-11">(11)</a> систем <a href="#a6-4-12">(12)</a> мужид <span class="math inline">\((1, 0)\)</span>-ээс өөр критик цэггүй болохыг <a href="#a6-4-14">(14)</a> харуулна. Иймээс энэ критик цэг <a href="#a6-4-11">(11)</a>-ийн бүх траекторийг татна гэж хүлээж болно. <a href="#a6-4-11">(11)</a>-ийн Якобийн матрицыг <span class="math inline">\((1, 0)\)</span> критик цэг дээр тооцож үүнийг баталгаажуулж болно:</p>
+<p><span id="a6-4-15"><span class="math display">\[
+\mathbf{J}(S, I) = \left[\begin{array}{cc}-\beta I - (\delta + \alpha) &amp; -\beta S - \alpha \\ \beta I &amp; \beta S - \nu - \delta\end{array}\right] \tag{15}
+\]</span></span></p>
+<p>тул</p>
+<p><span class="math display">\[
+\mathbf{J}(1, 0) = \left[\begin{array}{cc}-(\delta + \alpha) &amp; -\beta - \alpha \\ 0 &amp; \beta - \nu - \delta\end{array}\right].
+\]</span></p>
+<p>Ийнхүү <span class="math inline">\(\mathbf{J}(1, 0)\)</span>-ийн хувийн утгууд нь</p>
+<p><span id="a6-4-16"><span class="math display">\[
+-(\delta + \alpha) \quad \text{ба} \quad \beta - \nu - \delta = \beta\left(1 - \frac{1}{\sigma}\right) \tag{16}
+\]</span></span></p>
+<p>бөгөөд хоёул сөрөг. Иймээс <a href="./6-2.html#f6-2-7">Зураг 6.2.7</a>-гийн дагуу <span class="math inline">\((1, 0)\)</span> критик цэг <a href="#a6-4-11">(11)</a> системийн фазын хавтгайд тогтвортой зангилаа төдийгүй жинхэнэ бус, өөрөөр хэлбэл траекториуд энэ цэг рүү дөхөхдөө ерөнхий шүргэгч шулуунтай.</p>
+<p><a href="#f6-4-26">Зураг 6.4.26</a>-д <span class="math inline">\(\sigma \approx 0.8\)</span> үеийн <a href="#a6-4-11">(11)</a> системийн олон шийдийн муруйг, анх хүн ам бүгд өртөмтгий эсвэл халдвартай гэсэн таамаглалаар үзүүлэв. Зүүн талын фазын хавтгайн зураг нь <span class="math inline">\((1, 0)\)</span> критик цэг тогтвортой зангилаа бөгөөд бүх траектори <span class="math inline">\((1, 0)\)</span> дээр <span class="math inline">\(S\)</span> тэнхлэгийг шүргэдгийг баталж байна. Аль ч графикаас харахад, анх нийт хүн ам халдвартай байсан ч эцэстээ <span class="math inline">\(I(t)\)</span> тэг рүү дөхөж, тахал намжина.</p>
+<div id="f6-4-26" class="book-figure">
+<p><img src="images/fig-6-4-26.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.26.</strong> <span class="math inline">\(\beta = 0.2\)</span>, <span class="math inline">\(\nu = 0.25\)</span>, <span class="math inline">\(\delta = 0.001\)</span>, <span class="math inline">\(\alpha = 0.02\)</span> үеийн <a href="#a6-4-11">(11)</a> <em>SIRS</em> загварын фазын хавтгайн зураг ба <span class="math inline">\(S\)</span>, <span class="math inline">\(I\)</span>, <span class="math inline">\(R\)</span>-ийн графикууд.</p>
+</div>
+<p>Харин <span class="math inline">\(\sigma &gt; 1\)</span> бол байдал өөр. Энэ тохиолдолд <span class="math inline">\(S = 1/\sigma\)</span> нь <span class="math inline">\(0 \leq S \leq 1\)</span>-ийг хангах ба энэ утгыг <a href="#a6-4-13a">(13a)</a>-д орлуулбал (бага зэрэг алгебрын дараа)</p>
+<p><span class="math display">\[
+I = \frac{(\delta + \alpha)(\sigma - 1)}{\beta + \alpha\sigma} &gt; 0
+\]</span></p>
+<p>гарна. <span class="math inline">\(S\)</span> ба <span class="math inline">\(I\)</span>-ийн эдгээр утга <span class="math inline">\(S + I \leq 1\)</span>-ийг хангахыг <span class="math inline">\(\sigma\)</span>-гийн тодорхойлолтоос харахад хэцүү биш. Тэгэхээр <a href="#a6-4-12">(12)</a> муж одоо <span class="math inline">\((1, 0)\)</span> ба</p>
+<p><span id="a6-4-17"><span class="math display">\[
+\left(\frac{1}{\sigma}, \frac{(\delta + \alpha)(\sigma - 1)}{\beta + \alpha\sigma}\right) \tag{17}
+\]</span></span></p>
+<p>гэсэн хоёр критик цэгийг агуулна. <span class="math inline">\(\mathbf{J}(1, 0)\)</span>-ийн хувийн утгууд <a href="#a6-4-16">(16)</a>-аар өгөгдсөн хэвээр боловч <span class="math inline">\(\sigma\)</span>-г 1-ээс их гэж үзсэн тул <span class="math inline">\(\mathbf{J}(1, 0)\)</span> одоо нэг эерэг, нэг сөрөг хувийн утгатай. Ийнхүү <span class="math inline">\((1, 0)\)</span> критик цэг тогтвортой зангилаа биш, харин <a href="#a6-4-11">(11)</a> системийн эмээлийн цэгийг илэрхийлнэ. Цаашилбал, шинэ <a href="#a6-4-17">(17)</a> критик цэгийн координатыг <a href="#a6-4-15">(15)</a>-д орлуулахад гарах <span class="math inline">\(\mathbf{J}(S, I)\)</span> Якобийн матриц нэлээд төвөгтэй боловч <span class="math inline">\(\mathbf{J}\)</span>-ийн хувийн утгууд хоёул бодит, сөрөг, эсвэл сөрөг бодит хэсэгтэй комплекс хосмог болохыг харж болно. <a href="./6-2.html#f6-2-7">Зураг 6.2.7</a>-оос <a href="#a6-4-17">(17)</a> критик цэг нь тогтвортой тэнцвэр буюу жинхэнэ бус зангилаа эсвэл мушгиа цэгийг илэрхийлдэг гэж дүгнэнэ.</p>
+<p><a href="#f6-4-27">Зураг 6.4.27</a>-д <span class="math inline">\(\sigma \approx 2\)</span> үеийн <a href="#a6-4-11">(11)</a> системийн олон шийдийн муруйг, дахин анх хүн ам бүгд өртөмтгий эсвэл халдвартай гэсэн таамаглалаар үзүүлэв. Энэ тохиолдолд <a href="#a6-4-17">(17)</a> критик цэг тогтвортой мушгиа цэг байна. Энэ загварын дагуу халдвар бүрэн арилахгүй, харин хүмүүс өртөмтгийгөөс халдвартай, эдгэрч буй руу, дараа нь (түр зуурын дархлаагаа алдаад) буцаад өртөмтгий рүү байнга «эргэлдэнэ».</p>
+<div id="f6-4-27" class="book-figure">
+<p><img src="images/fig-6-4-27.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.27.</strong> <span class="math inline">\(\beta = 0.4\)</span>, <span class="math inline">\(\nu = 0.2\)</span>, <span class="math inline">\(\delta = 0.0001\)</span>, <span class="math inline">\(\alpha = 0.05\)</span> үеийн <a href="#a6-4-11">(11)</a> <em>SIRS</em> загварын фазын хавтгайн зураг ба <span class="math inline">\(S\)</span>, <span class="math inline">\(I\)</span>, <span class="math inline">\(R\)</span>-ийн графикууд.</p>
+</div>
+<p>2019 оны сүүлээр COVID-19 цар тахал дэгдсэн нь коронавирусийн тархалтыг загварчилж, хяналтад авах нийгмийн эрүүл мэндийн арга хэмжээ боловсруулах дэлхий нийтийн асар их хүчин чармайлтад хүргэв. Тархвар судлаачид өвчний явцыг урьдчилан таамаглахын тулд <em>SIR</em> загвар зэрэг хэсэгчилсэн загварыг оролцуулан олон янзын математик арга ашигласан. Жишээлбэл, Нью-Мексикогийн Эрүүл мэндийн газар Нью-Мексико мужийн COVID-19-ийн урт ба богино хугацааны таамаглалыг гаргахад «Өргөтгөсөн <em>SIR</em> загварыг» (эх ном бичигдэх үед) ашиглаж байв; энэ загварыг Лос-Аламосын үндэсний лабораторийн, доктор Сара Дель Валье тэргүүлсэн Мэдээллийн систем ба загварчлалын бүлэг зэрэг байгууллагатай хамтран боловсруулжээ. <em>SIR</em> загварын бусад олон хувилбарыг муж ба улсын түвшинд COVID-19-ийн шинжилгээ хийхэд ашигладаг.</p>
+<p>Тархвар судлалд хэсэгчилсэн загвар ашиглах тухай илүү дэлгэрэнгүйг Лиа Эдельштейн-Кешетийн <em>Mathematical Models in Biology</em>-оос дахин үзнэ үү.</p>
+<p><strong>Одоо таны ээлж. Муруйг хавтгайруулах нь.</strong> 2020 оны COVID-19 тахлын үед их хэлэлцэгдсэн (маргаан дагуулсан) нэг үзэгдлийг судлахад <a href="#a6-4-8a">(8a)</a>–<a href="#a6-4-8c">(8c)</a> тэгшитгэлийн анхны энгийн <em>SIR</em> загварыг ашиглаж болно. <a href="#f6-4-28">Зураг 6.4.28</a>-д <span class="math inline">\(\beta = 0.003\)</span>, <span class="math inline">\(\nu = 0.3\)</span> параметртэй, <span class="math inline">\(S(0) = 1000\)</span>, <span class="math inline">\(I(0) = 1\)</span>, <span class="math inline">\(R(0) = 0\)</span> анхны утгатай эдгээр дифференциал тэгшитгэлийн тоон шийдийн <span class="math inline">\(S(t)\)</span>, <span class="math inline">\(I(t)\)</span>, <span class="math inline">\(R(t)\)</span> графикийг үзүүлэв. Ийнхүү эдгээр шийдийн муруй нь анх ердөө нэг нь халдвартай, <span class="math inline">\(N = 1001\)</span> хүнтэй (тогтмол) хүн ам дахь өвчний тархалтыг харуулна.</p>
+<div id="f6-4-28" class="book-figure">
+<p><img src="images/fig-6-4-28.png" class="wide img-fluid"></p>
+<p><strong>Зураг 6.4.28.</strong> Ердийн <em>SIR</em> шийдийн муруйнууд. Интерактив хувилбар: <a href="https://bit.ly/3BQ52WK">bit.ly/3BQ52WK</a>.</p>
+</div>
+<p><span class="math inline">\(I\)</span> муруй онцгой сонирхолтой. Түүний хамгийн өндөр цэг нь нэг зэрэг халдвартай байх хүний хамгийн их тоо ойролцоогоор <span class="math inline">\(I_{\max} = 670\)</span> болохыг<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> заана. <a href="#a6-4-8a">(8a)</a> ба <a href="#a6-4-8b">(8b)</a>-ийн шугаман бус <span class="math inline">\(\beta SI\)</span> гишүүн халдвартай, өртөмтгий хүмүүсийн харилцан үйлчлэлээс үүсэх халдварын тархалтыг тусгана. <span class="math inline">\(\beta\)</span> пропорционалын тогтмолын их утга халдвартай, өртөмтгий хүмүүсийн илүү олон давтамжтай харилцаанд, улмаар өвчний илүү хурдан тархалтад харгалзана. Эндээс бодит амьдралд халдвартай, өртөмтгий хүмүүсийн уулзалтын давтамжийг хязгаарлаж <span class="math inline">\(\beta\)</span>-гийн утгыг бууруулж болно гэсэн санаа гарна. Ингэснээр өвчний тархалтын хурд удааширч, <span class="math inline">\(I\)</span> муруйн хамгийн их өндөр ч багасаж магадгүй. Тэгвэл муруй «хавтгай» харагдана.</p>
+<p>Энэхүү «муруйг хавтгайруулах» нь 2020 онд нийгмийн эрүүл мэндийн бодлогын их хэлэлцэгдсэн зорилго болсон. COVID-19-ийн өвчтөнөөс үүдэх эмнэлгийн хамгийн их ачааллыг бууруулахын тулд халдвартай, өртөмтгий хүмүүсийн харилцааг хязгаарлах олон арга хэрэгслийг туршсан: «нийгмийн зай барих», амны хаалт зүүх, сургууль, бизнесийг хаах, олон нийтийн цугларалтыг хориглох зэрэг.</p>
+<p>Өөрийн судалгаанд муж эсвэл улсын нийт хүн амын 100%-д харгалзуулж <span class="math inline">\(N = 100\)</span> гэж авч болно. АНУ-ын 350 сая хүн амын хувьд <span class="math inline">\(S(0) = 99.99\)</span>, <span class="math inline">\(I(0) = 0.01\)</span>, <span class="math inline">\(R(0) = 0\)</span> анхны утга нь анх 35 мянган хүн халдвартай байхад харгалзана. Эхлээд үүсэх <em>SIR</em> шийдийн муруй <a href="#f6-4-28">Зураг 6.4.28</a>-д үзүүлсэнтэй төстэй байх <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\nu\)</span>-ийн утгыг туршилт, алдааны аргаар тодорхойл. Дараа нь <span class="math inline">\(\beta\)</span>-гийн буурах утгуудад харгалзан <span class="math inline">\(I\)</span> муруй хавтгайрахыг дүрслэх цуврал зураг гарга. Эцэст нь халдвартай хүний тоо урьдчилан тогтоосон дээд хэмжээг (жишээ нь АНУ-д 17.5 сая хүн) хэзээ ч давахгүй байхын тулд <span class="math inline">\(\beta\)</span> хэр бага байх ёстойг тодорхойл.</p>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><span class="math inline">\(t\)</span> хугацааг зайлуулснаар <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн, хувьсагч нь ялгагдах дифференциал тэгшитгэл гарав.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 413-р хуудсанд «Жишээ 4» гэж хэвлэжээ. <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2x\)</span> системийг 6.1-р хэсгийн Жишээ 3-т үзсэн тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 414-р хуудсанд <span class="math inline">\(mx'' = kx + \beta x^3\)</span> гэж хасах тэмдэггүй хэвлэжээ. (3)-тай нийцүүлж зассан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 417-р хуудсанд зөвхөн эхний хоёр боломжийг дурджээ. Эмээлийн цэг рүү орох сепаратрис дээр эхэлсэн траектори (Зураг 6.4.6-г үз) эмээлийн цэг рүүгээ дөхдөг тул гурав дахийг нэмэв.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын тайлбарт «хар» гэсэн боловч зурагт сепаратрисууд ногоон өнгөтэй.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 420-р хуудсанд чиглэлүүдийг эсрэгээр нь хэвлэжээ. Зураг 6.4.7-д <span class="math inline">\(\theta\)</span> өнцгийг цагийн зүүний эсрэг тоолсон тул <span class="math inline">\(y = \theta' &gt; 0\)</span> нь цагийн зүүний эсрэг эргэлтэд харгалзана.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 421-р хуудсанд «(19)-тэй эквивалент» гэж хэвлэжээ. (19) нь замхралгүй систем; замхралтай (34) систем (18) тэгшитгэлтэй эквивалент.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 424-р хуудсанд (39)-ийн хүртвэрт <span class="math inline">\(dx\)</span> гэж хэвлэжээ. Интегралчлах хувьсагч нь <span class="math inline">\(u\)</span> тул <span class="math inline">\(du\)</span> болгон зассан.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 426-р хуудсанд шийдийг яг үелэх гэжээ. Үнэндээ <span class="math inline">\(\mu &gt; 0\)</span> үед хязгаарын цикл <span class="math inline">\(x\)</span> тэнхлэгийг яг 2 дээр биш, түүнд маш ойрхон цэгт огтолдог (жишээ нь <span class="math inline">\(\mu = 1\)</span> үед <span class="math inline">\(x \approx 2.009\)</span>); <span class="math inline">\((2, 0)\)</span>-оос гарсан траектори тэр цикл рүү маш хурдан нийлнэ.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 429-р хуудсанд «нимгэн хөх муруй» гэсэн боловч Зураг 6.4.25-д <span class="math inline">\(I = -0.15\)</span>-ын муруйг ногоон, цэгэн шугамаар зурсан.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 431-р хуудсанд «6.1.5-р хэсэг» ба доор «6.2.1-р хэсэг» гэж хэвлэжээ. Холимгийн бодлого 1.5-р хэсэгт, популяцын загвар 2.1-р хэсэгт байгаа тул зассан.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 432-р хуудсанд хоёр дахь мөрийн <span class="math inline">\((\delta + \alpha)N\)</span>-ийг <span class="math inline">\((\delta + \alpha N)\)</span> гэж хэвлэжээ.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 435-р хуудсанд <span class="math inline">\(I_{\max} = 630\)</span> гэжээ. Өгсөн параметрээр <span class="math inline">\(I_{\max} = 1001 - 100 - 100\ln 10 \approx 671\)</span> бөгөөд Зураг 6.4.28 ч үүнийг харуулж байгаа тул зассан.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./6-3.html" class="pagination-link" aria-label="6.3 Экологийн загвар: махчин ба өрсөлдөгч">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./6-5.html" class="pagination-link" aria-label="6.5 Динамик систем дэх эмх замбараагүй байдал">
+        <span class="nav-page-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

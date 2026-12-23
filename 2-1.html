@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2.1 Популяцын загвар – Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./2-2.html" rel="next">
+<link href="./1-7.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2-1.html">2. Математик загвар ба тоон арга</a></li><li class="breadcrumb-item"><a href="./2-1.html">2.1 Популяцын загвар</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хэрэглээний модулиуд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Дифференциал тэгшитгэл ба математик загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Ерөнхий ба тухайн шийд болох интеграл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Хувьсагч нь ялгагдах тэгшитгэл ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Нэгдүгээр эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Орлуулгын арга ба бүтэн дифференциалт тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлгийн дүгнэлт</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Математик загвар ба тоон арга</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2.1 Популяцын загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Хурдатгал–хурдны загвар</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Тоон ойролцоолол: Эйлерийн арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Эйлерийн аргыг нарийвчлан авч үзэх нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Рунге–Куттын арга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Өндөр эрэмбийн шугаман тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Оршил: хоёрдугаар эрэмбийн шугаман тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Шугаман тэгшитгэлийн ерөнхий шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Тогтмол коэффициенттэй нэгэн төрлийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Механик хэлбэлзэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 Нэгэн төрлийн бус тэгшитгэл ба тодорхойгүй коэффициент</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 Албадмал хэлбэлзэл ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 Цахилгаан хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 Захын нөхцөлтэй бодлого ба хувийн утга</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Дифференциал тэгшитгэлийн системийн оршил</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Нэгдүгээр эрэмбийн систем ба хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Зайлуулах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Системийн тоон аргууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5. Дифференциал тэгшитгэлийн шугаман систем</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Матриц ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Нэгэн төрлийн системийг бодох хувийн утгын арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Шугаман системийн шийдийн муруйнуудын цуглуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Хоёрдугаар эрэмбийн систем ба механик хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 Давхардсан хувийн утгын шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 Матрицан экспонент ба шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 Нэгэн төрлийн бус шугаман систем</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6. Шугаман бус систем ба үзэгдэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Тогтвортой байдал ба фазын хавтгай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Шугаман ба бараг шугаман систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Экологийн загвар: махчин ба өрсөлдөгч</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 Шугаман бус механик систем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 Динамик систем дэх эмх замбараагүй байдал</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7. Лапласын хувиргалтын аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1 Лапласын хувиргалт ба урвуу хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2 Анхны нөхцөлтэй бодлогыг хувиргах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3 Шилжүүлэлт ба энгийн бутархай</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4 Хувиргалтын уламжлал, интеграл, үржвэр</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5 Үелэх ба хэсэгчлэн тасралтгүй оролтын функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.6 Импульс ба дельта функц</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8. Зэрэгт цувааны аргууд</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1 Удиртгал ба зэрэгт цувааны тойм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2 Ердийн цэгийн орчин дахь цуваан шийд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3 Регуляр онцгой цэг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.4 Фробениусын арга: онцгой тохиолдлууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.5 Бесселийн тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.6 Бесселийн функцүүдийн хэрэглээ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1 Үелэх функц ба тригонометрийн цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2 Фурьегийн ерөнхий цуваа ба нийлэлт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3 Фурьегийн синусын ба косинусын цуваа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4 Фурьегийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5 Дулаан дамжуулалт ба хувьсагч ялгах арга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.6 Хэлбэлзэх утас ба нэг хэмжээст долгионы тэгшитгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.7 Тогтворжсон температур ба Лапласын тэгшитгэл</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">10. Хувийн утгын арга ба захын нөхцөлтэй бодлого</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Штурм–Лиувиллийн бодлого ба хувийн функцээр задлах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2 Хувийн функцийн цувааны хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3 Тогтворжсон үелэх шийд ба хувийн давтамж</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4 Цилиндр координат дахь бодлогууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Олон хэмжээст үзэгдлүүд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Хавсралт</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хавсралт. Шийд оршин байх ба цор ганц байх</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Хавсралт B. Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.1 Python-той ажиллах бэлтгэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.2 Налуугийн орон ба шийдийн муруй</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.3 Томьёогоор бодох: SymPy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.4 Тоон аргууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.5 Хэлбэлзэл: замхрал ба резонанс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.6 Шугаман систем: хувийн утга ба фазын зураг</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.7 Шугаман бус систем ба хаос</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.8 Лапласын хувиргалт</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.9 Зэрэгт цуваа ба Бесселийн функц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B.10 Фурьегийн цуваа, дулаан ба долгион</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Сонгосон бодлогын хариу</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн бодлогын хариу</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ans-A.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хавсралтын бодлогын хариу</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./refs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Цаашид судлах ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laplace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Лапласын хувиргалтын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Интегралын хүснэгт</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэр томьёоны толь</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#s2-1-a" id="toc-s2-1-a" class="nav-link active" data-scroll-target="#s2-1-a">Хязгаарлагдмал популяц ба логистик тэгшитгэл</a></li>
+  <li><a href="#s2-1-b" id="toc-s2-1-b" class="nav-link" data-scroll-target="#s2-1-b">Хязгаарын популяц ба даац</a></li>
+  <li><a href="#s2-1-c" id="toc-s2-1-c" class="nav-link" data-scroll-target="#s2-1-c">Түүхэн тэмдэглэл</a></li>
+  <li><a href="#s2-1-d" id="toc-s2-1-d" class="nav-link" data-scroll-target="#s2-1-d">Логистик тэгшитгэлийн бусад хэрэглээ</a></li>
+  <li><a href="#s2-1-e" id="toc-s2-1-e" class="nav-link" data-scroll-target="#s2-1-e">Сүйрэл ба мөхөл</a></li>
+  <li><a href="#s2-1-problems" id="toc-s2-1-problems" class="nav-link" data-scroll-target="#s2-1-problems">2.1 Бодлогууд</a>
+  <ul class="collapse">
+  <li><a href="#логистик-загварчлал" id="toc-логистик-загварчлал" class="nav-link" data-scroll-target="#логистик-загварчлал">Логистик загварчлал</a></li>
+  </ul></li>
+  <li><a href="#s2-1-app" id="toc-s2-1-app" class="nav-link" data-scroll-target="#s2-1-app">2.1 Хэрэглээ. Популяцын өгөгдлийн логистик загварчлал</a>
+  <ul class="collapse">
+  <li><a href="#одоо-таны-ээлж" id="toc-одоо-таны-ээлж" class="nav-link" data-scroll-target="#одоо-таны-ээлж">Одоо таны ээлж</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2-1.html">2. Математик загвар ба тоон арга</a></li><li class="breadcrumb-item"><a href="./2-1.html">2.1 Популяцын загвар</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="s2-1" class="quarto-section-identifier">2.1 Популяцын загвар</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="./1-4.html">1.4-р хэсэгт</a> бид <span class="math inline">\(P(t) = P_0e^{kt}\)</span> шийдтэй, экспоненциал <span class="math inline">\(dP/dt = kP\)</span> дифференциал тэгшитгэлийг төрөлт ба нас баралтын коэффициент тогтмол байх үеийн байгалийн популяцын өсөлтийн математик загвар болгон танилцуулсан. Энд төрөлт ба нас баралтын коэффициент заавал тогтмол биш байх, илүү ерөнхий популяцын загварыг авч үзнэ. Гэхдээ өмнөхийн адил популяцын <span class="math inline">\(P(t)\)</span> функц нь бодит популяцын <em>тасралтгүй</em> ойролцоолол байна. Бодит популяц мэдээж зөвхөн бүхэл тоогоор, өөрөөр хэлбэл нэг удаад нэг төрөлт эсвэл нэг үхлээр өөрчлөгдөнө.</p>
+<p>Популяц зөвхөн төрөлт ба үхлээр өөрчлөгддөг, өөрөөр хэлбэл авч үзэж буй улс буюу орчноос гадагш, дотогш шилжилт хөдөлгөөн байхгүй гэж үзье. Популяцын өсөлт, бууралтыг дараах байдлаар тодорхойлсон <em>төрөлтийн коэффициент</em> ба <em>нас баралтын коэффициент</em> гэсэн функцээр илэрхийлэх нь заншил болсон:</p>
+<ul>
+<li><span class="math inline">\(\beta(t)\)</span> нь <span class="math inline">\(t\)</span> агшинд нэгж хугацаанд популяцын нэгжид ногдох төрөлтийн тоо;</li>
+<li><span class="math inline">\(\delta(t)\)</span> нь <span class="math inline">\(t\)</span> агшинд нэгж хугацаанд популяцын нэгжид ногдох үхлийн тоо.</li>
+</ul>
+<p>Тэгвэл <span class="math inline">\([t, t + \Delta t]\)</span> хугацааны завсарт гарах төрөлт ба үхлийн тоо (ойролцоогоор)</p>
+<p><span class="math display">\[
+\text{төрөлт:} \quad \beta(t) \cdot P(t) \cdot \Delta t, \qquad \text{үхэл:} \quad \delta(t) \cdot P(t) \cdot \Delta t
+\]</span></p>
+<p>байна. Иймд <span class="math inline">\(\Delta t\)</span> урттай <span class="math inline">\([t, t + \Delta t]\)</span> хугацааны завсар дахь популяцын <span class="math inline">\(\Delta P\)</span> өөрчлөлт нь</p>
+<p><span class="math display">\[
+\Delta P = \{\text{төрөлт}\} - \{\text{үхэл}\} \approx \beta(t) \cdot P(t) \cdot \Delta t - \delta(t) \cdot P(t) \cdot \Delta t,
+\]</span></p>
+<p>иймээс</p>
+<p><span class="math display">\[
+\frac{\Delta P}{\Delta t} \approx [\beta(t) - \delta(t)]\,P(t).
+\]</span></p>
+<p><span class="math inline">\(\Delta t \to 0\)</span> үед энэ ойролцооллын алдаа тэг рүү тэмүүлэх ёстой тул хязгаар авбал (<span class="math inline">\(dP/dt = \lim_{\Delta t \to 0} \Delta P/\Delta t\)</span> гэдгийг математик анализаас санаарай)</p>
+<p><span id="e2-1-1"><span class="math display">\[
+\frac{dP}{dt} = (\beta - \delta)P \tag{1}
+\]</span></span></p>
+<p>дифференциал тэгшитгэл гарна. Энд товчлохын тулд <span class="math inline">\(\beta = \beta(t)\)</span>, <span class="math inline">\(\delta = \delta(t)\)</span>, <span class="math inline">\(P = P(t)\)</span> гэж бичив. <a href="#e2-1-1">(1)</a>-ийг <strong>популяцын ерөнхий тэгшитгэл</strong> гэнэ. Хэрэв <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\delta\)</span> тогтмол бол <a href="#e2-1-1">(1)</a> нь <span class="math inline">\(k = \beta - \delta\)</span> байх байгалийн өсөлтийн тэгшитгэлд шилжинэ. Гэхдээ энэ нь <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\delta\)</span> нь <span class="math inline">\(t\)</span>-ийн хувьсах функц байх боломжийг ч багтаана. Төрөлт ба нас баралтын коэффициентийг урьдчилан мэдэж байх албагүй: тэдгээр нь үл мэдэгдэх <span class="math inline">\(P(t)\)</span> функцээс хамаарч ч болно.</p>
+<div id="ex2-1-1" class="book-example">
+<p><strong>Жишээ 1.</strong> <strong>Популяцын тэсрэлт.</strong> Матрын популяц анх <span class="math inline">\(100\)</span> байсан бөгөөд нас баралтын коэффициент нь <span class="math inline">\(\delta = 0\)</span> (өөрөөр хэлбэл нэг ч матар үхэхгүй) гэж үзье. Хэрэв төрөлтийн коэффициент <span class="math inline">\(\beta = (0.0005)P\)</span>, өөрөөр хэлбэл популяц өсөхийн хэрээр нэмэгддэг бол <a href="#e2-1-1">(1)</a>-ээс (<span class="math inline">\(t\)</span>-г жилээр хэмжсэн)</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = (0.0005)P^2, \quad P(0) = 100
+\]</span></p>
+<p>анхны нөхцөлтэй бодлого гарна. Хувьсагчдыг ялгавал</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int \frac{1}{P^2}\,dP &amp;= \int (0.0005)\,dt; \\
+-\frac{1}{P} &amp;= (0.0005)t + C.
+\end{aligned}
+\]</span></p>
+<p><span class="math inline">\(t = 0\)</span>, <span class="math inline">\(P = 100\)</span> гэж орлуулбал <span class="math inline">\(C = -1/100\)</span> гарах ба цаашид хялбархан</p>
+<p><span class="math display">\[
+P(t) = \frac{2000}{20 - t}
+\]</span></p>
+<p>гэж олно.</p>
+<p>Жишээлбэл, <span class="math inline">\(P(10) = 2000/10 = 200\)</span> тул 10 жилийн дараа матрын популяц хоёр дахин нэмэгдсэн байна. Харин <span class="math inline">\(t \to 20\)</span> үед <span class="math inline">\(P \to +\infty\)</span> болохыг бид харж байгаа тул 20 жилийн дотор жинхэнэ «популяцын тэсрэлт» болно. Үнэхээр <a href="#f2-1-1">Зураг 2.1.1</a>-д үзүүлсэн чиглэлийн орон ба шийдийн муруйнуудаас үзвэл (эерэг) анхны популяц <span class="math inline">\(P(0) = P_0\)</span> хэд ч байсан популяцын тэсрэлт үргэлж болдог. Ялангуяа, популяц үргэлж <em>төгсгөлөг</em> хугацаанд хязгааргүй болдог бололтой.</p>
+</div>
+<div id="f2-1-1" class="book-figure">
+<p><img src="images/fig-2-1-1.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.1.</strong> <a href="#ex2-1-1">Жишээ 1</a>-ийн <span class="math inline">\(dP/dt = (0.0005)P^2\)</span> тэгшитгэлийн налуугийн орон ба шийдийн муруйнууд.</p>
+</div>
+<section id="s2-1-a" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-a">Хязгаарлагдмал популяц ба логистик тэгшитгэл</h2>
+<p>Улс орны хүн ам, битүү саван дахь жимсний ялааны популяц гэх мэт огт өөр нөхцөлд популяц өөрөө өсөхөд төрөлтийн коэффициент буурдаг нь олонтаа ажиглагддаг. Шалтгаан нь шинжлэх ухаан, соёлын хөгжлөөс эхлээд хоол хүнсний хязгаарлагдмал нөөц хүртэл янз бүр байж болно. Жишээлбэл, төрөлтийн коэффициент <span class="math inline">\(\beta\)</span> нь популяцын хэмжээ <span class="math inline">\(P\)</span>-ийн <em>шугаман</em> буурах функц, өөрөөр хэлбэл <span class="math inline">\(\beta = \beta_0 - \beta_1P\)</span> (<span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span> нь эерэг тогтмол) гэж үзье. Хэрэв нас баралтын коэффициент <span class="math inline">\(\delta = \delta_0\)</span> тогтмол хэвээр байвал <a href="#e2-1-1">(1)</a> нь</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = (\beta_0 - \beta_1P - \delta_0)P;
+\]</span></p>
+<p>өөрөөр хэлбэл</p>
+<p><span id="e2-1-2"><span class="math display">\[
+\frac{dP}{dt} = aP - bP^2 \tag{2}
+\]</span></span></p>
+<p>хэлбэртэй болно. Энд <span class="math inline">\(a = \beta_0 - \delta_0\)</span> ба <span class="math inline">\(b = \beta_1\)</span>.</p>
+<p>Хэрэв <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> коэффициент хоёулаа эерэг бол <a href="#e2-1-2">(2)</a>-ыг <strong>логистик тэгшитгэл</strong> гэх ба түүнийг хувьсагч ялгах аргаар бодно. <span class="math inline">\(P(t)\)</span> популяцын төлөв байдлыг тэгшитгэлийн параметрүүдийн утгатай холбохын тулд логистик тэгшитгэлийг</p>
+<p><span id="e2-1-3"><span class="math display">\[
+\frac{dP}{dt} = kP(M - P) \tag{3}
+\]</span></span></p>
+<p>хэлбэрт дахин бичих нь тустай. Энд <span class="math inline">\(k = b\)</span> ба <span class="math inline">\(M = a/b\)</span> нь тогтмолууд.</p>
+<div id="ex2-1-2" class="book-example">
+<p><strong>Жишээ 2.</strong> <strong>Логистик загвар.</strong> 1.3-р хэсгийн <a href="./1-3.html#ex1-3-4">Жишээ 4</a>-т бид</p>
+<p><span id="e2-1-4"><span class="math display">\[
+\frac{dP}{dt} = 0.0004P(150 - P) = 0.06P - 0.0004P^2 \tag{4}
+\]</span></span></p>
+<p>логистик тэгшитгэлээр загварчлагдах популяцыг графикаар судалсан. Энэ дифференциал тэгшитгэлийг символоор бодохын тулд хувьсагчдыг ялгаж интегралчилна (интегралын доорх функцийг энгийн бутархайд задалсан). Тэгвэл</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int \frac{dP}{P(150 - P)} &amp;= \int 0.0004\,dt, \\
+\frac{1}{150}\int \left(\frac{1}{P} + \frac{1}{150 - P}\right)dP &amp;= \int 0.0004\,dt, \\
+\ln|P| - \ln|150 - P| &amp;= 0.06t + C, \\
+\frac{P}{150 - P} &amp;= \pm e^Ce^{0.06t} = Be^{0.06t} \quad [B = \pm e^C].
+\end{aligned}
+\]</span></p>
+<p>Сүүлийн тэгшитгэлд <span class="math inline">\(t = 0\)</span> ба <span class="math inline">\(P = P_0 \neq 150\)</span> гэж орлуулбал <span class="math inline">\(B = P_0/(150 - P_0)\)</span> гарна. Иймд</p>
+<p><span class="math display">\[
+\frac{P}{150 - P} = \frac{P_0e^{0.06t}}{150 - P_0}.
+\]</span></p>
+<p>Эцэст нь энэ тэгшитгэлээс <span class="math inline">\(t\)</span> агшин дахь популяцыг <span class="math inline">\(P_0 = P(0)\)</span> анхны популяцаар илэрхийлэн хялбархан олно:</p>
+<p><span id="e2-1-5"><span class="math display">\[
+P(t) = \frac{150P_0}{P_0 + (150 - P_0)e^{-0.06t}}. \tag{5}
+\]</span></span></p>
+<p><a href="#f2-1-2">Зураг 2.1.2</a>-т <span class="math inline">\(P_0 = 20\)</span>-оос <span class="math inline">\(P_0 = 300\)</span> хүртэлх анхны популяцын янз бүрийн утгад харгалзах хэд хэдэн шийдийн муруйг үзүүлэв. Эдгээр бүх шийдийн муруй <span class="math inline">\(P = 150\)</span> хэвтээ шулуун руу асимптот мэт ойртож байгааг анхаарна уу. Үнэхээр <span class="math inline">\(P_0 &gt; 0\)</span> анхны утга хэд ч байсан <span class="math inline">\(\lim_{t \to \infty} P(t) = 150\)</span> болохыг та <a href="#e2-1-5">(5)</a>-аас шууд харж чадах ёстой.</p>
+</div>
+<div id="f2-1-2" class="book-figure">
+<p><img src="images/fig-2-1-2.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.2.</strong> <span class="math inline">\(P' = 0.06P - 0.0004P^2\)</span> логистик тэгшитгэлийн төлөөлөх шийдийн муруйнууд.</p>
+</div>
+</section>
+<section id="s2-1-b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-b">Хязгаарын популяц ба даац</h2>
+<p><a href="#ex2-1-2">Жишээ 2</a>-т тэмдэглэсэн төгсгөлөг хязгаарын популяц нь логистик популяцын онцлог шинж юм. Бодлого 32-т <a href="#ex2-1-2">Жишээ 2</a>-ын бодох аргыг ашиглан логистик</p>
+<p><span id="e2-1-6"><span class="math display">\[
+\frac{dP}{dt} = kP(M - P), \quad P(0) = P_0 \tag{6}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогын шийд нь</p>
+<p><span id="e2-1-7"><span class="math display">\[
+P(t) = \frac{MP_0}{P_0 + (M - P_0)e^{-kMt}} \tag{7}
+\]</span></span></p>
+<p>болохыг харуулахыг танаас хүснэ.</p>
+<p>Бодит амьтны популяц эерэг утгатай. Хэрэв <span class="math inline">\(P_0 = M\)</span> бол <a href="#e2-1-7">(7)</a> нь өөрчлөгддөггүй (тогтмол утгатай) <span class="math inline">\(P(t) \equiv M\)</span> «тэнцвэрийн популяц» болно. Бусад тохиолдолд логистик популяцын төлөв байдал нь <span class="math inline">\(0 &lt; P_0 &lt; M\)</span> эсвэл <span class="math inline">\(P_0 &gt; M\)</span> эсэхээс хамаарна. Хэрэв <span class="math inline">\(0 &lt; P_0 &lt; M\)</span> бол <a href="#e2-1-6">(6)</a> ба <a href="#e2-1-7">(7)</a>-гоос <span class="math inline">\(P' &gt; 0\)</span> ба</p>
+<p><span class="math display">\[
+P(t) = \frac{MP_0}{P_0 + (M - P_0)e^{-kMt}} = \frac{MP_0}{P_0 + \{\text{эерэг тоо}\}} &lt; \frac{MP_0}{P_0} = M
+\]</span></p>
+<p>болохыг харна. Харин <span class="math inline">\(P_0 &gt; M\)</span> бол <a href="#e2-1-6">(6)</a> ба <a href="#e2-1-7">(7)</a>-гоос <span class="math inline">\(P' &lt; 0\)</span> ба</p>
+<p><span class="math display">\[
+P(t) = \frac{MP_0}{P_0 + (M - P_0)e^{-kMt}} = \frac{MP_0}{P_0 + \{\text{сөрөг тоо}\}} &gt; \frac{MP_0}{P_0} = M.
+\]</span></p>
+<p>Аль ч тохиолдолд хуваарь дахь «эерэг тоо» эсвэл «сөрөг тоо»-ны абсолют утга <span class="math inline">\(P_0\)</span>-ээс бага бөгөөд экспоненциал үржигдэхүүнээс (<span class="math inline">\(t \to \infty\)</span> үед <span class="math inline">\(e^{-kMt} \to 0\)</span>) болж <span class="math inline">\(t \to +\infty\)</span> үед 0 рүү тэмүүлнэ. Үүнээс</p>
+<p><span id="e2-1-8"><span class="math display">\[
+\lim_{t \to +\infty} P(t) = \frac{MP_0}{P_0 + 0} = M \tag{8}
+\]</span></span></p>
+<p>гэж гарна.</p>
+<p>Ийнхүү логистик тэгшитгэлийг хангах популяц нь экспоненциал <span class="math inline">\(P' = kP\)</span> тэгшитгэлээр загварчлагдах байгалийн өсөлттэй популяц шиг хязгааргүй өсөх<em>гүй</em>. Оронд нь <span class="math inline">\(t \to +\infty\)</span> үед төгсгөлөг <span class="math inline">\(M\)</span> <strong>хязгаарын популяц</strong> руу ойртоно. <a href="#f2-1-3">Зураг 2.1.3</a> дахь төлөөлөх логистик шийдийн муруйнуудад дүрсэлснээр <span class="math inline">\(0 &lt; P_0 &lt; M\)</span> бол <span class="math inline">\(P(t)\)</span> популяц тогтмол өсөж <span class="math inline">\(M\)</span> рүү доороос, <span class="math inline">\(P_0 &gt; M\)</span> бол тогтмол буурч <span class="math inline">\(M\)</span> рүү дээрээс ойртоно. <span class="math inline">\(M\)</span>-ийг тухайн орчин урт хугацаанд тэтгэж чадах хамгийн их популяц гэж үзэн заримдаа орчны <strong>даац</strong> гэж нэрлэдэг.</p>
+<div id="f2-1-3" class="book-figure">
+<p><img src="images/fig-2-1-3.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.3.</strong> <span class="math inline">\(P' = kP(M - P)\)</span> логистик тэгшитгэлийн төлөөлөх шийдийн муруйнууд. <span class="math inline">\(P = M/2\)</span> шулууны доороос эхэлсэн шийдийн муруй бүр энэ шулуун дээр нугаралтын цэгтэй. (Бодлого 34-ийг үз.)</p>
+</div>
+<div id="ex2-1-3" class="book-example">
+<p><strong>Жишээ 3.</strong> <strong>Хязгаарын популяц.</strong> 1885 онд нэгэн улсын хүн ам 50 сая байсан бөгөөд тэр үед жилд <span class="math inline">\(750\,000\)</span> хүнээр өсөж байсан гэж үзье. Мөн 1940 онд хүн ам нь 100 сая болж, тэр үед жилд 1 саяар өсөж байжээ. Энэ хүн ам логистик тэгшитгэлийг хангадаг гэж үзээд хязгаарын популяц <span class="math inline">\(M\)</span> ба 2000 оны таамагласан хүн амыг тодорхойл.</p>
+<p><strong>Бодолт.</strong> Өгөгдсөн хоёр хос өгөгдлийг <a href="#e2-1-3">(3)</a>-д орлуулбал</p>
+<p><span class="math display">\[
+0.75 = 50k(M - 50), \quad 1.00 = 100k(M - 100)
+\]</span></p>
+<p>гэж олно. Систем болгон бодоход <span class="math inline">\(M = 200\)</span> ба <span class="math inline">\(k = 0.0001\)</span>. Иймд тухайн улсын хязгаарын хүн ам 200 сая байна. <span class="math inline">\(M\)</span> ба <span class="math inline">\(k\)</span>-ийн эдгээр утга, мөн <span class="math inline">\(t = 0\)</span>-ийг (<span class="math inline">\(P_0 = 100\)</span> байсан) 1940 онд харгалзуулбал <a href="#e2-1-7">(7)</a> ёсоор 2000 оны хүн ам</p>
+<p><span class="math display">\[
+P(60) = \frac{100 \cdot 200}{100 + (200 - 100)e^{-(0.0001)(200)(60)}},
+\]</span></p>
+<p>буюу ойролцоогоор 153.7 сая хүн байна.</p>
+</div>
+</section>
+<section id="s2-1-c" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-c">Түүхэн тэмдэглэл</h2>
+<p>Логистик тэгшитгэлийг Бельгийн математикч, хүн ам зүйч П. Ф. Ферхюльст (P. F. Verhulst) хүн амын өсөлтийн боломжит загвар болгон (1840 оны орчим) гаргажээ. Дараагийн хоёр жишээнд бид байгалийн өсөлтийн ба логистик загварыг 19-р зууны АНУ-ын хүн амын тооллогын өгөгдөлд тааруулж харьцуулаад, дараа нь 20-р зууны таамаглалыг нь харьцуулна.</p>
+<div id="ex2-1-4" class="book-example">
+<p><strong>Жишээ 4.</strong> <strong>Өсөлтийн хувь.</strong> АНУ-ын хүн ам 1800 онд 5.308 сая, 1900 онд 76.212 сая байв. Байгалийн өсөлтийн <span class="math inline">\(P(t) = P_0e^{rt}\)</span> загварт <span class="math inline">\(P_0 = 5.308\)</span> гэж авч (1800 онд <span class="math inline">\(t = 0\)</span>), <span class="math inline">\(t = 100\)</span>, <span class="math inline">\(P = 76.212\)</span> гэж орлуулбал</p>
+<p><span class="math display">\[
+76.212 = 5.308e^{100r}, \quad \text{иймээс} \quad r = \frac{1}{100}\ln\frac{76.212}{5.308} \approx 0.026643.
+\]</span></p>
+<p>Ийнхүү 19-р зууны АНУ-ын хүн амын байгалийн өсөлтийн загвар нь (<span class="math inline">\(t\)</span> жилээр, <span class="math inline">\(P\)</span> саяар)</p>
+<p><span id="e2-1-9"><span class="math display">\[
+P(t) = (5.308)e^{(0.026643)t} \tag{9}
+\]</span></span></p>
+<p>болно. <span class="math inline">\(e^{0.026643} \approx 1.02700\)</span> тул 1800–1900 оны хооронд хүн амын дундаж өсөлт жилд ойролцоогоор <span class="math inline">\(2.7\%\)</span> байжээ.</p>
+</div>
+<div id="ex2-1-5" class="book-example">
+<p><strong>Жишээ 5.</strong> <strong>Логистик загвар.</strong> 1850 онд АНУ-ын хүн ам 23.192 сая байв. <span class="math inline">\(P_0 = 5.308\)</span> гэж аваад <span class="math inline">\(t = 50\)</span>, <span class="math inline">\(P = 23.192\)</span> (1850 он) ба <span class="math inline">\(t = 100\)</span>, <span class="math inline">\(P = 76.212\)</span> (1900 он) хос өгөгдлийг логистик загварын <a href="#e2-1-7">(7)</a> томьёонд орлуулбал <span class="math inline">\(k\)</span> ба <span class="math inline">\(M\)</span> гэсэн хоёр үл мэдэгдэгчтэй хоёр тэгшитгэл гарна:</p>
+<p><span id="e2-1-10"><span class="math display">\[
+\begin{aligned}
+\frac{(5.308)M}{5.308 + (M - 5.308)e^{-50kM}} &amp;= 23.192, \\
+\frac{(5.308)M}{5.308 + (M - 5.308)e^{-100kM}} &amp;= 76.212.
+\end{aligned} \tag{10}
+\]</span></span></p>
+<p>Ийм шугаман бус системийг ихэвчлэн зохих компьютерийн системээр тоогоор боддог. Гэхдээ алгебрын зөв арга (энэ хэсгийн Бодлого 36) хэрэглэвэл <a href="#e2-1-10">(10)</a>-ын тэгшитгэлүүдийг гараар бодож <span class="math inline">\(k = 0.000167716\)</span>, <span class="math inline">\(M = 188.121\)</span> гэж олж болно. Эдгээр утгыг <a href="#e2-1-7">(7)</a>-д орлуулбал логистик загвар гарна:</p>
+<p><span id="e2-1-11"><span class="math display">\[
+P(t) = \frac{998.546}{5.308 + (182.813)e^{-(0.031551)t}}. \tag{11}
+\]</span></span></p>
+<p><a href="#f2-1-4">Зураг 2.1.4</a>-ийн хүснэгтэд 1800–2000 оны<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> АНУ-ын тооллогын бодит хүн амыг <a href="#e2-1-9">(9)</a> экспоненциал өсөлтийн загвар ба <a href="#e2-1-11">(11)</a> логистик загвараар таамагласан утгатай харьцуулав. Хоёулаа 19-р зууны тоотой сайн тохирч байна. Гэвч экспоненциал загвар 20-р зууны эхний арван жилүүдэд тооллогын өгөгдлөөс мэдэгдэхүйц зөрж эхэлдэг бол логистик загвар 1940 он хүртэл үнэн зөв хэвээр байна. 20-р зууны эцэст экспоненциал загвар АНУ-ын бодит хүн амыг хэт өндөр (2000 онд тэрбум гаруй) үнэлж, харин логистик загвар бага зэрэг дутуу үнэлж байна.</p>
+<div id="f2-1-4" class="book-figure">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Он</th>
+<th style="text-align: right;">АНУ-ын бодит хүн ам</th>
+<th style="text-align: right;">Экспоненциал загвар</th>
+<th style="text-align: right;">Экспоненциал загварын алдаа</th>
+<th style="text-align: right;">Логистик загвар</th>
+<th style="text-align: right;">Логистик загварын алдаа</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1800</td>
+<td style="text-align: right;">5.308</td>
+<td style="text-align: right;">5.308</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">5.308</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1810</td>
+<td style="text-align: right;">7.240</td>
+<td style="text-align: right;">6.929</td>
+<td style="text-align: right;">0.311</td>
+<td style="text-align: right;">7.202</td>
+<td style="text-align: right;">0.038</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1820</td>
+<td style="text-align: right;">9.638</td>
+<td style="text-align: right;">9.044</td>
+<td style="text-align: right;">0.594</td>
+<td style="text-align: right;">9.735</td>
+<td style="text-align: right;">−0.097</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1830</td>
+<td style="text-align: right;">12.861</td>
+<td style="text-align: right;">11.805</td>
+<td style="text-align: right;">1.056</td>
+<td style="text-align: right;">13.095</td>
+<td style="text-align: right;">−0.234</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1840</td>
+<td style="text-align: right;">17.064</td>
+<td style="text-align: right;">15.409</td>
+<td style="text-align: right;">1.655</td>
+<td style="text-align: right;">17.501</td>
+<td style="text-align: right;">−0.437</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1850</td>
+<td style="text-align: right;">23.192</td>
+<td style="text-align: right;">20.113</td>
+<td style="text-align: right;">3.079</td>
+<td style="text-align: right;">23.192</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1860</td>
+<td style="text-align: right;">31.443</td>
+<td style="text-align: right;">26.253</td>
+<td style="text-align: right;">5.190</td>
+<td style="text-align: right;">30.405</td>
+<td style="text-align: right;">1.038</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1870</td>
+<td style="text-align: right;">38.558</td>
+<td style="text-align: right;">34.268</td>
+<td style="text-align: right;">4.290</td>
+<td style="text-align: right;">39.326</td>
+<td style="text-align: right;">−0.768</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1880</td>
+<td style="text-align: right;">50.189</td>
+<td style="text-align: right;">44.730</td>
+<td style="text-align: right;">5.459</td>
+<td style="text-align: right;">50.034</td>
+<td style="text-align: right;">0.155</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1890</td>
+<td style="text-align: right;">62.980</td>
+<td style="text-align: right;">58.387</td>
+<td style="text-align: right;">4.593</td>
+<td style="text-align: right;">62.435</td>
+<td style="text-align: right;">0.545</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1900</td>
+<td style="text-align: right;">76.212</td>
+<td style="text-align: right;">76.212</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">76.213</td>
+<td style="text-align: right;">−0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1910</td>
+<td style="text-align: right;">92.228</td>
+<td style="text-align: right;">99.479</td>
+<td style="text-align: right;">−7.251</td>
+<td style="text-align: right;">90.834</td>
+<td style="text-align: right;">1.394</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1920</td>
+<td style="text-align: right;">106.022</td>
+<td style="text-align: right;">129.849</td>
+<td style="text-align: right;">−23.827</td>
+<td style="text-align: right;">105.612</td>
+<td style="text-align: right;">0.410</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1930</td>
+<td style="text-align: right;">123.203</td>
+<td style="text-align: right;">169.492</td>
+<td style="text-align: right;">−46.289</td>
+<td style="text-align: right;">119.834</td>
+<td style="text-align: right;">3.369</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1940</td>
+<td style="text-align: right;">132.165</td>
+<td style="text-align: right;">221.237</td>
+<td style="text-align: right;">−89.072</td>
+<td style="text-align: right;">132.886</td>
+<td style="text-align: right;">−0.721</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1950</td>
+<td style="text-align: right;">151.326</td>
+<td style="text-align: right;">288.780</td>
+<td style="text-align: right;">−137.454</td>
+<td style="text-align: right;">144.354</td>
+<td style="text-align: right;">6.972</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1960</td>
+<td style="text-align: right;">179.323</td>
+<td style="text-align: right;">376.943</td>
+<td style="text-align: right;">−197.620</td>
+<td style="text-align: right;">154.052</td>
+<td style="text-align: right;">25.271</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1970</td>
+<td style="text-align: right;">203.302</td>
+<td style="text-align: right;">492.023</td>
+<td style="text-align: right;">−288.721</td>
+<td style="text-align: right;">161.990</td>
+<td style="text-align: right;">41.312</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1980</td>
+<td style="text-align: right;">226.542</td>
+<td style="text-align: right;">642.236</td>
+<td style="text-align: right;">−415.694</td>
+<td style="text-align: right;">168.316</td>
+<td style="text-align: right;">58.226</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1990</td>
+<td style="text-align: right;">248.710</td>
+<td style="text-align: right;">838.308</td>
+<td style="text-align: right;">−589.598</td>
+<td style="text-align: right;">173.252</td>
+<td style="text-align: right;">75.458</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2000</td>
+<td style="text-align: right;">281.422</td>
+<td style="text-align: right;">1094.240</td>
+<td style="text-align: right;">−812.818</td>
+<td style="text-align: right;">177.038</td>
+<td style="text-align: right;">104.384</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.1.4.</strong> Экспоненциал өсөлтийн ба логистик загварыг АНУ-ын тооллогын хүн амтай харьцуулсан нь (саяар).</p>
+</div>
+<p>Хоёр загварыг <a href="#f2-1-5">Зураг 2.1.5</a>-д харьцуулсан. Энд тус бүрийн алдааг бодит хүн амд эзлэх <em>хувиар</em> 1800–1950 оны хугацаанд үзүүлэв. Логистик загвар энэ 150 жилийн туршид бодит хүн амыг боломжийн сайн дагаж байна. Харин экспоненциал загварын алдаа 19-р зуунд нэлээд их байгаад 20-р зууны эхний хагаст графикаас бүр гарч одно.</p>
+<div id="f2-1-5" class="book-figure">
+<p><img src="images/fig-2-1-5.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.5.</strong> 1800–1950 оны экспоненциал ба логистик популяцын загварын хувиар илэрхийлсэн алдаа.</p>
+</div>
+<p>Өгөгдсөн загвар бодит өгөгдөлд хэр зэрэг тохирохыг хэмжихийн тулд (загварын) <strong>дундаж алдаа</strong>-г <em>тус тусын алдааны квадратуудын дунджийн квадрат язгуур</em> гэж тодорхойлдог (тус тусын алдаа нь <a href="#f2-1-4">Зураг 2.1.4</a>-ийн хүснэгтийн дөрөв ба зургаадугаар баганад буй). Зөвхөн 1800–1900 оны өгөгдлийг ашиглавал энэ тодорхойлолтоор экспоненциал загварын дундаж алдаа 3.162, харин логистик загварынх ердөө 0.452 гарна. Иймээс 1900 онд ч гэсэн бид логистик загвар 20-р зууны АНУ-ын хүн амын өсөлтийг экспоненциал загвараас илүү үнэн зөв таамаглана гэж урьдчилан тооцоолж болох байжээ.</p>
+</div>
+<p><a href="#ex2-1-4">Жишээ 4</a> ба <a href="#ex2-1-5">5</a>-аас гарах сургамж нь маш хязгаарлагдмал мэдээлэлд (жишээ нь ердөө хоёр өгөгдлийн цэгт) суурилсан загвараас хэт ихийг хүлээх хэрэггүй гэдэг явдал юм. <em>Статистик</em>ийн шинжлэх ухааны ихээхэн хэсэг нь хэрэгтэй (магадгүй найдвартай) математик загвар боловсруулахын тулд том «өгөгдлийн олонлог»-ийг шинжлэхэд зориулагддаг.</p>
+</section>
+<section id="s2-1-d" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-d">Логистик тэгшитгэлийн бусад хэрэглээ</h2>
+<p>Одоо логистик тэгшитгэл хангалттай сайн математик загвар болох олон янзын нөхцөлийг харуулах хэдэн тохиолдлыг тодорхойлъё.</p>
+<ol type="1">
+<li><em>Хязгаарлагдмал орчны тохиолдол.</em> Тодорхой орчин хамгийн ихдээ <span class="math inline">\(M\)</span> бодгалийн популяцыг тэтгэж чадна. Тэгвэл <span class="math inline">\(M - P\)</span>-г цаашид тэлэх боломж гэж үзэж болох тул <span class="math inline">\(\beta - \delta\)</span> өсөлтийн коэффициентийг (төрөлт ба нас баралтын нийлмэл коэффициент) <span class="math inline">\(M - P\)</span>-д пропорциональ гэж хүлээх нь үндэслэлтэй. Тэгвэл <span class="math inline">\(\beta - \delta = k(M - P)\)</span>, иймээс <span class="math display">\[
+\frac{dP}{dt} = (\beta - \delta)P = kP(M - P).
+\]</span> Хязгаарлагдмал орчны тохиолдлын сонгодог жишээ бол битүү саван дахь жимсний ялааны популяц юм.</li>
+<li><em>Өрсөлдөөний тохиолдол.</em> Хэрэв төрөлтийн коэффициент <span class="math inline">\(\beta\)</span> тогтмол, харин нас баралтын коэффициент <span class="math inline">\(\delta\)</span> нь <span class="math inline">\(P\)</span>-д пропорциональ, өөрөөр хэлбэл <span class="math inline">\(\delta = \alpha P\)</span> бол <span class="math display">\[
+\frac{dP}{dt} = (\beta - \alpha P)P = kP(M - P).
+\]</span> Энэ нь бүх үхэл бодгаль хоорондын санамсаргүй тааралдлаас үүддэг, бие биеэ иддэг популяцыг судлахад үндэслэлтэй ажлын таамаглал байж болно. Мэдээж бодгаль хоорондын өрсөлдөөн ихэвчлэн ийм үхлийн аюултай, үр дагавар нь ийм шууд бөгөөд шийдвэрлэх шинжтэй байдаггүй.</li>
+<li><em>Хамтарсан пропорциональ тохиолдол.</em> <span class="math inline">\(P(t)\)</span> нь халдвар авах боломжтой, тогтмол <span class="math inline">\(M\)</span> хэмжээтэй популяц дахь тодорхой халдварт, эдгэршгүй өвчнөөр өвчилсөн бодгалийн тоог тэмдэглэг. Өвчин санамсаргүй тааралдлаар тархана. Тэгвэл <span class="math inline">\(P'(t)\)</span> нь өвчтэй бодгалийн тоо <span class="math inline">\(P\)</span> ба өвчилөөгүй бодгалийн тоо <span class="math inline">\(M - P\)</span>-ийн үржвэрт пропорциональ байх ёстой тул <span class="math inline">\(dP/dt = kP(M - P)\)</span>. Математик загвар нь дахин логистик тэгшитгэл болохыг бид олж харлаа. <span class="math inline">\(M\)</span> бодгаль бүхий популяц дунд цуурхал тархах үйл явцын математик дүрслэл ч яг ижил.</li>
+</ol>
+<div id="ex2-1-6" class="book-example">
+<p><strong>Жишээ 6.</strong> <strong>Цуурхлын тархалт.</strong> <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(M = 100\)</span> мянган хүн амтай хотын 10 мянган хүн тодорхой цуурхлыг сонссон гэж үзье. 1 долоо хоногийн дараа сонссон хүний тоо <span class="math inline">\(P(t)\)</span> нэмэгдэж <span class="math inline">\(P(1) = 20\)</span> мянга болов. <span class="math inline">\(P(t)\)</span> логистик тэгшитгэлийг хангадаг гэж үзвэл хотын хүн амын <span class="math inline">\(80\%\)</span> нь хэзээ цуурхлыг сонссон байх вэ?</p>
+<p><strong>Бодолт.</strong> <span class="math inline">\(P_0 = 10\)</span> ба <span class="math inline">\(M = 100\)</span> (мянга) утгыг <a href="#e2-1-7">(7)</a>-д орлуулбал</p>
+<p><span id="e2-1-12"><span class="math display">\[
+P(t) = \frac{1000}{10 + 90e^{-100kt}}. \tag{12}
+\]</span></span></p>
+<p>Дараа нь <span class="math inline">\(t = 1\)</span>, <span class="math inline">\(P = 20\)</span> гэж орлуулбал</p>
+<p><span class="math display">\[
+20 = \frac{1000}{10 + 90e^{-100k}}
+\]</span></p>
+<p>тэгшитгэл гарах ба үүнээс хялбархан (<span class="math inline">\(\ln\frac{4}{9} = -\ln\frac{9}{4}\)</span> гэдгийг санаарай)</p>
+<p><span class="math display">\[
+e^{-100k} = \tfrac{4}{9}, \quad \text{иймээс} \quad k = \tfrac{1}{100}\ln\tfrac{9}{4} \approx 0.008109.
+\]</span></p>
+<p><span class="math inline">\(P(t) = 80\)</span> үед <a href="#e2-1-12">(12)</a> нь</p>
+<p><span class="math display">\[
+80 = \frac{1000}{10 + 90e^{-100kt}}
+\]</span></p>
+<p>хэлбэртэй болох ба үүнээс <span class="math inline">\(e^{-100kt} = \frac{1}{36}\)</span> гэж олно. Иймд хүн амын <span class="math inline">\(80\%\)</span> нь цуурхлыг сонссон байх хугацаа нь</p>
+<p><span class="math display">\[
+t = \frac{\ln 36}{100k} = \frac{\ln 36}{\ln\frac{9}{4}} \approx 4.42,
+\]</span></p>
+<p>өөрөөр хэлбэл ойролцоогоор 4 долоо хоног 3 өдрийн дараа.</p>
+</div>
+</section>
+<section id="s2-1-e" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-e">Сүйрэл ба мөхөл</h2>
+<p>Үржихийн тулд эмэгчин нь эрэгчинтэй таарахдаа зөвхөн санамсаргүй тааралдалд найддаг энгийн амьтны <span class="math inline">\(P(t)\)</span> популяцыг авч үзье. Ийм тааралдал нь <span class="math inline">\(P/2\)</span> тооны эрэгчин ба <span class="math inline">\(P/2\)</span> тооны эмэгчний үржвэрт, иймээс <span class="math inline">\(P^2\)</span>-д пропорциональ хурдтай болно гэж хүлээх нь үндэслэлтэй. Иймд төрөлт (нэгж хугацаанд, <span class="math inline">\(k\)</span> тогтмол) <span class="math inline">\(kP^2\)</span> хурдтай явагдана гэж үзнэ. Тэгвэл төрөлтийн коэффициент (төрөлт/хугацаа/популяц) <span class="math inline">\(\beta = kP\)</span> байна. Хэрэв нас баралтын коэффициент <span class="math inline">\(\delta\)</span> тогтмол бол популяцын ерөнхий <a href="#e2-1-1">(1)</a> тэгшитгэлээс популяцын математик загвар болох</p>
+<p><span id="e2-1-13"><span class="math display">\[
+\frac{dP}{dt} = kP^2 - \delta P = kP(P - M) \tag{13}
+\]</span></span></p>
+<p>(энд <span class="math inline">\(M = \delta/k &gt; 0\)</span>) дифференциал тэгшитгэл гарна.</p>
+<p><a href="#e2-1-13">(13)</a>-ын баруун тал нь <a href="#e2-1-3">(3)</a> логистик тэгшитгэлийн баруун талын <em>эсрэг тэмдэгтэй</em> утга болохыг анхаарна уу. <span class="math inline">\(M\)</span> тогтмол одоо <strong>босго популяц</strong> болох ба популяцын ирээдүйн төлөв байдал нь анхны популяц <span class="math inline">\(P_0\)</span> нь <span class="math inline">\(M\)</span>-ээс бага эсвэл их эсэхээс шийдвэрлэх байдлаар хамаарна гэдгийг бид харах болно.</p>
+<div id="ex2-1-7" class="book-example">
+<p><strong>Жишээ 7.</strong> <strong>Сүйрэл ба мөхөл.</strong></p>
+<p><span id="e2-1-14"><span class="math display">\[
+\frac{dP}{dt} = 0.0004P(P - 150) = 0.0004P^2 - 0.06P \tag{14}
+\]</span></span></p>
+<p>тэгшитгэлээр загварчлагдах амьтны <span class="math inline">\(P(t)\)</span> популяцыг авч үзье. (a) <span class="math inline">\(P(0) = 200\)</span>; (b) <span class="math inline">\(P(0) = 100\)</span> бол <span class="math inline">\(P(t)\)</span>-г олохыг хүсэж байна.</p>
+<p><strong>Бодолт.</strong> <a href="#e2-1-14">(14)</a>-ийг бодохын тулд хувьсагчдыг ялгаж интегралчилна. Энгийн бутархайд задалж, <span class="math inline">\(\pm e^C\)</span>-г <span class="math inline">\(B\)</span> гэж тэмдэглэвэл</p>
+<p><span id="e2-1-15"><span class="math display">\[
+\begin{aligned}
+\int \frac{dP}{P(P - 150)} &amp;= \int 0.0004\,dt, \\
+-\frac{1}{150}\int \left(\frac{1}{P} - \frac{1}{P - 150}\right)dP &amp;= \int 0.0004\,dt, \\
+\ln|P| - \ln|P - 150| &amp;= -0.06t + C, \\
+\frac{P}{P - 150} &amp;= \pm e^Ce^{-0.06t} = Be^{-0.06t}.
+\end{aligned} \tag{15}
+\]</span></span></p>
+<p><strong>(a)</strong> <a href="#e2-1-15">(15)</a>-д <span class="math inline">\(t = 0\)</span> ба <span class="math inline">\(P = 200\)</span> гэж орлуулбал <span class="math inline">\(B = 4\)</span>. <span class="math inline">\(B\)</span>-ийн энэ утгаар <a href="#e2-1-15">(15)</a>-аас</p>
+<p><span id="e2-1-16"><span class="math display">\[
+P(t) = \frac{600e^{-0.06t}}{4e^{-0.06t} - 1} \tag{16}
+\]</span></span></p>
+<p>гэж олно. <span class="math inline">\(t\)</span> өсөж <span class="math inline">\(T = \ln(4)/0.06 \approx 23.105\)</span> руу ойртоход <a href="#e2-1-16">(16)</a>-гийн баруун талын эерэг хуваарь буурч 0 рүү ойртохыг анхаарна уу. Иймээс <span class="math inline">\(t \to T^-\)</span> үед <span class="math inline">\(P(t) \to +\infty\)</span>. Энэ бол <em>сүйрлийн</em> тохиолдол, жинхэнэ популяцын <em>тэсрэлт</em> юм.</p>
+<p><strong>(b)</strong> <a href="#e2-1-15">(15)</a>-д <span class="math inline">\(t = 0\)</span> ба <span class="math inline">\(P = 100\)</span> гэж орлуулбал <span class="math inline">\(B = -2\)</span>. <span class="math inline">\(B\)</span>-ийн энэ утгаар <a href="#e2-1-15">(15)</a>-аас</p>
+<p><span id="e2-1-17"><span class="math display">\[
+P(t) = \frac{300e^{-0.06t}}{2e^{-0.06t} + 1} = \frac{300}{2 + e^{0.06t}} \tag{17}
+\]</span></span></p>
+<p>гэж олно. <span class="math inline">\(t\)</span> хязгааргүй өсөхөд <a href="#e2-1-17">(17)</a>-гийн<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> баруун талын эерэг хуваарь <span class="math inline">\(+\infty\)</span> рүү тэмүүлэхийг анхаарна уу. Иймээс <span class="math inline">\(t \to +\infty\)</span> үед <span class="math inline">\(P(t) \to 0\)</span>. Энэ бол (эцэстээ) <em>мөхөх</em> тохиолдол юм.</p>
+</div>
+<p>Ийнхүү <a href="#ex2-1-7">Жишээ 7</a>-гийн популяц анхны хэмжээ нь <span class="math inline">\(M = 150\)</span> босго популяцаас их эсэхээс хамаарч эсвэл тэсэрч өснө, эсвэл мөхлийн аюулд орсон зүйл болно. Энэ үзэгдэлтэй ойролцоо зүйл амьтны популяцад, жишээлбэл АНУ-ын өмнөд хэсгийн зарим нутгийн матрын популяцад заримдаа ажиглагддаг.</p>
+<p><a href="#f2-1-6">Зураг 2.1.6</a>-д <a href="#e2-1-13">(13)</a>-ыг хангах <span class="math inline">\(P(t)\)</span> популяцын хоёр боломжийг харуулах төлөөлөх шийдийн муруйнуудыг үзүүлэв. Хэрэв <span class="math inline">\(P_0 = M\)</span> (яг!) бол популяц тогтмол хэвээр үлдэнэ. Гэвч энэ тэнцвэрийн байдал маш тогтворгүй. Хэрэв <span class="math inline">\(P_0\)</span> нь <span class="math inline">\(M\)</span>-ээс (бага зэрэг ч болов) их бол <span class="math inline">\(P(t)\)</span> хурдан, хязгааргүй өснө. Харин анхны (эерэг) популяц <span class="math inline">\(M\)</span>-ээс (хичнээн бага зөрүүтэй ч) бага бол <span class="math inline">\(t \to +\infty\)</span> үед (илүү аажмаар) тэг рүү буурна. Бодлого 33-ыг үз.</p>
+<div id="f2-1-6" class="book-figure">
+<p><img src="images/fig-2-1-6.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.6.</strong> <span class="math inline">\(P' = kP(P - M)\)</span> тэсрэлт/мөхлийн тэгшитгэлийн төлөөлөх шийдийн муруйнууд.</p>
+</div>
+</section>
+<section id="s2-1-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-problems">2.1 Бодлогууд</h2>
+<div class="to-ans">
+<p><a href="./ans-2.html#ans-2-1">Сонгосон бодлогын хариу →</a></p>
+</div>
+<p><em>Бодлого 1–8-ын анхны нөхцөлтэй бодлогыг хувьсагчдыг ялгаж, энгийн бутархай ашиглан бод. (Эдгээр бодлогод гарах дифференциал тэгшитгэлүүд бүгд логистик тэгшитгэлийн жишээ юм.) Үнэн зөв шийд эсвэл компьютерээр зурсан налуугийн орныг ашиглан өгөгдсөн дифференциал тэгшитгэлийн хэд хэдэн шийдийн графикийг тоймлон зурж, заасан тухайн шийдийг тодруул.</em></p>
+<p><strong>1.</strong> <span class="math inline">\(\dfrac{dx}{dt} = x - x^2\)</span>, <span class="math inline">\(x(0) = 2\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 10x - x^2\)</span>, <span class="math inline">\(x(0) = 1\)</span></p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - x^2\)</span>, <span class="math inline">\(x(0) = 3\)</span></p>
+<p><strong>4.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 9 - 4x^2\)</span>, <span class="math inline">\(x(0) = 0\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 3x(5 - x)\)</span>, <span class="math inline">\(x(0) = 8\)</span></p>
+<p><strong>6.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 3x(x - 5)\)</span>, <span class="math inline">\(x(0) = 2\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 4x(7 - x)\)</span>, <span class="math inline">\(x(0) = 11\)</span></p>
+<p><strong>8.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 7x(x - 13)\)</span>, <span class="math inline">\(x(0) = 17\)</span></p>
+<p><strong>9.</strong> <strong>Популяцын өсөлт.</strong> Туулайн <span class="math inline">\(P\)</span> популяцын хугацаагаарх өөрчлөлтийн хурд нь <span class="math inline">\(P\)</span>-ийн квадрат язгуурт пропорциональ. <span class="math inline">\(t = 0\)</span> (сар) агшинд популяц <span class="math inline">\(100\)</span> туулай байсан бөгөөд сард <span class="math inline">\(20\)</span> туулайгаар өсөж байв. Нэг жилийн дараа хэдэн туулай байх вэ?</p>
+<p><strong>10.</strong> <strong>Өвчний улмаас мөхөх.</strong> Нуурын загасны <span class="math inline">\(P(t)\)</span> популяц <span class="math inline">\(t = 0\)</span> агшинд өвчинд нэрвэгдэж, загас үржихээ больсон (иймээс төрөлтийн коэффициент <span class="math inline">\(\beta = 0\)</span>), нас баралтын коэффициент <span class="math inline">\(\delta\)</span> (долоо хоногт нэг загасанд ногдох үхэл) нь үүнээс хойш <span class="math inline">\(1/\sqrt{P}\)</span>-д пропорциональ болсон гэж үзье. Анх нууранд <span class="math inline">\(900\)</span> загас байсан бөгөөд 6 долоо хоногийн дараа <span class="math inline">\(441\)</span> үлдсэн бол нуурын бүх загас үхэхэд хэр удсан бэ?</p>
+<p><strong>11.</strong> <strong>Загасны популяц.</strong> Нэгэн нууранд загас нутагшуулахад төрөлт ба нас баралтын коэффициент <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\delta\)</span> хоёулаа <span class="math inline">\(\sqrt{P}\)</span>-д урвуу пропорциональ байсан гэж үзье.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math display">\[
+P(t) = \left(\tfrac{1}{2}kt + \sqrt{P_0}\right)^2
+\]</span> болохыг харуул, энд <span class="math inline">\(k\)</span> нь тогтмол.</li>
+<li><strong>(b)</strong> Хэрэв <span class="math inline">\(P_0 = 100\)</span> бөгөөд 6 сарын дараа нууранд <span class="math inline">\(169\)</span> загас байсан бол 1 жилийн дараа хэд байх вэ?</li>
+</ul>
+<p><strong>12.</strong> <strong>Популяцын өсөлт.</strong> Намаг дахь матрын <span class="math inline">\(P\)</span> популяцын хугацаагаарх өөрчлөлтийн хурд нь <span class="math inline">\(P\)</span>-ийн квадратад пропорциональ. Намагт 1988 онд арван хоёр, 1998 онд хорин дөрвөн матар байжээ. Намагт хэзээ дөчин найман матар болох вэ? Цаашид юу болох вэ?</p>
+<p><strong>13.</strong> <strong>Төрөлт нь нас баралтаас давсан тохиолдол.</strong> Төрөлт ба нас баралтын коэффициент <span class="math inline">\(\beta\)</span> ба <span class="math inline">\(\delta\)</span> нь тус бүр туулайн <span class="math inline">\(P = P(t)\)</span> популяцад пропорциональ, <span class="math inline">\(\beta &gt; \delta\)</span> байх, үржил сайтай үүлдрийн туулайг авч үз.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math display">\[
+P(t) = \frac{P_0}{1 - kP_0t}, \quad k \text{ тогтмол}
+\]</span> болохыг харуул. <span class="math inline">\(t \to 1/(kP_0)\)</span> үед <span class="math inline">\(P(t) \to +\infty\)</span> болохыг анхаар. Энэ бол сүйрэл юм.</li>
+<li><strong>(b)</strong> <span class="math inline">\(P_0 = 6\)</span> бөгөөд арван сарын дараа есөн туулай байсан гэж үзье. Сүйрэл хэзээ болох вэ?</li>
+</ul>
+<p><strong>14.</strong> <strong>Нас баралт нь төрөлтөөс давсан тохиолдол.</strong> Бодлого 13-ын (a) хэсгийг <span class="math inline">\(\beta &lt; \delta\)</span> тохиолдолд дахин бод. Одоо туулайн популяц урт хугацаанд яах вэ?</p>
+<p><strong>15.</strong> <strong>Хязгаарын популяц.</strong> <span class="math inline">\(dP/dt = aP - bP^2\)</span> логистик тэгшитгэлийг хангах <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Энд <span class="math inline">\(B = aP\)</span> нь төрөлт явагдах хугацаагаарх хурд, <span class="math inline">\(D = bP^2\)</span> нь үхэл явагдах хурд. Хэрэв анхны популяц <span class="math inline">\(P(0) = P_0\)</span> бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(B_0\)</span> төрөлт, <span class="math inline">\(D_0\)</span> үхэл болж байвал хязгаарын популяц <span class="math inline">\(M = B_0P_0/D_0\)</span> болохыг харуул.</p>
+<p><em>Дараах олон бодлогод тооны машин хэрэг болно.</em></p>
+<p><strong>16.</strong> <strong>Хязгаарын популяц.</strong> Бодлого 15-ын адил логистик тэгшитгэлийг хангах туулайн <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Анхны популяц <span class="math inline">\(120\)</span> туулай бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(8\)</span> төрөлт, <span class="math inline">\(6\)</span> үхэл болж байвал <span class="math inline">\(P(t)\)</span> нь <span class="math inline">\(M\)</span> хязгаарын популяцын <span class="math inline">\(95\%\)</span>-д хүрэхэд хэдэн сар шаардагдах вэ?</p>
+<p><strong>17.</strong> <strong>Хязгаарын популяц.</strong> Бодлого 15-ын адил логистик тэгшитгэлийг хангах туулайн <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Анхны популяц <span class="math inline">\(240\)</span> туулай бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(9\)</span> төрөлт, <span class="math inline">\(12\)</span> үхэл болж байвал <span class="math inline">\(P(t)\)</span> нь <span class="math inline">\(M\)</span> хязгаарын популяцын <span class="math inline">\(105\%\)</span>-д хүрэхэд хэдэн сар шаардагдах вэ?</p>
+<p><strong>18.</strong> <strong>Босго популяц.</strong> Мөхөл-тэсрэлтийн <span class="math inline">\(dP/dt = aP^2 - bP\)</span> тэгшитгэлийг хангах <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Энд <span class="math inline">\(B = aP^2\)</span> нь төрөлт явагдах хугацаагаарх хурд, <span class="math inline">\(D = bP\)</span> нь үхэл явагдах хурд. Хэрэв анхны популяц <span class="math inline">\(P(0) = P_0\)</span> бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(B_0\)</span> төрөлт, <span class="math inline">\(D_0\)</span> үхэл болж байвал босго популяц <span class="math inline">\(M = D_0P_0/B_0\)</span> болохыг харуул.</p>
+<p><strong>19.</strong> <strong>Босго популяц.</strong> Бодлого 18-ын адил мөхөл-тэсрэлтийн тэгшитгэлийг хангах матрын <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Анхны популяц <span class="math inline">\(100\)</span> матар бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(10\)</span> төрөлт, <span class="math inline">\(9\)</span> үхэл болж байвал <span class="math inline">\(P(t)\)</span> нь <span class="math inline">\(M\)</span> босго популяцаас <span class="math inline">\(10\)</span> дахин их болоход хэдэн сар шаардагдах вэ?</p>
+<p><strong>20.</strong> <strong>Босго популяц.</strong> Бодлого 18-ын адил мөхөл-тэсрэлтийн тэгшитгэлийг хангах матрын <span class="math inline">\(P(t)\)</span> популяцыг авч үз. Анхны популяц <span class="math inline">\(110\)</span> матар бөгөөд <span class="math inline">\(t = 0\)</span> агшинд сард <span class="math inline">\(11\)</span> төрөлт, <span class="math inline">\(12\)</span> үхэл болж байвал <span class="math inline">\(P(t)\)</span> нь <span class="math inline">\(M\)</span> босго популяцын <span class="math inline">\(10\%\)</span>-д хүрэхэд хэдэн сар шаардагдах вэ?</p>
+<p><strong>21.</strong> <strong>Логистик загвар.</strong> Нэгэн улсын <span class="math inline">\(P(t)\)</span> хүн ам <span class="math inline">\(dP/dt = kP(200 - P)\)</span> (<span class="math inline">\(k\)</span> тогтмол) дифференциал тэгшитгэлийг хангадаг гэж үзье. 1980 онд хүн ам нь <span class="math inline">\(100\)</span> сая байсан бөгөөд тэр үед жилд <span class="math inline">\(1\)</span> саяар өсөж байв. Энэ улсын 2040 оны хүн амыг таамагла.</p>
+<p><strong>22.</strong> <strong>Логистик загвар.</strong> <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(100\,000\)</span> хүнтэй «логистик» популяцын хагас нь тодорхой цуурхлыг сонссон бөгөөд сонссон хүний тоо тэр үед өдөрт <span class="math inline">\(1000\)</span> хүнээр нэмэгдэж байсан гэж үзье. Энэ цуурхал хүн амын <span class="math inline">\(80\%\)</span>-д тархахад хэр удах вэ? (<em>Санамж:</em> <span class="math inline">\(P(0)\)</span> ба <span class="math inline">\(P'(0)\)</span>-ийг логистик <a href="#e2-1-3">(3)</a> тэгшитгэлд орлуулж <span class="math inline">\(k\)</span>-ийн утгыг ол.)</p>
+<p><strong>23.</strong> <strong>Уусах хурд.</strong> <span class="math inline">\(\text{KNO}_3\)</span> давс метанолд уусахад <span class="math inline">\(t\)</span> секундийн дараах уусмал дахь давсны граммын тоо <span class="math inline">\(x(t)\)</span> нь <span class="math inline">\(dx/dt = 0.8x - 0.004x^2\)</span> дифференциал тэгшитгэлийг хангана.</p>
+<ul>
+<li><strong>(a)</strong> Метанолд хэзээ нэгэн цагт уусах давсны хамгийн их хэмжээ хэд вэ?</li>
+<li><strong>(b)</strong> <span class="math inline">\(t = 0\)</span> үед <span class="math inline">\(x = 50\)</span> бол нэмж <span class="math inline">\(50\ \text{г}\)</span> давс уусахад хэр удах вэ?</li>
+</ul>
+<p><strong>24.</strong> <strong>Өвчний тархалт.</strong> Нэгэн хамт олонд Мишогийн синдром хэмээх халдварт өвчин тусах боломжтой <span class="math inline">\(15\,000\)</span> хүн байдаг гэж үзье. <span class="math inline">\(t = 0\)</span> агшинд Мишогийн синдромоор өвчилсөн хүний тоо <span class="math inline">\(N(t)\)</span> нь <span class="math inline">\(5000\)</span> байсан бөгөөд өдөрт <span class="math inline">\(500\)</span>-аар нэмэгдэж байв. <span class="math inline">\(N'(t)\)</span> нь өвчилсөн ба өвчлөөгүй хүний тооны үржвэрт пропорциональ гэж үз. Дахин <span class="math inline">\(5000\)</span> хүн Мишогийн синдромоор өвчлөхөд хэр удах вэ?</p>
+<p><strong>25.</strong> <strong>Логистик загвар.</strong> <a href="#f2-1-7">Зураг 2.1.7</a>-гийн хүснэгтэд <a href="#e2-1-3">(3)</a> логистик тэгшитгэлийг хангах нэгэн <span class="math inline">\(P(t)\)</span> популяцын өгөгдлийг өгөв.</p>
+<ul>
+<li><strong>(a)</strong> Хязгаарын популяц <span class="math inline">\(M\)</span> хэд вэ? (<em>Санамж:</em> <span class="math inline">\(P = 25.00\)</span> ба <span class="math inline">\(P = 47.54\)</span> үеийн <span class="math inline">\(P'(t)\)</span>-ийн утгыг үнэлэхдээ <span class="math inline">\(h = 1\)</span> байх <span class="math display">\[
+P'(t) \approx \frac{P(t + h) - P(t - h)}{2h}
+\]</span> ойролцооллыг ашигла. Дараа нь эдгээр утгыг логистик тэгшитгэлд орлуулж <span class="math inline">\(k\)</span> ба <span class="math inline">\(M\)</span>-ийг ол.)</li>
+<li><strong>(b)</strong> (a) хэсэгт олсон <span class="math inline">\(k\)</span> ба <span class="math inline">\(M\)</span>-ийн утгыг ашиглан хэзээ <span class="math inline">\(P = 75\)</span> болохыг тодорхойл. (<em>Санамж:</em> <span class="math inline">\(t = 0\)</span>-ийг 1925 онд харгалзуул.)</li>
+</ul>
+<div id="f2-1-7" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Он</th>
+<th style="text-align: center;"><span class="math inline">\(P\)</span> (сая)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1924</td>
+<td style="text-align: center;">24.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1925</td>
+<td style="text-align: center;">25.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1926</td>
+<td style="text-align: center;">25.38</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1974</td>
+<td style="text-align: center;">47.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1975</td>
+<td style="text-align: center;">47.54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1976</td>
+<td style="text-align: center;">48.04</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.1.7.</strong> Бодлого 25-ын популяцын өгөгдөл.</p>
+</div>
+<p><strong>26.</strong> <strong>Тогтмол нас баралтын коэффициент.</strong> Жижиг мэрэгч амьтдын <span class="math inline">\(P(t)\)</span> популяцын төрөлтийн коэффициент <span class="math inline">\(\beta = (0.001)P\)</span> (сард нэг мэрэгчид ногдох төрөлт), нас баралтын коэффициент <span class="math inline">\(\delta\)</span> <em>тогтмол</em>. Хэрэв <span class="math inline">\(P(0) = 100\)</span> ба <span class="math inline">\(P'(0) = 8\)</span> бол энэ популяц хоёр дахин нэмэгдэж <span class="math inline">\(200\)</span> мэрэгч болоход хэр удах (сараар) вэ? (<em>Санамж:</em> Эхлээд <span class="math inline">\(\delta\)</span>-ийн утгыг ол.)</p>
+<p><strong>27.</strong> <strong>Тогтмол нас баралтын коэффициент.</strong> Нас баралтын коэффициент нь <span class="math inline">\(\delta = 0.01\)</span> (сард нэг амьтанд ногдох үхэл) тогтмол, төрөлтийн коэффициент <span class="math inline">\(\beta\)</span> нь <span class="math inline">\(P\)</span>-д пропорциональ байх амьтны <span class="math inline">\(P(t)\)</span> популяцыг авч үз. <span class="math inline">\(P(0) = 200\)</span> ба <span class="math inline">\(P'(0) = 2\)</span> гэж үзье.</p>
+<ul>
+<li><strong>(a)</strong> Хэзээ <span class="math inline">\(P = 1000\)</span> болох вэ?</li>
+<li><strong>(b)</strong> Сүйрэл хэзээ болох вэ?</li>
+</ul>
+<p><strong>28.</strong> <strong>Популяцын өсөлт.</strong> Намаг дахь матрын тоо <span class="math inline">\(x(t)\)</span> (<span class="math inline">\(t\)</span> сараар) <span class="math inline">\(dx/dt = 0.0001x^2 - 0.01x\)</span> дифференциал тэгшитгэлийг хангадаг гэж үзье.</p>
+<ul>
+<li><strong>(a)</strong> Анх намагт <span class="math inline">\(25\)</span> матар байсан бол энэ дифференциал тэгшитгэлийг бодож, матрын популяц урт хугацаанд яахыг тодорхойл.</li>
+<li><strong>(b)</strong> Анх <span class="math inline">\(150\)</span> матар байсан гэж үзээд (a) хэсгийг дахин бод.</li>
+</ul>
+<p><strong>29.</strong> <strong>Логистик загвар.</strong> 1790–1930 оны хооронд АНУ-ын <span class="math inline">\(P(t)\)</span> хүн ам (<span class="math inline">\(t\)</span> жилээр) <span class="math inline">\(3.9\)</span> саяас <span class="math inline">\(123.2\)</span> сая болж өссөн. Энэ хугацааны туршид <span class="math inline">\(P(t)\)</span> нь</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = 0.03135P - 0.0001489P^2, \quad P(0) = 3.9
+\]</span></p>
+<p>анхны нөхцөлтэй бодлогын шийдэд ойр байв.</p>
+<ul>
+<li><strong>(a)</strong> Энэ логистик тэгшитгэл 1930 оны хүн амыг хэд гэж таамаглах вэ?</li>
+<li><strong>(b)</strong> Хязгаарын популяцыг хэд гэж таамаглах вэ?</li>
+<li><strong>(c)</strong> 1930 оноос хойш энэ логистик тэгшитгэл АНУ-ын хүн амыг үнэн зөв загварчилсаар байсан уу?</li>
+</ul>
+<p>[Энэ бодлого нь 1845 онд 1790–1840 оны АНУ-ын хүн амын өгөгдлийг ашиглан 1930 он хүртэлх (мэдээж өөрийг нь нас барснаас хойш олон жилийн дараах) АНУ-ын хүн амыг үнэн зөв таамагласан Ферхюльстийн тооцоонд суурилсан.]</p>
+<p><strong>30.</strong> <strong>Хавдрын өсөлт.</strong> Хавдрыг үржиж буй эсүүдийн популяц гэж үзэж болно. Хавдар дахь эсийн «төрөлтийн коэффициент» хугацааны явцад экспоненциалаар буурдаг нь туршлагаар тогтоогдсон тул <span class="math inline">\(\beta(t) = \beta_0e^{-\alpha t}\)</span> (<span class="math inline">\(\alpha\)</span> ба <span class="math inline">\(\beta_0\)</span> нь эерэг тогтмол), улмаар</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = \beta_0e^{-\alpha t}P, \quad P(0) = P_0.
+\]</span></p>
+<p>Энэ анхны нөхцөлтэй бодлогыг бодож</p>
+<p><span class="math display">\[
+P(t) = P_0\exp\left(\frac{\beta_0}{\alpha}(1 - e^{-\alpha t})\right)
+\]</span></p>
+<p>болохыг ол. <span class="math inline">\(t \to +\infty\)</span> үед <span class="math inline">\(P(t)\)</span> төгсгөлөг <span class="math inline">\(P_0\exp(\beta_0/\alpha)\)</span> хязгаарын популяц руу ойртохыг ажигла.</p>
+<p><strong>31.</strong> <strong>Хавдрын өсөлт.</strong> Бодлого 30-ын хавдрын хувьд <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(P_0 = 10^6\)</span> эс байсан бөгөөд <span class="math inline">\(P(t)\)</span> тэр үед сард <span class="math inline">\(3 \times 10^5\)</span> эсээр нэмэгдэж байсан гэж үзье. 6 сарын дараа хавдар (хэмжээ ба эсийн тоогоор) хоёр дахин томорсон. <span class="math inline">\(\alpha\)</span>-г тоогоор олж, дараа нь хавдрын хязгаарын популяцыг ол.</p>
+<p><strong>32.</strong> <span class="math inline">\(P' = kP(M - P)\)</span>, <span class="math inline">\(P(0) = P_0\)</span> логистик анхны нөхцөлтэй бодлогын</p>
+<p><span class="math display">\[
+P(t) = \frac{MP_0}{P_0 + (M - P_0)e^{-kMt}}
+\]</span></p>
+<p>шийдийг гарга. Таны гаргалгаа <span class="math inline">\(0 &lt; P_0 &lt; M\)</span> эсвэл <span class="math inline">\(P_0 &gt; M\)</span> эсэхээс хэрхэн хамаарахыг тодорхой харуул.</p>
+<p><strong>33.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(P' = kP(P - M)\)</span>, <span class="math inline">\(P(0) = P_0\)</span> мөхөл-тэсрэлтийн анхны нөхцөлтэй бодлогын <span class="math display">\[
+P(t) = \frac{MP_0}{P_0 + (M - P_0)e^{kMt}}
+\]</span> шийдийг гарга.</li>
+<li><strong>(b)</strong> <span class="math inline">\(t\)</span> өсөхөд <span class="math inline">\(P(t)\)</span>-ийн төлөв байдал <span class="math inline">\(0 &lt; P_0 &lt; M\)</span> эсвэл <span class="math inline">\(P_0 &gt; M\)</span> эсэхээс хэрхэн хамаарах вэ?</li>
+</ul>
+<p><strong>34.</strong> Хэрэв <span class="math inline">\(P(t)\)</span> нь <a href="#e2-1-3">(3)</a> логистик тэгшитгэлийг хангадаг бол давхар функцийн уламжлалын дүрмийг ашиглан</p>
+<p><span class="math display">\[
+P''(t) = 2k^2P\left(P - \tfrac{1}{2}M\right)(P - M)
+\]</span></p>
+<p>болохыг харуул. <span class="math inline">\(0 &lt; P &lt; \frac{1}{2}M\)</span> бол <span class="math inline">\(P'' &gt; 0\)</span>; <span class="math inline">\(P = \frac{1}{2}M\)</span> бол <span class="math inline">\(P'' = 0\)</span>; <span class="math inline">\(\frac{1}{2}M &lt; P &lt; M\)</span> бол <span class="math inline">\(P'' &lt; 0\)</span>; <span class="math inline">\(P &gt; M\)</span> бол <span class="math inline">\(P'' &gt; 0\)</span> гэж дүгнэ. Ялангуяа, <span class="math inline">\(P = \frac{1}{2}M\)</span> шулууныг огтлох аливаа шийдийн муруй тэр шулууныг огтлох газартаа нугаралтын цэгтэй бөгөөд иймээс <a href="#f2-1-3">Зураг 2.1.3</a> дахь доод S хэлбэрийн муруйнуудын аль нэгтэй төстэй болох нь эндээс гарна.</p>
+<p><strong>35.</strong> <strong>Хязгаарын популяц руу ойртох нь.</strong> Логистик тэгшитгэлийг ижил <span class="math inline">\(M\)</span> хязгаарын популяцтай, харин <a href="#e2-1-3">(3)</a> дахь <span class="math inline">\(k\)</span> тогтмолын ялгаатай <span class="math inline">\(k_1\)</span> ба <span class="math inline">\(k_2\)</span> утгатай хангах <span class="math inline">\(P_1(t)\)</span> ба <span class="math inline">\(P_2(t)\)</span> хоёр популяцын функцийг авч үз. <span class="math inline">\(k_1 &lt; k_2\)</span> гэж үзье. Аль популяц <span class="math inline">\(M\)</span> рүү хамгийн хурдан ойртох вэ? Та (ялангуяа тохирох программ байвал) налуугийн орныг судалж <em>геометрээр</em>, <a href="#e2-1-7">(7)</a> шийдийг шинжилж <em>символоор</em>, эсвэл <span class="math inline">\(t\)</span>-ийн дараалсан утгуудыг орлуулж <em>тоогоор</em> үндэслэж болно.</p>
+<section id="логистик-загварчлал" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="логистик-загварчлал">Логистик загварчлал</h3>
+<p><em>Бодлого 36–38-д бид логистик тэгшитгэлийг өгөгдсөн өгөгдөлд «тааруулна».</em></p>
+<p><strong>36.</strong> <a href="#e2-1-10">(10)</a>-ын хоёр тэгшитгэлээс <span class="math inline">\(k\)</span> ба <span class="math inline">\(M\)</span>-ийн утгыг олохын тулд эхний тэгшитгэлээс <span class="math inline">\(x = e^{-50kM}\)</span> хэмжигдэхүүнийг, хоёр дахь тэгшитгэлээс <span class="math inline">\(x^2 = e^{-100kM}\)</span>-ийг олохоос эхэл. <span class="math inline">\(x^2\)</span>-ын <span class="math inline">\(M\)</span>-ээр илэрхийлэгдэх хоёр илэрхийллийг тэнцүүлбэл <span class="math inline">\(M\)</span>-ийг хялбархан олох тэгшитгэл гарна. <span class="math inline">\(M\)</span> мэдэгдсэн тул анхны тэгшитгэлүүдийн аль нэгээс <span class="math inline">\(k\)</span>-г хялбархан олно. Энэ аргыг <span class="math inline">\(t_0 = 0\)</span>, <span class="math inline">\(t_1\)</span>, <span class="math inline">\(t_2 = 2t_1\)</span> <em>тэнцүү зайтай</em> агшнуудад харгалзах популяцын дурын гурван <span class="math inline">\(P_0\)</span>, <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> утгад логистик тэгшитгэлийг «тааруулахад» ашиглаж болно.</p>
+<p><strong>37.</strong> Бодлого 36-гийн аргыг ашиглан логистик тэгшитгэлийг АНУ-ын 1850, 1900, 1950 оны бодит хүн амын өгөгдөлд (<a href="#f2-1-4">Зураг 2.1.4</a>) тааруул. Гарсан логистик тэгшитгэлийг бодож, 1990 ба 2000 оны таамагласан ба бодит хүн амыг харьцуул.</p>
+<p><strong>38.</strong> Логистик тэгшитгэлийг АНУ-ын 1900, 1930, 1960 оны бодит хүн амын өгөгдөлд (<a href="#f2-1-4">Зураг 2.1.4</a>) тааруул. Гарсан логистик тэгшитгэлийг бодож, 1980, 1990, 2000 оны таамагласан ба бодит хүн амыг харьцуул.</p>
+<p><strong>39.</strong> <strong>Үелэх өсөлтийн коэффициент.</strong> Амьтны популяцын төрөлт ба нас баралтын коэффициент ихэвчлэн тогтмол байдаггүй, харин улирал солигдохыг даган үелэн өөрчлөгдөнө. Хэрэв <span class="math inline">\(P\)</span> популяц</p>
+<p><span class="math display">\[
+\frac{dP}{dt} = (k + b\cos 2\pi t)P
+\]</span></p>
+<p>дифференциал тэгшитгэлийг хангадаг бол <span class="math inline">\(P(t)\)</span>-г ол. Энд <span class="math inline">\(t\)</span> жилээр, <span class="math inline">\(k\)</span> ба <span class="math inline">\(b\)</span> нь эерэг тогтмол. Иймд өсөлтийн коэффициентийн <span class="math inline">\(r(t) = k + b\cos 2\pi t\)</span> функц нь дундаж <span class="math inline">\(k\)</span> утгынхаа орчим үелэн хувьсана. Энэ популяцын өсөлтийг ижил <span class="math inline">\(P_0\)</span> анхны утгатай боловч (ижил <span class="math inline">\(k\)</span> тогтмолтой) байгалийн өсөлтийн <span class="math inline">\(P' = kP\)</span> тэгшитгэлийг хангах популяцын өсөлттэй харьцуулсан график байгуул. Олон жил өнгөрсний дараа хоёр популяц ямар харьцаатай байх вэ?</p>
+</section>
+</section>
+<section id="s2-1-app" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s2-1-app">2.1 Хэрэглээ. Популяцын өгөгдлийн логистик загварчлал</h2>
+<p>Эдгээр судалгаа нь логистик загварыг өгөгдсөн популяцын өгөгдөлд тааруулах асуудалтай холбоотой. (Компьютерийн хэрэгсэл ашигласан нэмэлт материал: <a href="https://bit.ly/3nDiU0m">bit.ly/3nDiU0m</a>.) Өөрөөр хэлбэл, бид</p>
+<p><span id="a2-1-1"><span class="math display">\[
+\frac{dP}{dt} = aP + bP^2, \quad P(0) = P_0 \tag{1}
+\]</span></span></p>
+<p>анхны нөхцөлтэй бодлогын <span class="math inline">\(P(t)\)</span> шийд нь <span class="math inline">\(t_0 = 0\)</span>, <span class="math inline">\(t_1\)</span>, …, <span class="math inline">\(t_n\)</span> агшнууд дахь популяцын өгөгдсөн <span class="math inline">\(P_0\)</span>, <span class="math inline">\(P_1\)</span>, …, <span class="math inline">\(P_n\)</span> утгыг ойролцоолж байхаар <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> тоон тогтмолыг тодорхойлохыг хүсэж байна. <a href="#a2-1-1">(1)</a>-ийг (<span class="math inline">\(kM = a\)</span>, <span class="math inline">\(k = -b\)</span> байх логистик тэгшитгэл)</p>
+<p><span id="a2-1-2"><span class="math display">\[
+\frac{1}{P}\frac{dP}{dt} = a + bP \tag{2}
+\]</span></span></p>
+<p>хэлбэрт дахин бичвэл</p>
+<p><span class="math display">\[
+\left(P(t_i), \frac{P'(t_i)}{P(t_i)}\right), \quad i = 0, 1, 2, \ldots, n
+\]</span></p>
+<p>цэгүүд бүгд <span class="math inline">\(y\)</span> тэнхлэгийг <span class="math inline">\(a\)</span>-д огтлох, <span class="math inline">\(b\)</span> налуутай шулуун дээр байх ёстойг (<a href="#a2-1-2">(2)</a>-ын баруун талын <span class="math inline">\(P\)</span>-ийн функцээр тодорхойлогдсоноор) бид харна.</p>
+<p>Энэ ажиглалт <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span>-г олох арга зам өгнө. Хэрэв өгөгдсөн популяцын өгөгдөлд харгалзах <span class="math inline">\(P_1'\)</span>, <span class="math inline">\(P_2'\)</span>, … уламжлалуудын ойролцоо утгыг тодорхойлж чадвал дараах дарааллаар ажиллаж болно:</p>
+<ul>
+<li>Эхлээд <span class="math inline">\(P\)</span> хэвтээ тэнхлэгтэй графикийн цаасан дээр <span class="math inline">\((P_1, P_1'/P_1)\)</span>, <span class="math inline">\((P_2, P_2'/P_2)\)</span>, … цэгүүдийг тэмдэглэ.</li>
+<li>Дараа нь шугам ашиглан эдгээр цэгийг сайн ойролцоолж байгаа мэт шулуун тат.</li>
+<li>Эцэст нь энэ шулуун <span class="math inline">\(y\)</span> тэнхлэгийг огтлох <span class="math inline">\(a\)</span> утга ба <span class="math inline">\(b\)</span> налууг хэмж.</li>
+</ul>
+<div id="f2-1-8" class="book-figure">
+<p><img src="images/fig-2-1-8.png" class="wide img-fluid"></p>
+<p><strong>Зураг 2.1.8.</strong> <span class="math inline">\(P'(t_i)\)</span> уламжлалын <span class="math inline">\(\dfrac{P_{i+1} - P_{i-1}}{t_{i+1} - t_{i-1}}\)</span> тэгш хэмтэй ялгаварт ойролцоолол.</p>
+</div>
+<p>Гэхдээ (хараахан) үл мэдэгдэх <span class="math inline">\(P\)</span> функцийн <span class="math inline">\(P'(t)\)</span> уламжлалын шаардлагатай утгыг хаанаас олох вэ? Хамгийн хялбар нь <a href="#f2-1-8">Зураг 2.1.8</a>-аас санаа авсан</p>
+<p><span id="a2-1-3"><span class="math display">\[
+P_i' = \frac{P_{i+1} - P_{i-1}}{t_{i+1} - t_{i-1}} \tag{3}
+\]</span></span></p>
+<p>ойролцооллыг ашиглах явдал юм. Жишээлбэл, <span class="math inline">\(i = 0\)</span>-ийг 1790 онд харгалзуулбал <a href="#f2-1-9">Зураг 2.1.9</a> дахь АНУ-ын хүн амын өгөгдлөөс 1800 онд харгалзах <span class="math inline">\((t_1, P_1)\)</span> цэг дээрх налуу</p>
+<p><span class="math display">\[
+P_1' = \frac{P_2 - P_0}{t_2 - t_0} = \frac{7.240 - 3.929}{20} \approx 0.166
+\]</span></p>
+<p>гарна.</p>
+<section id="одоо-таны-ээлж" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="одоо-таны-ээлж">Одоо таны ээлж</h3>
+<p><strong>Судалгаа A.</strong> <a href="#a2-1-3">(3)</a>-ыг ашиглан <a href="#f2-1-9">Зураг 2.1.9</a>-ийн хүснэгтийн сүүлийн баганад буй налуугийн утгуудыг шалгаад, дараа нь <a href="#f2-1-10">Зураг 2.1.10</a>-т цэгээр заасан <span class="math inline">\((P_1, P_1'/P_1)\)</span>, …, <span class="math inline">\((P_{11}, P_{11}'/P_{11})\)</span> цэгүүдийг тэмдэглэ. Тохирох график тооны машин, хүснэгтийн программ эсвэл компьютерийн программ байвал түүнийг ашиглан эдгээр цэгт хамгийн сайн тохирох, <a href="#a2-1-2">(2)</a> дахь шиг <span class="math inline">\(y = a + bP\)</span> шулууныг ол. Байхгүй бол эдгээр цэгийг ойролцоолох шулууныг өөрөө татаж, тэнхлэг огтлох <span class="math inline">\(a\)</span> утга ба <span class="math inline">\(b\)</span> налууг чадах чинээгээрээ үнэн зөв хэмж. Дараа нь эдгээр тоон параметртэй <a href="#a2-1-1">(1)</a> логистик тэгшитгэлийг <span class="math inline">\(t = 0\)</span>-ийг 1800 онд харгалзуулан бод. Эцэст нь АНУ-ын 20-р зууны таамагласан хүн амыг <a href="#f2-1-4">Зураг 2.1.4</a>-т жагсаасан бодит өгөгдөлтэй харьцуул.</p>
+<p><strong>Судалгаа B.</strong> Судалгаа A-г дахин хий, гэхдээ 1900 онд <span class="math inline">\(t = 0\)</span> гэж авч, зөвхөн 20-р зууны хүн амын өгөгдлийг ашигла. 20-р зууны сүүлийн арван жилүүдийн АНУ-ын хүн амын илүү сайн ойролцоолол гарч байна уу?</p>
+<p><strong>Судалгаа C.</strong> <a href="#f2-1-11">Зураг 2.1.11</a>-д үзүүлсэн дэлхийн хүн амын өгөгдлийг ижил аргаар загварчил. НҮБ-ын Хүн амын хэлтэс 2025 онд дэлхийн хүн ам <span class="math inline">\(8.177\)</span> тэрбум болно гэж таамагласан. Та хэд гэж таамаглах вэ?</p>
+<div id="f2-1-9" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Он</th>
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t_i\)</span></th>
+<th style="text-align: right;">Хүн ам <span class="math inline">\(P_i\)</span></th>
+<th style="text-align: center;">Налуу <span class="math inline">\(P_i'\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1790</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">−10</td>
+<td style="text-align: right;">3.929</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1800</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.308</td>
+<td style="text-align: center;">0.166</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1810</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7.240</td>
+<td style="text-align: center;">0.217</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1820</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">9.638</td>
+<td style="text-align: center;">0.281</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1830</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">12.861</td>
+<td style="text-align: center;">0.371</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1840</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">17.064</td>
+<td style="text-align: center;">0.517</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1850</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">23.192</td>
+<td style="text-align: center;">0.719</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1860</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">31.443</td>
+<td style="text-align: center;">0.768</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1870</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">38.558</td>
+<td style="text-align: center;">0.937</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1880</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">50.189</td>
+<td style="text-align: center;">1.221</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1890</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">62.980</td>
+<td style="text-align: center;">1.301</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1900</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">76.212</td>
+<td style="text-align: center;">1.462</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1910</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">92.228</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.1.9.</strong> АНУ-ын хүн амын өгөгдөл (саяар) ба ойролцоо налуу.</p>
+</div>
+<div id="f2-1-10" class="book-figure">
+<p><img src="images/fig-2-1-10.png" class="img-fluid"></p>
+<p><strong>Зураг 2.1.10.</strong> 1800–1900 оны АНУ-ын хүн амын өгөгдлийн цэгүүд ба ойролцоолох шулуун.</p>
+</div>
+<div id="f2-1-11" class="book-figure">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Он</th>
+<th style="text-align: center;">Дэлхийн хүн ам (тэрбум)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1960</td>
+<td style="text-align: center;">3.049</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1965</td>
+<td style="text-align: center;">3.358</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1970</td>
+<td style="text-align: center;">3.721</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1975</td>
+<td style="text-align: center;">4.103</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1980</td>
+<td style="text-align: center;">4.473</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1985</td>
+<td style="text-align: center;">4.882</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1990</td>
+<td style="text-align: center;">5.249</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1995</td>
+<td style="text-align: center;">5.679</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;">6.127</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Зураг 2.1.11.</strong> Дэлхийн хүн амын өгөгдөл.</p>
+</div>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 79-р хуудасны бичвэрт «1800–1990» гэсэн боловч хүснэгтэд 2000 он хүртэлх өгөгдөл бий.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 82-р хуудсанд (16) гэж хэвлэжээ. <span class="math inline">\(2 + e^{0.06t}\)</span> хуваарь нь (17)-д байгаа тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./1-7.html" class="pagination-link" aria-label="1-р бүлгийн дүгнэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1-р бүлгийн дүгнэлт</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./2-2.html" class="pagination-link" aria-label="2.2 Тэнцвэрийн шийд ба тогтворжилт">
+        <span class="nav-page-text">2.2 Тэнцвэрийн шийд ба тогтворжилт</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
