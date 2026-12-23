@@ -1,0 +1,131 @@
+project:
+  type: book
+
+lang: mn
+
+language:
+  title-block-author-single: "Зохиогч"
+  title-block-author-plural: "Зохиогчид"
+
+book:
+  title: "Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого"
+  subtitle: "Тооцоолол ба загварчлал"
+  author: "C. Henry Edwards, David E. Penney, David Calvis"
+  cover-image: images/cover.png
+  sidebar:
+    logo: images/must-logo.png
+  chapters:
+    - index.qmd
+    - apps.qmd
+    - part: "1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл"
+      chapters:
+        - 1-1.qmd
+        - 1-2.qmd
+        - 1-3.qmd
+        - 1-4.qmd
+        - 1-5.qmd
+        - 1-6.qmd
+        - 1-7.qmd
+    - part: "2. Математик загвар ба тоон арга"
+      chapters:
+        - 2-1.qmd
+        - 2-2.qmd
+        - 2-3.qmd
+        - 2-4.qmd
+        - 2-5.qmd
+        - 2-6.qmd
+    - part: "3. Өндөр эрэмбийн шугаман тэгшитгэл"
+      chapters:
+        - 3-1.qmd
+        - 3-2.qmd
+        - 3-3.qmd
+        - 3-4.qmd
+        - 3-5.qmd
+        - 3-6.qmd
+        - 3-7.qmd
+        - 3-8.qmd
+    - part: "4. Дифференциал тэгшитгэлийн системийн оршил"
+      chapters:
+        - 4-1.qmd
+        - 4-2.qmd
+        - 4-3.qmd
+    - part: "5. Дифференциал тэгшитгэлийн шугаман систем"
+      chapters:
+        - 5-1.qmd
+        - 5-2.qmd
+        - 5-3.qmd
+        - 5-4.qmd
+        - 5-5.qmd
+        - 5-6.qmd
+        - 5-7.qmd
+    - part: "6. Шугаман бус систем ба үзэгдэл"
+      chapters:
+        - 6-1.qmd
+        - 6-2.qmd
+        - 6-3.qmd
+        - 6-4.qmd
+        - 6-5.qmd
+    - part: "7. Лапласын хувиргалтын аргууд"
+      chapters:
+        - 7-1.qmd
+        - 7-2.qmd
+        - 7-3.qmd
+        - 7-4.qmd
+        - 7-5.qmd
+        - 7-6.qmd
+    - part: "8. Зэрэгт цувааны аргууд"
+      chapters:
+        - 8-1.qmd
+        - 8-2.qmd
+        - 8-3.qmd
+        - 8-4.qmd
+        - 8-5.qmd
+        - 8-6.qmd
+    - part: "9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл"
+      chapters:
+        - 9-1.qmd
+        - 9-2.qmd
+        - 9-3.qmd
+        - 9-4.qmd
+        - 9-5.qmd
+        - 9-6.qmd
+        - 9-7.qmd
+    - part: "10. Хувийн утгын арга ба захын нөхцөлтэй бодлого"
+      chapters:
+        - 10-1.qmd
+        - 10-2.qmd
+        - 10-3.qmd
+        - 10-4.qmd
+        - 10-5.qmd
+    - part: "Хавсралт"
+      chapters:
+        - A.qmd
+    - part: "Сонгосон бодлогын хариу"
+      chapters:
+        - ans-1.qmd
+        - ans-2.qmd
+        - ans-3.qmd
+        - ans-4.qmd
+        - ans-5.qmd
+        - ans-6.qmd
+        - ans-7.qmd
+        - ans-8.qmd
+        - ans-9.qmd
+        - ans-10.qmd
+        - ans-A.qmd
+    - refs.qmd
+    - laplace.qmd
+    - integrals.qmd
+    - glossary.qmd
+
+format:
+  html:
+    toc-title: "Дэд гарчиг"
+    theme:
+      light: cosmo
+      dark: darkly
+    css: custom.css
+    toc: true
+    # Эх номын дугаарлалтыг (1.1, Зураг 1.1.1, (1)) гараар бичсэн тул автомат дугаар хэрэглэхгүй
+    number-sections: false
+    code-copy: true

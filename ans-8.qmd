@@ -1,0 +1,320 @@
+---
+title: "8-р бүлгийн бодлогын хариу"
+---
+
+*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.*
+
+::: {.ans}
+## 8.1 хэсэг {#ans-8-1 .unnumbered}
+
+**1.** $\displaystyle y(x)=c_{0}\left( 1+x+\frac{x^{2}}{2}+\frac{x^{3}}{3!}+\cdots \right) =c_{0}e^{x}$; $\rho =+\infty$
+
+**2.** $\displaystyle y(x)=c_{0}\left( 1+\frac{4x}{1!}+\frac{4^{2}x^{2}}{2!}+\frac{4^{3}x^{3}}{3!}+\frac{4^{4}x^{4}}{4!}+\cdots \right) = c_{0}e^{4x}$; $\rho =\infty$
+
+**3.** $\displaystyle y(x)=c_{0}\left( 1-\frac{3x}{2}+\frac{(3x)^{2}}{2!2^{2}}-\frac{(3x)^{3}}{3!2^{3}}+\frac{(3x)^{4}}{4!2^{4}}-\cdots \right) = c_{0}e^{-3x/2}$; $\rho =+\infty$
+
+**4.** $\displaystyle y(x)=c_{0}\left( 1-\frac{x^{2}}{1!}+\frac{x^{4}}{2!}-\frac{x^{6}}{3!}+\cdots \right) =c_{0}e^{-x^{2}}$; $\rho =\infty$
+
+**5.** $\displaystyle y(x)=c_{0}\left( 1+\frac{x^{3}}{3}+\frac{x^{6}}{2!3^{2}}+\frac{x^{9}}{3!3^{3}}+\cdots \right) =c_{0} \exp \left( \tfrac{1}{3}x^{3} \right)$; $\rho =+\infty$
+
+**6.** $\displaystyle y(x)=c_{0}\left( 1+\frac{x}{2}+\frac{x^{2}}{4}+\frac{x^{3}}{8}+\frac{x^{4}}{16}+\cdots \right) =\frac{2c_{0}}{2-x}$; $\rho =2$
+
+**7.** $\displaystyle y(x)=c_{0}(1+2x+4x^{2}+8x^{3}+\cdots )=\frac{c_{0}}{1-2x}$; $\rho =\tfrac{1}{2}$
+
+**8.** $\displaystyle y(x)=c_{0}\left( 1+\frac{x}{2}-\frac{x^{2}}{8}+\frac{x^{3}}{16}-\frac{5x^{4}}{128}+\cdots \right) =c_{0}\sqrt{1+x}$; $\rho =1$
+
+**9.** $\displaystyle y(x)=c_{0}(1+2x+3x^{2}+4x^{3}+\cdots )=\frac{c_{0}}{(1-x)^{2}}$; $\rho =1$
+
+**10.** $\displaystyle y(x)=c_{0}\left( 1-\frac{3x}{2}+\frac{3x^{2}}{8}+\frac{x^{3}}{16}+\frac{3x^{4}}{128}+\cdots \right) = c_{0}(1-x)^{3/2}$; $\rho =1$
+
+**11.** $\displaystyle y(x)=c_{0}\left( 1+\frac{x^{2}}{2!}+\frac{x^{4}}{4!}+\frac{x^{6}}{6!}+\cdots \right) + c_{1}\left( x+\frac{x^{3}}{3!}+\frac{x^{5}}{5!}+\frac{x^{7}}{7!}+\cdots \right)$ $=c_{0} \cosh x+c_{1} \sinh x$; $\rho =+\infty$
+
+**12.** $\displaystyle y(x)=c_{0}\left( 1+\frac{(2x)^{2}}{2!}+\frac{(2x)^{4}}{4!}+\frac{(2x)^{6}}{6!}+\cdots \right) + \frac{c_{1}}{2}\left( (2x)+\frac{(2x)^{3}}{3!}+\frac{(2x)^{5}}{5!}+\frac{(2x)^{7}}{7!}+\cdots \right) = c_{0} \cosh 2x+\frac{c_{1}}{2} \sinh 2x$; $\rho =\infty$
+
+**13.** $\displaystyle y(x)=c_{0}\left( 1-\frac{(3x)^{2}}{2!}+\frac{(3x)^{4}}{4!}-\frac{(3x)^{6}}{6!}+\cdots \right) + \frac{c_{1}}{3}\left( 3x-\frac{(3x)^{3}}{3!}+\frac{(3x)^{5}}{5!}-\frac{(3x)^{7}}{7!}+\cdots \right)$ $=c_{0} \cos 3x+\tfrac{1}{3}c_{1} \sin 3x$; $\rho =+\infty$
+
+**14.** $\displaystyle y(x)=x+c_{0}\left( 1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\frac{x^{6}}{6!}+\cdots \right)$ $\displaystyle +(c_{1}-1)\left( x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\frac{x^{7}}{7!}+\cdots \right)$ $=x+c_{0} \cos x+(c_{1}-1) \sin x$; $\rho =\infty$
+
+**15.** Бүх $n\geqq 0$-ийн хувьд $(n+1)c_{n}=0$ тул бүх $n\geqq 0$-ийн хувьд $c_{n}=0$.
+
+**16.** Бүх $n\geqq 0$-ийн хувьд $2nc_{n}=c_{n}$ тул бүх $n\geqq 0$-ийн хувьд $c_{n}=0$.
+
+**17.** $c_{0}=c_{1}=0$ ба $n\geqq 1$ үед $c_{n+1}=-nc_{n}$, иймээс бүх $n\geqq 0$-ийн хувьд $c_{n}=0$.
+
+**18.** Бүх $n\geqq 0$-ийн хувьд $c_{n}=0$
+
+**19.** $(n+1)(n+2)c_{n+2}=-4c_{n}$; $\displaystyle y(x)= \frac{3}{2}\left[ (2x)-\frac{(2x)^{3}}{3!}+\frac{(2x)^{5}}{5!}-\frac{(2x)^{7}}{7!}+\cdots \right] =\frac{3}{2} \sin 2x$
+
+**20.** $(n+1)(n+2)c_{n+2}=4c_{n}$; $\displaystyle y(x)=2\left[ 1+\frac{(2x)^{2}}{2!}+\frac{(2x)^{4}}{4!}+\frac{(2x)^{6}}{6!}+\cdots \right] =2 \cosh 2x$
+
+**21.** $n(n+1)c_{n+1}=2nc_{n}-c_{n-1}$; $\displaystyle y(x)=x+x^{2}+\frac{x^{3}}{2!}+\frac{x^{4}}{3!}+\frac{x^{5}}{4!}+\cdots =xe^{x}$
+
+**22.** $n(n+1)c_{n+1}=-nc_{n}+2c_{n-1}$; $y=e^{-2x}$
+
+**23.** $c_{0}=c_{1}=0$ ба $n\geqq 2$ үед $(n^{2}-n+1)c_{n}+(n-1)c_{n-1}=0$ тул бүх $n\geqq 0$-ийн хувьд $c_{n}=0$
+
+## 8.2 хэсэг {#ans-8-2 .unnumbered}
+
+**1.** $c_{n+2}=c_{n}$; $\displaystyle y(x)=c_{0}\sum_{n=0}^{\infty} x^{2n}+c_{1}\sum_{n=0}^{\infty} x^{2n+1}=\frac{c_{0}+c_{1}x}{1-x^{2}}$; $\rho =1$
+
+**2.** $c_{n+2}=-\tfrac{1}{2}c_{n}$; $\rho =\sqrt{2}$; $\displaystyle y(x)=c_{0}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{2n}}{2^{n}}+c_{1}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{2n+1}}{2^{n}}$[^ans-8-2-2]
+
+[^ans-8-2-2]: **Орчуулагчийн тайлбар.** Эх номын 778-р хуудсанд $\rho =2$ гэж хэвлэжээ; $x^2 + 2 = 0$-ийн язгуур $\pm i\sqrt{2}$ тул $\rho = \sqrt{2}$.
+
+**3.** $(n+2)c_{n+2}=-c_{n}$; $\displaystyle y(x)=c_{0}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{2n}}{n!2^{n}}+c_{1}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{2n+1}}{(2n+1)!!}$; $\rho =+\infty$
+
+**4.** $(n+2)c_{n+2}=-(n+4)c_{n}$; $\rho =1$; $\displaystyle y(x)= c_{0}\sum_{n=0}^{\infty} (-1)^{n}(n+1)x^{2n}+\tfrac{1}{3}c_{1}\sum_{n=0}^{\infty} (-1)^{n}(2n+3)x^{2n+1}$
+
+**5.** $3(n+2)c_{n+2}=nc_{n}$; $\rho =\sqrt{3}$; $\displaystyle y(x)=c_{0}+c_{1}\sum_{n=0}^{\infty} \frac{x^{2n+1}}{(2n+1)3^{n}}$
+
+**6.** $(n+1)(n+2)c_{n+2}=(n-3)(n-4)c_{n}$; $\rho =\infty$; $y(x)=c_{0}(1+6x^{2}+x^{4})+c_{1}(x+x^{3})$
+
+**7.** $3(n+1)(n+2)c_{n+2}=-(n-4)^{2}c_{n}$; $\displaystyle y(x)=c_{0}\left( 1-\frac{8x^{2}}{3}+\frac{8x^{4}}{27} \right) + c_{1}\left( x-\frac{x^{3}}{2}+\frac{x^{5}}{120}+9\sum_{n=3}^{\infty} \frac{(-1)^{n}[(2n-5)!!]^{2}x^{2n+1}}{(2n+1)!3^{n}} \right)$
+
+**8.** $2(n+1)(n+2)c_{n+2}=(n-4)(n+4)c_{n}$; $y(x)=c_{0}(1-4x^{2}+2x^{4})+$ $\displaystyle c_{1}\left( x-\frac{5x^{3}}{4}+\frac{7x^{5}}{32}+\sum_{n=3}^{\infty} \frac{(2n-5)!!(2n+3)!!x^{2n+1}}{(2n+1)!2^{n}} \right)$
+
+**9.** $(n+1)(n+2)c_{n+2}=(n+3)(n+4)c_{n}$; $\rho =1$; $\displaystyle y(x)= c_{0}\sum_{n=0}^{\infty} (n+1)(2n+1)x^{2n}+\frac{c_{1}}{3}\sum_{n=0}^{\infty} (n+1)(2n+3)x^{2n+1}$
+
+**10.** $3(n+1)(n+2)c_{n+2}=-(n-4)c_{n}$; $\displaystyle y(x)=c_{0}\left( 1+\frac{2x^{2}}{3}+\frac{x^{4}}{27} \right) + c_{1}\left( x+\frac{x^{3}}{6}+\frac{x^{5}}{360}+3\sum_{n=3}^{\infty} \frac{(-1)^{n}(2n-5)!!x^{2n+1}}{(2n+1)!3^{n}} \right)$
+
+**11.** $5(n+1)(n+2)c_{n+2}=2(n-5)c_{n}$; $\displaystyle y(x)=c_{1}\left( x-\frac{4x^{3}}{15}+\frac{4x^{5}}{375} \right) +$ $\displaystyle c_{0}\left( 1-x^{2}+\frac{x^{4}}{10}-\frac{x^{6}}{750}-15\sum_{n=4}^{\infty} \frac{(2n-7)!!2^{n}x^{2n}}{(2n)!5^{n}} \right)$[^ans-8-2-11]
+
+[^ans-8-2-11]: **Орчуулагчийн тайлбар.** Эх номын 779-р хуудсанд $c_0$-ийн хаалтан дахь $\displaystyle \frac{x^6}{750}$ ба түүний дараах нийлбэрийг нэмэх тэмдэгтэй хэвлэжээ; рекуррент хамаарлаас хасах тэмдэгтэй гарна.
+
+**12.** $c_{2}=0$; $(n+2)c_{n+3}=c_{n}$; $\displaystyle y(x)=c_{0}\left( 1+\sum_{n=1}^{\infty} \frac{x^{3n}}{2\cdot 5\cdots (3n-1)} \right) +c_{1}\sum_{n=0}^{\infty} \frac{x^{3n+1}}{n!3^{n}}$
+
+**13.** $c_{2}=0$; $(n+3)c_{n+3}=-c_{n}$; $\displaystyle y(x)=c_{0}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{3n}}{n!3^{n}}+c_{1}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{3n+1}}{1\cdot 4\cdots (3n+1)}$
+
+**14.** $c_{2}=0$; $(n+2)(n+3)c_{n+3}=-c_{n}$; $\displaystyle y(x)=c_{0}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{3n}}{3^{n}\cdot n!\cdot 2\cdot 5\cdots (3n-1)} \right) + c_{1}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{3n+1}}{3^{n}\cdot n!\cdot 1\cdot 4\cdots (3n+1)}$
+
+**15.** $c_{2}=c_{3}=0$; $(n+3)(n+4)c_{n+4}=-c_{n}$; $\displaystyle y(x)=c_{0}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{4n}}{4^{n}\cdot n!\cdot 3\cdot 7\cdots (4n-1)} \right) + c_{1}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{4n+1}}{4^{n}\cdot n!\cdot 5\cdot 9\cdots (4n+1)}$
+
+**16.** $y(x)=x$
+
+**17.** $y(x)=1+x^{2}$
+
+**18.** $\displaystyle y(x)=2\sum_{n=0}^{\infty} \frac{(-1)^{n}(x-1)^{2n}}{n!2^{n}}$; бүх $x$-ийн хувьд нийлнэ
+
+**19.** $\displaystyle y(x)=\tfrac{1}{3}\sum_{n=0}^{\infty} (2n+3)(x-1)^{2n+1}$; $0<x<2$ бол нийлнэ
+
+**20.** $y(x)=2-6(x-3)^{2}$; бүх $x$-ийн хувьд нийлнэ
+
+**21.** $y(x)=1+4(x+2)^{2}$; бүх $x$-ийн хувьд нийлнэ
+
+**22.** $y(x)=2x+6$
+
+**23.** $2c_{2}+c_{0}=0$; $n\geqq 1$ үед $(n+1)(n+2)c_{n+2}+c_{n}+c_{n-1}=0$; $\displaystyle y_{1}(x)=1-\frac{x^{2}}{2}-\frac{x^{3}}{6}+\cdots$; $\displaystyle y_{2}(x)=x-\frac{x^{3}}{6}-\frac{x^{4}}{12}+\cdots$
+
+**24.** $\displaystyle y_{1}(x)=1+\frac{x^{3}}{3}+\frac{x^{5}}{5}+\frac{x^{6}}{45}+\cdots$; $\displaystyle y_{2}(x)=x+\frac{x^{3}}{3}+\frac{x^{4}}{6}+\frac{x^{5}}{5}+\cdots$
+
+**25.** $c_{2}=c_{3}=0$; $n\geqq 0$ үед $(n+3)(n+4)c_{n+4}+(n+1)c_{n+1}+c_{n}=0$; $\displaystyle y_{1}(x)=1-\frac{x^{4}}{12}+\frac{x^{7}}{126}+\cdots$; $\displaystyle y_{2}(x)=x-\frac{x^{4}}{12}-\frac{x^{5}}{20}+\cdots$
+
+**26.** $\displaystyle y(x)= c_{0}\left( 1-\frac{x^{6}}{30}+\frac{x^{9}}{72}+\cdots \right) +c_{1}\left( x-\frac{x^{7}}{42}+\frac{x^{10}}{90}+\cdots \right)$
+
+**27.** $\displaystyle y(x)= 1-x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\frac{x^{4}}{24}+\frac{x^{5}}{30}+\frac{29x^{6}}{720}-\frac{13x^{7}}{630}-\frac{143x^{8}}{40320}+\cdots$; $y(0.5)\approx 0.4156$[^ans-8-2-27]
+
+[^ans-8-2-27]: **Орчуулагчийн тайлбар.** Эх номын 779-р хуудсанд $x^7$-ийн коэффициентийг $\displaystyle +\frac{13}{630}$ гэж хэвлэжээ; $\displaystyle -\frac{13}{630}$ байх ёстой.
+
+**28.** $\displaystyle y(x)= c_{0}\left( 1-\frac{x^{2}}{2}+\frac{x^{3}}{6}+\cdots \right) +c_{1}\left( x-\frac{x^{3}}{6}+\frac{x^{4}}{12}+\cdots \right)$
+
+**29.** $\displaystyle y_{1}(x)=1-\frac{1}{2}x^{2}+\frac{1}{720}x^{6}+\cdots$; $\displaystyle y_{2}(x)=x-\frac{1}{6}x^{3}-\frac{1}{60}x^{5}+\cdots$
+
+**30.** $\displaystyle y(x)= c_{0}\left( 1-\frac{x^{2}}{2}+\frac{x^{3}}{6}+\cdots \right) +c_{1}\left( x-\frac{x^{2}}{2}+\frac{x^{4}}{18}+\cdots \right)$
+
+**33.** Дараах зурагт Эрмитийн 4- ба 5-р эрэмбийн олон гишүүнтийн сөөлжилсөн тэгүүдийг үзүүлэв.
+
+![](images/ans-8-2-33.png){.ans-fig width=236 fig-alt="Бодлого 33 — зураг"}
+
+**34.** Нийлбэр бүрд $n=40$ гишүүн авахад доорх зураг гарна. Харин $n=50$ гишүүн авбал сурах бичгийн [Зураг 8.2.3](8-2.qmd#f8-2-3)-тай ижил дүрс гарна.
+
+![](images/ans-8-2-34.png){.ans-fig width=264 fig-alt="Бодлого 34 — зураг"}
+
+## 8.3 хэсэг {#ans-8-3 .unnumbered}
+
+**1.** Ердийн цэг
+
+**2.** Ердийн цэг
+
+**3.** Регуляр бус онцгой цэг
+
+**4.** Регуляр бус онцгой цэг
+
+**5.** Регуляр онцгой цэг; $r_{1}=0$, $r_{2}=-1$
+
+**6.** Регуляр онцгой цэг; $r_{1}=1$, $r_{2}=-2$
+
+**7.** Регуляр онцгой цэг; $r=-2$, $-3$[^ans-8-3-7]
+
+[^ans-8-3-7]: **Орчуулагчийн тайлбар.** Эх номын 779-р хуудсанд $r=-3$, $-3$ гэж хэвлэжээ; тодорхойлогч тэгшитгэл нь $r(r-1)+6r+6=(r+2)(r+3)=0$.
+
+**8.** Регуляр онцгой цэг; $r=\tfrac{1}{2}$, $-3$
+
+**9.** Регуляр онцгой цэг $x=1$
+
+**10.** Регуляр онцгой цэг $x=1$
+
+**11.** Регуляр онцгой цэгүүд $x=1$, $-1$
+
+**12.** Регуляр бус онцгой цэг $x=2$
+
+**13.** Регуляр онцгой цэгүүд $x=2$, $-2$
+
+**14.** Регуляр бус онцгой цэгүүд $x=3$, $-3$
+
+**15.** Регуляр онцгой цэг $x=2$
+
+**16.** Регуляр бус онцгой цэг $x=0$, регуляр онцгой цэг $x=1$
+
+**17.** $y_{1}(x)= \cos \sqrt{x}$, $y_{2}(x)= \sin \sqrt{x}$
+
+**18.** $\displaystyle y_{1}(x)=\sum_{n=0}^{\infty} \frac{x^{n}}{n!(2n+1)!!}$, $\displaystyle y_{2}(x)=x^{-1/2}\sum_{n=0}^{\infty} \frac{x^{n}}{n!(2n-1)!!}$
+
+**19.** $\displaystyle y_{1}(x)=x^{3/2}\left( 1+3\sum_{n=1}^{\infty} \frac{x^{n}}{n!(2n+3)!!} \right)$, $\displaystyle y_{2}(x)=1-x-\sum_{n=2}^{\infty} \frac{x^{n}}{n!(2n-3)!!}$
+
+**20.** $\displaystyle y_{1}(x)=x^{1/3}\sum_{n=0}^{\infty} \frac{(-1)^{n}2^{n}x^{n}}{n!\cdot 4\cdot 7\cdots (3n+1)}$, $\displaystyle y_{2}(x)=\sum_{n=0}^{\infty} \frac{(-1)^{n}2^{n}x^{n}}{n!\cdot 2\cdot 5\cdots (3n-1)}$
+
+**21.** $\displaystyle y_{1}(x)=x\left( 1+\sum_{n=1}^{\infty} \frac{x^{2n}}{n!\cdot 7\cdot 11\cdots (4n+3)} \right)$, $\displaystyle y_{2}(x)=x^{-1/2}\left( 1+\sum_{n=1}^{\infty} \frac{x^{2n}}{n!\cdot 1\cdot 5\cdots (4n-3)} \right)$
+
+**22.** $\displaystyle y_{1}(x)=x^{3/2}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{2n}}{n!\cdot 9\cdot 13 \cdots (4n+5)} \right)$, $\displaystyle y_{2}(x)=x^{-1}\left( 1+x^2+\sum_{n=2}^{\infty} \frac{(-1)^{n-1}x^{2n}}{n!\cdot 3\cdot 7 \cdots (4n-5)} \right)$[^ans-8-3-22]
+
+[^ans-8-3-22]: **Орчуулагчийн тайлбар.** Эх номын 780-р хуудсанд $y_2$-ийн нийлбэрийг $n=1$-ээс эхлүүлж, хуваарийн үржвэрийг $(4n-1)$-ээр төгсгөж хэвлэжээ; рекуррент хамаарлаас үржвэр $(4n-5)$-аар төгсөнө ($n=1$ үеийн гишүүн нь $x^2$).
+
+**23.** $\displaystyle y_{1}(x)=x^{1/2}\left( 1+\sum_{n=1}^{\infty} \frac{x^{2n}}{2^{n}\cdot n!\cdot 19\cdot 31\cdots (12n+7)} \right)$, $\displaystyle y_{2}(x)=x^{-2/3}\left( 1+\sum_{n=1}^{\infty} \frac{x^{2n}}{2^{n}\cdot n!\cdot 5\cdot 17\cdots (12n-7)} \right)$
+
+**24.** $\displaystyle y_{1}(x)=x^{1/3}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{2n}}{2^{n}\cdot n!\cdot 7\cdot 13\cdots (6n+1)} \right)$, $\displaystyle y_{2}(x)=1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{2n}}{2^{n}\cdot n!\cdot 5\cdot 11\cdots (6n-1)}$
+
+**25.** $\displaystyle y_{1}(x)=x^{1/2}\sum_{n=0}^{\infty} \frac{(-1)^{n}x^{n}}{n!\cdot 2^{n}}=x^{1/2}e^{-x/2}$, $\displaystyle y_{2}(x)=1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{n}}{(2n-1)!!}$
+
+**26.** $\displaystyle y_{1}(x)=x^{1/2}\sum_{n=0}^{\infty} \frac{x^{2n}}{n!\cdot 2^{n}}=x^{1/2} \exp \left( \tfrac{1}{2}x^{2} \right)$, $\displaystyle y_{2}(x)=1+\sum_{n=1}^{\infty} \frac{2^{n}x^{2n}}{3\cdot 7\cdots (4n-1)}$
+
+**27.** $\displaystyle y_{1}(x)=\frac{1}{x} \cos 3x$, $\displaystyle y_{2}(x)=\frac{1}{x} \sin 3x$
+
+![](images/ans-8-3-27.png){.ans-fig width=236 fig-alt="Бодлого 27 — зураг"}
+
+**28.** $\displaystyle y_{1}(x)=\frac{1}{x} \cosh 2x$, $\displaystyle y_{2}(x)=\frac{1}{x} \sinh 2x$
+
+![](images/ans-8-3-28.png){.ans-fig width=236 fig-alt="Бодлого 28 — зураг"}
+
+**29.** $\displaystyle y_{1}(x)=\frac{1}{x} \cos \frac{x}{2}$, $\displaystyle y_{2}(x)=\frac{1}{x} \sin \frac{x}{2}$
+
+![](images/ans-8-3-29.png){.ans-fig width=238 fig-alt="Бодлого 29 — зураг"}
+
+**30.** $y_{1}(x)= \cos x^{2}$, $y_{2}(x)= \sin x^{2}$
+
+![](images/ans-8-3-30.png){.ans-fig width=262 fig-alt="Бодлого 30 — зураг"}
+
+**31.** $y_{1}(x)=x^{1/2} \cosh x$, $y_{2}(x)=x^{1/2} \sinh x$
+
+![](images/ans-8-3-31.png){.ans-fig width=229 fig-alt="Бодлого 31 — зураг"}
+
+**32.** $\displaystyle y_{1}(x)=x+\frac{x^{2}}{5}$, $\displaystyle y_{2}(x)=x^{-1/2}\left( 1-\frac{5x}{2}-\frac{15x^{2}}{8}-\frac{5x^{3}}{48}+\cdots \right)$
+
+**33.** $\displaystyle y_{1}(x)=x^{-1}\left( 1+10x+5x^{2}+\frac{10x^{3}}{9}+\cdots \right)$, $\displaystyle y_{2}(x)=x^{1/2}\left( 1+\frac{11x}{20}-\frac{11x^{2}}{224}+\frac{671x^{3}}{24192}+\cdots \right)$
+
+**34.** $\displaystyle y_{1}(x)=x\left( 1-\frac{x^{2}}{42}+\frac{x^{4}}{1320}+\cdots \right)$, $\displaystyle y_{2}(x)=x^{-1/2}\left( 1-\frac{7x^{2}}{24}+\frac{19x^{4}}{3200}+\cdots \right)$
+
+## 8.4 хэсэг {#ans-8-4 .unnumbered}
+
+**1.** $\displaystyle y_{1}(x)=\frac{1+x}{x^{2}}$, $\displaystyle y_{2}(x)=1+2\sum_{n=1}^{\infty} \frac{x^{n}}{(n+2)!}$
+
+**2.** $\displaystyle y_{1}(x)=\frac{1}{x^{4}}\left( 1+x+\frac{x^{2}}{2}+\frac{x^{3}}{6} \right)$, $\displaystyle y_{2}(x)=1+24\sum_{n=1}^{\infty} \frac{x^{n}}{(n+4)!}$[^ans-8-4-2]
+
+[^ans-8-4-2]: **Орчуулагчийн тайлбар.** Эх номын 781-р хуудсанд $y_1$-ийн үржигдэхүүнийг $\displaystyle \frac{1}{x^2}$ гэж хэвлэжээ; $\displaystyle \frac{1}{x^4}$ байх ёстой.
+
+**3.** $\displaystyle y_{1}(x)=\frac{1}{x^{4}}\left( 1-3x+\frac{9x^{2}}{2}-\frac{9x^{3}}{2} \right)$, $\displaystyle y_{2}(x)=1+24\sum_{n=1}^{\infty} \frac{(-1)^{n}3^{n}x^{n}}{(n+4)!}$
+
+**4.** $\displaystyle y_{1}(x)=\frac{1}{x^{5}}\left( 1-\frac{3x}{5}+\frac{9x^{2}}{50}-\frac{9x^{3}}{250}+\frac{27x^{4}}{5000} \right)$, $\displaystyle y_{2}(x)=1+120\sum_{n=1}^{\infty} \frac{(-1)^{n}3^{n}x^{n}}{(n+5)!\cdot 5^{n}}$[^ans-8-4-4]
+
+[^ans-8-4-4]: **Орчуулагчийн тайлбар.** Эх номын 781-р хуудсанд хуваарийн $(n+5)!$-ыг $(n5)!$ гэж хэвлэжээ.
+
+**5.** $\displaystyle y_{1}(x)=1+\frac{3x}{4}+\frac{x^{2}}{4}+\frac{x^{3}}{24}$, $\displaystyle y_{2}(x)=x^{5}\left( 1+120\sum_{n=1}^{\infty} \frac{(n+1)x^{n}}{(n+5)!} \right)$
+
+**6.** $\displaystyle y_{1}(x)=x^{4}\left( 1+\frac{8}{5}\sum_{n=1}^{\infty} \frac{(2n+5)!!x^{n}}{n!(n+4)!2^{n}} \right)$
+
+**7.** $\displaystyle y_{1}(x)=\frac{1}{x^{2}}(2-6x+9x^{2})$, $\displaystyle y_{2}(x)=\sum_{n=1}^{\infty} \frac{(-1)^{n-1}3^{n}x^{n}}{(n+2)!}$
+
+**8.** $y_{1}(x)=3+2x+x^{2}$, $\displaystyle y_{2}(x)=\frac{x^{4}}{(1-x)^{2}}$
+
+**9.** $\displaystyle y_{1}(x)=1+\frac{x^{2}}{2^{2}}+\frac{x^{4}}{2^{2}\cdot 4^{2}}+\frac{x^{6}}{2^{2}\cdot 4^{2}\cdot 6^{2}}+\cdots$, $\displaystyle y_{2}(x)=y_{1}(x)\cdot \left( \ln x-\frac{x^{2}}{4}+\frac{5x^{4}}{128}-\frac{23x^{6}}{3456}+\cdots \right)$
+
+**10.** $\displaystyle y_{1}(x)=x\left( 1-\frac{x^{2}}{2^{2}}+\frac{x^{4}}{2^{2}\cdot 4^{2}}-\frac{x^{6}}{2^{2}\cdot 4^{2}\cdot 6^{2}}+\cdots \right)$, $\displaystyle y_{2}(x)=y_{1}(x)\cdot \left( \ln x+\frac{x^{2}}{4}+\frac{5x^{4}}{128}+\frac{23x^{6}}{3456}+\cdots \right)$
+
+**11.** $\displaystyle y_{1}(x)=x^{2}\left( 1-2x+\frac{3x^{2}}{2}-\frac{2x^{3}}{3}+\cdots \right)$, $\displaystyle y_{2}(x)=y_{1}(x)\cdot \left( \ln x+3x+\frac{11x^{2}}{4}+\frac{49x^{3}}{18}+\cdots \right)$
+
+**12.** $\displaystyle y_{1}(x)=x^{2}\left( 1-\frac{x}{2}+\frac{3x^{2}}{20}-\frac{x^{3}}{30}+\frac{x^{4}}{168}-\cdots \right)$, $\displaystyle y_{2}(x)=y_{1}(x)\cdot \left( -\frac{1}{3x^{3}}+\frac{1}{20x}+\frac{x}{700}+\cdots \right)$
+
+**13.** $\displaystyle y_{1}(x)=x^{3}\left( 1-2x+2x^{2}-\frac{4x^{3}}{3}+\cdots \right)$, $\displaystyle y_{2}(x)=y_{1}(x)\cdot \left( 2 \ln x-\frac{1}{2x^{2}}-\frac{2}{x}+\frac{4x}{3}+\cdots \right)$
+
+**14.** $\displaystyle y_{1}(x)=x^{2}\left( 1-\frac{2x}{5}+\frac{x^{2}}{10}-\frac{2x^{3}}{105}+\frac{x^{4}}{336}-\cdots \right)$, $\displaystyle y_{2}(x)= y_{1}(x)\cdot \left( -\frac{1}{4x^{4}}+\frac{1}{15x^{3}}+\frac{1}{100x^{2}}-\frac{13}{1750x}+\cdots \right)$; $y_{2}(x)$ нь логарифмт гишүүн агуулаагүй.
+
+**16.** $\displaystyle y_{1}(x)=x^{3/2}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{2n}}{2^{n}\cdot n!\cdot 5\cdot 7\cdots (2n+3)} \right)$, $\displaystyle y_{2}(x)=x^{-3/2}\left( 1+\sum_{n=1}^{\infty} \frac{(-1)^{n}x^{2n}}{2^{n}\cdot n!\cdot (-1)\cdot 1\cdot 3\cdots (2n-3)} \right)$
+
+## 8.5 хэсэг {#ans-8-5 .unnumbered}
+
+**2.**
+
+![](images/ans-8-5-2.png){.ans-fig width=276 fig-alt="Бодлого 2 — зураг"}
+
+**4.**
+
+![](images/ans-8-5-4.png){.ans-fig width=276 fig-alt="Бодлого 4 — зураг"}
+
+**5.** $\displaystyle J_{4}(x)=\frac{1}{x^{2}}(x^{2}-24)J_{0}(x)+\frac{8}{x^{3}}(6-x^{2})J_{1}(x)$
+
+**12.** Дараах зураг $y(0)=3$ гэж бодож олсон утгыг баталж байна.
+
+![](images/ans-8-5-12.png){.ans-fig width=233 fig-alt="Бодлого 12 — зураг"}
+
+**13.** $\displaystyle x^{2}J_{1}(x)+xJ_{0}(x)-\int J_{0}(x)\,dx+C$[^ans-8-5-13]
+
+[^ans-8-5-13]: **Орчуулагчийн тайлбар.** Эх номын 781-р хуудсанд хоёрдугаар гишүүнийг $xJ_1(x)$ гэж хэвлэжээ; $xJ_0(x)$ байх ёстой.
+
+**14.** $(x^{3}-4x)J_{1}(x)+2x^{2}J_{0}(x)+C$
+
+**15.** $\displaystyle (x^{4}-9x^{2})J_{1}(x)+(3x^{3}-9x)J_{0}(x)+9\int J_{0}(x)dx+C$
+
+**16.** $\displaystyle -xJ_{0}(x)+\int J_{0}(x)\,dx+C$[^ans-8-5-16]
+
+[^ans-8-5-16]: **Орчуулагчийн тайлбар.** Эх номын 781-р хуудсанд нэгдүгээр гишүүнийг $-xJ_1(x)$ гэж хэвлэжээ; $-xJ_0(x)$ байх ёстой.
+
+**17.** $2xJ_{1}(x)-x^{2}J_{0}(x)+C$
+
+**18.** $\displaystyle 3x^{2}J_{1}(x)+(3x-x^{3})J_{0}(x)-3\int J_{0}(x)dx+C$
+
+**19.** $(4x^{3}-16x)J_{1}(x)+(8x^{2}-x^{4})J_{0}(x)+C$
+
+**20.** $\displaystyle -2J_{1}(x)+\int J_{0}(x)dx+C$
+
+**21.** $\displaystyle J_{0}(x)-\frac{4}{x}J_{1}(x)+C$
+
+**26.**
+
+![](images/ans-8-5-26.png){.ans-fig width=271 fig-alt="Бодлого 26 — зураг"}
+
+## 8.6 хэсэг {#ans-8-6 .unnumbered}
+
+**1.** $y(x)=x[c_{1}J_{0}(x)+c_{2}Y_{0}(x)]$
+
+**2.** $\displaystyle y(x)=\frac{1}{x}[c_{1}J_{1}(x)+c_{2}Y_{1}(x)]$
+
+**3.** $y(x)=x\left[ c_{1}J_{1/2}(3x^{2})+c_{2}J_{-1/2}(3x^{2}) \right]$
+
+**4.** $y(x)=x^{3}\left[ c_{1}J_{2}(2x^{1/2})+c_{2}Y_{2}(2x^{1/2}) \right]$
+
+**5.** $y(x)=x^{-1/3}\left[ c_{1}J_{1/3}\left( \tfrac{1}{3}x^{3/2} \right) +c_{2}J_{-1/3}\left( \tfrac{1}{3}x^{3/2} \right) \right]$
+
+**6.** $y(x)=x^{-1/4}\left[ c_{1}J_{0}(2x^{3/2})+c_{2}Y_{0}(2x^{3/2}) \right]$
+
+**7.** $y(x)=x^{-1}[c_{1}J_{0}(x)+c_{2}Y_{0}(x)]$
+
+**8.** $y(x)=x^{2}\left[ c_{1}J_{1}(4x^{1/2})+c_{2}Y_{1}(4x^{1/2}) \right]$
+
+**9.** $y(x)=x^{1/2}\left[ c_{1}J_{1/2}(2x^{3/2})+c_{2}J_{-1/2}(2x^{3/2}) \right]$
+
+**10.** $y(x)=x^{-1/4}\left[ c_{1}J_{3/2}\left( \tfrac{2}{5}x^{5/2} \right) +c_{2}J_{-3/2}\left( \tfrac{2}{5}x^{5/2} \right) \right]$
+
+**11.** $y(x)=x^{1/2}\left[ c_{1}J_{1/6}\left( \tfrac{1}{3}x^{3} \right) +c_{2}J_{-1/6}\left( \tfrac{1}{3}x^{3} \right) \right]$
+
+**12.** $y(x)=x^{1/2}\left[ c_{1}J_{1/5}\left( \tfrac{4}{5}x^{5/2} \right) +c_{2}J_{-1/5}\left( \tfrac{4}{5}x^{5/2} \right) \right]$
+
+:::

@@ -1,0 +1,382 @@
+Англи,Монгол,Эх сурвалж
+Differential equation,Дифференциал тэгшитгэл,na
+Ordinary differential equation (ODE),Ердийн дифференциал тэгшитгэл (ЕДТ),na
+Partial differential equation (PDE),Тухайн уламжлалт дифференциал тэгшитгэл (ТУДТ),na
+Initial condition,Анхны нөхцөл,na
+Initial value problem,Анхны нөхцөлтэй бодлого,na
+Boundary value problem,Захын нөхцөлтэй бодлого,na
+General solution,Ерөнхий шийд,na
+Independent / dependent variable,Үл хамаарах / хамаарагч хувьсагч,na
+Order,Эрэмбэ,na
+First derivative,Нэгдүгээр уламжлал,na
+Slope,Налуу,na
+Volume,Эзэлхүүн,na
+Accuracy,Үнэн зөв байдал,na
+Unique,Цор ганц,na
+Particular solution,Тухайн шийд,шинэ
+Arbitrary constant,Дурын тогтмол,шинэ
+One-parameter family of solutions,Нэг параметрт шийдийн бүл,шинэ
+Normal form,Нормал хэлбэр,шинэ
+Separation of variables,Хувьсагч ялгах арга,шинэ
+Solution curve,Шийдийн муруй,шинэ
+Mathematical model,Математик загвар,na
+Real-valued,Бодит утгат,шинэ
+Differentiable,Дифференциалчлагдах,шинэ
+Antiderivative,Эх функц,шинэ
+"""The"" general solution (every solution)",«Бүрэн» ерөнхий шийд,шинэ
+Slope field,Налуугийн орон,шинэ
+Direction field,Чиглэлийн орон,шинэ
+Vector field,Вектор орон,na
+Existence and uniqueness of solutions,Шийд оршин байх ба цор ганц байх,шинэ
+Equilibrium solution,Тэнцвэрийн шийд,шинэ
+Limiting velocity / population,Хязгаарын хурд / популяц,шинэ
+Carrying capacity,Даац,шинэ
+Logistic equation,Логистик тэгшитгэл,шинэ
+Separable equation,Хувьсагч нь ялгагдах тэгшитгэл,шинэ
+Implicit / explicit solution,Далд / ил шийд,шинэ
+Singular solution,Онцгой шийд,шинэ
+Level curve,Түвшний шугам,шинэ
+Natural growth / decay,Байгалийн өсөлт / бууралт,шинэ
+Half-life,Хагас задралын хугацаа,шинэ
+Decay constant,Задралын тогтмол,шинэ
+Elimination constant,Ялгаралтын тогтмол,шинэ
+Linear first-order equation,Нэгдүгээр эрэмбийн шугаман тэгшитгэл,шинэ
+Integrating factor,Интегралчлах үржигдэхүүн,шинэ
+Mixture problem,Холимгийн бодлого,шинэ
+Solute / solution / solvent,Ууссан бодис / уусмал / уусгагч,шинэ
+Cascade of tanks,Савны каскад,шинэ
+Error function,Алдааны функц,шинэ
+Sine integral function,Интеграл синус функц,шинэ
+Steady periodic solution,Тогтворжсон үелэх шийд,шинэ
+Substitution method,Орлуулгын арга,шинэ
+Homogeneous equation,Нэгэн төрлийн тэгшитгэл,na
+Bernoulli equation,Бернуллийн тэгшитгэл,шинэ
+Exact differential equation,Бүтэн дифференциалт тэгшитгэл,шинэ
+Reducible second-order equation,Эрэмбийг нь бууруулж болох хоёрдугаар эрэмбийн тэгшитгэл,шинэ
+Riccati equation,Риккатийн тэгшитгэл,шинэ
+Clairaut equation,Клерогийн тэгшитгэл,шинэ
+Trajectory (phase plane / flight path),Траектори / замнал,шинэ
+Curvature,Муруйлт,шинэ
+Computer algebra system,Компьютер алгебрын систем,шинэ
+General population equation,Популяцын ерөнхий тэгшитгэл,шинэ
+Birth rate / death rate,Төрөлтийн коэффициент / нас баралтын коэффициент,шинэ
+Threshold population,Босго популяц,шинэ
+Population explosion,Популяцын тэсрэлт,шинэ
+Doomsday,Сүйрэл,шинэ
+Extinction,Мөхөл,шинэ
+Autonomous equation,Автоном тэгшитгэл,шинэ
+Critical point,Критик цэг,na
+Phase diagram,Фазын диаграмм,шинэ
+Funnel / spout,Юүлүүр / цорго,шинэ
+Semistable,Хагас тогтвортой,шинэ
+Harvesting / restocking,Агналт / нөхөн тавилт,шинэ
+Bifurcation point / diagram,Бифуркацын цэг / диаграмм,шинэ
+Pitchfork bifurcation,Сэрээ хэлбэрийн бифуркац,шинэ
+Terminal velocity,Тогтворжсон хурд,na
+Drag coefficient,Эсэргүүцлийн коэффициент,na
+Escape velocity,Таталцлаас гарах хурд,шинэ
+Rocket propulsion,Пуужингийн хөдөлгүүрийн түлхэлт,шинэ
+Burnout,Түлш дуусах үе,шинэ
+Nonelementary function,Элементар бус функц,шинэ
+Euler's method,Эйлерийн арга,na
+Step size,Алхмын хэмжээ,na
+Local error,Локал алдаа,na
+Cumulative error,Хуримтлагдсан алдаа,шинэ
+Roundoff error,Тоймлолтын алдаа,na
+Improved Euler method,Сайжруулсан Эйлерийн арга,шинэ
+Predictor–corrector method,Таамаглагч–залруулагч арга,na
+Runge–Kutta method,Рунге–Куттын арга,na
+Subinterval,Дэд завсар,шинэ
+Linear equation of higher order,Өндөр эрэмбийн шугаман тэгшитгэл,na
+Homogeneous / nonhomogeneous equation,Нэгэн төрлийн / нэгэн төрлийн бус тэгшитгэл,na
+Principle of superposition,Суперпозицийн зарчим,na
+Linearly dependent / independent,Шугаман хамааралтай / хамааралгүй,шинэ
+Wronskian,Вронскиан,шинэ
+Determinant,Тодорхойлогч,na
+Complementary function / solution,Нэмэлт функц / шийд,шинэ
+Associated homogeneous equation,Харгалзах нэгэн төрлийн тэгшитгэл,шинэ
+Reduction of order,Эрэмбэ бууруулах арга,шинэ
+Characteristic (auxiliary) equation,Характеристик (туслах) тэгшитгэл,na
+Repeated roots,Давхардсан язгуур,шинэ
+Polynomial differential operator,Олон гишүүнт дифференциал оператор,шинэ
+Complex conjugate pair,Комплекс хосмог,шинэ
+Dashpot,Замхруулагч (амортизатор),шинэ
+Damping / damped / undamped,Замхрал / замхралтай / замхралгүй,na
+Overdamped / critically damped / underdamped,Хэт / критик / дутуу замхралтай,шинэ
+Free / forced motion (oscillation),Чөлөөт / албадмал хөдөлгөөн (хэлбэлзэл),шинэ
+Simple harmonic motion,Энгийн гармоник хөдөлгөөн,шинэ
+Simple pendulum,Энгийн дүүжин,шинэ
+Amplitude,Далайц,na
+Circular frequency,Өнцөг давтамж,na
+Phase angle,Фазын өнцөг,na
+Time lag,Хугацааны хоцролт,шинэ
+Pseudoperiod / pseudofrequency,Псевдоүе / псевдодавтамж,шинэ
+Envelope curve,Ороогч муруй,шинэ
+Logarithmic decrement,Логарифм декремент,шинэ
+Method of undetermined coefficients,Тодорхойгүй коэффициентийн арга,шинэ
+Trial solution,Туршилтын шийд,шинэ
+Variation of parameters,Параметр вариацлах арга,шинэ
+Natural frequency,Хувийн давтамж,шинэ
+Beats,Цохилт,шинэ
+Resonance / practical resonance,Резонанс / практик резонанс,шинэ
+Amplification factor,Өсгөлтийн коэффициент,шинэ
+Transient solution,Шилжилтийн шийд,шинэ
+Resistor,Резистор,na
+Inductor / inductance,Ороомог / индукцлэл,na
+Capacitor / capacitance,Конденсатор / багтаамж,na
+Voltage drop,Хүчдэлийн уналт,na
+Electromotive force (emf),Цахилгаан хөдөлгөх хүч (ЦХХ),na
+Impedance,Бүрэн эсэргүүцэл (импеданс),na
+Reactance,Реактив эсэргүүцэл (реактанс),шинэ
+Mechanical–electrical analogy,Механик–цахилгааны адилсал,шинэ
+Endpoint problem,Төгсгөлийн цэгийн бодлого,шинэ
+Eigenvalue,Хувийн утга,na
+Eigenfunction,Хувийн функц,шинэ
+Whirling string,Эргэлдэгч утас,шинэ
+Critical speed,Критик хурд,шинэ
+Beam / deflection curve,Дам нуруу / хотойлтын муруй,na
+Cantilever,Консол,na
+Simply supported (hinged),Чөлөөт тулгууртай (нугастай),шинэ
+Built-in (fixed) end,Хөдөлгөөнгүй бэхэлсэн үзүүр,шинэ
+Buckled rod / Euler buckling force,Нугарсан саваа / Эйлерийн нугарах хүч,na
+Young's modulus,Юнгийн модуль,na
+System of differential equations,Дифференциал тэгшитгэлийн систем,na
+First-order system,Нэгдүгээр эрэмбийн систем,шинэ
+Phase plane,Фазын хавтгай,na
+Phase plane portrait,Фазын хавтгайн зураг,шинэ
+Free body diagram,Чөлөөт биеийн диаграмм,na
+Brine tank,Давстай устай сав,шинэ
+Fermentation tank,Исгэх сав,шинэ
+Method of elimination,Зайлуулах арга,na
+Operational determinant,Операторын тодорхойлогч,шинэ
+Degenerate system,Бөхсөн систем,шинэ
+Inconsistent / redundant equations,Нийцгүй / давхардсан тэгшитгэл,шинэ
+Cramer's rule,Крамерын дүрэм,na
+Natural mode of oscillation,Хэлбэлзлийн өөрийн горим,шинэ
+Radial / transverse unit vector,Радиал / хөндлөн нэгж вектор,шинэ
+Eccentricity,Эксцентриситет,шинэ
+Semilatus rectum,Хагас параметр,шинэ
+Perihelion / aphelion,Перигели / афели,шинэ
+Cycloid / hypocycloid,Циклоид / гипоциклоид,шинэ
+Predictor / corrector,Таамаглагч / залруулагч,na
+Variable step size method,Хувьсах алхамтай арга,шинэ
+Adaptive method,Дасан зохицох арга,na
+Error tolerance,Алдааны хүлцэл,na
+Angle of inclination,Налуу өнцөг,шинэ
+Air resistance deceleration,Агаарын эсэргүүцлийн удаашрал,шинэ
+Matrix,Матриц,na
+Identity matrix,Нэгж матриц,na
+Transpose,Хөрвүүлсэн матриц,na
+Inverse matrix,Урвуу матриц,na
+Singular / nonsingular matrix,Сингуляр / сингуляр биш матриц,na
+Augmented matrix,Өргөтгөсөн матриц,na
+Coefficient matrix,Коэффициентийн матриц,na
+Eigenvector,Хувийн вектор,na
+Matrix-valued function,Матриц утгат функц,шинэ
+Row reduction,Мөрөөр хялбарчлах,шинэ
+Eigenvalue method,Хувийн утгын арга,шинэ
+Compartmental analysis,Хэсэгчилсэн шинжилгээ,шинэ
+Saddle point,Эмээлийн цэг,шинэ
+Node,Зангилаа,шинэ
+Proper / improper node,Жинхэнэ / жинхэнэ бус зангилаа,шинэ
+Sink / source,Шингээгч / үүсгэгч,шинэ
+Nodal sink / nodal source,Зангилаат шингээгч / зангилаат үүсгэгч,шинэ
+Center (phase plane),Төв,шинэ
+Spiral sink / spiral source,Мушгиа шингээгч / мушгиа үүсгэгч,шинэ
+Time reversal,Хугацааны урвалт,шинэ
+Phase portrait gallery,Фазын зургуудын цуглуулга,шинэ
+Stiffness matrix,Хөшүүний матриц,шинэ
+Mass matrix,Массын матриц,шинэ
+Displacement vector,Шилжилтийн вектор,шинэ
+External force vector,Гадны хүчний вектор,шинэ
+Dynamic damper,Динамик бөхөөгч,шинэ
+Multiplicity,Давхардлын зэрэг,шинэ
+Complete eigenvalue,Бүрэн хувийн утга,шинэ
+Defective eigenvalue,Дутагдалтай хувийн утга,шинэ
+Defect,Дутагдал,шинэ
+Generalized eigenvector,Ерөнхийлсөн хувийн вектор,шинэ
+Rank (of generalized eigenvector),Эрэмбэ,шинэ
+Chain of generalized eigenvectors,Ерөнхийлсөн хувийн векторуудын хэлхээ,шинэ
+Fundamental matrix,Суурь матриц,шинэ
+Matrix exponential,Матрицан экспонент,шинэ
+Nilpotent matrix,Нильпотент матриц,шинэ
+Resistance matrix,Эсэргүүцлийн матриц,шинэ
+Autonomous system,Автоном систем,шинэ
+Isolated critical point,Тусгаарлагдсан критик цэг,шинэ
+Stable / unstable / asymptotically stable,Тогтвортой / тогтворгүй / асимптот тогтвортой,шинэ
+Spiral point,Мушгиа цэг,шинэ
+Closed trajectory,Битүү траектори,шинэ
+Limit cycle,Хязгаарын цикл,шинэ
+Linearization,Шугаманчлал,шинэ
+Almost linear system,Бараг шугаман систем,шинэ
+Jacobian matrix,Якобийн матриц,шинэ
+Perturbation,Хөндөлт,шинэ
+Hopf bifurcation,Хопфын бифуркац,шинэ
+Trace–determinant plane,Мөр–тодорхойлогчийн хавтгай,шинэ
+Predator–prey system,Махчин–идшийн систем,na
+Competition system,Өрсөлдөөний систем,шинэ
+Inhibition,Саатуулалт,шинэ
+Cooperation / predation,Хамтын ажиллагаа / махчлал,шинэ
+Separatrix,Сепаратрис,шинэ
+Hard / soft spring,Хатуу / зөөлөн пүрш,шинэ
+Elliptic integral,Эллипс интеграл,шинэ
+Action potential,Үйлдлийн потенциал,шинэ
+Membrane potential,Мембраны потенциал,шинэ
+Susceptible / infected / recovered,Өртөмтгий / халдвартай / эдгэрсэн,шинэ
+Compartmental model,Хэсэгчилсэн загвар,шинэ
+Law of mass action,Масс үйлчлэлийн хууль,шинэ
+Herd immunity,Сүргийн дархлаа,шинэ
+Flattening the curve,Муруйг хавтгайруулах,шинэ
+Chaos / chaotic,Эмх замбараагүй байдал (хаос) / эмх замбараагүй,na
+Period doubling,Үе хоёрчлогдох,шинэ
+Pitchfork diagram,Сэрээ диаграмм,шинэ
+Difference equation,Ялгаварт тэгшитгэл,шинэ
+Iterate / iteration,Давталт,na
+Forced Duffing equation,Албадмал Дуффингийн тэгшитгэл,шинэ
+Feigenbaum constant,Фейгенбаумын тогтмол,шинэ
+Strange attractor,Гайхалтай аттрактор,na
+Laplace transform,Лапласын хувиргалт,шинэ
+Inverse Laplace transform,Лапласын урвуу хувиргалт,шинэ
+Improper integral,Өргөтгөсөн интеграл,na
+Converge / diverge (improper integral),Нийлэх / сарних,na
+Gamma function,Гамма функц,шинэ
+Linearity,Шугаман чанар,шинэ
+Piecewise continuous / smooth,Хэсэгчлэн тасралтгүй / гөлгөр,шинэ
+Unit step function,Нэгж алхмын функц,шинэ
+Jump,Үсрэлт,шинэ
+Exponential order,Экспоненциал эрэмбэ,шинэ
+Corollary,Мөрдлөгөө,шинэ
+Unit staircase function,Нэгж шатан функц,шинэ
+Square wave,Дөрвөлжин долгион,шинэ
+Triangular wave,Гурвалжин долгион,шинэ
+Sawtooth function,Хөрөөний шүдэн функц,шинэ
+On–off function,Асаах–унтраах функц,шинэ
+Partial fractions / decomposition,Энгийн бутархай / задаргаа,шинэ
+Linear / quadratic factor,Шугаман / квадрат үржигдэхүүн,шинэ
+Translation (on the s-axis / t-axis),(s / t тэнхлэг дээрх) шилжүүлэлт,шинэ
+Convolution,Хуниас,na
+Half-wave / full-wave rectification,Хагас / бүтэн долгионы шулуутгал,шинэ
+Integrodifferential equation,Интеграл-дифференциал тэгшитгэл,шинэ
+Input / output (response),Оролт / гаралт (хариу),шинэ
+Impulse / unit impulse,Импульс / нэгж импульс,шинэ
+Momentum,Хөдөлгөөний тоо хэмжээ,шинэ
+(Dirac) delta function,(Диракийн) дельта функц,шинэ
+Generalized function,Ерөнхийлсөн функц,шинэ
+Transfer function,Дамжуулах функц,шинэ
+Weight function / unit impulse response,Жингийн функц / нэгж импульсийн хариу,шинэ
+Unit step response,Нэгж алхмын хариу,шинэ
+Duhamel's principle,Дюамелийн зарчим,шинэ
+Engineering functions,Инженерийн функц,шинэ
+Power series,Зэрэгт цуваа,шинэ
+Power series representation,Зэрэгт цуваан дүрслэл,шинэ
+Power series method,Зэрэгт цувааны арга,шинэ
+Taylor series / Maclaurin series,Тейлорын цуваа / Маклорены цуваа,na
+Binomial series,Биномын цуваа,шинэ
+Analytic function,Аналитик функц,шинэ
+Termwise differentiation,Гишүүнчлэн дифференциалчлах,шинэ
+Identity principle,Адилтгалын зарчим,шинэ
+Index of summation / shift of index,Нийлбэрийн индекс / индексийг шилжүүлэх,шинэ
+Recurrence relation,Рекуррент хамаарал,na
+Two-term / many-term recurrence relation,Хоёр гишүүнт / олон гишүүнт рекуррент хамаарал,шинэ
+Radius of convergence,Нийлэлтийн радиус,шинэ
+Series solution,Цуваан шийд,шинэ
+Ordinary point / singular point,Ердийн цэг / онцгой цэг,шинэ
+Regular / irregular singular point,Регуляр / регуляр бус онцгой цэг,шинэ
+Equidimensional equation,Ижил хэмжээст тэгшитгэл,шинэ
+Method of Frobenius / Frobenius series,Фробениусын арга / Фробениусын цуваа,шинэ
+Indicial equation / exponents,Тодорхойлогч тэгшитгэл / илтгэгчид,шинэ
+Logarithmic case,Логарифмтай тохиолдол,шинэ
+Reduction-of-order formula,Эрэмбэ бууруулах томьёо,шинэ
+Legendre equation / Legendre polynomial,Лежандрын тэгшитгэл / Лежандрын олон гишүүнт,шинэ
+Hermite equation / Hermite polynomial,Эрмитийн тэгшитгэл / Эрмитийн олон гишүүнт,шинэ
+Airy equation / Airy functions,Эйрийн тэгшитгэл / Эйрийн функцүүд,шинэ
+Hypergeometric equation / series,Гипергеометр тэгшитгэл / цуваа,шинэ
+Bessel's equation of order p,p эрэмбийн Бесселийн тэгшитгэл,шинэ
+Bessel function of the first / second kind,Нэгдүгээр / хоёрдугаар төрлийн Бесселийн функц,шинэ
+Parametric Bessel equation,Параметртэй Бесселийн тэгшитгэл,шинэ
+Modified Bessel functions,Хувиргасан Бесселийн функцүүд,шинэ
+Interlaced zeros,Сүлжилдсэн тэгүүд,шинэ
+Asymptotic approximation,Асимптот ойролцоолол,шинэ
+Partial sum,Хэсэгчилсэн нийлбэр,шинэ
+Buckling of a vertical column,Босоо баганын нугаралт,шинэ
+Tapered rod,Нарийссан саваа,шинэ
+Variable-length pendulum,Хувьсах урттай дүүжин,шинэ
+First Painlevé transcendent,Пенлевегийн нэгдүгээр трансцендент,шинэ
+Fourier series / coefficients,Фурьегийн цуваа / коэффициентүүд,шинэ
+Periodic function / period / half-period,Үелэх функц / үе / хагас үе,шинэ
+Trigonometric series,Тригонометрийн цуваа,шинэ
+Orthogonal functions,Ортогонал функцүүд,шинэ
+Gibbs's phenomenon,Гиббсийн үзэгдэл,шинэ
+Even / odd function,Тэгш / сондгой функц,шинэ
+Even / odd extension,Тэгш / сондгой үргэлжлэл,шинэ
+Fourier cosine / sine series,Фурьегийн косинусын / синусын цуваа,шинэ
+Odd half-multiple sine series,Сондгой хагас үржвэрт синусын цуваа,шинэ
+Termwise integration,Гишүүнчлэн интегралчлах,шинэ
+Jump discontinuity,Үсрэлттэй тасралт,шинэ
+One-sided limit,Нэг талын хязгаар,шинэ
+Endpoint conditions,Төгсгөлийн нөхцөлүүд,шинэ
+Formal series solution,Формал цуваан шийд,шинэ
+Trapezoidal wave,Трапец долгион,шинэ
+Near resonance,Ойролцоо резонанс,шинэ
+Heat equation,Дулаан дамжуулалтын тэгшитгэл,na
+Heat flux,Дулааны урсгалын нягт,na
+Thermal conductivity,Дулаан дамжуулалтын коэффициент,na
+Thermal diffusivity,Температур дамжуулалтын коэффициент,na
+Specific heat,Хувийн дулаан багтаамж,na
+Heat content,Дулааны агууламж,шинэ
+Insulated end,Дулаан тусгаарлагдсан үзүүр,шинэ
+Homogeneous boundary conditions,Нэгэн төрлийн захын нөхцөл,шинэ
+Building-block functions,Бүрдүүлэгч функцүүд,шинэ
+Slab / plate (lamina),Хавтан / ялтас,шинэ
+Steady-state / transient temperature,Тогтворжсон / шилжилтийн температур,шинэ
+Vibrating string,Хэлбэлзэх утас,шинэ
+Wave equation,Долгионы тэгшитгэл,шинэ
+Fundamental frequency,Суурь давтамж,na
+Overtone (harmonic) / timbre / octave,Обертон (гармоник) / тембр / октав,шинэ
+D'Alembert solution,Даламберын шийд,шинэ
+Traveling wave,Гүйгч долгион,шинэ
+Laplacian,Лапласиан,шинэ
+Laplace equation / potential equation,Лапласын тэгшитгэл / потенциалын тэгшитгэл,шинэ
+Dirichlet problem,Дирихлегийн бодлого,шинэ
+Streamline / stream function,Урсгалын шугам / урсгалын функц,шинэ
+Sturm–Liouville problem,Штурм–Лиувиллийн бодлого,шинэ
+Regular / singular Sturm–Liouville problem,Регуляр / сингуляр Штурм–Лиувиллийн бодлого,шинэ
+Eigenfunction series / eigenfunction expansion,Хувийн функцийн цуваа / хувийн функцээр задлах,шинэ
+Weight function,Жингийн функц,шинэ
+Orthogonal with respect to weight r(x),r(x) жингийн функцтэй ортогонал,шинэ
+Heat transfer coefficient,Дулаан солилцооны коэффициент,шинэ
+Bar / beam,Саваа / дам нуруу,шинэ
+Longitudinal / transverse vibrations,Дагуу / хөндлөн хэлбэлзэл,шинэ
+Hinged (simply supported) end,Нугастай (чөлөөт тулгууртай) үзүүр,шинэ
+Fixed (built-in / clamped) end,Хөдөлгөөнгүй бэхлэгдсэн үзүүр,шинэ
+Bulk modulus,Эзлэхүүний харимхайн модуль,шинэ
+Frequency equation,Давтамжийн тэгшитгэл,шинэ
+Phase delay,Фазын хоцролт,шинэ
+Telephone equation,Телефоны тэгшитгэл,шинэ
+I beam,Хоёр Т хэлбэрийн дам нуруу,шинэ
+Cylindrical / spherical coordinates,Цилиндр / бөмбөрцөг координат,шинэ
+Radially (axially) symmetric,Радиал (тэнхлэгийн) тэгш хэмтэй,шинэ
+Fourier–Bessel series,Фурье–Бесселийн цуваа,шинэ
+Fourier–Legendre series,Фурье–Лежандрын цуваа,шинэ
+Double Fourier series,Фурьегийн давхар цуваа,шинэ
+Membrane / radial vibrations,Мембран / радиал хэлбэлзэл,шинэ
+Nodal circle / nodal radius,Зангилааны тойрог / зангилааны радиус,шинэ
+Two-dimensional heat / wave equation,Хоёр хэмжээст дулааны / долгионы тэгшитгэл,шинэ
+Normal (natural) mode of vibration,Хэлбэлзлийн нормал (өөрийн) горим,шинэ
+Specific gravity,Хувийн жин,шинэ
+Spherical harmonic,Бөмбөрцгийн гармоник,шинэ
+Associated Legendre function,Лежандрын холбоост функц,шинэ
+Method of successive approximations (Picard's method),Дараалсан ойролцооллын арга (Пикарын арга),шинэ
+Picard approximation,Пикарын ойролцоолол,шинэ
+Lipschitz continuous / Lipschitz condition,Липшицийн утгаар тасралтгүй / Липшицийн нөхцөл,шинэ
+Global / local existence,Глобал / локал оршин байх чанар,шинэ
+Uniform convergence,Жигд нийлэлт,шинэ
+Norm (of a vector / matrix),(Векторын / матрицын) норм,шинэ
+Infinite strip / slab,Төгсгөлгүй зурвас / хавтан,шинэ
+Well-posed problem,Зөв тавигдсан бодлого,шинэ
+Continuous dependence (on initial values),(Анхны утгаас) тасралтгүй хамаарах чанар,шинэ
+Integral equation,Интеграл тэгшитгэл,шинэ
+Mean value theorem,Дундаж утгын теорем,шинэ
+Weierstrass M-test,Вейерштрассын M шинжүүр,шинэ
+Cauchy–Schwarz inequality,Коши–Шварцын тэнцэтгэл биш,шинэ
+Mathematical induction,Индукц,шинэ

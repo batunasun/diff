@@ -1,0 +1,582 @@
+# 5.7 Нэгэн төрлийн бус шугаман систем {#s5-7 .unnumbered}
+
+[3.5-р хэсэгт](3-5.qmd) бид $n$ эрэмбийн нэгэн төрлийн бус нэг шугаман дифференциал тэгшитгэлийн нэг тухайн шийдийг олох хоёр аргыг, тухайлбал тодорхойгүй коэффициентийн арга ба параметр вариацлах аргыг үзүүлсэн. Эдгээрийг тус бүрд нь нэгэн төрлийн бус шугаман системд өргөтгөж болно. Физик нөхцөл байдлыг загварчлах шугаман системд нэгэн төрлийн бус гишүүд нь ихэвчлэн гадны нөлөөлөлд, жишээлбэл давстай устай цуваа савнууд руу орох шингэний урсгал эсвэл масс-пүршний системд үйлчлэх гадны хүчинд харгалздаг.
+
+Нэгдүгээр эрэмбийн нэгэн төрлийн бус шугаман
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} + \mathbf{f}(t) \tag{1}
+$$]{#e5-7-1}
+
+систем өгөгдсөн, энд $\mathbf{A}$ нь $n \times n$ хэмжээтэй тогтмол матриц, $\mathbf{f}(t)$ «нэгэн төрлийн бус гишүүн» нь өгөгдсөн тасралтгүй вектор утгат функц гэе. 5.1-р хэсгийн [Теорем 4](5-1.qmd#t5-1-4)-өөс [(1)](#e5-7-1)-ийн ерөнхий шийд
+
+[$$
+\mathbf{x}(t) = \mathbf{x}_c(t) + \mathbf{x}_p(t) \tag{2}
+$$]{#e5-7-2}
+
+хэлбэртэйг мэднэ. Энд
+
+* $\mathbf{x}_c(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + \cdots + c_n\mathbf{x}_n(t)$ нь харгалзах *нэгэн төрлийн* $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн ерөнхий шийд,
+* $\mathbf{x}_p(t)$ нь [(1)](#e5-7-1)-ийн анхны нэгэн төрлийн бус системийн нэг тухайн шийд.
+
+Өмнөх хэсгүүдэд $\mathbf{x}_c(t)$-г авч үзсэн тул одоо бидний зорилт бол $\mathbf{x}_p(t)$-г олох явдал юм.
+
+## Тодорхойгүй коэффициент {#s5-7-a .unnumbered}
+
+Эхлээд [(1)](#e5-7-1) дэх нэгэн төрлийн бус $\mathbf{f}(t)$ гишүүн нь олон гишүүнт, экспоненциал функц, синус ба косинусуудын үржвэрүүдийн (тогтмол вектор коэффициенттэй) шугаман эвлүүлэг гэж үзье. Тэгвэл системийн тодорхойгүй коэффициентийн арга нь мөн чанартаа нэг шугаман дифференциал тэгшитгэлийнхтэй адил. $\mathbf{x}_p$ тухайн шийдийн *ерөнхий хэлбэрийг* ухаалгаар таамаглаж, дараа нь [(1)](#e5-7-1)-д орлуулах замаар $\mathbf{x}_p$-ийн коэффициентуудыг тодорхойлохыг оролдоно. Түүнчлэн энэ ерөнхий хэлбэрийн сонголт нь үндсэндээ нэг тэгшитгэлийн тохиолдолтой ([3.5-р хэсэгт](3-5.qmd) үзсэн) адил; зөвхөн тодорхойгүй скалярын оронд тодорхойгүй *вектор* коэффициент ашиглан өөрчилнө. Иймээс энд зөвхөн жишээгээр тайлбарлахаар хязгаарлана.
+
+::: {#ex5-7-1 .book-example}
+**Жишээ 1.** Нэгэн төрлийн бус
+
+[$$
+\mathbf{x}' = \left[\begin{array}{rr}3 & 2 \\ 7 & 5\end{array}\right]\mathbf{x} + \left[\begin{array}{r}3 \\ 2t\end{array}\right] \tag{3}
+$$]{#e5-7-3}
+
+системийн тухайн шийдийг ол.
+
+**Бодолт.** Нэгэн төрлийн бус $\mathbf{f} = [\,3 \quad 2t\,]^T$ гишүүн шугаман тул туршилтын тухайн шийдийг шугаман
+
+[$$
+\mathbf{x}_p(t) = \mathbf{a}t + \mathbf{b} = \left[\begin{array}{c}a_1 \\ a_2\end{array}\right]t + \left[\begin{array}{c}b_1 \\ b_2\end{array}\right] \tag{4}
+$$]{#e5-7-4}
+
+хэлбэрээр сонгох нь зүйтэй. $\mathbf{x} = \mathbf{x}_p$-г [(3)](#e5-7-3)-д орлуулбал
+
+$$
+\begin{aligned}
+\left[\begin{array}{c}a_1 \\ a_2\end{array}\right] &= \left[\begin{array}{rr}3 & 2 \\ 7 & 5\end{array}\right]\left[\begin{array}{c}a_1t + b_1 \\ a_2t + b_2\end{array}\right] + \left[\begin{array}{r}3 \\ 2t\end{array}\right] \\
+&= \left[\begin{array}{c}3a_1 + 2a_2 \\ 7a_1 + 5a_2 + 2\end{array}\right]t + \left[\begin{array}{c}3b_1 + 2b_2 + 3 \\ 7b_1 + 5b_2\end{array}\right]
+\end{aligned}
+$$
+
+гарна. ($x_1$ ба $x_2$ байгуулагч хоёуланд нь) $t$-ийн коэффициентууд ба тогтмол гишүүдийг тэнцүүлбэл
+
+[$$
+\begin{aligned}
+3a_1 + 2a_2 &= 0, \\
+7a_1 + 5a_2 + 2 &= 0, \\
+3b_1 + 2b_2 + 3 &= a_1, \\
+7b_1 + 5b_2 &= a_2
+\end{aligned} \tag{5}
+$$]{#e5-7-5}
+
+тэгшитгэлүүд гарна. [(5)](#e5-7-5)-ын эхний хоёр тэгшитгэлийг бодож $a_1 = 4$, $a_2 = -6$ гэж олно. Эдгээр утгаар [(5)](#e5-7-5)-ын сүүлийн хоёр тэгшитгэлийг бодож $b_1 = 17$, $b_2 = -25$ гэж олно. Эдгээр коэффициентийг [(4)](#e5-7-4)-д орлуулбал [(3)](#e5-7-3)-ын, скаляр хэлбэрээр
+
+$$
+\begin{aligned}
+x_1(t) &= 4t + 17, \\
+x_2(t) &= -6t - 25
+\end{aligned}
+$$
+
+гэж бичигдэх тухайн $\mathbf{x} = [\,x_1 \quad x_2\,]^T$ шийд гарна.
+:::
+
+::: {#ex5-7-2 .book-example}
+**Жишээ 2. Давстай устай цуваа савнууд.** [Зураг 5.7.1](#f5-7-1)-д 5.2-р хэсгийн [Жишээ 2](5-2.qmd#ex5-2-2)-т судалсан, давстай устай гурван савны системийг үзүүлэв. Гурван савны эзэлхүүн нь $V_1 = 20$, $V_2 = 40$, $V_3 = 50$ (гал), нийтлэг урсгалын хурд нь $r = 10$ (гал/мин). Анх гурван сав бүгд цэвэр устай боловч 1-р сав руу галлон тутамдаа 2 фунт давстай уусмал ордог, иймээс 1-р сав руу минутад 20 фунт давс ордог гэж үзье. 5.2-р хэсгийн [(18)](5-2.qmd#e5-2-18)-аас, $t$ хугацаан дахь гурван савны давсны хэмжээний (фунтээр) $\mathbf{x}(t) = [\,x_1(t) \quad x_2(t) \quad x_3(t)\,]^T$ вектор нэгэн төрлийн бус, анхны нөхцөлтэй
+
+[$$
+\frac{d\mathbf{x}}{dt} = \left[\begin{array}{rrr}-0.5 & 0 & 0 \\ 0.5 & -0.25 & 0 \\ 0 & 0.25 & -0.2\end{array}\right]\mathbf{x} + \left[\begin{array}{r}20 \\ 0 \\ 0\end{array}\right], \quad \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right] \tag{6}
+$$]{#e5-7-6}
+
+бодлогыг хангахыг харна. Нэгэн төрлийн бус $\mathbf{f} = [\,20 \quad 0 \quad 0\,]^T$ гишүүн энд 1-р сав руу орох 20 фунт/мин давсны урсгалд харгалзах ба 2 ба 3-р сав руу (гаднаас) давс орохгүй.
+
+::: {#f5-7-1 .book-figure}
+![](images/fig-5-7-1.png)
+
+**Зураг 5.7.1.** Жишээ 2-ын давстай устай гурван сав.
+:::
+
+Нэгэн төрлийн бус гишүүн тогтмол тул туршилтын функцийг мөн тогтмол $\mathbf{x}_p = [\,a_1 \quad a_2 \quad a_3\,]^T$ гэж сонгох нь зүй ёсны бөгөөд үүний хувьд $\mathbf{x}_p' \equiv \mathbf{0}$. Тэгвэл $\mathbf{x} = \mathbf{x}_p$-г [(6)](#e5-7-6)-д орлуулбал
+
+$$
+\left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right] = \left[\begin{array}{rrr}-0.5 & 0 & 0 \\ 0.5 & -0.25 & 0 \\ 0 & 0.25 & -0.2\end{array}\right]\left[\begin{array}{c}a_1 \\ a_2 \\ a_3\end{array}\right] + \left[\begin{array}{r}20 \\ 0 \\ 0\end{array}\right]
+$$
+
+систем гарах ба үүнээс дэс дараалан $a_1 = 40$, $a_2 = 80$, $a_3 = 100$ гэж амархан олно. Ийнхүү тухайн шийд нь $\mathbf{x}_p(t) = [\,40 \quad 80 \quad 100\,]^T$.
+
+5.2-р хэсгийн Жишээ 2-т бид харгалзах нэгэн төрлийн системийн
+
+$$
+\mathbf{x}_c(t) = c_1\left[\begin{array}{r}3 \\ -6 \\ 5\end{array}\right]e^{-t/2} + c_2\left[\begin{array}{r}0 \\ 1 \\ -5\end{array}\right]e^{-t/4} + c_3\left[\begin{array}{r}0 \\ 0 \\ 1\end{array}\right]e^{-t/5}
+$$
+
+ерөнхий шийдийг олсон тул [(6)](#e5-7-6)-гийн нэгэн төрлийн бус системийн $\mathbf{x} = \mathbf{x}_c + \mathbf{x}_p$ ерөнхий шийд
+
+[$$
+\small
+\mathbf{x}(t) = c_1\left[\begin{array}{r}3 \\ -6 \\ 5\end{array}\right]e^{-t/2} + c_2\left[\begin{array}{r}0 \\ 1 \\ -5\end{array}\right]e^{-t/4} + c_3\left[\begin{array}{r}0 \\ 0 \\ 1\end{array}\right]e^{-t/5} + \left[\begin{array}{r}40 \\ 80 \\ 100\end{array}\right] \tag{7}
+$$]{#e5-7-7}
+
+гэж өгөгдөнө. [(6)](#e5-7-6)-гийн тэг анхны нөхцөлийг хэрэглэвэл скаляр
+
+$$
+\begin{alignedat}{4}
+3c_1 & && && + {} & 40 &= 0, \\
+-6c_1 & + {} & c_2 & && + {} & 80 &= 0, \\
+5c_1 & - {} & 5c_2 & + c_3 && + {} & 100 &= 0
+\end{alignedat}
+$$
+
+тэгшитгэлүүд гарах ба эндээс $c_1 = -\frac{40}{3}$, $c_2 = -160$, $c_3 = -\frac{2500}{3}$ гэж амархан олно. Эдгээр коэффициентийг [(7)](#e5-7-7)-д орлуулбал $t$ хугацаан дахь гурван савны давсны хэмжээ
+
+[$$
+\begin{aligned}
+x_1(t) &= 40 - 40e^{-t/2}, \\
+x_2(t) &= 80 + 80e^{-t/2} - 160e^{-t/4}, \\
+x_3(t) &= 100 + \tfrac{100}{3}\left(-2e^{-t/2} + 24e^{-t/4} - 25e^{-t/5}\right)
+\end{aligned} \tag{8}
+$$]{#e5-7-8}
+
+гэж өгөгдөхийг олно. [Зураг 5.7.2](#f5-7-2)-т дүрсэлснээр $t \to +\infty$ үед гурван сав тус бүрийн давс 1-р сав руу орох урсгалын давсны нягттай ижил, жигд 2 фунт/гал нягт рүү дөхөхийг харна.
+
+::: {#f5-7-2 .book-figure}
+![](images/fig-5-7-2.png)
+
+**Зураг 5.7.2.** [(8)](#e5-7-8)-аар тодорхойлогдох давсны хэмжээний шийдийн муруйнууд.
+:::
+:::
+
+Нэмэлт функц ба нэгэн төрлийн бус гишүүдэд давхардсан илэрхийлэл байх тохиолдолд системийн ба нэг тэгшитгэлийн тодорхойгүй коэффициентийн аргын хооронд нэг ялгаа бий ([3.5-р хэсгийн](3-5.qmd) Дүрэм 2). Системийн хувьд туршилтын шийдийн ердийн эхний сонголтыг давхардлыг арилгах хамгийн бага бүхэл зэрэгтэй $t$-ээр төдийгүй $t$-ийн түүнээс доош бүх (сөрөг биш бүхэл) зэргээр мөн үржүүлж, гарах бүх гишүүнийг туршилтын шийдэд оруулах ёстой.
+
+::: {#ex5-7-3 .book-example}
+**Жишээ 3.** Нэгэн төрлийн бус
+
+[$$
+\mathbf{x}' = \left[\begin{array}{rr}4 & 2 \\ 3 & -1\end{array}\right]\mathbf{x} - \left[\begin{array}{r}15 \\ 4\end{array}\right]te^{-2t} \tag{9}
+$$]{#e5-7-9}
+
+системийг авч үзье. 5.2-р хэсгийн [Жишээ 1](5-2.qmd#ex5-2-1)-д харгалзах нэгэн төрлийн системийн
+
+[$$
+\mathbf{x}_c(t) = c_1\left[\begin{array}{r}1 \\ -3\end{array}\right]e^{-2t} + c_2\left[\begin{array}{r}2 \\ 1\end{array}\right]e^{5t} \tag{10}
+$$]{#e5-7-10}
+
+шийдийг олсон. Урьдчилсан $\mathbf{x}_p(t) = \mathbf{a}te^{-2t} + \mathbf{b}e^{-2t}$ туршилтын шийд [(10)](#e5-7-10)-ын нэмэлт функцтэй давхардана. Иймээс туршилтын шийдээ
+
+$$
+\mathbf{x}_p(t) = \mathbf{a}t^2e^{-2t} + \boxed{\mathbf{b}te^{-2t} + \mathbf{c}e^{-2t}}
+$$
+
+гэж сонгох ба (хүрээлсэн, $t$-ийн бага зэрэгтэй гишүүдийг мөн оруулах ёстой) ингэвэл тодорхойлох зургаан скаляр коэффициенттэй болно. Дараагийн сэдэв болох параметр вариацлах аргыг ашиглах нь илүү хялбар.
+:::
+
+## Параметр вариацлах арга {#s5-7-b .unnumbered}
+
+[3.5-р хэсгээс](3-5.qmd) параметр вариацлах аргыг хувьсах коэффициенттэй шугаман дифференциал тэгшитгэлд хэрэглэж болдог бөгөөд зөвхөн олон гишүүнт, экспоненциал, синусоид функц агуулсан нэгэн төрлийн бус гишүүдээр хязгаарлагддаггүйг сана. Системийн параметр вариацлах арга ийм уян хатан байдалтай бөгөөд практик, онолын аль ч зорилгод тохиромжтой товч матрицан томьёололтой.
+
+Бид харгалзах нэгэн төрлийн
+
+[$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} \tag{13}
+$$]{#e5-7-13}
+
+системийн
+
+[$$
+\mathbf{x}_c(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + \cdots + c_n\mathbf{x}_n(t) \tag{12}
+$$]{#e5-7-12}
+
+ерөнхий шийдийг аль хэдийн олсон гэж үзээд, нэгэн төрлийн бус шугаман
+
+[$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t) \tag{11}
+$$]{#e5-7-11}
+
+системийн тухайн $\mathbf{x}_p$ шийдийг олохыг хүсэж байна.
+
+Эхлээд $\mathbf{x}_1$, $\mathbf{x}_2$, …, $\mathbf{x}_n$ багана вектортой $\boldsymbol{\Phi}(t)$ суурь матрицыг ашиглан [(12)](#e5-7-12)-ын нэмэлт функцийг
+
+[$$
+\mathbf{x}_c(t) = \boldsymbol{\Phi}(t)\mathbf{c} \tag{14}
+$$]{#e5-7-14}
+
+гэж дахин бичнэ. Энд $\mathbf{c}$ нь элементүүд нь $c_1$, $c_2$, …, $c_n$ коэффициентууд байх багана вектор. Бидний санаа бол $\mathbf{c}$ вектор «параметрийг» хувьсах $\mathbf{u}(t)$ вектороор солих явдал. Ийнхүү
+
+[$$
+\mathbf{x}_p(t) = \boldsymbol{\Phi}(t)\mathbf{u}(t) \tag{15}
+$$]{#e5-7-15}
+
+хэлбэрийн тухайн шийдийг хайна. $\mathbf{x}_p$ үнэхээр [(11)](#e5-7-11)-ийг хангахаар $\mathbf{u}(t)$-г тодорхойлох ёстой.
+
+$\mathbf{x}_p(t)$-ийн уламжлал нь (үржвэрийн дүрмээр)
+
+[$$
+\mathbf{x}_p'(t) = \boldsymbol{\Phi}'(t)\mathbf{u}(t) + \boldsymbol{\Phi}(t)\mathbf{u}'(t). \tag{16}
+$$]{#e5-7-16}
+
+Иймээс [(15)](#e5-7-15) ба [(16)](#e5-7-16)-г [(11)](#e5-7-11)-д орлуулбал
+
+[$$
+\boldsymbol{\Phi}'(t)\mathbf{u}(t) + \boldsymbol{\Phi}(t)\mathbf{u}'(t) = \mathbf{P}(t)\boldsymbol{\Phi}(t)\mathbf{u}(t) + \mathbf{f}(t) \tag{17}
+$$]{#e5-7-17}
+
+гарна. Гэтэл $\boldsymbol{\Phi}(t)$-ийн багана вектор бүр [(13)](#e5-7-13)-ыг хангах тул
+
+[$$
+\boldsymbol{\Phi}'(t) = \mathbf{P}(t)\boldsymbol{\Phi}(t). \tag{18}
+$$]{#e5-7-18}
+
+Иймээс [(17)](#e5-7-17) нь
+
+[$$
+\boldsymbol{\Phi}(t)\mathbf{u}'(t) = \mathbf{f}(t) \tag{19}
+$$]{#e5-7-19}
+
+болж хялбарчлагдана. Ийнхүү $\mathbf{u}(t)$-г
+
+[$$
+\mathbf{u}'(t) = \boldsymbol{\Phi}(t)^{-1}\mathbf{f}(t), \tag{20}
+$$]{#e5-7-20}
+
+өөрөөр хэлбэл
+
+[$$
+\mathbf{u}(t) = \int \boldsymbol{\Phi}(t)^{-1}\mathbf{f}(t)\,dt \tag{21}
+$$]{#e5-7-21}
+
+байхаар сонгоход хангалттай. (Уламжлалын адил вектор функцийн тодорхой бус интегралыг элемент тус бүрээр нь тодорхойлдог.) [(21)](#e5-7-21)-ийг [(15)](#e5-7-15)-д орлуулбал эцэст нь дараах теоремд өгүүлсэн, хайж буй тухайн шийд гарна.
+
+::: {#t5-7-1 .book-theorem}
+**Теорем 1. Параметр вариацлах арга**
+
+$\mathbf{P}(t)$ ба $\mathbf{f}(t)$ тасралтгүй байх ямар нэг завсар дээр $\boldsymbol{\Phi}(t)$ нь нэгэн төрлийн $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$ системийн суурь матриц бол нэгэн төрлийн бус
+
+$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t)
+$$
+
+системийн тухайн шийд
+
+[$$
+\mathbf{x}_p(t) = \boldsymbol{\Phi}(t)\int \boldsymbol{\Phi}(t)^{-1}\mathbf{f}(t)\,dt \tag{22}
+$$]{#e5-7-22}
+
+гэж өгөгдөнө.
+:::
+
+Энэ бол нэгдүгээр эрэмбийн шугаман системийн **параметр вариацлах томьёо** юм. Энэ тухайн шийд ба [(14)](#e5-7-14)-ийн нэмэлт функцийг нэмбэл [(11)](#e5-7-11)-ийн нэгэн төрлийн бус системийн
+
+[$$
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\mathbf{c} + \boldsymbol{\Phi}(t)\int \boldsymbol{\Phi}(t)^{-1}\mathbf{f}(t)\,dt \tag{23}
+$$]{#e5-7-23}
+
+ерөнхий шийд гарна.
+
+Бидэнд ганцхан тухайн шийд хэрэгтэй тул [(22)](#e5-7-22) дэх интегралчлалын тогтмолын сонголт чухал биш. Анхны нөхцөлтэй бодлогыг бодоход интегралчлалын тогтмолыг $\mathbf{x}_p(a) = \mathbf{0}$ байхаар сонгох, өөрөөр хэлбэл $a$-аас $t$ хүртэл интегралчлах нь ихэвчлэн тохиромжтой:
+
+[$$
+\mathbf{x}_p(t) = \boldsymbol{\Phi}(t)\int_a^t \boldsymbol{\Phi}(s)^{-1}\mathbf{f}(s)\,ds. \tag{24}
+$$]{#e5-7-24}
+
+Нэгэн төрлийн бус
+
+$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t), \quad \mathbf{x}(a) = \mathbf{0}
+$$
+
+бодлогын [(24)](#e5-7-24) тухайн шийдийг харгалзах нэгэн төрлийн $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$, $\mathbf{x}(a) = \mathbf{x}_a$ бодлогын $\mathbf{x}_c(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(a)^{-1}\mathbf{x}_a$ шийд дээр нэмбэл нэгэн төрлийн бус, анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t), \quad \mathbf{x}(a) = \mathbf{x}_a \tag{26}
+$$]{#e5-7-26}
+
+бодлогын
+
+[$$
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(a)^{-1}\mathbf{x}_a + \boldsymbol{\Phi}(t)\int_a^t \boldsymbol{\Phi}(s)^{-1}\mathbf{f}(s)\,ds \tag{25}
+$$]{#e5-7-25}
+
+шийд гарна.
+
+[(22)](#e5-7-22) ба [(25)](#e5-7-25) нь нэгэн төрлийн $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$ системийн дурын $\boldsymbol{\Phi}(t)$ суурь матрицын хувьд хүчинтэй. Тогтмол коэффициенттэй $\mathbf{P}(t) \equiv \mathbf{A}$ тохиолдолд $\boldsymbol{\Phi}(t)$ болгож $e^{\mathbf{A}t}$ экспоненциал матрицыг, өөрөөр хэлбэл $\boldsymbol{\Phi}(0) = \mathbf{I}$ байх тэр суурь матрицыг ашиглаж болно. Тэгвэл $(e^{\mathbf{A}t})^{-1} = e^{-\mathbf{A}t}$ тул $\boldsymbol{\Phi}(t) = e^{\mathbf{A}t}$-г [(22)](#e5-7-22)-т орлуулбал нэгэн төрлийн бус $\mathbf{x}' = \mathbf{A}\mathbf{x} + \mathbf{f}(t)$ системийн[^pa] тухайн
+
+[$$
+\mathbf{x}_p(t) = e^{\mathbf{A}t}\int e^{-\mathbf{A}t}\mathbf{f}(t)\,dt \tag{27}
+$$]{#e5-7-27}
+
+шийд гарна. ($e^{\mathbf{A}t}$ ба $e^{-\mathbf{A}t}$ нь интегралын тэмдгийг дамжин хураагдаж болохгүйг анхаар!) Үүнтэй адилаар $a = 0$ үеийн [(25)](#e5-7-25)-д $\boldsymbol{\Phi}(t) = e^{\mathbf{A}t}$-г орлуулбал анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} + \mathbf{f}(t), \quad \mathbf{x}(0) = \mathbf{x}_0 \tag{29}
+$$]{#e5-7-29}
+
+бодлогын
+
+[$$
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0 + e^{\mathbf{A}t}\int_0^t e^{-\mathbf{A}s}\mathbf{f}(s)\,ds \tag{28}
+$$]{#e5-7-28}
+
+шийд гарна.
+
+[^pa]: **Орчуулагчийн тайлбар.** Эх номын 370-р хуудсанд (27)–(29)-ийн системийг $\mathbf{P}(t)$-ээр бичсэн хэвээр үлдээжээ. Энд $\mathbf{P}(t) \equiv \mathbf{A}$ тогтмол тул $\mathbf{A}$-гаар бичив. Мөн (28)-ын интегралын хувьсагчийг дээд хязгаараас нь ялгаж $s$-ээр тэмдэглэв.
+
+**Тайлбар.** Үл хамаарах хувьсагчийг $t$ хэвээр үлдээж, интегралчлалын хувьсагчийг $s$ гэвэл [(27)](#e5-7-27) ба [(28)](#e5-7-28) шийдийг
+
+$$
+\mathbf{x}_p(t) = \int e^{-\mathbf{A}(s-t)}\mathbf{f}(s)\,ds \quad \text{ба} \quad \mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0 + \int_0^t e^{-\mathbf{A}(s-t)}\mathbf{f}(s)\,ds
+$$
+
+хэлбэрээр дахин бичиж болно.
+
+::: {#ex5-7-4 .book-example}
+**Жишээ 4.** Анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \left[\begin{array}{rr}4 & 2 \\ 3 & -1\end{array}\right]\mathbf{x} - \left[\begin{array}{r}15 \\ 4\end{array}\right]te^{-2t}, \quad \mathbf{x}(0) = \left[\begin{array}{r}7 \\ 3\end{array}\right] \tag{30}
+$$]{#e5-7-30}
+
+бодлогыг бод.
+
+**Бодолт.** Харгалзах нэгэн төрлийн системийн шийдийг [(10)](#e5-7-10)-д үзүүлсэн. Энэ нь
+
+$$
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right], \quad \boldsymbol{\Phi}(0)^{-1} = \tfrac{1}{7}\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right]
+$$
+
+суурь матрицыг өгнө. 5.6-р хэсгийн [(28)](5-6.qmd#e5-6-28)-аас [(30)](#e5-7-30)-ын $\mathbf{A}$ коэффициентийн матрицын матрицан экспонент нь
+
+$$
+\begin{aligned}
+e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} &= \left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right] \cdot \tfrac{1}{7}\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right] \\
+&= \tfrac{1}{7}\left[\begin{array}{rr}e^{-2t} + 6e^{5t} & -2e^{-2t} + 2e^{5t} \\ -3e^{-2t} + 3e^{5t} & 6e^{-2t} + e^{5t}\end{array}\right].
+\end{aligned}
+$$
+
+Тэгвэл [(28)](#e5-7-28)-ын параметр вариацлах томьёо
+
+$$
+\small
+\begin{aligned}
+e^{-\mathbf{A}t}\mathbf{x}(t) &= \mathbf{x}_0 + \int_0^t e^{-\mathbf{A}s}\mathbf{f}(s)\,ds \\
+&= \left[\begin{array}{r}7 \\ 3\end{array}\right] + \int_0^t \tfrac{1}{7}\left[\begin{array}{rr}e^{2s} + 6e^{-5s} & -2e^{2s} + 2e^{-5s} \\ -3e^{2s} + 3e^{-5s} & 6e^{2s} + e^{-5s}\end{array}\right]\left[\begin{array}{r}-15se^{-2s} \\ -4se^{-2s}\end{array}\right]\,ds \\
+&= \left[\begin{array}{r}7 \\ 3\end{array}\right] + \int_0^t \left[\begin{array}{r}-s - 14se^{-7s} \\ 3s - 7se^{-7s}\end{array}\right]\,ds \\
+&= \left[\begin{array}{r}7 \\ 3\end{array}\right] + \tfrac{1}{14}\left[\begin{array}{r}-4 - 7t^2 + 4e^{-7t} + 28te^{-7t} \\ -2 + 21t^2 + 2e^{-7t} + 14te^{-7t}\end{array}\right]
+\end{aligned}
+$$
+
+болно. Иймээс
+
+$$
+e^{-\mathbf{A}t}\mathbf{x}(t) = \tfrac{1}{14}\left[\begin{array}{r}94 - 7t^2 + 4e^{-7t} + 28te^{-7t} \\ 40 + 21t^2 + 2e^{-7t} + 14te^{-7t}\end{array}\right].
+$$
+
+Баруун талыг $e^{\mathbf{A}t}$-ээр үржүүлбэл [(30)](#e5-7-30)-ын анхны нөхцөлтэй бодлогын шийд
+
+$$
+\footnotesize
+\begin{aligned}
+\mathbf{x}(t) &= \tfrac{1}{7}\left[\begin{array}{rr}e^{-2t} + 6e^{5t} & -2e^{-2t} + 2e^{5t} \\ -3e^{-2t} + 3e^{5t} & 6e^{-2t} + e^{5t}\end{array}\right] \cdot \tfrac{1}{14}\left[\begin{array}{r}94 - 7t^2 + 4e^{-7t} + 28te^{-7t} \\ 40 + 21t^2 + 2e^{-7t} + 14te^{-7t}\end{array}\right] \\
+&= \tfrac{1}{14}\left[\begin{array}{r}(6 + 28t - 7t^2)e^{-2t} + 92e^{5t} \\ (-4 + 14t + 21t^2)e^{-2t} + 46e^{5t}\end{array}\right]
+\end{aligned}
+$$
+
+гэж өгөгдөхийг олно.
+:::
+
+Төгсгөлд нь [(22)](#e5-7-22)-ын параметр вариацлах томьёо 3.5-р хэсгийн [Теорем 1](3-5.qmd#t3-5-1)-ийн, хоёрдугаар эрэмбийн шугаман
+
+[$$
+y'' + Py' + Qy = f(t) \tag{31}
+$$]{#e5-7-31}
+
+дифференциал тэгшитгэлийн параметр вариацлах томьёотой хэрхэн «нийцдэгийг» судалъя. $y = x_1$, $y' = x_1' = x_2$, $y'' = x_1'' = x_2'$ гэж бичвэл [(31)](#e5-7-31)-ийн нэг тэгшитгэл нь $x_1' = x_2$, $x_2' = -Qx_1 - Px_2 + f(t)$ шугаман системтэй, өөрөөр хэлбэл
+
+[$$
+\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t) \tag{32}
+$$]{#e5-7-32}
+
+системтэй эквивалент. Энд
+
+$$
+\mathbf{x} = \left[\begin{array}{c}x_1 \\ x_2\end{array}\right] = \left[\begin{array}{c}y \\ y'\end{array}\right], \quad \mathbf{P}(t) = \left[\begin{array}{rr}0 & 1 \\ -Q & -P\end{array}\right], \quad \mathbf{f}(t) = \left[\begin{array}{c}0 \\ f(t)\end{array}\right].
+$$
+
+[(31)](#e5-7-31)-д харгалзах нэгэн төрлийн $y'' + Py' + Qy = 0$ тэгшитгэлийн шугаман хамааралгүй $y_1$ ба $y_2$ хоёр шийд нь [(32)](#e5-7-32)-т харгалзах нэгэн төрлийн $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$ системийн шугаман хамааралгүй
+
+$$
+\mathbf{x}_1 = \left[\begin{array}{c}y_1 \\ y_1'\end{array}\right] \quad \text{ба} \quad \mathbf{x}_2 = \left[\begin{array}{c}y_2 \\ y_2'\end{array}\right]
+$$
+
+хоёр шийдийг өгнө. $\boldsymbol{\Phi} = [\,\mathbf{x}_1 \quad \mathbf{x}_2\,]$ суурь матрицын тодорхойлогч нь ердөө $y_1$ ба $y_2$ шийдийн
+
+$$
+W = \left|\begin{array}{cc}y_1 & y_2 \\ y_1' & y_2'\end{array}\right|
+$$
+
+вронскиан болохыг анзаар. Иймээс суурь матрицын урвуу нь
+
+$$
+\boldsymbol{\Phi}^{-1} = \frac{1}{W}\left[\begin{array}{rr}y_2' & -y_2 \\ -y_1' & y_1\end{array}\right].
+$$
+
+Тиймээс [(22)](#e5-7-22)-ын $\mathbf{x}_p = \boldsymbol{\Phi}\int \boldsymbol{\Phi}^{-1}\mathbf{f}\,dt$ параметр вариацлах томьёо
+
+$$
+\begin{aligned}
+\left[\begin{array}{c}y_p \\ y_p'\end{array}\right] &= \left[\begin{array}{cc}y_1 & y_2 \\ y_1' & y_2'\end{array}\right]\int \frac{1}{W}\left[\begin{array}{rr}y_2' & -y_2 \\ -y_1' & y_1\end{array}\right]\left[\begin{array}{c}0 \\ f\end{array}\right]\,dt \\
+&= \left[\begin{array}{cc}y_1 & y_2 \\ y_1' & y_2'\end{array}\right]\int \frac{1}{W}\left[\begin{array}{r}-y_2f \\ y_1f\end{array}\right]\,dt
+\end{aligned}
+$$
+
+болно. Энэ багана векторын нэгдүгээр байгуулагч нь
+
+$$
+y_p = [\,y_1 \quad y_2\,]\int \frac{1}{W}\left[\begin{array}{r}-y_2f \\ y_1f\end{array}\right]\,dt = -y_1\int \frac{y_2f}{W}\,dt + y_2\int \frac{y_1f}{W}\,dt.
+$$
+
+Эцэст нь үл хамаарах $t$ хувьсагчийг хаа сайгүй бичвэл энд баруун талд гарсан эцсийн үр дүн нь 3.5-р хэсгийн [(33)](3-5.qmd#e3-5-33)-ын параметр вариацлах томьёо мөн (гэхдээ тэнд үл хамаарах хувьсагчийг $x$-ээр тэмдэглэсэн).
+
+## 5.7 Бодлогууд {#s5-7-problems .unnumbered}
+
+::: {.to-ans}
+[Сонгосон бодлогын хариу →](ans-5.qmd#ans-5-7)
+:::
+
+*Тодорхойгүй коэффициентийн аргыг хэрэглэн Бодлого 1–14-ийн систем бүрийн тухайн шийдийг ол. Анхны нөхцөл өгөгдсөн бол тэдгээрийг хангах тухайн шийдийг ол. Штрих нь $t$-ээр авсан уламжлалыг тэмдэглэнэ.*
+
+**1.** $x' = x + 2y + 3$, $y' = 2x + y - 2$
+
+**2.** $x' = 2x + 3y + 5$, $y' = 2x + y - 2t$
+
+**3.** $x' = 3x + 4y$, $y' = 3x + 2y + t^2$; $x(0) = y(0) = 0$
+
+**4.** $x' = 4x + y + e^t$, $y' = 6x - y - e^t$; $x(0) = y(0) = 1$
+
+**5.** $x' = 6x - 7y + 10$, $y' = x - 2y - 2e^{-t}$
+
+**6.** $x' = 9x + y + 2e^t$, $y' = -8x - 2y + te^t$
+
+**7.** $x' = -3x + 4y + \sin t$, $y' = 6x - 5y$; $x(0) = 1$, $y(0) = 0$
+
+**8.** $x' = x - 5y + 2\sin t$, $y' = x - y - 3\cos t$
+
+**9.** $x' = x - 5y + \cos 2t$, $y' = x - y$
+
+**10.** $x' = x - 2y$, $y' = 2x - y + e^t\sin t$
+
+**11.** $x' = 2x + 4y + 2$, $y' = x + 2y + 3$; $x(0) = 1$, $y(0) = -1$
+
+**12.** $x' = x + y + 2t$, $y' = x + y - 2t$
+
+**13.** $x' = 2x + y + 2e^t$, $y' = x + 2y - 3e^t$
+
+**14.** $x' = 2x + y + 1$, $y' = 4x + 2y + e^{4t}$
+
+### Давстай устай хоёр сав {.unnumbered}
+
+*Бодлого 15, 16 нь [Жишээ 2](#ex5-7-2)-той төстэй боловч гурван савны оронд давстай устай ([Зураг 5.7.1](#f5-7-1)-ийн адил $V_1$ ба $V_2$ галлон эзэлхүүнтэй) хоёр савтай. Сав тус бүр анх цэвэр устай бөгөөд 1-р сав руу минутад $r$ галлон хурдтай орох урсгал нь галлонд $c_0$ фунт давсны агууламжтай. **(a)** $t$ минутын дараах хоёр савны $x_1(t)$ ба $x_2(t)$ давсны хэмжээг ол. **(b)** Сав тус бүрийн хязгаарын (урт хугацааны) давсны хэмжээг ол. **(c)** Сав тус бүрийн давсны агууламж 1 фунт/гал хүрэхэд хэр удахыг ол.* Тооны машин хэрэг болно.
+
+**15.** $V_1 = 100$, $V_2 = 200$, $r = 10$, $c_0 = 2$
+
+**16.** $V_1 = 200$, $V_2 = 100$, $r = 10$, $c_0 = 3$
+
+*Бодлого 17–34-т параметр вариацлах аргыг (магадгүй компьютерийн алгебрын системийг) ашиглан анхны нөхцөлтэй*
+
+$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} + \mathbf{f}(t), \quad \mathbf{x}(a) = \mathbf{x}_a
+$$
+
+*бодлогыг бод. Бодлого бүрд компьютерийн алгебрын системээр гаргасан $e^{\mathbf{A}t}$ матрицан экспонентийг өгөв.* Тооны машин хэрэг болно.
+
+**17.** $\mathbf{A} = \left[\begin{array}{rr}6 & -7 \\ 1 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}60 \\ 90\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \tfrac{1}{6}\left[\begin{array}{rr}-e^{-t} + 7e^{5t} & 7e^{-t} - 7e^{5t} \\ -e^{-t} + e^{5t} & 7e^{-t} - e^{5t}\end{array}\right]
+$$
+
+**18.** Бодлого 17-г $\mathbf{f}(t)$-г $\left[\begin{array}{r}100t \\ -50t\end{array}\right]$-ээр сольж давт.
+
+**19.** $\mathbf{A} = \left[\begin{array}{rr}1 & 2 \\ 2 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}180t \\ 90\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \tfrac{1}{5}\left[\begin{array}{rr}e^{-3t} + 4e^{2t} & -2e^{-3t} + 2e^{2t} \\ -2e^{-3t} + 2e^{2t} & 4e^{-3t} + e^{2t}\end{array}\right]
+$$
+
+**20.** Бодлого 19-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}75e^{2t} \\ 0\end{array}\right]$-ээр сольж давт.
+
+**21.** $\mathbf{A} = \left[\begin{array}{rr}4 & -1 \\ 5 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}18e^{2t} \\ 30e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \tfrac{1}{4}\left[\begin{array}{rr}-e^{-t} + 5e^{3t} & e^{-t} - e^{3t} \\ -5e^{-t} + 5e^{3t} & 5e^{-t} - e^{3t}\end{array}\right]
+$$
+
+**22.** Бодлого 21-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}28e^{-t} \\ 20e^{3t}\end{array}\right]$-ээр сольж давт.
+
+**23.** $\mathbf{A} = \left[\begin{array}{rr}3 & -1 \\ 9 & -3\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}7 \\ 5\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}3 \\ 5\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{cc}1 + 3t & -t \\ 9t & 1 - 3t\end{array}\right]
+$$
+
+**24.** Бодлого 23-ыг $\mathbf{f}(t) = \left[\begin{array}{c}0 \\ t^{-2}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}3 \\ 7\end{array}\right]$ гэж давт.
+
+**25.** $\mathbf{A} = \left[\begin{array}{rr}2 & -5 \\ 1 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}4t \\ 1\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{cc}\cos t + 2\sin t & -5\sin t \\ \sin t & \cos t - 2\sin t\end{array}\right]
+$$
+
+**26.** Бодлого 25-ыг $\mathbf{f}(t) = \left[\begin{array}{r}4\cos t \\ 6\sin t\end{array}\right]$ ба $\mathbf{x}(0) = \left[\begin{array}{r}3 \\ 5\end{array}\right]$ гэж давт.
+
+**27.** $\mathbf{A} = \left[\begin{array}{rr}2 & -4 \\ 1 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}36t^2 \\ 6t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{cc}1 + 2t & -4t \\ t & 1 - 2t\end{array}\right]
+$$
+
+**28.** Бодлого 27-г $\mathbf{f}(t) = \left[\begin{array}{c}4\ln t \\ t^{-1}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}1 \\ -1\end{array}\right]$ гэж давт.
+
+**29.** $\mathbf{A} = \left[\begin{array}{rr}0 & -1 \\ 1 & 0\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}\sec t \\ 0\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{rr}\cos t & -\sin t \\ \sin t & \cos t\end{array}\right]
+$$
+
+**30.** $\mathbf{A} = \left[\begin{array}{rr}0 & -2 \\ 2 & 0\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}t\cos 2t \\ t\sin 2t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{rr}\cos 2t & -\sin 2t \\ \sin 2t & \cos 2t\end{array}\right]
+$$
+
+**31.** $\mathbf{A} = \left[\begin{array}{rrr}1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 1\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 0 \\ 6e^t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^t & 2te^t & (3t + 2t^2)e^t \\ 0 & e^t & 2te^t \\ 0 & 0 & e^t\end{array}\right]
+$$
+
+**32.** $\mathbf{A} = \left[\begin{array}{rrr}1 & 3 & 4 \\ 0 & 1 & 3 \\ 0 & 0 & 2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 0 \\ 2e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^t & 3te^t & (-13 - 9t)e^t + 13e^{2t} \\ 0 & e^t & -3e^t + 3e^{2t} \\ 0 & 0 & e^{2t}\end{array}\right]
+$$
+
+**33.** $\mathbf{A} = \left[\begin{array}{rrrr}0 & 4 & 8 & 0 \\ 0 & 0 & 3 & 8 \\ 0 & 0 & 0 & 4 \\ 0 & 0 & 0 & 0\end{array}\right], \; \mathbf{f}(t) = 30\left[\begin{array}{c}t \\ t \\ t \\ t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0 \\ 0\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{cccc}1 & 4t & 8t + 6t^2 & 32t^2 + 8t^3 \\ 0 & 1 & 3t & 8t + 6t^2 \\ 0 & 0 & 1 & 4t \\ 0 & 0 & 0 & 1\end{array}\right]
+$$
+
+**34.** $\mathbf{A} = \left[\begin{array}{rrrr}0 & 4 & 8 & 0 \\ 0 & 0 & 0 & 8 \\ 0 & 0 & 2 & 4 \\ 0 & 0 & 0 & 2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 6t \\ 0 \\ e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 2 \\ 2 \\ 1\end{array}\right]$,
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{cccc}1 & 4t & 4(-1 + e^{2t}) & 16t(-1 + e^{2t}) \\ 0 & 1 & 0 & 4(-1 + e^{2t}) \\ 0 & 0 & e^{2t} & 4te^{2t} \\ 0 & 0 & 0 & e^{2t}\end{array}\right]
+$$
+
+## 5.7 Хэрэглээ. Параметр вариацлах аргыг автоматжуулах нь {#s5-7-app .unnumbered}
+
+(Компьютерийн хэрэгсэл ашигласан нэмэлт материал: [bit.ly/3vQJjvu](https://bit.ly/3vQJjvu).)
+
+[(28)](#e5-7-28)-ын параметр вариацлах томьёог хэрэглэх нь маш механик ажил тул компьютерийн алгебрын систем ашиглах нь ялангуяа тохиромжтой. Энэ хэсгийн [Жишээ 4](#ex5-7-4)-ийн үр дүнг шалгахад *Mathematica*-гийн дараах командуудыг ашигласан.
+
+```
+A = {{4,2}, {3,-1}};
+x0 ={{7}, {3}};
+f[t_] := {{-15 t Exp[-2t]},{-4 t Exp[-2t]}};
+exp[A_] := MatrixExp[A]
+x = exp[A*t].(x0 + Integrate[exp[-A*s].f[s], {s,0,t}])
+```
+
+### Одоо таны ээлж {.unnumbered}
+
+[5.6-р хэсгийн Хэрэглээнд](5-6.qmd#s5-6-app) үзүүлсэн матрицан экспонентийн командууд нь *Maple* ба MATLAB-ийн ижил төстэй тооцооллын үндэс болно. Дараа нь энэ хэсгийн Бодлого 17–34-ийн хариуг хялбархан шалгаж чадна.

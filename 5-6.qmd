@@ -1,0 +1,877 @@
+# 5.6 Матрицан экспонент ба шугаман систем {#s5-6 .unnumbered}
+
+$n \times n$ хэмжээтэй нэгэн төрлийн шугаман
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{1}
+$$]{#e5-6-1}
+
+системийн шийд векторуудыг ашиглан [(1)](#e5-6-1)-тэй холбоотой
+
+[$$
+\mathbf{X}' = \mathbf{A}\mathbf{X} \tag{1$'$}
+$$]{#e5-6-1p}
+
+*матрицан дифференциал тэгшитгэлийг* хангах $\mathbf{X} = \boldsymbol{\Phi}(t)$ квадрат матрицыг байгуулж болно. $\mathbf{x}_1(t)$, $\mathbf{x}_2(t)$, …, $\mathbf{x}_n(t)$ нь [(1)](#e5-6-1)-ийн шугаман хамааралгүй $n$ шийд гэж үзье. Тэгвэл эдгээр шийд векторыг багана вектороо болгосон $n \times n$ хэмжээтэй
+
+[$$
+\boldsymbol{\Phi}(t) = \begin{bmatrix} | & | & & | \\ \mathbf{x}_1(t) & \mathbf{x}_2(t) & \cdots & \mathbf{x}_n(t) \\ | & | & & | \end{bmatrix} \tag{2}
+$$]{#e5-6-2}
+
+матрицыг [(1)](#e5-6-1) системийн **суурь матриц** (fundamental matrix) гэнэ.
+
+## Суурь матрицан шийд {#s5-6-a .unnumbered}
+
+[(2)](#e5-6-2)-ын $\boldsymbol{\Phi}(t)$ суурь матрицын $\mathbf{x} = \mathbf{x}_j(t)$ багана вектор бүр $\mathbf{x}' = \mathbf{A}\mathbf{x}$ дифференциал тэгшитгэлийг хангах тул (матрицын үржвэрийн тодорхойлолтоос) $\mathbf{X} = \boldsymbol{\Phi}(t)$ матриц өөрөө $\mathbf{X}' = \mathbf{A}\mathbf{X}$ матрицан дифференциал тэгшитгэлийг хангана. Багана векторууд нь шугаман хамааралгүй тул $\boldsymbol{\Phi}(t)$ суурь матриц сингуляр биш, иймээс $\boldsymbol{\Phi}(t)^{-1}$ урвуу матрицтай гэж мөн гарна. Эсрэгээрээ, [(1′)](#e5-6-1p)-ийн сингуляр биш дурын $\boldsymbol{\Psi}(t)$ матрицан шийд нь [(1)](#e5-6-1)-ийг хангах шугаман хамааралгүй багана векторуудтай тул $\boldsymbol{\Psi}(t)$ нь [(1)](#e5-6-1) системийн суурь матриц болно.
+
+[(2)](#e5-6-2)-ын $\boldsymbol{\Phi}(t)$ суурь матрицаар $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн
+
+[$$
+\mathbf{x}(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + \cdots + c_n\mathbf{x}_n(t) \tag{3}
+$$]{#e5-6-3}
+
+ерөнхий шийдийг
+
+[$$
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\mathbf{c} \tag{4}
+$$]{#e5-6-4}
+
+хэлбэрээр бичиж болно. Энд $\mathbf{c} = [\,c_1 \quad c_2 \quad \cdots \quad c_n\,]^T$ нь дурын *тогтмол* вектор. $\boldsymbol{\Psi}(t)$ нь [(1)](#e5-6-1)-ийн өөр дурын суурь матриц бол $\boldsymbol{\Psi}(t)$-ийн багана вектор бүр $\boldsymbol{\Phi}(t)$-ийн багана векторуудын шугаман эвлүүлэг болох тул [(4)](#e5-6-4)-өөс, ямар нэг тогтмолуудаас тогтох $n \times n$ хэмжээтэй $\mathbf{C}$ матрицын хувьд
+
+[$$
+\boldsymbol{\Psi}(t) = \boldsymbol{\Phi}(t)\mathbf{C} \tag{4$'$}
+$$]{#e5-6-4p}
+
+гэж гарна.
+
+[(3)](#e5-6-3)-ын $\mathbf{x}(t)$ шийд өгөгдсөн
+
+[$$
+\mathbf{x}(0) = \mathbf{x}_0 \tag{5}
+$$]{#e5-6-5}
+
+анхны нөхцөлийг хангахын тулд [(4)](#e5-6-4)-ийн $\mathbf{c}$ коэффициентийн вектор $\boldsymbol{\Phi}(0)\mathbf{c} = \mathbf{x}_0$, өөрөөр хэлбэл
+
+[$$
+\mathbf{c} = \boldsymbol{\Phi}(0)^{-1}\mathbf{x}_0 \tag{6}
+$$]{#e5-6-6}
+
+байхад хангалттай. [(6)](#e5-6-6)-г [(4)](#e5-6-4)-д орлуулбал дараах теоремын дүгнэлт гарна.
+
+::: {#t5-6-1 .book-theorem}
+**Теорем 1. Суурь матрицан шийд**
+
+$\boldsymbol{\Phi}(t)$ нь нэгэн төрлийн шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матриц байг. Тэгвэл анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x}, \quad \mathbf{x}(0) = \mathbf{x}_0 \tag{7}
+$$]{#e5-6-7}
+
+бодлогын [цор ганц] шийд
+
+[$$
+\mathbf{x}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1}\mathbf{x}_0 \tag{8}
+$$]{#e5-6-8}
+
+гэж өгөгдөнө.
+:::
+
+$n \times n$ хэмжээтэй тогтмол коэффициентийн $\mathbf{A}$ матрицтай
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{9}
+$$]{#e5-6-9}
+
+системийн суурь матрицыг хэрхэн олохыг, наад зах нь $\mathbf{A}$ (заавал ялгаатай байх албагүй) $\lambda_1$, $\lambda_2$, …, $\lambda_n$ хувийн утгуудад харгалзах шугаман хамааралгүй $n$ хувийн векторын $\mathbf{v}_1$, $\mathbf{v}_2$, …, $\mathbf{v}_n$ бүрэн багцтай тохиолдолд, [5.2-р хэсэг](5-2.qmd) хэлж өгдөг. Энэ үед [(9)](#e5-6-9)-ийн харгалзах шийд векторууд $i = 1, 2, \ldots, n$-ийн хувьд
+
+$$
+\mathbf{x}_i(t) = \mathbf{v}_ie^{\lambda_it}
+$$
+
+гэж өгөгдөнө. Иймээс $\mathbf{x}_1$, $\mathbf{x}_2$, …, $\mathbf{x}_n$ шийдүүдийг багана вектороо болгосон $n \times n$ хэмжээтэй
+
+[$$
+\boldsymbol{\Phi}(t) = \begin{bmatrix} | & | & & | \\ \mathbf{v}_1e^{\lambda_1t} & \mathbf{v}_2e^{\lambda_2t} & \cdots & \mathbf{v}_ne^{\lambda_nt} \\ | & | & & | \end{bmatrix} \tag{10}
+$$]{#e5-6-10}
+
+матриц нь $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матриц болно.
+
+[(8)](#e5-6-8)-ыг хэрэглэхийн тулд $\boldsymbol{\Phi}(0)^{-1}$ урвуу матрицыг тооцоолж чаддаг байх ёстой. [5.1-р хэсэгт](5-1.qmd) тэмдэглэсэнчлэн сингуляр биш $2 \times 2$ хэмжээтэй
+
+$$
+\mathbf{A} = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+$$
+
+матрицын урвуу нь
+
+[$$
+\mathbf{A}^{-1} = \frac{1}{\Delta}\left[\begin{array}{rr}d & -b \\ -c & a\end{array}\right], \tag{11}
+$$]{#e5-6-11}
+
+энд $\Delta = \det(\mathbf{A}) = ad - bc \neq 0$. Сингуляр биш $3 \times 3$ хэмжээтэй $\mathbf{A} = [a_{ij}]$ матрицын урвуу
+
+[$$
+\mathbf{A}^{-1} = \frac{1}{\Delta}\begin{bmatrix} +A_{11} & -A_{12} & +A_{13} \\ -A_{21} & +A_{22} & -A_{23} \\ +A_{31} & -A_{32} & +A_{33} \end{bmatrix}^T \tag{12}
+$$]{#e5-6-12}
+
+гэж өгөгдөнө. Энд $\Delta = \det(\mathbf{A}) \neq 0$ бөгөөд $A_{ij}$ нь $\mathbf{A}$-гийн $i$-р мөр, $j$-р баганыг хасахад гарах $2 \times 2$ дэд матрицын тодорхойлогчийг тэмдэглэнэ. ([(12)](#e5-6-12) дахь *хөрвүүлэлтийн* $T$ тэмдгийг мартаж болохгүй.) [(12)](#e5-6-12)-ын томьёо $n \times n$ матрицад өргөтгөхөд ч хүчинтэй боловч практикт том матрицын урвууг ихэвчлэн мөрөөр хялбарчлах аргаар (шугаман алгебрын дурын номыг үз) эсвэл тооны машин, компьютерийн алгебрын системээр тооцоолдог.
+
+::: {#ex5-6-1 .book-example}
+**Жишээ 1.**
+
+[$$
+\begin{aligned}
+x' &= 4x + 2y, \\
+y' &= 3x - y
+\end{aligned} \tag{13}
+$$]{#e5-6-13}
+
+системийн суурь матрицыг олж, улмаар түүнийг ашиглан [(13)](#e5-6-13)-ын $x(0) = 1$, $y(0) = -1$ анхны нөхцөлийг хангах шийдийг ол.
+
+**Бодолт.** 5.2-р хэсгийн [Жишээ 1](5-2.qmd#ex5-2-1)-д олсон шугаман хамааралгүй
+
+$$
+\mathbf{x}_1(t) = \left[\begin{array}{r}e^{-2t} \\ -3e^{-2t}\end{array}\right] \quad \text{ба} \quad \mathbf{x}_2(t) = \left[\begin{array}{r}2e^{5t} \\ e^{5t}\end{array}\right]
+$$
+
+шийдүүд
+
+[$$
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right] \tag{14}
+$$]{#e5-6-14}
+
+суурь матрицыг өгнө. Тэгвэл
+
+$$
+\boldsymbol{\Phi}(0) = \left[\begin{array}{rr}1 & 2 \\ -3 & 1\end{array}\right]
+$$
+
+бөгөөд [(11)](#e5-6-11)-ийн томьёо
+
+[$$
+\boldsymbol{\Phi}(0)^{-1} = \frac{1}{7}\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right] \tag{15}
+$$]{#e5-6-15}
+
+урвуу матрицыг өгнө. Иймээс [(8)](#e5-6-8)-ын томьёогоор
+
+$$
+\begin{aligned}
+\mathbf{x}(t) &= \left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right]\left(\frac{1}{7}\right)\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right]\left[\begin{array}{r}1 \\ -1\end{array}\right] \\
+&= \left(\frac{1}{7}\right)\left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right]\left[\begin{array}{r}3 \\ 2\end{array}\right]
+\end{aligned}
+$$
+
+шийд гарах тул
+
+$$
+\mathbf{x}(t) = \frac{1}{7}\left[\begin{array}{r}3e^{-2t} + 4e^{5t} \\ -9e^{-2t} + 2e^{5t}\end{array}\right].
+$$
+
+Ийнхүү анхны нөхцөлтэй анхны бодлогын шийд нь
+
+$$
+x(t) = \tfrac{3}{7}e^{-2t} + \tfrac{4}{7}e^{5t}, \quad y(t) = -\tfrac{9}{7}e^{-2t} + \tfrac{2}{7}e^{5t}.
+$$
+:::
+
+**Тайлбар.** Суурь матрицын аргын нэг давуу тал нь энэ: $\boldsymbol{\Phi}(t)$ суурь матриц ба $\boldsymbol{\Phi}(0)^{-1}$ урвуу матрицыг нэгэнт мэдсэн бол өөр өөр анхны нөхцөлд харгалзах шийдүүдийг матрицын үржвэрээр хурдан тооцоолж чадна. Жишээ нь [(13)](#e5-6-13) системийн шинэ $x(0) = 77$, $y(0) = 49$ анхны нөхцөлийг хангах шийдийг хайж байна гэж үзье. Тэгвэл [(14)](#e5-6-14) ба [(15)](#e5-6-15)-ыг [(8)](#e5-6-8)-д орлуулахад шинэ тухайн
+
+$$
+\begin{aligned}
+\mathbf{x}(t) &= \frac{1}{7}\left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right]\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right]\left[\begin{array}{r}77 \\ 49\end{array}\right] \\
+&= \frac{1}{7}\left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right]\left[\begin{array}{r}-21 \\ 280\end{array}\right] = \left[\begin{array}{r}-3e^{-2t} + 80e^{5t} \\ 9e^{-2t} + 40e^{5t}\end{array}\right]
+\end{aligned}
+$$
+
+шийд гарна.
+
+## Экспоненциал матриц {#s5-6-b .unnumbered}
+
+Одоо тогтмол коэффициенттэй шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матрицыг $\mathbf{A}$ коэффициентийн матрицаас шууд, өөрөөр хэлбэл эхлээд өмнөх хэсгүүдийн аргаар шугаман хамааралгүй шийд векторуудын багцыг олохгүйгээр байгуулах боломжийг авч үзье.
+
+Экспоненциал функцүүд шугаман дифференциал тэгшитгэл ба системийн шийдэд гол үүрэгтэйг бид үзсэн: $x' = kx$ скаляр тэгшитгэлийн $x(t) = x_0e^{kt}$ шийдээс эхлээд, коэффициентийн $\mathbf{A}$ матриц нь $\mathbf{v}$ хувийн вектор харгалзах $\lambda$ хувийн утгатай шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн $\mathbf{x}(t) = \mathbf{v}e^{\lambda t}$ вектор шийд хүртэл. Одоо матрицын экспонентийг,
+
+$$
+\mathbf{X}(t) = e^{\mathbf{A}t}
+$$
+
+нь $n \times n$ хэмжээтэй $\mathbf{A}$ коэффициентийн матрицтай
+
+$$
+\mathbf{X}' = \mathbf{A}\mathbf{X}
+$$
+
+матрицан дифференциал тэгшитгэлийн матрицан шийд байхаар тодорхойлно. Энэ нь ердийн $x(t) = e^{at}$ экспоненциал функц нэгдүгээр эрэмбийн $x' = ax$ дифференциал тэгшитгэлийн скаляр шийд байдагтай адилтгал юм.
+
+$z$ комплекс тооны $e^z$ экспонентийг ([3.3-р хэсгийн](3-3.qmd#s3-3-e) адил) экспоненциал
+
+[$$
+e^z = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \cdots + \frac{z^n}{n!} + \cdots \tag{16}
+$$]{#e5-6-16}
+
+цуваагаар тодорхойлж болно. Үүнтэй адилаар, $\mathbf{A}$ нь $n \times n$ матриц бол $e^{\mathbf{A}}$ **экспоненциал матриц** гэж
+
+[$$
+e^{\mathbf{A}} = \mathbf{I} + \mathbf{A} + \frac{\mathbf{A}^2}{2!} + \cdots + \frac{\mathbf{A}^n}{n!} + \cdots \tag{17}
+$$]{#e5-6-17}
+
+цуваагаар тодорхойлогдох $n \times n$ матрицыг хэлнэ. Энд $\mathbf{I}$ нэгж матриц. (Экспоненциал цувааг комплекс тооны төдийгүй бүр матрицын экспонентийг тодорхойлоход ашиглаж болдог нь гайхалтай.) [(17)](#e5-6-17)-гийн баруун талын төгсгөлгүй цувааны утга
+
+[$$
+\sum_{n=0}^{\infty}\frac{\mathbf{A}^n}{n!} = \lim_{k \to \infty}\left(\sum_{n=0}^{k}\frac{\mathbf{A}^n}{n!}\right) \tag{18}
+$$]{#e5-6-18}
+
+гэж өгөгдөнө. Энд $\mathbf{A}^0 = \mathbf{I}$, $\mathbf{A}^2 = \mathbf{A}\mathbf{A}$, $\mathbf{A}^3 = \mathbf{A}\mathbf{A}^2$ гэх мэт; индукцээр $n \geqq 0$ бол $\mathbf{A}^{n+1} = \mathbf{A}\mathbf{A}^n$. [(18)](#e5-6-18)-ын хязгаар $n \times n$ хэмжээтэй $\mathbf{A}$ квадрат матриц бүрийн хувьд оршин байдгийг харуулж болно. Өөрөөр хэлбэл $e^{\mathbf{A}}$ экспоненциал матриц квадрат $\mathbf{A}$ матриц бүрд ([(17)](#e5-6-17)-гоор) тодорхойлогдоно.
+
+::: {#ex5-6-2 .book-example}
+**Жишээ 2.** $2 \times 2$ хэмжээтэй диагональ
+
+$$
+\mathbf{A} = \begin{bmatrix} a & 0 \\ 0 & b \end{bmatrix}
+$$
+
+матрицыг авч үзье. Тэгвэл бүхэл $n \geqq 1$ бүрийн хувьд
+
+$$
+\mathbf{A}^n = \begin{bmatrix} a^n & 0 \\ 0 & b^n \end{bmatrix}
+$$
+
+болох нь илт. Иймээс
+
+$$
+\begin{aligned}
+e^{\mathbf{A}} &= \mathbf{I} + \mathbf{A} + \frac{\mathbf{A}^2}{2!} + \cdots \\
+&= \left[\begin{array}{rr}1 & 0 \\ 0 & 1\end{array}\right] + \left[\begin{array}{cc}a & 0 \\ 0 & b\end{array}\right] + \left[\begin{array}{cc}a^2/2! & 0 \\ 0 & b^2/2!\end{array}\right] + \cdots \\
+&= \left[\begin{array}{cc}1 + a + a^2/2! + \cdots & 0 \\ 0 & 1 + b + b^2/2! + \cdots\end{array}\right]
+\end{aligned}
+$$
+
+гэж гарна. Ийнхүү
+
+$$
+e^{\mathbf{A}} = \begin{bmatrix} e^a & 0 \\ 0 & e^b \end{bmatrix}
+$$
+
+тул $2 \times 2$ хэмжээтэй *диагональ* $\mathbf{A}$ матрицын экспонент нь $\mathbf{A}$-гийн диагоналийн элемент бүрийг экспонентлоход л гарна.
+:::
+
+[Жишээ 2](#ex5-6-2)-ын $2 \times 2$ үр дүнгийн $n \times n$ адилтгалыг яг ийм аргаар тогтооно. $n \times n$ хэмжээтэй диагональ
+
+[$$
+\mathbf{D} = \begin{bmatrix} a_1 & 0 & \cdots & 0 \\ 0 & a_2 & \cdots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \cdots & a_n \end{bmatrix} \tag{19}
+$$]{#e5-6-19}
+
+матрицын экспонент нь $\mathbf{D}$-гийн диагоналийн элемент бүрийг экспонентлоход гарах $n \times n$ хэмжээтэй диагональ
+
+[$$
+e^{\mathbf{D}} = \begin{bmatrix} e^{a_1} & 0 & \cdots & 0 \\ 0 & e^{a_2} & \cdots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \cdots & e^{a_n} \end{bmatrix} \tag{20}
+$$]{#e5-6-20}
+
+матриц юм.
+
+$e^{\mathbf{A}}$ экспоненциал матриц нь скаляр илтгэгчийн тохиолдлоос танил экспоненциал харьцаануудын ихэнхийг хангадаг. Жишээлбэл, $\mathbf{0}$ нь $n \times n$ хэмжээтэй тэг матриц бол [(17)](#e5-6-17)-гоос
+
+[$$
+e^{\mathbf{0}} = \mathbf{I}, \tag{21}
+$$]{#e5-6-21}
+
+өөрөөр хэлбэл $n \times n$ хэмжээтэй нэгж матриц гарна. Байр сэлгэдэг (коммутатив) $n \times n$ матрицуудын хувьд илтгэгчийн хэрэгтэй нэгэн хууль биелдгийг Бодлого 31-д харуулахыг танаас хүснэ:
+
+[$$
+\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A} \quad \text{бол} \quad e^{\mathbf{A}+\mathbf{B}} = e^{\mathbf{A}}e^{\mathbf{B}}. \tag{22}
+$$]{#e5-6-22}
+
+Бодлого 32-т
+
+[$$
+\left(e^{\mathbf{A}}\right)^{-1} = e^{-\mathbf{A}} \tag{23}
+$$]{#e5-6-23}
+
+гэж дүгнэхийг танаас хүснэ. Тухайлбал, $n \times n$ хэмжээтэй $\mathbf{A}$ матриц бүрийн хувьд $e^{\mathbf{A}}$ матриц сингуляр биш (энэ нь бүх $z$-ийн хувьд $e^z \neq 0$ байдгийг санагдуулна). Эндээс энгийн шугаман алгебраар $e^{\mathbf{A}}$-гийн багана векторууд үргэлж шугаман хамааралгүй гэж гарна.
+
+$t$ нь скаляр хувьсагч бол [(17)](#e5-6-17)-д $\mathbf{A}$-г $\mathbf{A}t$-ээр орлуулахад
+
+[$$
+e^{\mathbf{A}t} = \mathbf{I} + \mathbf{A}t + \mathbf{A}^2\frac{t^2}{2!} + \cdots + \mathbf{A}^n\frac{t^n}{n!} + \cdots \tag{24}
+$$]{#e5-6-24}
+
+гарна. (Мэдээж $\mathbf{A}t$ нь $\mathbf{A}$-гийн элемент бүрийг $t$-ээр үржүүлэхэд л гарна.)
+
+::: {#ex5-6-3 .book-example}
+**Жишээ 3.** Хэрэв
+
+$$
+\mathbf{A} = \left[\begin{array}{rrr}0 & 3 & 4 \\ 0 & 0 & 6 \\ 0 & 0 & 0\end{array}\right]
+$$
+
+бол
+
+$$
+\mathbf{A}^2 = \left[\begin{array}{rrr}0 & 0 & 18 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{array}\right] \quad \text{ба} \quad \mathbf{A}^3 = \left[\begin{array}{rrr}0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{array}\right]
+$$
+
+тул $n \geqq 3$ үед $\mathbf{A}^n = \mathbf{0}$. Иймээс [(24)](#e5-6-24)-өөс
+
+$$
+\begin{aligned}
+e^{\mathbf{A}t} &= \mathbf{I} + \mathbf{A}t + \tfrac{1}{2}\mathbf{A}^2t^2 \\
+&= \left[\begin{array}{rrr}1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{array}\right] + \left[\begin{array}{rrr}0 & 3 & 4 \\ 0 & 0 & 6 \\ 0 & 0 & 0\end{array}\right]t + \tfrac{1}{2}\left[\begin{array}{rrr}0 & 0 & 18 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{array}\right]t^2,
+\end{aligned}
+$$
+
+өөрөөр хэлбэл
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}1 & 3t & 4t + 9t^2 \\ 0 & 1 & 6t \\ 0 & 0 & 1\end{array}\right]
+$$
+
+гэж гарна.
+:::
+
+**Тайлбар.** Ямар нэг эерэг бүхэл $n$-ийн хувьд $\mathbf{A}^n = \mathbf{0}$ бол [(24)](#e5-6-24)-ийн экспоненциал цуваа төгсгөлөг тооны гишүүний дараа тасрах тул $e^{\mathbf{A}}$ (эсвэл $e^{\mathbf{A}t}$) экспоненциал матрицыг Жишээ 3-ын адил амархан тооцоолно. Ийм, ямар нэг зэрэг нь тэг болдог матрицыг **нильпотент** гэнэ.
+
+::: {#ex5-6-4 .book-example}
+**Жишээ 4.** Хэрэв
+
+$$
+\mathbf{A} = \left[\begin{array}{rrr}2 & 3 & 4 \\ 0 & 2 & 6 \\ 0 & 0 & 2\end{array}\right]
+$$
+
+бол
+
+$$
+\mathbf{A} = \left[\begin{array}{rrr}2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2\end{array}\right] + \left[\begin{array}{rrr}0 & 3 & 4 \\ 0 & 0 & 6 \\ 0 & 0 & 0\end{array}\right] = \mathbf{D} + \mathbf{B}.
+$$
+
+Энд $\mathbf{D} = 2\mathbf{I}$ нь диагональ матриц, $\mathbf{B}$ нь [Жишээ 3](#ex5-6-3)-ын нильпотент матриц. Иймээс [(20)](#e5-6-20) ба [(22)](#e5-6-22)-оос
+
+$$
+e^{\mathbf{A}t} = e^{(\mathbf{D}+\mathbf{B})t} = e^{\mathbf{D}t}e^{\mathbf{B}t} = \left[\begin{array}{ccc}e^{2t} & 0 & 0 \\ 0 & e^{2t} & 0 \\ 0 & 0 & e^{2t}\end{array}\right]\left[\begin{array}{ccc}1 & 3t & 4t + 9t^2 \\ 0 & 1 & 6t \\ 0 & 0 & 1\end{array}\right],
+$$
+
+ийнхүү
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^{2t} & 3te^{2t} & (4t + 9t^2)e^{2t} \\ 0 & e^{2t} & 6te^{2t} \\ 0 & 0 & e^{2t}\end{array}\right]
+$$
+
+гарна.
+:::
+
+## Матрицан экспонентийн шийд {#s5-6-c .unnumbered}
+
+[(24)](#e5-6-24)-ийн цувааг гишүүнчлэн дифференциалчилж болдог бөгөөд үр дүн нь
+
+$$
+\frac{d}{dt}\left(e^{\mathbf{A}t}\right) = \mathbf{A} + \mathbf{A}^2t + \mathbf{A}^3\frac{t^2}{2!} + \cdots = \mathbf{A}\left(\mathbf{I} + \mathbf{A}t + \mathbf{A}^2\frac{t^2}{2!} + \cdots\right),
+$$
+
+өөрөөр хэлбэл энгийн анализын $D_t\left(e^{kt}\right) = ke^{kt}$ томьёотой адилтгах
+
+[$$
+\frac{d}{dt}\left(e^{\mathbf{A}t}\right) = \mathbf{A}e^{\mathbf{A}t}. \tag{25}
+$$]{#e5-6-25}
+
+Ийнхүү матриц утгат
+
+$$
+\mathbf{X}(t) = e^{\mathbf{A}t}
+$$
+
+функц
+
+$$
+\mathbf{X}' = \mathbf{A}\mathbf{X}
+$$
+
+матрицан дифференциал тэгшитгэлийг хангана. $e^{\mathbf{A}t}$ матриц сингуляр биш тул *$e^{\mathbf{A}t}$ матрицан экспонент нь шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матриц* болно. Тухайлбал, энэ нь $\mathbf{X}(0) = \mathbf{I}$ байх *тэр* $\mathbf{X}(t)$ суурь матриц юм. Иймээс Теорем 1-ээс дараах үр дүн мөрдөнө.
+
+::: {#t5-6-2 .book-theorem}
+**Теорем 2. Матрицан экспонентийн шийд**
+
+$\mathbf{A}$ нь $n \times n$ матриц бол анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x}, \quad \mathbf{x}(0) = \mathbf{x}_0 \tag{26}
+$$]{#e5-6-26}
+
+бодлогын шийд
+
+[$$
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0 \tag{27}
+$$]{#e5-6-27}
+
+гэж өгөгдөх бөгөөд энэ шийд цор ганц.
+:::
+
+Ийнхүү нэгэн төрлийн шугаман системийг бодох нь экспоненциал матрицыг тооцоолох ажилд шилжинэ. Эсрэгээрээ, шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн $\boldsymbol{\Phi}(t)$ суурь матрицыг аль хэдийн мэддэг бол $e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\mathbf{C}$ ([(4′)](#e5-6-4p)-ээр) ба $e^{\mathbf{A} \cdot 0} = e^{\mathbf{0}} = \mathbf{I}$ (нэгж матриц) гэдгээс
+
+[$$
+e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \tag{28}
+$$]{#e5-6-28}
+
+гарна. Тиймээс шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийг бодож $e^{\mathbf{A}t}$ матрицан экспонентийг олж болно.
+
+::: {#ex5-6-5 .book-example}
+**Жишээ 5.** [Жишээ 1](#ex5-6-1)-д
+
+$$
+\mathbf{A} = \left[\begin{array}{rr}4 & 2 \\ 3 & -1\end{array}\right]
+$$
+
+матрицтай $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матриц нь
+
+$$
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right], \quad \boldsymbol{\Phi}(0)^{-1} = \tfrac{1}{7}\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right]
+$$
+
+болохыг олсон. Иймээс [(28)](#e5-6-28)-аас
+
+$$
+\begin{aligned}
+e^{\mathbf{A}t} &= \tfrac{1}{7}\left[\begin{array}{rr}e^{-2t} & 2e^{5t} \\ -3e^{-2t} & e^{5t}\end{array}\right]\left[\begin{array}{rr}1 & -2 \\ 3 & 1\end{array}\right] \\
+&= \tfrac{1}{7}\left[\begin{array}{cc}e^{-2t} + 6e^{5t} & -2e^{-2t} + 2e^{5t} \\ -3e^{-2t} + 3e^{5t} & 6e^{-2t} + e^{5t}\end{array}\right].
+\end{aligned}
+$$
+:::
+
+::: {#ex5-6-6 .book-example}
+**Жишээ 6.** Экспоненциал матриц ашиглан анхны нөхцөлтэй
+
+[$$
+\mathbf{x}' = \left[\begin{array}{rrr}2 & 3 & 4 \\ 0 & 2 & 6 \\ 0 & 0 & 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}19 \\ 29 \\ 39\end{array}\right] \tag{29}
+$$]{#e5-6-29}
+
+бодлогыг бод.
+
+**Бодолт.** [(29)](#e5-6-29)-ийн $\mathbf{A}$ коэффициентийн матриц $(2 - \lambda)^3 = 0$ характеристик тэгшитгэлтэй, иймээс гурав давхардсан $\lambda = 2, 2, 2$ хувийн утгатай нь илт. Хувийн векторын
+
+$$
+(\mathbf{A} - 2\mathbf{I})\mathbf{v} = \left[\begin{array}{rrr}0 & 3 & 4 \\ 0 & 0 & 6 \\ 0 & 0 & 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right]
+$$
+
+тэгшитгэл (тогтмол үржигдэхүүний нарийвчлалтайгаар) ганцхан $\mathbf{v} = [\,1 \quad 0 \quad 0\,]^T$ шийдтэйг харахад амархан. Ийнхүү $\lambda = 2$ хувийн утгад ганцхан хувийн вектор харгалзах тул суурь матрицад шаардлагатай шугаман хамааралгүй гурван шийд хараахан байхгүй. Гэвч $\mathbf{A}$ нь [Жишээ 4](#ex5-6-4)-т
+
+$$
+e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^{2t} & 3te^{2t} & (4t + 9t^2)e^{2t} \\ 0 & e^{2t} & 6te^{2t} \\ 0 & 0 & e^{2t}\end{array}\right]
+$$
+
+матрицан экспонентийг нь тооцоолсон мөнөөх матриц болохыг анзаарна. Иймээс Теорем 2-ыг ашиглавал [(29)](#e5-6-29)-ийн анхны нөхцөлтэй бодлогын шийд нь
+
+$$
+\begin{aligned}
+\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}(0) &= \left[\begin{array}{ccc}e^{2t} & 3te^{2t} & (4t + 9t^2)e^{2t} \\ 0 & e^{2t} & 6te^{2t} \\ 0 & 0 & e^{2t}\end{array}\right]\left[\begin{array}{r}19 \\ 29 \\ 39\end{array}\right] \\
+&= \left[\begin{array}{c}(19 + 243t + 351t^2)e^{2t} \\ (29 + 234t)e^{2t} \\ 39e^{2t}\end{array}\right].
+\end{aligned}
+$$
+:::
+
+**Тайлбар.** Жишээ 6-гийн мөнөөх тухайн $\mathbf{x}(t)$ шийдийг [5.5-р хэсгийн](5-5.qmd) ерөнхийлсөн хувийн векторын аргаар ч олж болно. Эхлээд $\mathbf{A}$ матрицын гурав давхардсан $\lambda = 2$ хувийн утгад харгалзах ерөнхийлсөн хувийн векторуудын
+
+$$
+\mathbf{v}_1 = \left[\begin{array}{c}18 \\ 0 \\ 0\end{array}\right], \quad \mathbf{v}_2 = \left[\begin{array}{c}4 \\ 6 \\ 0\end{array}\right], \quad \mathbf{v}_3 = \left[\begin{array}{c}0 \\ 0 \\ 1\end{array}\right]
+$$
+
+хэлхээг олно. Дараа нь (5.5-р хэсгийн [(27)](5-5.qmd#e5-5-27)-г ашиглан) [(29)](#e5-6-29)-ийн $\mathbf{x}' = \mathbf{A}\mathbf{x}$ дифференциал тэгшитгэлийн шугаман хамааралгүй
+
+$$
+\mathbf{x}_1(t) = \mathbf{v}_1e^{2t}, \quad \mathbf{x}_2(t) = (\mathbf{v}_1t + \mathbf{v}_2)e^{2t}, \quad \mathbf{x}_3(t) = \left(\tfrac{1}{2}\mathbf{v}_1t^2 + \mathbf{v}_2t + \mathbf{v}_3\right)e^{2t}
+$$
+
+шийдүүдийг бүрдүүлнэ. Сүүлийн алхам нь тухайн $\mathbf{x}(t) = c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) + c_3\mathbf{x}_3(t)$ шийд [(29)](#e5-6-29)-ийн анхны нөхцөлийг хангахаар $c_1$, $c_2$, $c_3$ коэффициентийн утгыг тодорхойлох явдал. Ялангуяа $e^{\mathbf{A}t}$ матрицан экспонент бэлэн байвал (жишээ нь компьютерийн алгебрын системээс) Жишээ 6-д үзүүлсэн арга ерөнхийлсөн хувийн векторын аргаас илүү «тооцооллын хувьд хэвшмэл» байж болох нь одоо тодорхой болсон биз.
+
+## Ерөнхий матрицан экспонент {#s5-6-d .unnumbered}
+
+[Жишээ 4](#ex5-6-4)-т хийсэн ([Жишээ 6](#ex5-6-6)-д ашигласан) $e^{\mathbf{A}t}$-ийн харьцангуй энгийн тооцоолол нь, хэрэв
+
+$$
+\mathbf{A} = \left[\begin{array}{rrr}2 & 3 & 4 \\ 0 & 2 & 6 \\ 0 & 0 & 2\end{array}\right]
+$$
+
+бол $\mathbf{A} - 2\mathbf{I}$ нильпотент гэсэн ажиглалтад үндэслэсэн:
+
+[$$
+(\mathbf{A} - 2\mathbf{I})^3 = \left[\begin{array}{rrr}0 & 3 & 4 \\ 0 & 0 & 6 \\ 0 & 0 & 0\end{array}\right]^3 = \left[\begin{array}{rrr}0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{array}\right] = \mathbf{0}. \tag{30}
+$$]{#e5-6-30}
+
+Гурав давхардсан $r$ хувийн утгатай дурын $3 \times 3$ хэмжээтэй $\mathbf{A}$ матрицын хувьд ч үүнтэй төстэй үр дүн биелнэ; энэ үед түүний характеристик тэгшитгэл $(\lambda - r)^3 = 0$ болж хялбарчлагдана. Ийм матрицын хувьд [(30)](#e5-6-30)-ынхтой төстэй шууд тооцоолол
+
+[$$
+(\mathbf{A} - r\mathbf{I})^3 = \mathbf{0} \tag{31}
+$$]{#e5-6-31}
+
+болохыг харуулна. (Энэ үр дүн нь матриц бүр өөрийн характеристик тэгшитгэлийг хангадаг гэсэн, гүнзгийрүүлсэн шугаман алгебрын Кэли–Гамильтоны теоремын тухайн тохиолдол юм.) Ийнхүү $\mathbf{A} - r\mathbf{I}$ матриц нильпотент бөгөөд эндээс
+
+[$$
+\small
+e^{\mathbf{A}t} = e^{(r\mathbf{I}+\mathbf{A}-r\mathbf{I})t} = e^{r\mathbf{I}t} \cdot e^{(\mathbf{A}-r\mathbf{I})t} = e^{rt}\mathbf{I} \cdot \left[\mathbf{I} + (\mathbf{A} - r\mathbf{I})t + \tfrac{1}{2}(\mathbf{A} - r\mathbf{I})^2t^2\right] \tag{32}
+$$]{#e5-6-32}
+
+гэж гарна; энд экспоненциал цуваа [(31)](#e5-6-31)-ийн улмаас тасарна. Ийм замаар ганцхан хувийн утгатай дурын квадрат матрицын $e^{\mathbf{A}t}$ матрицан экспонентийг нэлээд амархан тооцоолж болно.
+
+[(32)](#e5-6-32)-ын тооцоолол нь $n \times n$ хэмжээтэй ямар ч $\mathbf{A}$ матрицын $e^{\mathbf{A}t}$-г тооцоолох аргыг санал болгоно. [5.5-р хэсэгт](5-5.qmd) үзсэнээр $\mathbf{A}$ нь шугаман хамааралгүй $n$ ерөнхийлсөн хувийн вектортой: $\mathbf{u}_1$, $\mathbf{u}_2$, …, $\mathbf{u}_n$. Ерөнхийлсөн хувийн вектор $\mathbf{u}$ бүр $\mathbf{A}$-гийн нэг $\lambda$ хувийн утгад харгалзах бөгөөд
+
+[$$
+(\mathbf{A} - \lambda\mathbf{I})^r\mathbf{u} = \mathbf{0} \quad \text{боловч} \quad (\mathbf{A} - \lambda\mathbf{I})^{r-1}\mathbf{u} \neq \mathbf{0} \tag{33}
+$$]{#e5-6-33}
+
+байх $r \geqq 1$ *эрэмбэтэй*. ($r = 1$ бол $\mathbf{u}$ нь $\mathbf{A}\mathbf{u} = \lambda\mathbf{u}$ байх ердийн хувийн вектор.)
+
+$e^{\mathbf{A}t}$-г илээр хараахан мэдэхгүй байсан ч $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{u}$ функцийг авч үзэж болно. Энэ нь $e^{\mathbf{A}t}$-ийн багана векторуудын шугаман эвлүүлэг, иймээс $\mathbf{x}(0) = \mathbf{u}$ байх шугаман $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн шийд юм. Үнэхээр ч $\mathbf{x}$-ийг $\mathbf{A}$, $\mathbf{u}$, $\lambda$, $r$-ээр илээр тооцоолж болно:
+
+$$
+\begin{aligned}
+\mathbf{x}(t) &= e^{\mathbf{A}t}\mathbf{u} = e^{(\lambda\mathbf{I}+\mathbf{A}-\lambda\mathbf{I})t}\mathbf{u} = e^{\lambda\mathbf{I}t}e^{(\mathbf{A}-\lambda\mathbf{I})t}\mathbf{u} \\
+&= e^{\lambda t}\mathbf{I}\left[\mathbf{I} + (\mathbf{A} - \lambda\mathbf{I})t + \cdots + (\mathbf{A} - \lambda\mathbf{I})^{r-1}\frac{t^{r-1}}{(r-1)!} + \cdots\right]\mathbf{u}
+\end{aligned}
+$$
+
+тул [(33)](#e5-6-33) ба $e^{\lambda\mathbf{I}t} = e^{\lambda t}\mathbf{I}$ гэдгийг ашиглавал
+
+[$$
+\begin{aligned}
+\mathbf{x}(t) = e^{\lambda t}\bigg[\mathbf{u} &+ (\mathbf{A} - \lambda\mathbf{I})\mathbf{u}t + (\mathbf{A} - \lambda\mathbf{I})^2\mathbf{u}\frac{t^2}{2!} + \cdots \\
+&+ (\mathbf{A} - \lambda\mathbf{I})^{r-1}\mathbf{u}\frac{t^{r-1}}{(r-1)!}\bigg]
+\end{aligned} \tag{34}
+$$]{#e5-6-34}
+
+гарна.
+
+Хэрэв $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн шугаман хамааралгүй $\mathbf{x}_1(t)$, $\mathbf{x}_2(t)$, …, $\mathbf{x}_n(t)$ шийдүүдийг шугаман хамааралгүй $\mathbf{u}_1$, $\mathbf{u}_2$, …, $\mathbf{u}_n$ ерөнхийлсөн хувийн векторуудаар [(34)](#e5-6-34)-ийг ашиглан тооцоолсон бол $n \times n$ хэмжээтэй
+
+[$$
+\boldsymbol{\Phi}(t) = [\,\mathbf{x}_1(t) \quad \mathbf{x}_2(t) \quad \cdots \quad \mathbf{x}_n(t)\,] \tag{35}
+$$]{#e5-6-35}
+
+матриц нь $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн суурь матриц болно. Эцэст нь тодорхой $\mathbf{X}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1}$ суурь матриц $\mathbf{X}(0) = \mathbf{I}$ анхны нөхцөлийг хангах тул хайж буй $e^{\mathbf{A}t}$ матрицан экспонент юм. Ингээд бид дараах теоремын баталгааг тоймлон харууллаа.
+
+::: {#t5-6-3 .book-theorem}
+**Теорем 3. $e^{\mathbf{A}t}$-г тооцоолох нь**
+
+$\mathbf{u}_1$, $\mathbf{u}_2$, …, $\mathbf{u}_n$ нь $n \times n$ хэмжээтэй $\mathbf{A}$ матрицын шугаман хамааралгүй $n$ ерөнхийлсөн хувийн вектор байг. $i$ бүрийн хувьд, $1 \leqq i \leqq n$, $\mathbf{x}_i(t)$ нь [(34)](#e5-6-34)-д $\mathbf{u} = \mathbf{u}_i$ болон $\mathbf{u}_i$ ерөнхийлсөн хувийн векторын харгалзах $\lambda$ хувийн утга, $r$ эрэмбийг орлуулахад гарах $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн шийд байг. $\boldsymbol{\Phi}(t)$ суурь матрицыг [(35)](#e5-6-35)-аар тодорхойлбол
+
+[$$
+e^{\mathbf{A}t} = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \tag{36}
+$$]{#e5-6-36}
+
+болно.
+:::
+
+::: {#ex5-6-7 .book-example}
+**Жишээ 7.** Хэрэв
+
+[$$
+\mathbf{A} = \left[\begin{array}{rrr}3 & 4 & 5 \\ 0 & 5 & 4 \\ 0 & 0 & 3\end{array}\right] \tag{37}
+$$]{#e5-6-37}
+
+бол $e^{\mathbf{A}t}$-г ол.
+
+**Бодолт.** Теорем 3-ыг $\mathbf{A}$ матриц дээд гурвалжин биш байсан ч хэрэглэж болох байсан. Гэвч $\mathbf{A}$ дээд гурвалжин тул характеристик тэгшитгэл нь
+
+$$
+(5 - \lambda)(3 - \lambda)^2 = 0
+$$
+
+болохыг хурдан харна. Ийнхүү $\mathbf{A}$ нь нэг дахин $\lambda_1 = 5$ хувийн утга ба давхардсан $\lambda_2 = 3$ хувийн утгатай.
+
+**Тохиолдол 1:** $\lambda_1 = 5$. $\mathbf{u} = [\,a \quad b \quad c\,]^T$-ийн хувийн векторын $(\mathbf{A} - \lambda\mathbf{I})\mathbf{u} = \mathbf{0}$ тэгшитгэл нь
+
+$$
+(\mathbf{A} - 5\mathbf{I})\mathbf{u} = \left[\begin{array}{rrr}-2 & 4 & 5 \\ 0 & 0 & 4 \\ 0 & 0 & -2\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right].
+$$
+
+Сүүлийн хоёр $4c = 0$, $-2c = 0$ скаляр тэгшитгэлээс $c = 0$ гарна. Тэгвэл нэгдүгээр $-2a + 4b = 0$ тэгшитгэл $a = 2$, $b = 1$ үед биелнэ. Ийнхүү $\lambda_1 = 5$ хувийн утгад (ердийн) $\mathbf{u}_1 = [\,2 \quad 1 \quad 0\,]^T$ хувийн вектор харгалзана. $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн харгалзах шийд нь
+
+[$$
+\mathbf{x}_1(t) = e^{5t}\mathbf{u}_1 = e^{5t}[\,2 \quad 1 \quad 0\,]^T. \tag{38}
+$$]{#e5-6-38}
+
+**Тохиолдол 2:** $\lambda_2 = 3$. $\mathbf{u} = [\,a \quad b \quad c\,]^T$-ийн хувийн векторын $(\mathbf{A} - \lambda\mathbf{I})\mathbf{u} = \mathbf{0}$ тэгшитгэл нь
+
+$$
+(\mathbf{A} - 3\mathbf{I})\mathbf{u} = \left[\begin{array}{rrr}0 & 4 & 5 \\ 0 & 2 & 4 \\ 0 & 0 & 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right].
+$$
+
+Эхний хоёр $4b + 5c = 0$, $2b + 4c = 0$ тэгшитгэлээс $b = c = 0$ гарах боловч $a$ дурын хэвээр үлдэнэ. Ийнхүү $\lambda_2 = 3$ хувийн утгад ганц (ердийн) $\mathbf{u}_2 = [\,1 \quad 0 \quad 0\,]^T$ хувийн вектор харгалзана. $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн харгалзах шийд нь
+
+[$$
+\mathbf{x}_2(t) = e^{3t}\mathbf{u}_2 = e^{3t}[\,1 \quad 0 \quad 0\,]^T. \tag{39}
+$$]{#e5-6-39}
+
+[(33)](#e5-6-33)-ын $r = 2$ эрэмбийн ерөнхийлсөн хувийн векторыг хайхын тулд
+
+$$
+(\mathbf{A} - 3\mathbf{I})^2\mathbf{u} = \left[\begin{array}{rrr}0 & 8 & 16 \\ 0 & 4 & 8 \\ 0 & 0 & 0\end{array}\right]\left[\begin{array}{c}a \\ b \\ c\end{array}\right] = \left[\begin{array}{c}0 \\ 0 \\ 0\end{array}\right]
+$$
+
+тэгшитгэлийг авч үзнэ. Эхний хоёр $8b + 16c = 0$, $4b + 8c = 0$ тэгшитгэл $b = 2$, $c = -1$ үед биелэх боловч $a$ дурын хэвээр үлдэнэ. $a = 0$ гэж авбал $\lambda = 3$ хувийн утгад харгалзах $r = 2$ эрэмбийн ерөнхийлсөн хувийн вектор $\mathbf{u}_3 = [\,0 \quad 2 \quad -1\,]^T$ гарна. $(\mathbf{A} - 3\mathbf{I})^2\mathbf{u}_3 = \mathbf{0}$ тул [(34)](#e5-6-34)-өөс гурав дахь шийд
+
+[$$
+\begin{aligned}
+\mathbf{x}_3(t) &= e^{3t}\left[\mathbf{u}_3 + (\mathbf{A} - 3\mathbf{I})\mathbf{u}_3t\right] \\
+&= e^{3t}\left(\left[\begin{array}{r}0 \\ 2 \\ -1\end{array}\right] + \left[\begin{array}{rrr}0 & 4 & 5 \\ 0 & 2 & 4 \\ 0 & 0 & 0\end{array}\right]\left[\begin{array}{r}0 \\ 2 \\ -1\end{array}\right]t\right) = e^{3t}\left[\begin{array}{r}3t \\ 2 \\ -1\end{array}\right]
+\end{aligned} \tag{40}
+$$]{#e5-6-40}
+
+гарна.
+
+[(38)](#e5-6-38), [(39)](#e5-6-39), [(40)](#e5-6-40)-д[^l38] жагсаасан шийдүүдээр [(35)](#e5-6-35)-аар тодорхойлогдох
+
+$$
+\boldsymbol{\Phi}(t) = [\,\mathbf{x}_1(t) \quad \mathbf{x}_2(t) \quad \mathbf{x}_3(t)\,]
+$$
+
+суурь матриц нь
+
+$$
+\boldsymbol{\Phi}(t) = \left[\begin{array}{rrr}2e^{5t} & e^{3t} & 3te^{3t} \\ e^{5t} & 0 & 2e^{3t} \\ 0 & 0 & -e^{3t}\end{array}\right], \quad \boldsymbol{\Phi}(0)^{-1} = \left[\begin{array}{rrr}0 & 1 & 2 \\ 1 & -2 & -4 \\ 0 & 0 & -1\end{array}\right].
+$$
+
+Иймээс Теорем 3 эцэст нь
+
+$$
+\begin{aligned}
+e^{\mathbf{A}t} &= \boldsymbol{\Phi}(t)\boldsymbol{\Phi}(0)^{-1} \\
+&= \left[\begin{array}{rrr}2e^{5t} & e^{3t} & 3te^{3t} \\ e^{5t} & 0 & 2e^{3t} \\ 0 & 0 & -e^{3t}\end{array}\right]\left[\begin{array}{rrr}0 & 1 & 2 \\ 1 & -2 & -4 \\ 0 & 0 & -1\end{array}\right] \\
+&= \left[\begin{array}{rrr}e^{3t} & 2e^{5t} - 2e^{3t} & 4e^{5t} - (4 + 3t)e^{3t} \\ 0 & e^{5t} & 2e^{5t} - 2e^{3t} \\ 0 & 0 & e^{3t}\end{array}\right]
+\end{aligned}
+$$
+
+үр дүнг өгнө.
+:::
+
+[^l38]: **Орчуулагчийн тайлбар.** Эх номын 362-р хуудсанд зөвхөн (39) ба (40)-ийг дурджээ. $\mathbf{x}_1(t)$ нь (38)-д байгаа тул нэмэв.
+
+**Тайлбар.** Жишээ 7-гийн адил, $\mathbf{A}$-гийн ерөнхийлсөн хувийн векторуудаас тогтсон суурийг олж чаддаг бол $e^{\mathbf{A}t}$-г тооцоолоход Теорем 3 хангалттай. Эсвэл энэ хэсгийн Хэрэглээнд заасан шиг компьютерийн алгебрын систем ашиглаж болно.
+
+## 5.6 Бодлогууд {#s5-6-problems .unnumbered}
+
+::: {.to-ans}
+[Сонгосон бодлогын хариу →](ans-5.qmd#ans-5-6)
+:::
+
+*Бодлого 1–8-ын систем бүрийн суурь матрицыг олж, дараа нь [(8)](#e5-6-8)-ыг хэрэглэн өгөгдсөн анхны нөхцөлийг хангах шийдийг ол.*
+
+**1.** $\mathbf{x}' = \left[\begin{array}{rr}2 & 1 \\ 1 & 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}3 \\ -2\end{array}\right]$
+
+**2.** $\mathbf{x}' = \left[\begin{array}{rr}2 & -1 \\ -4 & 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ -1\end{array}\right]$
+
+**3.** $\mathbf{x}' = \left[\begin{array}{rr}2 & -5 \\ 4 & -2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 1\end{array}\right]$
+
+**4.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 1 & 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 0\end{array}\right]$
+
+**5.** $\mathbf{x}' = \left[\begin{array}{rr}-3 & -2 \\ 9 & 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ -1\end{array}\right]$
+
+**6.** $\mathbf{x}' = \left[\begin{array}{rr}7 & -5 \\ 4 & 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ 0\end{array}\right]$
+
+**7.** $\mathbf{x}' = \left[\begin{array}{rrr}5 & 0 & -6 \\ 2 & -1 & -2 \\ 4 & -2 & -4\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}2 \\ 1 \\ 0\end{array}\right]$
+
+**8.** $\mathbf{x}' = \left[\begin{array}{rrr}3 & 2 & 2 \\ -5 & -4 & -2 \\ 5 & 5 & 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 0 \\ -1\end{array}\right]$
+
+*Бодлого 9–20-д өгөгдсөн $\mathbf{x}' = \mathbf{A}\mathbf{x}$ систем бүрийн $e^{\mathbf{A}t}$ матрицан экспонентийг тооцоол.*
+
+**9.** $x_1' = 5x_1 - 4x_2$, $x_2' = 2x_1 - x_2$
+
+**10.** $x_1' = 6x_1 - 6x_2$, $x_2' = 4x_1 - 4x_2$
+
+**11.** $x_1' = 5x_1 - 3x_2$, $x_2' = 2x_1$
+
+**12.** $x_1' = 5x_1 - 4x_2$, $x_2' = 3x_1 - 2x_2$
+
+**13.** $x_1' = 9x_1 - 8x_2$, $x_2' = 6x_1 - 5x_2$
+
+**14.** $x_1' = 10x_1 - 6x_2$, $x_2' = 12x_1 - 7x_2$
+
+**15.** $x_1' = 6x_1 - 10x_2$, $x_2' = 2x_1 - 3x_2$
+
+**16.** $x_1' = 11x_1 - 15x_2$, $x_2' = 6x_1 - 8x_2$
+
+**17.** $x_1' = 3x_1 + x_2$, $x_2' = x_1 + 3x_2$
+
+**18.** $x_1' = 4x_1 + 2x_2$, $x_2' = 2x_1 + 4x_2$
+
+**19.** $x_1' = 9x_1 + 2x_2$, $x_2' = 2x_1 + 6x_2$
+
+**20.** $x_1' = 13x_1 + 4x_2$, $x_2' = 4x_1 + 7x_2$
+
+*Бодлого 21–24-т $\mathbf{A}$ матриц нильпотент болохыг харуулж, дараа нь үүнийг ашиглан ([Жишээ 3](#ex5-6-3)-ын адил) $e^{\mathbf{A}t}$ матрицан экспонентийг ол.*
+
+**21.** $\mathbf{A} = \left[\begin{array}{rr}1 & -1 \\ 1 & -1\end{array}\right]$
+
+**22.** $\mathbf{A} = \left[\begin{array}{rr}6 & 4 \\ -9 & -6\end{array}\right]$
+
+**23.** $\mathbf{A} = \left[\begin{array}{rrr}1 & -1 & -1 \\ 1 & -1 & 1 \\ 0 & 0 & 0\end{array}\right]$
+
+**24.** $\mathbf{A} = \left[\begin{array}{rrr}3 & 0 & -3 \\ 5 & 0 & 7 \\ 3 & 0 & -3\end{array}\right]$
+
+*Бодлого 25–30-ын $\mathbf{A}$ коэффициентийн матриц бүр нильпотент матриц ба нэгж матрицын үржвэрийн нийлбэр юм. Үүнийг ашиглан ([Жишээ 6](#ex5-6-6)-гийн адил) өгөгдсөн анхны нөхцөлтэй бодлогыг бод.*
+
+**25.** $\mathbf{x}' = \left[\begin{array}{rr}2 & 5 \\ 0 & 2\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 7\end{array}\right]$
+
+**26.** $\mathbf{x}' = \left[\begin{array}{rr}7 & 0 \\ 11 & 7\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}5 \\ -10\end{array}\right]$
+
+**27.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 5 \\ 6\end{array}\right]$
+
+**28.** $\mathbf{x}' = \left[\begin{array}{rrr}5 & 0 & 0 \\ 10 & 5 & 0 \\ 20 & 30 & 5\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}40 \\ 50 \\ 60\end{array}\right]$
+
+**29.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & 2 & 3 & 4 \\ 0 & 1 & 6 & 3 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 1\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]$
+
+**30.** $\mathbf{x}' = \left[\begin{array}{rrrr}3 & 0 & 0 & 0 \\ 6 & 3 & 0 & 0 \\ 9 & 6 & 3 & 0 \\ 12 & 9 & 6 & 3\end{array}\right]\mathbf{x}, \quad \mathbf{x}(0) = \left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]$
+
+**31.** $n \times n$ хэмжээтэй $\mathbf{A}$ ба $\mathbf{B}$ матрицууд байр сэлгэдэг, өөрөөр хэлбэл $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ гэж үз. $e^{\mathbf{A}+\mathbf{B}} = e^{\mathbf{A}}e^{\mathbf{B}}$ болохыг батал. (*Зөвлөмж:* Баруун талын хоёр цувааны үржвэрийн гишүүдийг бүлэглэж, зүүн талын цувааг гарга.)
+
+**32.** Бодлого 31-ийн үр дүнгээс квадрат $\mathbf{A}$ матриц бүрийн хувьд $e^{\mathbf{A}}$ матриц сингуляр биш бөгөөд $\left(e^{\mathbf{A}}\right)^{-1} = e^{-\mathbf{A}}$ болохыг гарга.
+
+**33.**
+
+$$
+\mathbf{A} = \left[\begin{array}{rr}0 & 1 \\ 1 & 0\end{array}\right]
+$$
+
+гэж үз. $n$ эерэг бүхэл тоо бол $\mathbf{A}^{2n} = \mathbf{I}$ ба $\mathbf{A}^{2n+1} = \mathbf{A}$ болохыг харуул.
+
+$$
+e^{\mathbf{A}t} = \mathbf{I}\cosh t + \mathbf{A}\sinh t
+$$
+
+гэж дүгнэж, үүнийг ашиглан $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн ерөнхий шийдийг ол. Энэ нь хувийн утгын аргаар олсон ерөнхий шийдтэй эквивалент болохыг шалга.
+
+**34.**
+
+$$
+\mathbf{A} = \left[\begin{array}{rr}0 & 2 \\ -2 & 0\end{array}\right]
+$$
+
+гэж үз. $e^{\mathbf{A}t} = \mathbf{I}\cos 2t + \frac{1}{2}\mathbf{A}\sin 2t$ болохыг харуул. Үүнийг ашиглан $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн ерөнхий шийдийг олж, хувийн утгын аргаар олсон шийдтэй эквивалент болохыг шалга.
+
+*Теорем 3-ыг хэрэглэн Бодлого 35–40-ийн матриц бүрийн $e^{\mathbf{A}t}$ матрицан экспонентийг тооцоол.*
+
+**35.** $\mathbf{A} = \left[\begin{array}{rr}3 & 4 \\ 0 & 3\end{array}\right]$
+
+**36.** $\mathbf{A} = \left[\begin{array}{rrr}1 & 2 & 3 \\ 0 & 1 & 4 \\ 0 & 0 & 1\end{array}\right]$
+
+**37.** $\mathbf{A} = \left[\begin{array}{rrr}2 & 3 & 4 \\ 0 & 1 & 3 \\ 0 & 0 & 1\end{array}\right]$
+
+**38.** $\mathbf{A} = \left[\begin{array}{rrr}5 & 20 & 30 \\ 0 & 10 & 20 \\ 0 & 0 & 5\end{array}\right]$
+
+**39.** $\mathbf{A} = \left[\begin{array}{rrrr}1 & 3 & 3 & 3 \\ 0 & 1 & 3 & 3 \\ 0 & 0 & 2 & 3 \\ 0 & 0 & 0 & 2\end{array}\right]$
+
+**40.** $\mathbf{A} = \left[\begin{array}{rrrr}2 & 4 & 4 & 4 \\ 0 & 2 & 4 & 4 \\ 0 & 0 & 2 & 4 \\ 0 & 0 & 0 & 3\end{array}\right]$
+
+## 5.6 Хэрэглээ. Матрицан экспонентийн шийдийг автоматжуулах нь {#s5-6-app .unnumbered}
+
+(Компьютерийн хэрэгсэл ашигласан нэмэлт материал: [bit.ly/319SbRG](https://bit.ly/319SbRG).)
+
+$\mathbf{A}$ нь $n \times n$ матриц бол компьютерийн алгебрын системийг ашиглан эхлээд
+
+[$$
+\mathbf{x}' = \mathbf{A}\mathbf{x} \tag{1}
+$$]{#a5-6-1}
+
+системийн $e^{\mathbf{A}t}$ суурь матрицыг, дараа нь $\mathbf{x}(0) = \mathbf{x}_0$ анхны нөхцөлийг хангах шийдийг олохын тулд $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0$ матрицын үржвэрийг тооцоолж болно. Жишээлбэл, анхны нөхцөлтэй
+
+$$
+\begin{gathered}
+\begin{aligned}
+x_1' &= 13x_1 + 4x_2, \\
+x_2' &= 4x_1 + 7x_2;
+\end{aligned} \\
+x_1(0) = 11, \quad x_2(0) = 23
+\end{gathered}
+$$
+
+бодлогыг бодохыг хүсэж байна гэе.
+
+[$$
+\mathbf{A} = \left[\begin{array}{rr}13 & 4 \\ 4 & 7\end{array}\right], \quad \mathbf{x}_0 = \left[\begin{array}{r}11 \\ 23\end{array}\right] \tag{2}
+$$]{#a5-6-2}
+
+матрицуудыг оруулсны дараа *Maple*-ийн
+
+```
+with(linalg): exponential(A*t)
+```
+
+команд, *Mathematica*-гийн
+
+```
+MatrixExp[A t]
+```
+
+команд эсвэл MATLAB-ийн
+
+```
+syms t, expm(A*t)
+```
+
+команд нь
+
+$$
+\textbf{expAt} = \tfrac{1}{5}\left[\begin{array}{cc}e^{5t} + 4e^{15t} & -2e^{5t} + 2e^{15t} \\ -2e^{5t} + 2e^{15t} & 4e^{5t} + e^{15t}\end{array}\right]
+$$
+
+матрицан экспонентийг өгнө. Дараа нь *Maple*-ийн `multiply(expAt,x0)`, *Mathematica*-гийн `expAt.x0` эсвэл MATLAB-ийн `expAt*x0` үржвэр
+
+$$
+\mathbf{x} = \left[\begin{array}{r}-7e^{5t} + 18e^{15t} \\ 14e^{5t} + 9e^{15t}\end{array}\right]
+$$
+
+шийд векторыг өгнө. Ингэж л хийх нь зөв болох нь эцэст нь илэрхий боллоо!
+
+Матрицан экспонент нь [(1)](#a5-6-1) системийг интерактив байдлаар судлахад бас тохиромжтой. Жишээлбэл, *Mathematica*-гийн
+
+```
+A = {{13, 4}, {4, 7}};
+field = VectorPlot[A.{x, y}, {x, -25, 25},
+   {y, -25, 25}];
+Manipulate[
+   curves = ParametricPlot[
+      MatrixExp[A t, #]&/@pt, {t, -1, 1},
+      PlotRange -> 25];
+   Show[curves, field],
+   {{pt, {{11, 23}, {20, -10}, {-20, -10},
+   {-20, 10}}}, Locator}]
+```
+
+командуудын нэг хувилбарыг [Зураг 5.6.1](#f5-6-1)-ийг үүсгэхэд ашигласан. Энэ зураг $\mathbf{A}$ матрицыг [(2)](#a5-6-2)-ынхаар сонгосон [(1)](#a5-6-1) системийн дөрвөн шийдийн муруйг харуулна. Шийдийн муруй бүрийн анхны нөхцөлийг (нэг нь манай анхны нөхцөлтэй бодлогын $(11, 23)$ цэгийг, нөгөө гурав нь $(20, -10)$, $(-20, -10)$, $(-20, 10)$[^m20] цэгүүдийг дайрна) «байршуулагч цэгээр» өгсөн бөгөөд түүнийг фазын хавтгайн хүссэн байрлал руу чөлөөтэй чирч болох ба харгалзах шийдийн муруй тэр дороо дахин зурагдана.
+
+[^m20]: **Орчуулагчийн тайлбар.** Эх номын 365-р хуудсанд сүүлийн цэгийг $(20, 10)$ гэж хэвлэжээ. Код болон зурагт $(-20, 10)$ байгаа тул зассан.
+
+::: {#f5-6-1 .book-figure}
+![](images/fig-5-6-1.png)
+
+**Зураг 5.6.1.** Шугаман [(1)](#a5-6-1) системийн интерактив дэлгэц. «Байршуулагч цэгүүдийг» өөр байрлал руу чирэхэд шийдийн муруйнууд тэр дороо дахин зурагдаж, системийн төрхийг харуулна.
+:::
+
+### Одоо таны ээлж {.unnumbered}
+
+Ийм интерактив дэлгэцтэй туршилт хийх нь шугаман системийн төрхийг ихээхэн тодруулж чадна. Жишээлбэл, [Зураг 5.6.1](#f5-6-1) дэх шулуун шийдийг анзаар; хэрэв харгалзах байршуулагч цэгийг фазын хавтгайгаар чирэх боломжтой байсан бол өөр ямар шулуун шийд олох байсан бэ? Үүнийг $\mathbf{A}$ матрицыг судлаад хэрхэн урьдчилан хэлж болох байсан бэ?
+
+Гурван хэмжээст жишээ болгож анхны нөхцөлтэй
+
+$$
+\begin{gathered}
+\begin{alignedat}{4}
+x_1' &= {} & -149x_1 & - {} & 50x_2 & - {} & 154x_3 &, \\
+x_2' &= {} & 537x_1 & + {} & 180x_2 & + {} & 546x_3 &, \\
+x_3' &= {} & -27x_1 & - {} & 9x_2 & - {} & 25x_3 &;
+\end{alignedat} \\
+x_1(0) = 17, \quad x_2(0) = 43, \quad x_3(0) = 79
+\end{gathered}
+$$
+
+бодлогыг бод. Харин дөрвөн хэмжээст бодлого энэ байна:
+
+$$
+\begin{gathered}
+\begin{alignedat}{5}
+x_1' &= {} & 4x_1 & + {} & x_2 & + {} & x_3 & + {} & 7x_4 &, \\
+x_2' &= {} & x_1 & + {} & 4x_2 & + {} & 10x_3 & + {} & x_4 &, \\
+x_3' &= {} & x_1 & + {} & 10x_2 & + {} & 4x_3 & + {} & x_4 &, \\
+x_4' &= {} & 7x_1 & + {} & x_2 & + {} & x_3 & + {} & 4x_4 &;
+\end{alignedat} \\
+x_1(0) = 15, \quad x_2(0) = 35, \quad x_3(0) = 55, \quad x_4(0) = 75.
+\end{gathered}
+$$
+
+Хэрэв энэ хүрээд матрицан экспонент дэндүү хөгжилтэй санагдаж зогсож чадахгүй бол өөрөө бодлого зохио. Жишээ нь энэ бүлэгт гарсан дурын нэгэн төрлийн шугаман системийг сонгож, өөр өөр анхны нөхцөлөөр туршиж үз. 5.5-р хэсгийн [Хэрэглээний](5-5.qmd#s5-5-app) сонин $5 \times 5$ хэмжээтэй $\mathbf{A}$ матриц зарим сонирхолтой боломжийг санал болгож магадгүй.

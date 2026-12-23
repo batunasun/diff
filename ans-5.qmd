@@ -1,0 +1,574 @@
+---
+title: "5-р бүлгийн бодлогын хариу"
+---
+
+*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.*
+
+::: {.ans}
+## 5.1 хэсэг {#ans-5-1 .unnumbered}
+
+**1.** **(a)** $\left[\begin{array}{rr}13 & -18 \\ 23 & 17\end{array}\right]$; **(b)** $\left[\begin{array}{rr}0 & -1 \\ 2 & 19\end{array}\right]$; **(c)** $\left[\begin{array}{rr}-9 & -11 \\ 47 & -9\end{array}\right]$; **(d)** $\left[\begin{array}{rr}-10 & -37 \\ 14 & -8\end{array}\right]$
+
+**2.** $(\mathbf{AB})\mathbf{C} = \mathbf{A}(\mathbf{BC})=\left[\begin{array}{rr}-33 & -7 \\ -27 & 103\end{array}\right]$; $\mathbf{A}(\mathbf{B} + \mathbf{C})= \mathbf{AB} + \mathbf{AC} =\left[\begin{array}{rr}-18 & -4 \\ 68 & -8\end{array}\right]$
+
+**3.** $\mathbf{AB} =\left[\begin{array}{rr}-1 & 8 \\ 46 & -1\end{array}\right]$;$\mathbf{BA} =\left[\begin{array}{rrr}11 & -12 & 14 \\ -14 & 0 & 7 \\ 0 & 8 & -13\end{array}\right]$
+
+**4.** $\mathbf{Ay} =\left[\begin{array}{r}2t^{2}- \cos t \\ 3t^{2}-4 \sin t+5 \cos t\end{array}\right]$, $\mathbf{Bx} =\left[\begin{array}{r}2t+3e^{-t} \\ -14t \\ 6t-2e^{-t}\end{array}\right]$
+
+**5.** **(a)** $\left[\begin{array}{rrr}21 & 2 & 1 \\ 4 & 44 & 9 \\ -27 & 34 & 45\end{array}\right]$; **(b)** $\left[\begin{array}{rrr}9 & 21 & -13 \\ -5 & -8 & 24 \\ -25 & -19 & 26\end{array}\right]$; **(c)** $\left[\begin{array}{rrr}0 & -6 & 1 \\ 10 & 31 & -15 \\ 16 & 58 & -23\end{array}\right]$; **(d)** $\left[\begin{array}{rrr}-10 & -8 & 5 \\ 18 & 12 & -10 \\ 11 & 22 & 6\end{array}\right]$; **(e)** $\left[\begin{array}{rrr}3-t & 2 & -1 \\ 0 & 4-t & 3 \\ -5 & 2 & 7-t\end{array}\right]$
+
+**7.** $\det (\mathbf{A})= \det (\mathbf{B})=0$
+
+**8.** $\det (\mathbf{AB})= \det (\mathbf{BA})=144$
+
+**9.** $(\mathbf{AB})'=\left[\begin{array}{rr}1-8t+18t^{2} & 1+2t-12t^{2}+32t^{3} \\ 3+3t^{2}-4t^{3} & 8t+3t^{2}+4t^{3}\end{array}\right]$
+
+**11.** $\mathbf{x} =\left[\begin{array}{r}x \\ y\end{array}\right]$, $\mathbf{P}(t)=\left[\begin{array}{rr}0 & -3 \\ 3 & 0\end{array}\right]$, $\mathbf{f}(t)=\left[\begin{array}{r}0 \\ 0\end{array}\right]$
+
+**13.** $\mathbf{x} =\left[\begin{array}{r}x \\ y\end{array}\right]$, $\mathbf{P}(t)=\left[\begin{array}{rr}2 & 4 \\ 5 & -1\end{array}\right]$, $\mathbf{f} (t)=\left[\begin{array}{r}3e^{t} \\ -t^{2}\end{array}\right]$
+
+**15.** $\mathbf{x} =\left[\begin{array}{r}x \\ y \\ z\end{array}\right]$, $\mathbf{P}(t)=\left[\begin{array}{rrr}0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0\end{array}\right]$, $\mathbf{f}(t)=\left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right]$
+
+**17.** $\mathbf{x} =\left[\begin{array}{r}x \\ y \\ z\end{array}\right]$, $\mathbf{P}(t)=\left[\begin{array}{rrr}3 & -4 & 1 \\ 1 & 0 & -3 \\ 0 & 6 & -7\end{array}\right]$, $\mathbf{f}(t)=\left[\begin{array}{r}t \\ t^{2} \\ t^{3}\end{array}\right]$
+
+**19.** $\mathbf{x} =\left[\begin{array}{r}x_{1} \\ x_{2} \\ x_{3} \\ x_{4}\end{array}\right]$, $\mathbf{P}(t)=\left[\begin{array}{rrrr}0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 4 & 0 & 0 & 0\end{array}\right]$, $\mathbf{f}(t)=\left[\begin{array}{r}0 \\ 0 \\ 0 \\ 0\end{array}\right]$
+
+**21.** $W(t)=e^{3t}$; $\mathbf{x}(t)=\left[\begin{array}{r}2c_{1}e^{t}+c_{2}e^{2t} \\ -3c_{1}e^{t}-c_{2}e^{2t}\end{array}\right]$
+
+**22.** $W(t)=-5e^{t}$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}e^{3t}+2c_{2}e^{-2t} \\ 3c_{1}e^{3t}+c_{2}e^{-2t}\end{array}\right]$
+
+**23.** $W(t)\equiv 4$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}e^{2t}+c_{2}e^{-2t} \\ c_{1}e^{2t}+5c_{2}e^{-2t}\end{array}\right]$
+
+**24.** $W(t)=-e^{5t}$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}e^{3t}+c_{2}e^{2t} \\ -c_{1}e^{3t}-2c_{2}e^{2t}\end{array}\right]$
+
+**25.** $W(t)=7e^{-3t}$; $\mathbf{x}(t)=\left[\begin{array}{r}3c_{1}e^{2t}+c_{2}e^{-5t} \\ 2c_{1}e^{2t}+3c_{2}e^{-5t}\end{array}\right]$
+
+**26.** $W(t)=16e^{9t}$; $\mathbf{x}(t)=\left[\begin{array}{r}2c_{1}e^{t}-2c_{2}e^{3t}+2c_{3}e^{5t} \\ 2c_{1}e^{t}-2c_{3}e^{5t} \\ c_{1}e^{t}+c_{2}e^{3t}+c_{3}e^{5t}\end{array}\right]$
+
+**27.** $W(t)\equiv 3$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}e^{2t}+c_{2}e^{-t} \\ c_{1}e^{2t}+c_{3}e^{-t} \\ c_{1}e^{2t}-(c_{2}+c_{3})e^{-t}\end{array}\right]$
+
+**28.** $W(t)=-84e^{-t}$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}+2c_{2}e^{3t}-c_{3}e^{-4t} \\ 6c_{1}+3c_{2}e^{3t}+2c_{3}e^{-4t} \\ -13c_{1}-2c_{2}e^{3t}+c_{3}e^{-4t}\end{array}\right]$
+
+**29.** $W(t)=e^{2t}$; $\mathbf{x}(t)=\left[\begin{array}{r}3c_{1}e^{-2t}+c_{2}e^{t}+c_{3}e^{3t} \\ -2c_{1}e^{-2t}-c_{2}e^{t}-c_{3}e^{3t} \\ 2c_{1}e^{-2t}+c_{2}e^{t}\end{array}\right]$
+
+**30.** $W(t)=1$; $\mathbf{x}(t)=\left[\begin{array}{r}c_{1}e^{-t}+c_{4}e^{t} \\ c_{3}e^{t} \\ c_{2}e^{-t}+3c_{4}e^{t} \\ c_{1}e^{-t}-2c_{3}e^{t}\end{array}\right]$
+
+**31.** $\mathbf{x} =2\mathbf{x}_{1}- \mathbf{x}_{2}$
+
+**32.** $\mathbf{x} =7\mathbf{x}_{1}-2\mathbf{x}_{2}$
+
+**33.** $\mathbf{x} =15\mathbf{x}_{1}-4\mathbf{x}_{2}$
+
+**34.** $\mathbf{x} =\tfrac{8}{7}(3\mathbf{x}_{1}-2\mathbf{x}_{2})$
+
+**35.** $\mathbf{x} = \mathbf{x}_{1}+2\mathbf{x}_{2}+ \mathbf{x}_{3}$
+
+**36.** $\mathbf{x} =7\mathbf{x}_{1}+3\mathbf{x}_{2}+5\mathbf{x}_{3}$
+
+**37.** $\mathbf{x} =3\mathbf{x}_{1}-3\mathbf{x}_{2}-5\mathbf{x}_{3}$
+
+**38.** $\mathbf{x} =-2\mathbf{x}_{1}+15\mathbf{x}_{2}-4\mathbf{x}_{3}$
+
+**39.** $\mathbf{x} =3\mathbf{x}_{1}+7\mathbf{x}_{2}+ \mathbf{x}_{3}-2\mathbf{x}_{4}$
+
+**40.** $\mathbf{x} =13\mathbf{x}_{1}+40\mathbf{x}_{2}+3\mathbf{x}_{3}-12\mathbf{x}_{4}$[^ans-5-1-40]
+
+[^ans-5-1-40]: **Орчуулагчийн тайлбар.** Эх номын 755-р хуудсанд $\mathbf{x}_2$-ийн коэффициентийг 41 гэж хэвлэжээ; анхны нөхцөлийг хангах утга нь 40.
+
+**41.** **(a)** $\mathbf{x}_{2}=t\mathbf{x}_{1}$ тул аль нь ч нөгөөгийнхөө тогтмол үржвэр биш. **(b)** $W(\mathbf{x}_{1}, \mathbf{x}_{2})\equiv 0$. Гэтэл $\mathbf{x}_{1}$ ба $\mathbf{x}_{2}$ нь заасан хэлбэрийн системийн шугаман хамааралгүй шийдүүд байсан бол Теорем 2 ёсоор $W\neq 0$ байх байсан.
+
+## 5.2 хэсэг {#ans-5-2 .unnumbered}
+
+**1.** $x_{1}(t)=c_{1}e^{-t}+c_{2}e^{3t}$, $x_{2}(t)=-c_{1}e^{-t}+c_{2}e^{3t}$
+
+![](images/ans-5-2-1.png){.ans-fig width=243 fig-alt="Бодлого 1 — зураг"}
+
+**2.** $x_{1}(t)=c_{1}e^{-t}+3c_{2}e^{4t}$, $x_{2}(t)=-c_{1}e^{-t}+2c_{2}e^{4t}$
+
+**3.** Ерөнхий шийд $x_{1}(t)=c_{1}e^{-t}+4c_{2}e^{6t}$, $x_{2}(t)=-c_{1}e^{-t}+3c_{2}e^{6t}$. Тухайн шийд $x_{1}(t)=\tfrac{1}{7}(-e^{-t}+8e^{6t})$, $x_{2}(t)=\tfrac{1}{7}(e^{-t}+6e^{6t})$.
+
+**4.** $x_{1}(t)=c_{1}e^{-2t}+c_{2}e^{5t}$, $x_{2}(t)=-6c_{1}e^{-2t}+c_{2}e^{5t}$
+
+![](images/ans-5-2-4.png){.ans-fig width=247 fig-alt="Бодлого 4 — зураг"}
+
+**5.** $x_{1}(t)=c_{1}e^{-t}+7c_{2}e^{5t}$, $x_{2}(t)=c_{1}e^{-t}+c_{2}e^{5t}$
+
+![](images/ans-5-2-5.png){.ans-fig width=247 fig-alt="Бодлого 5 — зураг"}
+
+**6.** Ерөнхий шийд $x_{1}(t)=5c_{1}e^{3t}+c_{2}e^{4t}$, $x_{2}(t)=-6c_{1}e^{3t}-c_{2}e^{4t}$. Тухайн шийд $x_{1}(t)=-5e^{3t}+6e^{4t}$, $x_{2}(t)=6e^{3t}-6e^{4t}$.
+
+![](images/ans-5-2-6.png){.ans-fig width=247 fig-alt="Бодлого 6 — зураг"}
+
+**7.** $x_{1}(t)=c_{1}e^{t}+2c_{2}e^{-9t}$, $x_{2}(t)=c_{1}e^{t}-3c_{2}e^{-9t}$
+
+![](images/ans-5-2-7.png){.ans-fig width=247 fig-alt="Бодлого 7 — зураг"}
+
+**8.** $x_{1}(t)=5c_{1} \cos 2t+5c_{2} \sin 2t$, $x_{2}(t)=(c_{1}-2c_{2}) \cos 2t+(2c_{1}+c_{2}) \sin 2t$
+
+![](images/ans-5-2-8.png){.ans-fig width=247 fig-alt="Бодлого 8 — зураг"}
+
+**9.** Ерөнхий шийд $x_{1}(t)=5c_{1} \cos 4t+5c_{2} \sin 4t$, $x_{2}(t)=c_{1}(2 \cos 4t+4 \sin 4t)+c_{2}(2 \sin 4t-4 \cos 4t)$. Тухайн шийд $x_{1}(t)=2 \cos 4t-\tfrac{11}{4} \sin 4t$, $x_{2}(t)=3 \cos 4t+\tfrac{1}{2} \sin 4t$
+
+**10.** $x_{1}(t)=-2c_{1} \cos 3t-2c_{2} \sin 3t$, $x_{2}(t)=(3c_{1}+3c_{2}) \cos 3t+(3c_{2}-3c_{1}) \sin 3t$
+
+**11.** Ерөнхий шийд $x_{1}(t)=e^{t}(c_{1} \cos 2t-c_{2} \sin 2t)$, $x_{2}(t)=e^{t}(c_{1} \sin 2t+c_{2} \cos 2t)$. Тухайн шийд $x_{1}(t)=-4e^{t} \sin 2t$, $x_{2}(t)=4e^{t} \cos 2t$
+
+![](images/ans-5-2-11.png){.ans-fig width=247 fig-alt="Бодлого 11 — зураг"}
+
+**12.** $x_{1}(t)=e^{2t}(-5c_{1} \cos 2t-5c_{2} \sin 2t)$, $x_{2}(t)=e^{2t}[(c_{1}+2c_{2}) \cos 2t+(-2c_{1}+c_{2}) \sin 2t]$
+
+**13.** $x_{1}(t)=3e^{2t}(c_{1} \cos 3t-c_{2} \sin 3t)$, $x_{2}(t)=e^{2t}[(c_{1}+c_{2}) \cos 3t+(c_{1}-c_{2}) \sin 3t]$
+
+**14.** $x_{1}(t)=e^{3t}(c_{1} \cos 4t+c_{2} \sin 4t)$, $x_{2}(t)=e^{3t}(c_{1} \sin 4t-c_{2} \cos 4t)$
+
+**15.** $x_{1}(t)=5e^{5t}(c_{1} \cos 4t-c_{2} \sin 4t)$, $x_{2}(t)=e^{5t}[(2c_{1}+4c_{2}) \cos 4t+(4c_{1}-2c_{2}) \sin 4t]$
+
+**16.** $x_{1}(t)=c_{1}e^{-10t}+2c_{2}e^{-100t}$, $x_{2}(t)=2c_{1}e^{-10t}-5c_{2}e^{-100t}$
+
+![](images/ans-5-2-16.png){.ans-fig width=242 fig-alt="Бодлого 16 — зураг"}
+
+**17.** $x_{1}(t)=c_{1}e^{9t}+c_{2}e^{6t}+c_{3}$, $x_{2}(t)=c_{1}e^{9t}-2c_{2}e^{6t}$, $x_{3}(t)=c_{1}e^{9t}+c_{2}e^{6t}-c_{3}$
+
+**18.** $x_{1}(t)=c_{1}e^{9t}+4c_{3}$, $x_{2}(t)=2c_{1}e^{9t}+c_{2}e^{6t}-c_{3}$, $x_{3}(t)=2c_{1}e^{9t}-c_{2}e^{6t}-c_{3}$
+
+**19.** $x_{1}(t)=c_{1}e^{6t}+c_{2}e^{3t}+c_{3}e^{3t}$, $x_{2}(t)=c_{1}e^{6t}-2c_{2}e^{3t}$, $x_{3}(t)=c_{1}e^{6t}+c_{2}e^{3t}-c_{3}e^{3t}$
+
+**20.** $x_{1}(t)=c_{1}e^{9t}+c_{2}e^{6t}+c_{3}e^{2t}$, $x_{2}(t)=c_{1}e^{9t}-2c_{2}e^{6t}$, $x_{3}(t)=c_{1}e^{9t}+c_{2}e^{6t}-c_{3}e^{2t}$
+
+**21.** $x_{1}(t)=6c_{1}+3c_{2}e^{t}+2c_{3}e^{-t}$, $x_{2}(t)=2c_{1}+c_{2}e^{t}+c_{3}e^{-t}$, $x_{3}(t)=5c_{1}+2c_{2}e^{t}+2c_{3}e^{-t}$
+
+**22.** $x_{1}(t)=c_{2}e^{t}+c_{3}e^{3t}$, $x_{2}(t)=c_{1}e^{-2t}-c_{2}e^{t}-c_{3}e^{3t}$, $x_{3}(t)=-c_{1}e^{-2t}+c_{3}e^{3t}$
+
+**23.** $x_{1}(t)=c_{1}e^{2t}+c_{3}e^{3t}$, $x_{2}(t)=-c_{1}e^{2t}+c_{2}e^{-2t}-c_{3}e^{3t}$, $x_{3}(t)=-c_{2}e^{-2t}+c_{3}e^{3t}$
+
+**24.** $x_{1}(t)=c_{1}e^{t}+c_{2}(2 \cos 2t- \sin 2t)+c_{3}(\cos 2t+2 \sin 2t)$, $x_{2}(t)=-c_{1}e^{t}-c_{2}(3 \cos 2t+ \sin 2t)+c_{3}(\cos 2t-3 \sin 2t)$, $x_{3}(t)=c_{2}(3 \cos 2t+ \sin 2t)+c_{3}(3 \sin 2t- \cos 2t)$
+
+**25.** $x_{1}(t)=c_{1}+e^{2t}[(c_{2}+c_{3}) \cos 3t+(-c_{2}+c_{3}) \sin 3t]$, $x_{2}(t)=-c_{1}+2e^{2t}(-c_{2} \cos 3t-c_{3} \sin 3t)$, $x_{3}(t)=2e^{2t}(c_{2} \cos 3t+c_{3} \sin 3t)$
+
+**26.** $x_{1}(t)=4e^{3t}-e^{-t}(4 \cos t- \sin t)$, $x_{2}(t)=9e^{3t}-e^{-t}(9 \cos t+2 \sin t)$, $x_{3}(t)=17e^{-t} \cos t$
+
+**27.** $x_{1}(t)=15e^{-0.2t}$, $x_{2}(t)=15(e^{-0.2t}-e^{-0.4t})$. 2 дугаар саванд байх хамгийн их хэмжээ нь $x_{2}(5 \ln 2)=3.75$ фунт.
+
+![](images/ans-5-2-27.png){.ans-fig width=250 fig-alt="Бодлого 27 — зураг"}
+
+**28.** $x_{1}(t)=15e^{-0.4t}$, $x_{2}(t)=40(-e^{-0.4t}+e^{-0.25t})$. 2 дугаар саванд байх хамгийн их хэмжээ нь ойролцоогоор 6.85 фунт.
+
+![](images/ans-5-2-28.png){.ans-fig width=247 fig-alt="Бодлого 28 — зураг"}
+
+**29.** $x_{1}(t)=10+5e^{-0.6t}$, $x_{2}(t)=5-5e^{-0.6t}$
+
+![](images/ans-5-2-29.png){.ans-fig width=248 fig-alt="Бодлого 29 — зураг"}
+
+**30.** $x_{1}(t)=5c_{1}+c_{2}e^{-0.65t}$, $x_{2}(t)=8c_{1}-c_{2}e^{-0.65t}$.
+
+![](images/ans-5-2-30.png){.ans-fig width=250 fig-alt="Бодлого 30 — зураг"}
+
+**31.** $x_{1}(t)=27e^{-t}$, $x_{2}(t)=27e^{-t}-27e^{-2t}$, $x_{3}(t)=27e^{-t}-54e^{-2t}+27e^{-3t}$. 3 дугаар саванд байх давсны хамгийн их хэмжээ нь $x_{3}(\ln 3)=4$ фунт.
+
+![](images/ans-5-2-31.png){.ans-fig width=247 fig-alt="Бодлого 31 — зураг"}
+
+**32.** $x_{1}(t)=45e^{-3t}$, $x_{2}(t)=-135e^{-3t}+135e^{-2t}$, $x_{3}(t)=135e^{-3t}-270e^{-2t}+135e^{-t}$. 3 дугаар саванд байх давсны хамгийн их хэмжээ нь $x_{3}(\ln 3)=20$ фунт.
+
+![](images/ans-5-2-32.png){.ans-fig width=256 fig-alt="Бодлого 32 — зураг"}
+
+**33.** $x_{1}(t)=45e^{-4t}$, $x_{2}(t)=90e^{-4t}-90e^{-6t}$, $x_{3}(t)=-270e^{-4t}+135e^{-6t}+135e^{-2t}$. 3 дугаар саванд байх давсны хамгийн их хэмжээ нь $x_{3}\left( \tfrac{1}{2} \ln 3 \right) =20$ фунт.
+
+![](images/ans-5-2-33.png){.ans-fig width=247 fig-alt="Бодлого 33 — зураг"}
+
+**34.** $x_{1}(t)=40e^{-3t}$, $x_{2}(t)=60e^{-3t}-60e^{-5t}$, $x_{3}(t)=-150e^{-3t}+75e^{-5t}+75e^{-t}$. 3 дугаар саванд байх давсны хамгийн их хэмжээ нь $x_{3}(\tfrac{1}{2} \ln 5)\approx 21.4663$ фунт.
+
+![](images/ans-5-2-34.png){.ans-fig width=248 fig-alt="Бодлого 34 — зураг"}
+
+**35.** $x_{1}(t)=10-\tfrac{1}{7}\left( 55e^{-18t}-216e^{-11t} \right)$, $x_{2}(t)=3-\tfrac{1}{7}\left( 165e^{-18t}-144e^{-11t} \right)$, $x_{3}(t)=20+\tfrac{1}{7}\left( 220e^{-18t}-360e^{-11t} \right)$. 1, 2, 3 дугаар саван дахь давсны хязгаарын хэмжээ нь 10 фунт, 3 фунт, 20 фунт.
+
+![](images/ans-5-2-35.png){.ans-fig width=248 fig-alt="Бодлого 35 — зураг"}
+
+**36.** $x_{1}(t)=4+e^{-3t/5}[14 \cos (3t/10)-2 \sin (3t/10)]$, $x_{2}(t)=10-e^{-3t/5}[10 \cos (3t/10)-10 \sin (3t/10)]$, $x_{3}(t)=4-e^{-3t/5}[4 \cos (3t/10)+8 \sin (3t/10)]$. 1, 2, 3 дугаар саван дахь давсны хязгаарын хэмжээ нь 4 фунт, 10 фунт, 4 фунт.
+
+![](images/ans-5-2-36.png){.ans-fig width=247 fig-alt="Бодлого 36 — зураг"}
+
+**37.** $x_{1}(t)=30+e^{-3t}[25 \cos (t\sqrt{2})+10\sqrt{2} \sin (t\sqrt{2})]$, $x_{2}(t)=10-e^{-3t}[10 \cos (t\sqrt{2})-\tfrac{25}{2}\sqrt{2} \sin (t\sqrt{2})]$, $x_{3}(t)=15-e^{-3t}[15 \cos (t\sqrt{2})+\tfrac{45}{2}\sqrt{2} \sin (t\sqrt{2})]$. 1, 2, 3 дугаар саван дахь давсны хязгаарын хэмжээ нь 30 фунт, 10 фунт, 15 фунт.
+
+![](images/ans-5-2-37.png){.ans-fig width=240 fig-alt="Бодлого 37 — зураг"}
+
+**38.** $x_{1}(t)=c_{1}e^{t}$, $x_{2}(t)=-2c_{1}e^{t}+c_{2}e^{2t}$, $x_{3}(t)=3c_{1}e^{t}-3c_{2}e^{2t}+c_{3}e^{3t}$, $x_{4}(t)=-4c_{1}e^{t}+6c_{2}e^{2t}-4c_{3}e^{3t}+c_{4}e^{4t}$
+
+**39.** $x_{1}(t)=3c_{1}e^{t}+c_{4}e^{-2t}$, $x_{2}(t)=-2c_{1}e^{t}+c_{3}e^{2t}-c_{4}e^{-2t}$, $x_{3}(t)=4c_{1}e^{t}+c_{2}e^{-t}$, $x_{4}(t)=c_{1}e^{t}$
+
+**40.** $x_{1}(t)=c_{1}e^{2t}$, $x_{2}(t)=-3c_{1}e^{2t}+3c_{2}e^{-2t}-c_{4}e^{-5t}$, $x_{3}(t)=c_{3}e^{5t}$, $x_{4}(t)=-c_{2}e^{-2t}-3c_{3}e^{5t}$
+
+**41.** $x_{1}(t)=2e^{10t}+e^{15t}=x_{4}(t)$, $x_{2}(t)=-e^{10t}+2e^{15t}=x_{3}(t)$
+
+**42.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}3 \\ -1 \\ 2\end{array}\right]+c_{2}\left[\begin{array}{r}1 \\ 1 \\ 1\end{array}\right]e^{2t}+c_{3}\left[\begin{array}{r}2 \\ -3 \\ 1\end{array}\right]e^{5t}$
+
+**43.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}3 \\ -1 \\ 5\end{array}\right]e^{-2t}+c_{2}\left[\begin{array}{r}1 \\ 1 \\ 1\end{array}\right]e^{4t}+c_{3}\left[\begin{array}{r}1 \\ -1 \\ 3\end{array}\right]e^{8t}$
+
+**44.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}3 \\ -2 \\ 2\end{array}\right]e^{-3t}+c_{2}\left[\begin{array}{r}7 \\ 1 \\ 5\end{array}\right]e^{6t}+c_{3}\left[\begin{array}{r}5 \\ -3 \\ 3\end{array}\right]e^{12t}$
+
+**45.** $\mathbf{x}(t)= c_{1}\left[\begin{array}{r}1 \\ 1 \\ 1 \\ -1\end{array}\right]e^{-3t}+c_{2}\left[\begin{array}{r}1 \\ 2 \\ -1 \\ 1\end{array}\right]+c_{3}\left[\begin{array}{r}2 \\ 1 \\ 1 \\ 1\end{array}\right]e^{3t}+c_{4}\left[\begin{array}{r}1 \\ -1 \\ 2 \\ -1\end{array}\right]e^{6t}$
+
+**46.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}3 \\ 2 \\ -1 \\ 1\end{array}\right]e^{-4t}+c_{2}\left[\begin{array}{r}1 \\ 2 \\ 2 \\ -1\end{array}\right]e^{2t}+c_{3}\left[\begin{array}{r}1 \\ 1 \\ -1 \\ 1\end{array}\right]e^{4t}+ c_{4}\left[\begin{array}{r}3 \\ -2 \\ 3 \\ -3\end{array}\right]e^{8t}$
+
+**47.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}2 \\ 2 \\ 1 \\ -1\end{array}\right]e^{-3t}+c_{2}\left[\begin{array}{r}1 \\ 2 \\ -1 \\ 1\end{array}\right]e^{3t}+c_{3}\left[\begin{array}{r}2 \\ 1 \\ 1 \\ 1\end{array}\right]e^{6t}+ c_{4}\left[\begin{array}{r}1 \\ -1 \\ 2 \\ -1\end{array}\right]e^{9t}$
+
+**48.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}1 \\ 2 \\ -1 \\ 2\end{array}\right]e^{16t}+c_{2}\left[\begin{array}{r}2 \\ 5 \\ 1 \\ -1\end{array}\right]e^{32t}$ $+c_{3}\left[\begin{array}{r}3 \\ -1 \\ 1 \\ 2\end{array}\right]e^{48t}+c_{4}\left[\begin{array}{r}1 \\ 1 \\ 2 \\ -3\end{array}\right]e^{64t}$
+
+**49.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}1 \\ 0 \\ 3 \\ 1 \\ 1\end{array}\right]e^{-3t}+c_{2}\left[\begin{array}{r}0 \\ 3 \\ 0 \\ -1 \\ 1\end{array}\right]+c_{3}\left[\begin{array}{r}1 \\ 7 \\ 1 \\ 1 \\ 1\end{array}\right]e^{3t}+ c_{4}\left[\begin{array}{r}0 \\ 1 \\ 0 \\ 1 \\ 1\end{array}\right]e^{6t}+c_{5}\left[\begin{array}{r}2 \\ 0 \\ 5 \\ 2 \\ 1\end{array}\right]e^{9t}$
+
+**50.** $\mathbf{x}(t)=c_{1}\left[\begin{array}{r}0 \\ 1 \\ 1 \\ 1 \\ 0 \\ 1\end{array}\right]e^{-7t}+c_{2}\left[\begin{array}{r}1 \\ 0 \\ 0 \\ 0 \\ 1 \\ 1\end{array}\right]e^{-4t}+c_{3}\left[\begin{array}{r}0 \\ 1 \\ 0 \\ 1 \\ 0 \\ 1\end{array}\right]e^{3t}+ c_{4}\left[\begin{array}{r}0 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0\end{array}\right]e^{5t}+c_{5}\left[\begin{array}{r}1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 1\end{array}\right]e^{9t}+c_{6}\left[\begin{array}{r}0 \\ 0 \\ 1 \\ -1 \\ -1 \\ 0\end{array}\right]e^{11t}$
+
+## 5.3 хэсэг {#ans-5-3 .unnumbered}
+
+*Бодлого 1–16-гийн фазын зургууд 5.2-р хэсгийн хариунд бий.*
+
+**1.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**2.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**3.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**4.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**5.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**6.** Жинхэнэ бус зангилаат үүсгэгч (ялгаатай эерэг бодит хувийн утгууд)
+
+**7.** Эмээлийн цэг (эсрэг тэмдэгтэй бодит хувийн утгууд)
+
+**8.** Төв (цэвэр хуурмаг хувийн утгууд)
+
+**9.** Төв (цэвэр хуурмаг хувийн утгууд)
+
+**10.** Төв (цэвэр хуурмаг хувийн утгууд)
+
+**11.** Мушгиа үүсгэгч (эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд)
+
+**12.** Мушгиа үүсгэгч (эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд)
+
+**13.** Мушгиа үүсгэгч (эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд)
+
+**14.** Мушгиа үүсгэгч (эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд)
+
+**15.** Мушгиа үүсгэгч (эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд)
+
+**16.** Жинхэнэ бус зангилаат шингээгч (ялгаатай сөрөг бодит хувийн утгууд)
+
+**17.** Төв; цэвэр хуурмаг хувийн утгууд
+
+**18.** Жинхэнэ бус зангилаат үүсгэгч; ялгаатай эерэг бодит хувийн утгууд; $\mathbf{v}_{1}=\left[ 0\quad 1 \right] ^{T}$, $\mathbf{v}_{2}=\left[ -1\quad 1 \right] ^{T}$
+
+**19.** Эмээлийн цэг; эсрэг тэмдэгтэй бодит хувийн утгууд; $\mathbf{v}_{1}=\left[ 0\quad 1 \right] ^{T}$ нь сөрөг, $\mathbf{v}_{2}=\left[ -1\quad 1 \right] ^{T}$ нь эерэг хувийн утгад харгалзана.
+
+**20.** Мушгиа үүсгэгч; эерэг бодит хэсэгтэй хосмог комплекс хувийн утгууд
+
+**21.** Жинхэнэ зангилаат үүсгэгч; шугаман хамааралгүй хувийн векторуудтай, давхардсан эерэг бодит хувийн утга
+
+**22.** Параллел шулуунууд; нэг тэг, нэг сөрөг бодит хувийн утга
+
+**23.** Мушгиа шингээгч; сөрөг бодит хэсэгтэй хосмог комплекс хувийн утгууд
+
+**24.** Жинхэнэ бус зангилаат шингээгч; ялгаатай сөрөг бодит хувийн утгууд; $\mathbf{v}_{1}=\left[ 1\quad 1 \right] ^{T}$, $\mathbf{v}_{2}=\left[ -1\quad 4 \right] ^{T}$
+
+**25.** Эмээлийн цэг; эсрэг тэмдэгтэй бодит хувийн утгууд; $\mathbf{v}_{1}=\left[ 1\quad 1 \right] ^{T}$ нь эерэг, $\mathbf{v}_{2}=\left[ 4\quad {-}1 \right] ^{T}$ нь сөрөг хувийн утгад харгалзана.
+
+**26.** Төв; цэвэр хуурмаг хувийн утгууд
+
+**27.** Жинхэнэ бус зангилаат үүсгэгч; ялгаатай эерэг бодит хувийн утгууд; $\mathbf{v}_{1}=\left[ 2\quad 3 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 2\quad {-}1 \right] ^{T}$.
+
+**28.** Мушгиа шингээгч; сөрөг бодит хэсэгтэй хосмог комплекс хувийн утгууд
+
+## 5.4 хэсэг {#ans-5-4 .unnumbered}
+
+**1.** Хувийн давтамжууд нь $\omega _{0}=0$ ба $\omega _{1}=2$. $\omega _{0}=0$ «давтамжтай» бөхсөн өөрийн горимд хоёр масс $x_{1}(t)=x_{2}(t)=a_{0}+b_{0}t$ гэж шугаман хөдөлнө. $\omega _{1}=2$ давтамжид тэдгээр эсрэг чиглэлд тэнцүү далайцтай хэлбэлзэнэ.
+
+**2.** Хувийн давтамжууд нь $\omega _{1}=1$ ба $\omega _{2}=3$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжид тэдгээр эсрэг чиглэлд тэнцүү далайцтай хөдөлнө.
+
+**3.** Хувийн давтамжууд нь $\omega _{1}=1$ ба $\omega _{2}=2$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжтай өөрийн горимд тэдгээр эсрэг чиглэлд хөдлөх бөгөөд $m_{1}$-ийн хэлбэлзлийн далайц $m_{2}$-ийнхээс хоёр дахин их.
+
+**4.** Хувийн давтамжууд нь $\omega _{1}=1$ ба $\omega _{2}=\sqrt{5}$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжид тэдгээр эсрэг чиглэлд тэнцүү далайцтай хөдөлнө.
+
+**5.** Хувийн давтамжууд нь $\omega _{1}=\sqrt{2}$ ба $\omega _{2}=2$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжид тэдгээр эсрэг чиглэлд тэнцүү далайцтай хөдөлнө.
+
+**6.** Хувийн давтамжууд нь $\omega _{1}=\sqrt{2}$ ба $\omega _{2}=\sqrt{8}$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжтай өөрийн горимд тэдгээр эсрэг чиглэлд хөдлөх бөгөөд $m_{1}$-ийн хэлбэлзлийн далайц $m_{2}$-ийнхээс хоёр дахин их.
+
+**7.** Хувийн давтамжууд нь $\omega _{1}=2$ ба $\omega _{2}=4$. $\omega _{1}$ давтамжтай өөрийн горимд $m_{1}$ ба $m_{2}$ хоёр масс нэг чиглэлд, хэлбэлзлийн тэнцүү далайцтай хөдөлнө. $\omega _{2}$ давтамжид тэдгээр эсрэг чиглэлд тэнцүү далайцтай хөдөлнө.
+
+**8.** $x_{1}(t)=2 \cos t+3 \cos 3t-5 \cos 5t$, $x_{2}(t)=2 \cos t-3 \cos 3t+ \cos 5t$. Гурван хэлбэлзлийн нийлэмж гарна; тэдгээрт хоёр масс (1) $\omega _{1}=1$ давтамжтай, тэнцүү далайцтай нэг чиглэлд; (2) $\omega _{2}=3$ давтамжтай, тэнцүү далайцтай эсрэг чиглэлд; (3) $\omega _{3}=5$ давтамжтай, $m_{1}$-ийн хөдөлгөөний далайц $m_{2}$-ийнхээс 5 дахин их байхаар эсрэг чиглэлд хөдөлнө.
+
+**9.** $x_{1}(t)=5 \cos t-8 \cos 2t+3 \cos 3t$, $x_{2}(t)=5 \cos t+4 \cos 2t-9 \cos 3t$. Гурван хэлбэлзлийн нийлэмж гарна; тэдгээрт хоёр масс (1) $\omega _{1}=1$ давтамжтай, тэнцүү далайцтай нэг чиглэлд; (2) $\omega _{2}=2$ давтамжтай, $m_{1}$-ийн хөдөлгөөний далайц $m_{2}$-ийнхээс хоёр дахин их байхаар эсрэг чиглэлд; (3) $\omega _{3}=3$ давтамжтай, $m_{2}$-ийн хөдөлгөөний далайц $m_{1}$-ийнхээс 3 дахин их байхаар эсрэг чиглэлд хөдөлнө.
+
+**10.** $x_{1}(t)=-15 \cos 2t+ \cos 4t+14 \cos t$, $x_{2}(t)=-15 \cos 2t- \cos 4t+16 \cos t$. Гурван хэлбэлзлийн нийлэмж гарна; тэдгээрт хоёр масс (1) $\omega _{1}=1$ давтамжтай, $m_{2}$-ийн хөдөлгөөний далайц $m_{1}$-ийнхээс $8/7$ дахин их байхаар нэг чиглэлд; (2) $\omega _{2}=2$ давтамжтай, тэнцүү далайцтай нэг чиглэлд; (3) $\omega _{3}=4$ давтамжтай, тэнцүү далайцтай эсрэг чиглэлд хөдөлнө.
+
+**11.** **(a)** Хувийн давтамжууд нь $\omega _{1}=6$ ба $\omega _{2}=8$. 1-р горимд хоёр масс $\omega _{1}=6$ давтамжтай нэг чиглэлд хэлбэлзэх бөгөөд $m_{1}$-ийн хөдөлгөөний далайц $m_{2}$-ийнхээс хоёр дахин их. 2-р горимд хоёр масс $\omega _{2}=8$ давтамжтай эсрэг чиглэлд хэлбэлзэх бөгөөд $m_{2}$-ийн хөдөлгөөний далайц $m_{1}$-ийнхээс 3 дахин их. **(b)** $x(t)=2 \sin 6t+19 \cos 7t$, $y(t)= \sin 6t+3 \cos 7t$. (Зөвхөн хоёр) хэлбэлзлийн нийлэмж гарна; тэдгээрт хоёр масс (1) $\omega _{1}=6$ давтамжтай, $m_{1}$-ийн хөдөлгөөний далайц $m_{2}$-ийнхээс хоёр дахин их байхаар нэг чиглэлд; (2) $\omega _{3}=7$ давтамжтай, $m_{1}$-ийн хөдөлгөөний далайц $m_{2}$-ийнхээс $19/3$ дахин их байхаар нэг чиглэлд хөдөлнө.
+
+**12.** Системийн хэлбэлзлийн гурван өөрийн горим нь: (1) $\omega _{1}=\sqrt{2}$ хувийн давтамж, далайцуудын харьцаа 1:0:$-1$; (2) $\omega _{2}=\sqrt{2+\sqrt{2}}$ хувийн давтамж, далайцуудын харьцаа 1:$-\sqrt{2}$:1; (3) $\omega _{3}=\sqrt{2-\sqrt{2}}$ хувийн давтамж, далайцуудын харьцаа 1:$\sqrt{2}$:1.
+
+**13.** Системийн хэлбэлзлийн гурван өөрийн горим нь: (1) $\omega _{1}=2$ хувийн давтамж, далайцуудын харьцаа 1:0:$-1$; (2) $\omega _{2}=\sqrt{4+2\sqrt{2}}$ хувийн давтамж, далайцуудын харьцаа 1:$-\sqrt{2}$:1; (3) $\omega _{3}=\sqrt{4-2\sqrt{2}}$ хувийн давтамж, далайцуудын харьцаа 1:$\sqrt{2}$:1.
+
+**15.** $x_{1}(t)=\tfrac{2}{3} \cos 5t-2 \cos 5\sqrt{3}t+\tfrac{4}{3} \cos 10t$, $x_{2}(t)=\tfrac{4}{3} \cos 5t+4 \cos 5\sqrt{3}t-\tfrac{16}{3} \cos 10t$. $\omega _{1}=5$ ба $\omega _{2}=5\sqrt{3}$ хувийн давтамжтай хоёр хэлбэлзэл болон $\omega =10$ давтамжтай албадмал хэлбэлзлийн нийлэмж гарна. Хоёр өөрийн хэлбэлзэл бүрд $m_{2}$-ийн хөдөлгөөний далайц $m_{1}$-ийнхээс хоёр дахин их, харин албадмал хэлбэлзэлд $m_{2}$-ийн хөдөлгөөний далайц $m_{1}$-ийнхээс дөрөв дахин их.[^ans-5-4-15]
+
+[^ans-5-4-15]: **Орчуулагчийн тайлбар.** Эх номын 760-р хуудсанд $x_2(t)$-ийн сүүлийн гишүүнийг $\displaystyle +\frac{16}{3}\cos 10t$ гэж хэвлэжээ; хасах тэмдэгтэй байж системийг хангана.
+
+**20.** $t>\pi /2$ үед $x_{1}'(t)=-v_{0}$, $x_{2}'(t)=0$, $x_{3}'(t)=v_{0}$[^ans-5-4-20]
+
+[^ans-5-4-20]: **Орчуулагчийн тайлбар.** Эх номын 760-р хуудсанд Бодлого 20–23-ын хариунд гурав дахь вагоны $x_3'(t)$ хурдыг $x_1'(t)$ гэж хэвлэжээ.
+
+**21.** $t>\pi /2$ үед $x_{1}'(t)=-v_{0}$, $x_{2}'(t)=0$, $x_{3}'(t)=2v_{0}$
+
+**22.** $t>\pi /2$ үед $x_{1}'(t)=-2v_{0}$, $x_{2}'(t)=v_{0}$, $x_{3}'(t)=v_{0}$
+
+**23.** $t>\pi /2$ үед $x_{1}'(t)=2v_{0}$, $x_{2}'(t)=2v_{0}$, $x_{3}'(t)=3v_{0}$
+
+**25.** **(a)** $\omega _{1}\approx 1.0293$ Гц; $\omega _{2}\approx 1.7971$ Гц. **(b)** $v_{1}\approx 28$ миль/ц; $v_{2}\approx 49$ миль/ц[^ans-5-4-24]
+
+[^ans-5-4-24]: **Орчуулагчийн тайлбар.** Эх номын 760-р хуудсанд энэ хариуны дугаарыг 24 гэж хэвлэжээ; Бодлого 25-ын хариу юм.
+
+**27.** $\omega _{1}=2\sqrt{10}$, $v_{1}\approx 40.26$ фут/с (ойролцоогоор $27$ миль/ц), $\omega _{2}=5\sqrt{5}$, $v_{2}\approx 71.18$ фут/с (ойролцоогоор $49$ миль/ц)
+
+**28.** $\omega _{1}\approx 6.1311$, $v_{1}\approx 39.03$ фут/с (ойролцоогоор 27 миль/ц); $\omega _{2}\approx 10.3155$, $v_{2}\approx 65.67$ фут/с (ойролцоогоор 45 миль/ц)
+
+**29.** $\omega _{1}\approx 5.0424$, $v_{1}\approx 32.10$ фут/с (ойролцоогоор $22$ миль/ц), $\omega _{2}\approx 9.9158$, $v_{2}\approx 63.13$ фут/с (ойролцоогоор $43$ миль/ц)
+
+## 5.5 хэсэг {#ans-5-5 .unnumbered}
+
+**1.** Давхардсан хувийн утга $\lambda =-3$, хувийн вектор $\mathbf{v} =\left[ 1\quad {-}1 \right] ^{T}$; $x_{1}(t)=(c_{1}+c_{2}+c_{2}t)e^{-3t}$, $x_{2}(t)=(-c_{1}-c_{2}t)e^{-3t}$
+
+![](images/ans-5-5-1.png){.ans-fig width=245 fig-alt="Бодлого 1 — зураг"}
+
+**2.** Давхардсан хувийн утга $\lambda =2$, ганц хувийн вектор $\mathbf{v} =\left[ 1\quad 1 \right] ^{T}$; $x_{1}(t)=(c_{1}+c_{2}+c_{2}t)e^{2t}$, $x_{2}(t)=(c_{1}+c_{2}t)e^{2t}$
+
+![](images/ans-5-5-2.png){.ans-fig width=245 fig-alt="Бодлого 2 — зураг"}
+
+**3.** Давхардсан хувийн утга $\lambda =3$, хувийн вектор $\mathbf{v} =\left[ -2\quad 2 \right] ^{T}$; $x_{1}(t)=(-2c_{1}+c_{2}-2c_{2}t)e^{3t}$, $x_{2}(t)=(2c_{1}+2c_{2}t)e^{3t}$
+
+**4.** Давхардсан хувийн утга $\lambda =4$, ганц хувийн вектор $\mathbf{v} =\left[ -1\quad 1 \right] ^{T}$; $x_{1}(t)=(-c_{1}+c_{2}-c_{2}t)e^{4t}$, $x_{2}(t)=(c_{1}+c_{2}t)e^{4t}$
+
+**5.** Давхардсан хувийн утга $\lambda =5$, хувийн вектор $\mathbf{v} =\left[ 2\quad {-}4 \right] ^{T}$; $x_{1}(t)=(2c_{1}+c_{2}+2c_{2}t)e^{5t}$, $x_{2}(t)=(-4c_{1}-4c_{2}t)e^{5t}$
+
+![](images/ans-5-5-5.png){.ans-fig width=245 fig-alt="Бодлого 5 — зураг"}
+
+**6.** Давхардсан хувийн утга $\lambda =5$, ганц хувийн вектор $\mathbf{v} =\left[ -4\quad 4 \right] ^{T}$; $x_{1}(t)=(-4c_{1}+c_{2}-4c_{2}t)e^{5t}$, $x_{2}(t)=(4c_{1}+4c_{2}t)e^{5t}$
+
+![](images/ans-5-5-6.png){.ans-fig width=243 fig-alt="Бодлого 6 — зураг"}
+
+**7.** $\lambda =2$, $2$, $9$ хувийн утгууд, шугаман хамааралгүй гурван хувийн вектортой; $x_{1}(t)=c_{1}e^{2t}+c_{2}e^{2t}$, $x_{2}(t)=c_{1}e^{2t}+c_{3}e^{9t}$, $x_{3}(t)=c_{2}e^{2t}$
+
+**8.** $\lambda =7$, $13$, $13$ хувийн утгууд, шугаман хамааралгүй гурван хувийн вектортой; $x_{1}(t)=2c_{1}e^{7t}-c_{3}e^{13t}$, $x_{2}(t)=-3c_{1}e^{7t}+c_{3}e^{13t}$, $x_{3}(t)=c_{1}e^{7t}+c_{2}e^{13t}$
+
+**9.** $\lambda =5$, $5$, $9$ хувийн утгууд, шугаман хамааралгүй гурван хувийн вектортой; $x_{1}(t)=c_{1}e^{5t}+7c_{2}e^{5t}+3c_{3}e^{9t}$, $x_{2}(t)=2c_{1}e^{5t}$, $x_{3}(t)=2c_{2}e^{5t}+c_{3}e^{9t}$
+
+**10.** $\lambda =3$, $3$, $7$ хувийн утгууд, шугаман хамааралгүй гурван хувийн вектортой; $x_{1}(t)=5c_{1}e^{3t}-3c_{2}e^{3t}+2c_{3}e^{7t}$, $x_{2}(t)=2c_{1}e^{3t}+c_{3}e^{7t}$, $x_{3}(t)=c_{2}e^{3t}$
+
+**11.** Дутагдал нь $2$ байх гурван давхар хувийн утга $\lambda =-1$; $x_{1}(t)=(-2c_{2}+c_{3}-2c_{3}t)e^{-t}$, $x_{2}(t)=(c_{1}-c_{2}+c_{2}t-c_{3}t+\tfrac{1}{2}c_{3}t^{2})e^{-t}$, $x_{3}(t)=(c_{2}+c_{3}t)e^{-t}$
+
+**12.** Дутагдал нь 2 байх гурван давхар хувийн утга $\lambda =-1$; $x_{1}(t)=e^{-t}(c_{1}+c_{3}+c_{2}t+\tfrac{1}{2}c_{3}t^{2})$, $x_{2}(t)=e^{-t}(c_{1}+c_{2}t+\tfrac{1}{2}c_{3}t^{2})$, $x_{3}(t)=e^{-t}(c_{2}+c_{3}t)$
+
+**13.** Дутагдал нь $2$ байх гурван давхар хувийн утга $\lambda =-1$; $x_{1}(t)=(c_{1}+c_{2}t+\tfrac{1}{2}c_{3}t^{2})e^{-t}$, $x_{2}(t)=(2c_{2}+c_{3}+2c_{3}t)e^{-t}$, $x_{3}(t)=(c_{2}+c_{3}t)e^{-t}$[^ans-5-5-13]
+
+[^ans-5-5-13]: **Орчуулагчийн тайлбар.** Эх номын 761-р хуудсанд $x_{3}(t)=(c_{2}+c_{2}t)e^{-t}$ гэж хэвлэжээ; $x_{1}'=-x_{1}+x_{3}$ тэгшитгэлээс $(c_{2}+c_{3}t)e^{-t}$ гарна.
+
+**14.** Дутагдал нь 2 байх гурван давхар хувийн утга $\lambda =-1$; $x_{1}(t)=e^{-t}(5c_{1}+c_{2}+c_{3}+5c_{2}t+c_{3}t+\tfrac{5}{2}c_{3}t^{2})$, $x_{2}(t)=e^{-t}(-25c_{1}-5c_{2}-25c_{2}t-5c_{3}t-\tfrac{25}{2}c_{3}t^{2})$, $x_{3}(t)=e^{-t}(-5c_{1}+4c_{2}-5c_{2}t+4c_{3}t-\tfrac{5}{2}c_{3}t^{2})$
+
+**15.** Дутагдал нь $1$ байх гурван давхар хувийн утга $\lambda =1$; $x_{1}(t)=(3c_{1}+c_{3}-3c_{3}t)e^{t}$, $x_{2}(t)=(-c_{1}+c_{3}t)e^{t}$, $x_{3}(t)=(c_{2}+c_{3}t)e^{t}$
+
+**16.** Дутагдал нь 1 байх гурван давхар хувийн утга $\lambda =1$; $x_{1}(t)=e^{t}(3c_{1}+3c_{2}+c_{3})$, $x_{2}(t)=e^{t}(-2c_{1}-2c_{3}t)$, $x_{3}(t)=e^{t}(-2c_{2}+2c_{3}t)$
+
+**17.** Дутагдал нь $1$ байх гурван давхар хувийн утга $\lambda =1$; $x_{1}(t)=(2c_{1}+c_{2})e^{t}$, $x_{2}(t)=(-3c_{2}+c_{3}+6c_{3}t)e^{t}$, $x_{3}(t)=-9(c_{1}+c_{3}t)e^{t}$
+
+**18.** Дутагдал нь 1 байх гурван давхар хувийн утга $\lambda =1$; $x_{1}(t)=e^{t}(-c_{1}-2c_{2}+c_{3})$, $x_{2}(t)=e^{t}(c_{2}+c_{3}t)$, $x_{3}(t)=e^{t}(c_{1}-2c_{3}t)$
+
+**19.** $\lambda =-1$ ба $\lambda =1$ давхар хувийн утгууд, тус бүрийн дутагдал нь $1$; $x_{1}(t)=c_{1}e^{-t}+c_{4}e^{t}$, $x_{2}(t)=c_{3}e^{t}$, $x_{3}(t)=c_{2}e^{-t}+3c_{4}e^{t}$, $x_{4}(t)=c_{1}e^{-t}-2c_{3}e^{t}$
+
+**20.** Давхардлын зэрэг нь $4$, дутагдал нь $3$ байх $\lambda =2$ хувийн утга; $x_{1}(t)=(c_{1}+c_{3}+c_{2}t+c_{4}t+\tfrac{1}{2}c_{3}t^{2}+\tfrac{1}{6}c_{4}t^{3})e^{2t}$, $x_{2}(t)=(c_{2}+c_{3}t+\tfrac{1}{2}c_{4}t^{2})e^{2t}$, $x_{3}(t)=(c_{3}+c_{4}t)e^{2t}$, $x_{4}(t)=c_{4}e^{2t}$
+
+**21.** Давхардлын зэрэг нь $4$, дутагдал нь $2$ байх $\lambda =1$ хувийн утга; $x_{1}(t)=(-2c_{2}+c_{3}-2c_{3}t)e^{t}$, $x_{2}(t)=(c_{2}+c_{3}t)e^{t}$, $x_{3}(t)=(c_{2}+c_{4}+c_{3}t)e^{t}$, $x_{4}(t)=(c_{1}+c_{2}t+\tfrac{1}{2}c_{3}t^{2})e^{t}$
+
+**22.** $\lambda =1$ хувийн утга, давхардлын зэрэг нь $4$, дутагдал нь $2$; $x_{1}(t)=(c_{1}+3c_{2}+c_{4}+c_{2}t+3c_{3}t+\tfrac{1}{2}c_{3}t^{2})e^{t}$, $x_{2}(t)=-(2c_{2}-c_{3}+2c_{3}t)e^{t}$, $x_{3}(t)=(c_{2}+c_{3}t)e^{t}$, $x_{4}(t)=-(2c_{1}+6c_{2}+2c_{2}t+6c_{3}t+c_{3}t^{2})e^{t}$
+
+**23.** $\mathbf{x}(t)=c_{1}\mathbf{v}_{1}e^{-t}+(c_{2}\mathbf{v}_{2}+c_{3}\mathbf{v}_{3})e^{3t}$, энд $\mathbf{v}_{1}=\left[ 1\quad {-}1\quad 2 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 4\quad 0\quad 9 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 0\quad 2\quad 1 \right] ^{T}$
+
+**24.** $\mathbf{x}(t)=c_{1}\mathbf{v}_{1}e^{-2t}+(c_{2}\mathbf{v}_{2}+c_{3}\mathbf{v}_{3})e^{3t}$, энд $\mathbf{v}_{1}=\left[ 5\quad 3\quad {-}3 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 4\quad 0\quad {-}1 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 2\quad {-}1\quad 0 \right] ^{T}$[^ans-5-5-24]
+
+[^ans-5-5-24]: **Орчуулагчийн тайлбар.** Эх номын 762-р хуудсанд нэгдүгээр гишүүнийг $c_{1}\mathbf{v}_{1}e^{-t}$ гэж хэвлэжээ; $\mathbf{v}_1$-д харгалзах хувийн утга нь $-2$.
+
+**25.** $\mathbf{x}(t)=\left[ c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})+c_{3}\left( \tfrac{1}{2}\mathbf{v}_{1}t^{2}+ \mathbf{v}_{2}t+ \mathbf{v}_{3} \right) \right] e^{2t}$, энд $\mathbf{v}_{1}=\left[ -1\quad 0\quad {-}1 \right] ^{T}$, $\mathbf{v}_{2}=\left[ -4\quad {-}1\quad 0 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 1\quad 0\quad 0 \right] ^{T}$
+
+**26.** $\mathbf{x}(t)=\left[ c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})+c_{3}\left( \tfrac{1}{2}\mathbf{v}_{1}t^{2}+ \mathbf{v}_{2}t+ \mathbf{v}_{3} \right) \right] e^{3t}$, энд $\mathbf{v}_{1}=\left[ 0\quad 2\quad 2 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 2\quad 1\quad {-}3 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 1\quad 0\quad 0 \right] ^{T}$[^ans-5-5-26]
+
+[^ans-5-5-26]: **Орчуулагчийн тайлбар.** Эх номын 762-р хуудсанд $\mathbf{v}_2$-ыг $\mathbf{v}_3$ гэж хэвлэжээ.
+
+**27.** $\mathbf{x}(t)=[c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})+c_{3}\mathbf{v}_{3}]e^{2t}$, энд $\mathbf{v}_{1}=\left[ -5\quad 3\quad 8 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 1\quad 0\quad 0 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 1\quad 1\quad 0 \right] ^{T}$
+
+**28.** $\mathbf{x}(t)=\left[ c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})+c_{3}\left( \tfrac{1}{2}\mathbf{v}_{1}t^{2}+ \mathbf{v}_{2}t+ \mathbf{v}_{3} \right) \right] e^{2t}$, энд $\mathbf{v}_{1}=\left[ 119\quad {-}289\quad 0 \right] ^{T}$, $\mathbf{v}_{2}=\left[ -17\quad 34\quad 17 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 1\quad 0\quad 0 \right] ^{T}$
+
+**29.** $\mathbf{x}(t)=[c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})]e^{-t}+[c_{3}\mathbf{v}_{3}+c_{4}(\mathbf{v}_{3}t+ \mathbf{v}_{4})]e^{2t}$, энд $\mathbf{v}_{1}=\left[ 1\quad {-}3\quad {-}1\quad {-}2 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 0\quad 1\quad 0\quad 0 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 0\quad {-}1\quad 1\quad 0 \right] ^{T}$, $\mathbf{v}_{4}=\left[ 0\quad 0\quad 2\quad 1 \right] ^{T}$
+
+**30.** $\mathbf{x}(t)=[c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+ \mathbf{v}_{2})]e^{-t}+[c_{3}\mathbf{v}_{3}+c_{4}(\mathbf{v}_{3}t+ \mathbf{v}_{4})]e^{2t}$, энд $\mathbf{v}_{1}=\left[ 0\quad 1\quad {-}1\quad {-}3 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 0\quad 0\quad 1\quad 2 \right] ^{T}$, $\mathbf{v}_{3}=\left[ -1\quad 0\quad 0\quad 0 \right] ^{T}$, $\mathbf{v}_{4}=\left[ 0\quad 0\quad 3\quad 5 \right] ^{T}$
+
+**31.** $\mathbf{x}(t)=\left[c_{1}\mathbf{v}_{1}+c_{2}(\mathbf{v}_{1}t+\mathbf{v}_{2})+c_{3}\left( \tfrac{1}{2}\mathbf{v}_{1}t^{2}+\mathbf{v}_{2}t+\mathbf{v}_{3} \right)+c_{4}\mathbf{v}_{4}\right]e^{t}$, энд $\mathbf{v}_{1}=\left[ 42\quad 7\quad {-}21\quad {-}42 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 34\quad 22\quad {-}10\quad {-}27 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 1\quad 0\quad 0\quad 0 \right] ^{T}$, $\mathbf{v}_{4}=\left[ 0\quad 1\quad 3\quad 0 \right] ^{T}$[^ans-5-5-31]
+
+[^ans-5-5-31]: **Орчуулагчийн тайлбар.** Эх номын 762-р хуудсанд $\mathbf{v}_3$-ын нэгдүгээр бүрэлдэхүүнийг $-1$ гэж хэвлэжээ; $(\mathbf{A}-\mathbf{I})\mathbf{v}_3=\mathbf{v}_2$ байхын тулд $1$ байх ёстой.
+
+**32.** $\mathbf{x}(t)=(c_{1}\mathbf{v}_{1}+c_{2}\mathbf{v}_{2})e^{2t}+(c_{3}\mathbf{v}_{3}+c_{4}\mathbf{v}_{4}+c_{5}\mathbf{v}_{5})e^{3t}$, энд $\mathbf{v}_{1}=\left[ 8\quad 0\quad {-}3\quad 1\quad 0 \right] ^{T}$, $\mathbf{v}_{2}=\left[ 1\quad 0\quad 0\quad 0\quad 3 \right] ^{T}$, $\mathbf{v}_{3}=\left[ 3\quad {-}2\quad {-}1\quad 0\quad 0 \right] ^{T}$, $\mathbf{v}_{4}=\left[ 2\quad {-}2\quad 0\quad {-}3\quad 0 \right] ^{T}$, $\mathbf{v}_{5}=\left[ 1\quad {-}1\quad 0\quad 0\quad 3 \right] ^{T}$
+
+**33.** $\mathbf{x}_{1}(t)=\left[ \cos 4t\quad \sin 4t\quad 0\quad 0 \right] ^{T}e^{3t}$, $\mathbf{x}_{2}(t)=\left[ - \sin 4t\quad \cos 4t\quad 0\quad 0 \right] ^{T}e^{3t}$, $\mathbf{x}_{3}(t)=\left[ t \cos 4t\quad t \sin 4t\quad \cos 4t\quad \sin 4t \right] ^{T}e^{3t}$, $\mathbf{x}_{4}(t)=\left[ -t \sin 4t\quad t \cos 4t\quad {-} \sin 4t\quad \cos 4t \right] ^{T}e^{3t}$
+
+**34.** $\mathbf{x}_{1}(t)=\left[\begin{array}{r}\sin 3t \\ 3 \cos 3t-3 \sin 3t \\ 0 \\ - \cos 3t\end{array}\right]e^{2t}$, $\mathbf{x}_{2}(t)=\left[\begin{array}{r}- \cos 3t \\ 3 \sin 3t+3 \cos 3t \\ 0 \\ - \sin 3t\end{array}\right]e^{2t}$, $\mathbf{x}_{3}(t)=\left[\begin{array}{r}3 \cos 3t+t \sin 3t \\ (3t-10) \cos 3t-(3t+9) \sin 3t \\ \sin 3t \\ -t \cos 3t\end{array}\right]e^{2t}$, $\mathbf{x}_{4}(t)=\left[\begin{array}{r}-t \cos 3t+3 \sin 3t \\ (3t+9) \cos 3t+(3t-10) \sin 3t \\ - \cos 3t \\ -t \sin 3t\end{array}\right]e^{2t}$[^ans-5-5-34]
+
+[^ans-5-5-34]: **Орчуулагчийн тайлбар.** Эх номын 762-р хуудсанд дөрөв дэх бүрэлдэхүүнүүдийг харгалзан $\sin 3t$, $-\cos 3t$, $t\sin 3t$, $-t\cos 3t$ гэж хэвлэжээ; $\mathbf{v}_1$-ийн дөрөв дэх бүрэлдэхүүн $-1$ тул $-\cos 3t$, $-\sin 3t$, $-t\cos 3t$, $-t\sin 3t$ гарна.
+
+**35.** $x_{1}(t)=x_{2}(t)=v_{0}(1-e^{-t})$; $\lim_{t\to \infty} x_{1}(t)= \lim_{t\to \infty} x_{2}(t)=v_{0}$
+
+**36.** $x_{1}(t)=v_{0}(2-2e^{-t}-te^{-t})$, $x_{2}(t)=v_{0}(2-2e^{-t}-te^{-t}-\tfrac{1}{2}t^{2}e^{-t})$; $\lim_{t\to \infty} x_{1}(t)= \lim_{t\to \infty} x_{2}(t)=2v_{0}$
+
+## 5.6 хэсэг {#ans-5-6 .unnumbered}
+
+**1.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rr}e^{t} & e^{3t} \\ -e^{t} & e^{3t}\end{array}\right]$, $\mathbf{x}(t)=\tfrac{1}{2}\left[\begin{array}{r}5e^{t}+e^{3t} \\ -5e^{t}+e^{3t}\end{array}\right]$
+
+**2.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rr}1 & e^{4t} \\ 2 & -2e^{4t}\end{array}\right]$, $\displaystyle \mathbf{x}(t)=\frac{1}{4}\left[\begin{array}{r}3+5e^{4t} \\ 6-10e^{4t}\end{array}\right]$
+
+**3.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rr}5 \cos 4t & -5 \sin 4t \\ 2 \cos 4t+4 \sin 4t & 4 \cos 4t-2 \sin 4t\end{array}\right]$, $\mathbf{x}(t)=\tfrac{1}{4}\left[\begin{array}{r}-5 \sin 4t \\ 4 \cos 4t-2 \sin 4t\end{array}\right]$
+
+**4.** $\boldsymbol{\Phi}(t)=e^{2t}\left[\begin{array}{rr}1 & 1+t \\ 1 & t\end{array}\right]$, $\mathbf{x}(t)=e^{2t}\left[\begin{array}{r}1+t \\ t\end{array}\right]$
+
+**5.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rr}2 \cos 3t & -2 \sin 3t \\ -3 \cos 3t+3 \sin 3t & 3 \cos 3t+3 \sin 3t\end{array}\right]$, $\mathbf{x}(t)=\tfrac{1}{3}\left[\begin{array}{r}3 \cos 3t- \sin 3t \\ -3 \cos 3t+6 \sin 3t\end{array}\right]$
+
+**6.** $\boldsymbol{\Phi}(t)=e^{5t}\left[\begin{array}{rr}\cos 4t-2 \sin 4t & 2 \cos 4t+ \sin 4t \\ 2 \cos 4t & 2 \sin 4t\end{array}\right]$, $\mathbf{x}(t)=2e^{5t}\left[\begin{array}{r}\cos 4t+ \tfrac{1}{2}\sin 4t \\ \sin 4t\end{array}\right]$[^ans-5-6-6]
+
+[^ans-5-6-6]: **Орчуулагчийн тайлбар.** Эх номын 762-р хуудсанд $\boldsymbol{\Phi}(t)$-ийн нэгдүгээр мөрийн хоёрдугаар элементийг $2\cos 4t+2\sin 4t$, $\mathbf{x}(t)$-ийн нэгдүгээр бүрэлдэхүүнийг $\cos 4t+\sin 4t$ гэж хэвлэжээ; ингэвэл систем хангагдахгүй.
+
+**7.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rrr}6 & 3e^{t} & 2e^{-t} \\ 2 & e^{t} & e^{-t} \\ 5 & 2e^{t} & 2e^{-t}\end{array}\right],$ $\mathbf{x}(t)=\left[\begin{array}{r}-12+12e^{t}+2e^{-t} \\ -4+4e^{t}+e^{-t} \\ -10+8e^{t}+2e^{-t}\end{array}\right]$
+
+**8.** $\boldsymbol{\Phi}(t)=\left[\begin{array}{rrr}0 & e^{t} & e^{3t} \\ e^{-2t} & -e^{t} & -e^{3t} \\ -e^{-2t} & 0 & e^{3t}\end{array}\right]$, $\mathbf{x}(t)=\left[\begin{array}{r}e^{t} \\ -e^{t}+e^{-2t} \\ -e^{-2t}\end{array}\right]$
+
+**9.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}2e^{3t}-e^{t} & -2e^{3t}+2e^{t} \\ e^{3t}-e^{t} & -e^{3t}+2e^{t}\end{array}\right]$
+
+**10.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}-2+3e^{2t} & 3-3e^{2t} \\ -2+2e^{2t} & 3-2e^{2t}\end{array}\right]$
+
+**11.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}3e^{3t}-2e^{2t} & -3e^{3t}+3e^{2t} \\ 2e^{3t}-2e^{2t} & -2e^{3t}+3e^{2t}\end{array}\right]$
+
+**12.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}-3e^{t}+4e^{2t} & 4e^{t}-4e^{2t} \\ -3e^{t}+3e^{2t} & 4e^{t}-3e^{2t}\end{array}\right]$
+
+**13.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}4e^{3t}-3e^{t} & -4e^{3t}+4e^{t} \\ 3e^{3t}-3e^{t} & -3e^{3t}+4e^{t}\end{array}\right]$
+
+**14.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}-8e^{t}+9e^{2t} & 6e^{t}-6e^{2t} \\ -12e^{t}+12e^{2t} & 9e^{t}-8e^{2t}\end{array}\right]$
+
+**15.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}5e^{2t}-4e^{t} & -10e^{2t}+10e^{t} \\ 2e^{2t}-2e^{t} & -4e^{2t}+5e^{t}\end{array}\right]$
+
+**16.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}-9e^{t}+10e^{2t} & 15e^{t}-15e^{2t} \\ -6e^{t}+6e^{2t} & 10e^{t}-9e^{2t}\end{array}\right]$
+
+**17.** $e^{\mathbf{A}t}=\tfrac{1}{2}\left[\begin{array}{rr}e^{4t}+e^{2t} & e^{4t}-e^{2t} \\ e^{4t}-e^{2t} & e^{4t}+e^{2t}\end{array}\right]$
+
+**18.** $e^{\mathbf{A}t}=\tfrac{1}{2}\left[\begin{array}{rr}e^{2t}+e^{6t} & -e^{2t}+e^{6t} \\ -e^{2t}+e^{6t} & e^{2t}+e^{6t}\end{array}\right]$
+
+**19.** $e^{\mathbf{A}t}=\tfrac{1}{5}\left[\begin{array}{rr}4e^{10t}+e^{5t} & 2e^{10t}-2e^{5t} \\ 2e^{10t}-2e^{5t} & e^{10t}+4e^{5t}\end{array}\right]$
+
+**20.** $e^{\mathbf{A}t}=\tfrac{1}{5}\left[\begin{array}{rr}e^{5t}+4e^{15t} & -2e^{5t}+2e^{15t} \\ -2e^{5t}+2e^{15t} & 4e^{5t}+e^{15t}\end{array}\right]$
+
+**21.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}1+t & -t \\ t & 1-t\end{array}\right]$
+
+**22.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}1+6t & 4t \\ -9t & 1-6t\end{array}\right]$
+
+**23.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}1+t & -t & -t-t^{2} \\ t & 1-t & t-t^{2} \\ 0 & 0 & 1\end{array}\right]$
+
+**24.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}1+3t & 0 & -3t \\ 5t+18t^{2} & 1 & 7t-18t^{2} \\ 3t & 0 & 1-3t\end{array}\right]$
+
+**25.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}e^{2t} & 5te^{2t} \\ 0 & e^{2t}\end{array}\right]$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}4 \\ 7\end{array}\right]$
+
+**26.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}e^{7t} & 0 \\ 11te^{7t} & e^{7t}\end{array}\right]$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}5 \\ -10\end{array}\right]$
+
+**27.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}e^{t} & 2te^{t} & (3t+2t^{2})e^{t} \\ 0 & e^{t} & 2te^{t} \\ 0 & 0 & e^{t}\end{array}\right]$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}4 \\ 5 \\ 6\end{array}\right]$
+
+**28.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}e^{5t} & 0 & 0 \\ 10te^{5t} & e^{5t} & 0 \\ (20t+150t^{2})e^{5t} & 30te^{5t} & e^{5t}\end{array}\right]$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}40 \\ 50 \\ 60\end{array}\right]$
+
+**29.** $e^{\mathbf{A}t}=\left[\begin{array}{rrrr}1 & 2t & 3t+6t^{2} & 4t+6t^{2}+4t^{3} \\ 0 & 1 & 6t & 3t+6t^{2} \\ 0 & 0 & 1 & 2t \\ 0 & 0 & 0 & 1\end{array}\right]e^{t}$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]$
+
+**30.** $e^{\mathbf{A}t}=e^{3t}\left[\begin{array}{rrrr}1 & 0 & 0 & 0 \\ 6t & 1 & 0 & 0 \\ 9t+18t^{2} & 6t & 1 & 0 \\ 12t+54t^{2}+36t^{3} & 9t+18t^{2} & 6t & 1\end{array}\right]$, $\mathbf{x}(t)=e^{\mathbf{A}t}\left[\begin{array}{r}1 \\ 1 \\ 1 \\ 1\end{array}\right]$
+
+**33.** $\mathbf{x}(t)=\left[\begin{array}{r}c_{1} \cosh t+c_{2} \sinh t \\ c_{1} \sinh t+c_{2} \cosh t\end{array}\right]$
+
+**35.** $e^{\mathbf{A}t}=\left[\begin{array}{rr}e^{3t} & 4te^{3t} \\ 0 & e^{3t}\end{array}\right]$
+
+**36.** $e^{\mathbf{A}t}=e^{t}\left[\begin{array}{rrr}1 & 2t & 3t+4t^{2} \\ 0 & 1 & 4t \\ 0 & 0 & 1\end{array}\right]$
+
+**37.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}e^{2t} & 3e^{2t}-3e^{t} & 13e^{2t}-(13+9t)e^{t} \\ 0 & e^{t} & 3te^{t} \\ 0 & 0 & e^{t}\end{array}\right]$
+
+**38.** $e^{\mathbf{A}t}=\left[\begin{array}{rrr}e^{5t} & 4e^{10t}-4e^{5t} & 16e^{10t}-(16+50t)e^{5t} \\ 0 & e^{10t} & 4e^{10t}-4e^{5t} \\ 0 & 0 & e^{5t}\end{array}\right]$
+
+**39.** $e^{\mathbf{A}t}=\left[\begin{array}{rrrr}e^{t} & 3te^{t} & 12e^{2t}-(12+9t)e^{t} & (51+18t)e^{t}-(51-36t)e^{2t} \\ 0 & e^{t} & 3e^{2t}-3e^{t} & 6e^{t}-(6-9t)e^{2t} \\ 0 & 0 & e^{2t} & 3te^{2t} \\ 0 & 0 & 0 & e^{2t}\end{array}\right]$[^ans-5-6-39]
+
+[^ans-5-6-39]: **Орчуулагчийн тайлбар.** Эх номын 763-р хуудсанд гуравдугаар мөр, дөрөвдүгээр баганын элементийг $4e^{3t}-4e^{2t}$ гэж хэвлэжээ; $3te^{2t}$ байх ёстой.
+
+**40.** $e^{\mathbf{A}t}=\left[\begin{array}{rrrr}e^{2t} & 4te^{2t} & (4t+8t^{2})e^{2t} & 100e^{3t}-(100+96t+32t^{2})e^{2t} \\ 0 & e^{2t} & 4te^{2t} & 20e^{3t}-(20+16t)e^{2t} \\ 0 & 0 & e^{2t} & 4e^{3t}-4e^{2t} \\ 0 & 0 & 0 & e^{3t}\end{array}\right]$
+
+## 5.7 хэсэг {#ans-5-7 .unnumbered}
+
+**1.** $x(t)=\tfrac{7}{3}$, $y(t)=-\tfrac{8}{3}$
+
+**2.** $x(t)=\tfrac{1}{8}(1+12t)$, $y(t)=-\tfrac{1}{4}(5+4t)$
+
+**3.** $x(t)=\tfrac{1}{756}(864e^{-t}+4e^{6t}-868+840t-504t^{2})$, $y(t)=\tfrac{1}{756}(-864e^{-t}+3e^{6t}+861-882t+378t^{2})$
+
+**4.** $x(t)=\tfrac{1}{84}(99e^{5t}-8e^{-2t}-7e^{t})$, $y(t)=\tfrac{1}{84}(99e^{5t}+48e^{-2t}-63e^{t})$
+
+**5.** $x(t)=\tfrac{1}{3}(-12-e^{-t}-7te^{-t})$, $y(t)=\tfrac{1}{3}(-6-7te^{-t})$
+
+**6.** $x(t)=-\tfrac{1}{256}(91+16t)e^{t}$, $y(t)=\tfrac{1}{32}(25+16t)e^{t}$
+
+**7.** $x(t)=\tfrac{1}{410}(369e^{t}+166e^{-9t}-125 \cos t-105 \sin t)$, $y(t)=\tfrac{1}{410}(369e^{t}-249e^{-9t}-120 \cos t-150 \sin t)$
+
+**8.** $x(t)=\tfrac{1}{3}(17 \cos t+2 \sin t)$, $y(t)=\tfrac{1}{3}(3 \cos t+5 \sin t)$
+
+**9.** $x(t)=\tfrac{1}{4}(\sin 2t+2t \cos 2t+t \sin 2t)$, $y(t)=\tfrac{1}{4}t \sin 2t$
+
+**10.** $x(t)=\tfrac{1}{13}e^{t}(4 \cos t-6 \sin t)$, $y(t)=\tfrac{1}{13}e^{t}(3 \cos t+2 \sin t)$
+
+**11.** $x(t)=\tfrac{1}{2}(1-4t+e^{4t})$, $y(t)=\tfrac{1}{4}(-5+4t+e^{4t})$
+
+**12.** $x(t)=t^{2}$, $y(t)=-t^{2}$
+
+**13.** $x(t)=\tfrac{1}{2}(1+5t)e^{t}$, $y(t)=-\tfrac{5}{2}te^{t}$
+
+**14.** $x(t)=\tfrac{1}{8}(-2+4t-e^{4t}+2te^{4t})$, $y(t)=\tfrac{1}{2}t(-2+e^{4t})$
+
+**15.** **(a)** $x_{1}(t)=200(1-e^{-t/10})$, $x_{2}(t)=400(1+e^{-t/10}-2e^{-t/20})$ **(b)** $t\to +\infty$ үед $x_{1}(t)\to 200$ ба $x_{2}(t)\to 400$ **(c)** 1 дугаар сав: ойролцоогоор 6 мин 56 с; 2 дугаар сав: ойролцоогоор 24 мин 34 с
+
+**16.** **(a)** $x_{1}(t)=600(1-e^{-t/20})$, $x_{2}(t)=300(1+e^{-t/10}-2e^{-t/20})$ **(b)** $t\to \infty$ үед $x_{1}(t)\to 600$ ба $x_{2}(t)\to 300$ **(c)** 1 дугаар сав: ойролцоогоор 8 мин 7 с; 2 дугаар сав: ойролцоогоор 17 мин 13 с
+
+**17.** $x_{1}(t)=102-95e^{-t}-7e^{5t}$, $x_{2}(t)=96-95e^{-t}-e^{5t}$
+
+**18.** $x_{1}(t)=68-110t-75e^{-t}+7e^{5t}$, $x_{2}(t)=74-80t-75e^{-t}+e^{5t}$
+
+**19.** $x_{1}(t)=-70-60t+16e^{-3t}+54e^{2t}$, $x_{2}(t)=5-60t-32e^{-3t}+27e^{2t}$
+
+**20.** $x_{1}(t)=3e^{2t}+60te^{2t}-3e^{-3t}$, $x_{2}(t)=-6e^{2t}+30te^{2t}+6e^{-3t}$
+
+**21.** $x_{1}(t)=-e^{-t}-14e^{2t}+15e^{3t}$, $x_{2}(t)=-5e^{-t}-10e^{2t}+15e^{3t}$
+
+**22.** $x_{1}(t)=-10e^{-t}-7te^{-t}+10e^{3t}-5te^{3t}$, $x_{2}(t)=-15e^{-t}-35te^{-t}+15e^{3t}-5te^{3t}$
+
+**23.** $x_{1}(t)=3+11t+8t^{2}$, $x_{2}(t)=5+17t+24t^{2}$
+
+**24.** $x_{1}(t)=2+t+ \ln t$, $\displaystyle x_{2}(t)=5+3t-\frac{1}{t}+3 \ln t$
+
+**25.** $x_{1}(t)=-1+8t+ \cos t-8 \sin t$, $x_{2}(t)=-2+4t+2 \cos t-3 \sin t$
+
+**26.** $x_{1}(t)=3 \cos t-32 \sin t+17t \cos t+4t \sin t$, $x_{2}(t)=5 \cos t-13 \sin t+6t \cos t+5t \sin t$
+
+**27.** $x_{1}(t)=8t^{3}+6t^{4}$, $x_{2}(t)=3t^{2}-2t^{3}+3t^{4}$
+
+**28.** $x_{1}(t)=-7+14t-6t^{2}+4t^{2} \ln t$, $x_{2}(t)=-7+9t-3t^{2}+ \ln t-2t \ln t+2t^{2} \ln t$
+
+**29.** $x_{1}(t)=t \cos t-(\ln \cos t)(\sin t),$ $x_{2}(t)=t \sin t+(\ln \cos t)(\cos t)$
+
+**30.** $x_{1}(t)=\tfrac{1}{2}t^{2} \cos 2t$, $x_{2}(t)=\tfrac{1}{2}t^{2} \sin 2t$
+
+**31.** $x_{1}(t)=(9t^{2}+4t^{3})e^{t}$, $x_{2}(t)=6t^{2}e^{t}$, $x_{3}(t)=6te^{t}$
+
+**32.** $x_{1}(t)=(44+18t)e^{t}+(-44+26t)e^{2t}$, $x_{2}(t)=6e^{t}+(-6+6t)e^{2t}$, $x_{3}(t)=2te^{2t}$
+
+**33.** $x_{1}(t)=15t^{2}+60t^{3}+95t^{4}+12t^{5}$, $x_{2}(t)=15t^{2}+55t^{3}+15t^{4}$, $x_{3}(t)=15t^{2}+20t^{3}$, $x_{4}(t)=15t^{2}$
+
+**34.** $x_{1}(t)=4t^{3}+(4+16t+8t^{2})e^{2t}$, $x_{2}(t)=3t^{2}+(2+4t)e^{2t}$, $x_{3}(t)=(2+4t+2t^{2})e^{2t}$, $x_{4}(t)=(1+t)e^{2t}$
+
+:::

@@ -1,0 +1,168 @@
+# Интегралын хүснэгт {#sec-integrals .unnumbered}
+
+## Үндсэн хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**1.**]{#int-1} $\displaystyle \int u\,dv = uv - \int v\,du$
+
+[**2.**]{#int-2} $\displaystyle \int u^n\,du = \frac{1}{n+1}u^{n+1} + C$ $\quad n \neq -1$ бол
+
+[**3.**]{#int-3} $\displaystyle \int \frac{du}{u} = \ln\lvert u\rvert + C$
+
+[**4.**]{#int-4} $\displaystyle \int e^u\,du = e^u + C$
+
+[**5.**]{#int-5} $\displaystyle \int a^u\,du = \frac{a^u}{\ln a} + C$
+
+[**6.**]{#int-6} $\displaystyle \int \sin u\,du = -\cos u + C$
+
+[**7.**]{#int-7} $\displaystyle \int \cos u\,du = \sin u + C$
+
+[**8.**]{#int-8} $\displaystyle \int \sec^2 u\,du = \tan u + C$
+
+[**9.**]{#int-9} $\displaystyle \int \csc^2 u\,du = -\cot u + C$
+
+[**10.**]{#int-10} $\displaystyle \int \sec u\tan u\,du = \sec u + C$
+
+[**11.**]{#int-11} $\displaystyle \int \csc u\cot u\,du = -\csc u + C$
+
+[**12.**]{#int-12} $\displaystyle \int \tan u\,du = \ln\lvert \sec u\rvert + C$
+
+[**13.**]{#int-13} $\displaystyle \int \cot u\,du = \ln\lvert \sin u\rvert + C$
+
+[**14.**]{#int-14} $\displaystyle \int \sec u\,du = \ln\lvert \sec u + \tan u\rvert + C$
+
+[**15.**]{#int-15} $\displaystyle \int \csc u\,du = \ln\lvert \csc u - \cot u\rvert + C$
+
+[**16.**]{#int-16} $\displaystyle \int \frac{du}{\sqrt{a^2 - u^2}} = \sin^{-1}\frac{u}{a} + C$
+
+[**17.**]{#int-17} $\displaystyle \int \frac{du}{a^2 + u^2} = \frac{1}{a}\tan^{-1}\frac{u}{a} + C$
+
+[**18.**]{#int-18} $\displaystyle \int \frac{du}{a^2 - u^2} = \frac{1}{2a}\ln\left\lvert \frac{u + a}{u - a}\right\rvert + C$
+
+:::
+
+## Тригонометрийн хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**19.**]{#int-19} $\displaystyle \int \sin^2 u\,du = \frac{1}{2}u - \frac{1}{4}\sin 2u + C$
+
+[**20.**]{#int-20} $\displaystyle \int \cos^2 u\,du = \frac{1}{2}u + \frac{1}{4}\sin 2u + C$
+
+[**21.**]{#int-21} $\displaystyle \int \tan^2 u\,du = \tan u - u + C$
+
+[**22.**]{#int-22} $\displaystyle \int \cot^2 u\,du = -\cot u - u + C$
+
+[**23.**]{#int-23} $\displaystyle \int \sin^3 u\,du = -\frac{1}{3}(2 + \sin^2 u)\cos u + C$
+
+[**24.**]{#int-24} $\displaystyle \int \cos^3 u\,du = \frac{1}{3}(2 + \cos^2 u)\sin u + C$
+
+[**25.**]{#int-25} $\displaystyle \int \tan^3 u\,du = \frac{1}{2}\tan^2 u + \ln\lvert \cos u\rvert + C$
+
+[**26.**]{#int-26} $\displaystyle \int \cot^3 u\,du = -\frac{1}{2}\cot^2 u - \ln\lvert \sin u\rvert + C$
+
+[**27.**]{#int-27} $\displaystyle \int \sec^3 u\,du = \frac{1}{2}\sec u\tan u + \frac{1}{2}\ln\lvert \sec u + \tan u\rvert + C$
+
+[**28.**]{#int-28} $\displaystyle \int \csc^3 u\,du = -\frac{1}{2}\csc u\cot u + \frac{1}{2}\ln\lvert \csc u - \cot u\rvert + C$
+
+[**29.**]{#int-29} $\displaystyle \int \sin au\,\sin bu\,du = \frac{\sin(a - b)u}{2(a - b)} - \frac{\sin(a + b)u}{2(a + b)} + C$ $\quad a^2 \neq b^2$ бол
+
+[**30.**]{#int-30} $\displaystyle \int \cos au\,\cos bu\,du = \frac{\sin(a - b)u}{2(a - b)} + \frac{\sin(a + b)u}{2(a + b)} + C$ $\quad a^2 \neq b^2$ бол
+
+[**31.**]{#int-31} $\displaystyle \int \sin au\,\cos bu\,du = -\frac{\cos(a - b)u}{2(a - b)} - \frac{\cos(a + b)u}{2(a + b)} + C$ $\quad a^2 \neq b^2$ бол
+
+[**32.**]{#int-32} $\displaystyle \int \sin^n u\,du = -\frac{1}{n}\sin^{n-1} u\cos u + \frac{n - 1}{n}\int \sin^{n-2} u\,du$
+
+[**33.**]{#int-33} $\displaystyle \int \cos^n u\,du = \frac{1}{n}\cos^{n-1} u\sin u + \frac{n - 1}{n}\int \cos^{n-2} u\,du$
+
+[**34.**]{#int-34} $\displaystyle \int \tan^n u\,du = \frac{1}{n - 1}\tan^{n-1} u - \int \tan^{n-2} u\,du$ $\quad n \neq 1$ бол
+
+[**35.**]{#int-35} $\displaystyle \int \cot^n u\,du = -\frac{1}{n - 1}\cot^{n-1} u - \int \cot^{n-2} u\,du$ $\quad n \neq 1$ бол
+
+[**36.**]{#int-36} $\displaystyle \int \sec^n u\,du = \frac{1}{n - 1}\sec^{n-2} u\tan u + \frac{n - 2}{n - 1}\int \sec^{n-2} u\,du$ $\quad n \neq 1$ бол
+
+[**37.**]{#int-37} $\displaystyle \int \csc^n u\,du = -\frac{1}{n - 1}\csc^{n-2} u\cot u + \frac{n - 2}{n - 1}\int \csc^{n-2} u\,du$ $\quad n \neq 1$ бол
+
+[**38.**]{#int-38} $\displaystyle \int u\sin u\,du = \sin u - u\cos u + C$
+
+[**39.**]{#int-39} $\displaystyle \int u\cos u\,du = \cos u + u\sin u + C$
+
+[**40.**]{#int-40} $\displaystyle \int u^n\sin u\,du = -u^n\cos u + n\int u^{n-1}\cos u\,du$
+
+[**41.**]{#int-41} $\displaystyle \int u^n\cos u\,du = u^n\sin u - n\int u^{n-1}\sin u\,du$
+
+:::
+
+## $\sqrt{u^2 \pm a^2}$ агуулсан хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**42.**]{#int-42} $\displaystyle \int \sqrt{u^2 \pm a^2}\,du = \frac{u}{2}\sqrt{u^2 \pm a^2} \pm \frac{a^2}{2}\ln\left\lvert u + \sqrt{u^2 \pm a^2}\right\rvert + C$
+
+[**43.**]{#int-43} $\displaystyle \int \frac{du}{\sqrt{u^2 \pm a^2}} = \ln\left\lvert u + \sqrt{u^2 \pm a^2}\right\rvert + C$
+
+:::
+
+## $\sqrt{a^2 - u^2}$ агуулсан хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**44.**]{#int-44} $\displaystyle \int \sqrt{a^2 - u^2}\,du = \frac{u}{2}\sqrt{a^2 - u^2} + \frac{a^2}{2}\sin^{-1}\frac{u}{a} + C$
+
+[**45.**]{#int-45} $\displaystyle \int \frac{\sqrt{a^2 - u^2}}{u}\,du = \sqrt{a^2 - u^2} - a\ln\left\lvert \frac{a + \sqrt{a^2 - u^2}}{u}\right\rvert + C$
+
+:::
+
+## Илтгэгч ба логарифм хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**46.**]{#int-46} $\displaystyle \int ue^u\,du = (u - 1)e^u + C$
+
+[**47.**]{#int-47} $\displaystyle \int u^ne^u\,du = u^ne^u - n\int u^{n-1}e^u\,du$
+
+[**48.**]{#int-48} $\displaystyle \int u^n\ln u\,du = \frac{u^{n+1}}{n + 1}\ln u - \frac{u^{n+1}}{(n + 1)^2} + C$[^i48]
+
+[**49.**]{#int-49} $\displaystyle \int e^{au}\sin bu\,du = \frac{e^{au}}{a^2 + b^2}(a\sin bu - b\cos bu) + C$
+
+[**50.**]{#int-50} $\displaystyle \int e^{au}\cos bu\,du = \frac{e^{au}}{a^2 + b^2}(a\cos bu + b\sin bu) + C$
+
+:::
+
+## Урвуу тригонометрийн хэлбэр {.unnumbered}
+
+::: {.formula-list}
+[**51.**]{#int-51} $\displaystyle \int \sin^{-1} u\,du = u\sin^{-1} u + \sqrt{1 - u^2} + C$
+
+[**52.**]{#int-52} $\displaystyle \int \tan^{-1} u\,du = u\tan^{-1} u - \frac{1}{2}\ln(1 + u^2) + C$
+
+[**53.**]{#int-53} $\displaystyle \int \sec^{-1} u\,du = u\sec^{-1} u - \ln\left\lvert u + \sqrt{u^2 - 1}\right\rvert + C$[^i53]
+
+[**54.**]{#int-54} $\displaystyle \int u\sin^{-1} u\,du = \frac{1}{4}(2u^2 - 1)\sin^{-1} u + \frac{u}{4}\sqrt{1 - u^2} + C$
+
+[**55.**]{#int-55} $\displaystyle \int u\tan^{-1} u\,du = \frac{1}{2}(u^2 + 1)\tan^{-1} u - \frac{u}{2} + C$
+
+[**56.**]{#int-56} $\displaystyle \int u\sec^{-1} u\,du = \frac{u^2}{2}\sec^{-1} u - \frac{1}{2}\sqrt{u^2 - 1} + C$
+
+[**57.**]{#int-57} $\displaystyle \int u^n\sin^{-1} u\,du = \frac{u^{n+1}}{n + 1}\sin^{-1} u - \frac{1}{n + 1}\int \frac{u^{n+1}}{\sqrt{1 - u^2}}\,du$ $\quad n \neq -1$ бол
+
+[**58.**]{#int-58} $\displaystyle \int u^n\tan^{-1} u\,du = \frac{u^{n+1}}{n + 1}\tan^{-1} u - \frac{1}{n + 1}\int \frac{u^{n+1}}{1 + u^2}\,du$ $\quad n \neq -1$ бол
+
+[**59.**]{#int-59} $\displaystyle \int u^n\sec^{-1} u\,du = \frac{u^{n+1}}{n + 1}\sec^{-1} u - \frac{1}{n + 1}\int \frac{u^n}{\sqrt{u^2 - 1}}\,du$ $\quad n \neq -1$ бол[^i59]
+
+:::
+
+## Бусад хэрэгтэй томьёо {.unnumbered}
+
+::: {.formula-list}
+[**60.**]{#int-60} $\displaystyle \int_0^\infty u^ne^{-u}\,du = \Gamma(n + 1) = n!$ $\quad (n \geq 0)$
+
+[**61.**]{#int-61} $\displaystyle \int_0^\infty e^{-au^2}\,du = \frac{1}{2}\sqrt{\frac{\pi}{a}}$ $\quad (a > 0)$
+
+[**62.**]{#int-62} $\displaystyle \int_0^{\pi/2}\sin^n u\,du = \int_0^{\pi/2}\cos^n u\,du$
+
+$\displaystyle \qquad = \begin{cases}\dfrac{1\cdot 3\cdot 5\cdots(n - 1)}{2\cdot 4\cdot 6\cdots n}\cdot\dfrac{\pi}{2} & n \text{ тэгш},\ n \geq 2\\[2ex] \dfrac{2\cdot 4\cdot 6\cdots(n - 1)}{3\cdot 5\cdot 7\cdots n} & n \text{ сондгой},\ n \geq 3\end{cases}$
+
+:::
+
+[^i48]: **Орчуулагчийн тайлбар.** Эх номд нөхцөл заагаагүй. Томьёо $n \neq -1$ үед хүчинтэй; $n = -1$ бол интеграл нь $\frac{1}{2}(\ln u)^2 + C$.
+
+[^i53]: **Орчуулагчийн тайлбар.** Урвуу секансын утгыг ердийнхөөр $[0, \pi]$ завсарт авбал 53, 56, 59-р томьёо $u > 1$ үед хүчинтэй. $u < -1$ үед $\sec^{-1} u$-ийн уламжлалын тэмдэг өөрчлөгддөг тул эдгээрийг шууд хэрэглэж болохгүй.
+
+[^i59]: **Орчуулагчийн тайлбар.** Эх номд баруун талын интегралын хүртвэрт $u^{n+1}$ гэж хэвлэжээ. $\dfrac{d}{du}\sec^{-1} u = \dfrac{1}{u\sqrt{u^2 - 1}}$ $(u > 1)$ тул $u^n$ байх ёстой; $n = 1$ үед 56-р томьёо гарна.

@@ -1,0 +1,51 @@
+# Цаашид судлах ном зүй {#sec-refs .unnumbered}
+
+Дифференциал тэгшитгэлийн онол ба хэрэглээний ном зохиол асар арвин. Дараах жагсаалтад энэ номд танилцуулсан сэдвүүдийг цааш судлахыг хүссэн уншигчдад хэрэг болж магадгүй номуудаас сонгон оруулав.
+
+1. ABRAMOWITZ, M. and I. A. STEGUN, *Handbook of Mathematical Functions*. New York: Dover, 1965. Бичвэрт байнга иш татсан хүснэгтүүдийн иж бүрэн цуглуулга.
+
+2. BIRKHOFF, G. and G.-C. ROTA, *Ordinary Differential Equations*, 4th edition. New York: John Wiley, 1989. Оршин байх ба цор ганц байх теоремууд, Штурм–Лиувиллийн бодлого, хувийн функцээр задлахыг илүү бүрэн авч үзсэн дунд түвшний сурах бичиг.
+
+3. BRAUN, M., *Differential Equations and Their Applications*, 3rd edition. New York: Springer-Verlag, 1983. Энэ номоос арай өндөр түвшний оршил сурах бичиг; бодит жишээн дээр судалсан хэд хэдэн сонирхолтой хэрэглээтэй.
+
+4. CHURCHILL, R. V., *Operational Mathematics*, 3rd edition. New York: McGraw-Hill, 1972. Лапласын хувиргалтын онол ба хэрэглээний жишиг лавлах; энэ номын [7-р бүлэгтэй](7-1.qmd) ойролцоо түвшнээс эхэлдэг.
+
+5. CHURCHILL, R. V. and J. W. BROWN, *Fourier Series and Boundary Value Problems*, 8th edition. New York: McGraw-Hill, 2011. Энэ номын [9](9-1.qmd) ба [10-р бүлэгтэй](10-1.qmd) ойролцоо түвшний сурах бичиг.
+
+6. CODDINGTON, E. A., *An Introduction to Ordinary Differential Equations*. Dover Publications, 1989. Дунд түвшний оршил; 3 ба 4-р бүлэгт нь энэ номын [8-р бүлэгт](8-1.qmd) томьёолсон зэрэгт цуваан ба Фробениусын цуваан шийдийн тухай теоремуудын баталгаа бий.
+
+7. CODDINGTON, E. A. and N. LEVINSON, *Theory of Ordinary Differential Equations*. New York: McGraw-Hill, 1955. Гүнзгийрүүлсэн онолын сурах бичиг; 5-р бүлэгт нь регуляр бус онцгой цэгийн орчин дахь шийдийг авч үздэг.
+
+8. DORMAND, J. R., *Numerical Methods for Differential Equations*. Boca Raton: CRC Press, 1996. Дифференциал тэгшитгэлийг ойролцоогоор бодох орчин үеийн тооцооллын аргуудыг илүү бүрэн авч үзсэн.
+
+9. HABERMAN, R., *Elementary Applied Partial Differential Equations*, 3rd edition. Upper Saddle River, N.J.: Prentice Hall, 1998. Энэ номын 9 ба 10-р бүлгийн дараагийн алхам боловч нэлээд ойлгомжтой хэвээр.
+
+10. HUBBARD, J. H. and B. H. WEST, *Differential Equations: A Dynamical Systems Approach*. New York: Springer-Verlag, 1992 (Part I) and 1995 (Higher-Dimensional Systems). Чанарын үзэгдлүүдийг дэлгэрэнгүй авч үзсэн; тооцооллын ба онолын өнцгийг тэнцвэртэй хослуулсан.
+
+11. INCE, E. L., *Ordinary Differential Equations*. New York: Dover, 1956. Анх 1926 онд хэвлэгдсэн, энэ сэдвийн сонгодог хуучны лавлах бүтээл.
+
+12. LEBEDEV, N. N., *Special Functions and Their Applications*. New York: Dover, 1972. Бесселийн функц ба математик физикийн бусад тусгай функцийн иж бүрэн тайлбар.
+
+13. LEBEDEV, N. N., I. P. SKALSKAYA, and Y. S. UFLYAND, *Worked Problems in Applied Mathematics*. New York: Dover, 1979. Энэ номын 10-р бүлэгт авч үзсэнтэй төстэй хэрэглээний жишээ, бодлогын том цуглуулга.
+
+14. MCLACHLAN, N. W., *Bessel Functions for Engineers*, 2nd edition. London: Oxford University Press, 1955. Бесселийн функцийн физикийн олон хэрэглээтэй.
+
+15. MCLACHLAN, N. W., *Ordinary Non-Linear Differential Equations in Engineering and Physical Sciences*. London: Oxford University Press, 1956. Физикийн системд шугаман бус чанар хэрхэн нөлөөлөх тухай бодит оршил.
+
+16. POLKING, J. C. and D. ARNOLD, *Ordinary Differential Equations Using MATLAB*, 3rd edition. Upper Saddle River, N.J.: Prentice Hall, 2003. Дифференциал тэгшитгэлийн анхан шатны хичээлд MATLAB ашиглах гарын авлага; энэ номд ашиглаж, иш татсан **dfield** ба **pplane** MATLAB программд үндэслэсэн.
+
+17. PRESS, W. H., B. P. FLANNERY, S. A. TEUKOLSKY, and W. T. VETTERLING, *Numerical Recipes: The Art of Scientific Computing*, 3rd edition. Cambridge: Cambridge University Press, 2007. 17-р бүлэгт нь ердийн дифференциал тэгшитгэлийг тоогоор бодох орчин үеийн аргуудыг авч үздэг. C++ болон C, FORTRAN, Pascal зэрэг хэл дээрх программуудыг дагалдах вэб сайт [www.numerical.recipes](http://www.numerical.recipes)-ээс татаж болно.
+
+18. RAINVILLE, E., *Intermediate Differential Equations*, 2nd edition. New York: Macmillan, 1964. 3 ба 4-р бүлэгт нь энэ номын 8-р бүлэгт томьёолсон зэрэгт цуваан ба Фробениусын цуваан шийдийн тухай теоремуудын баталгаа бий.
+
+19. SAGAN, H., *Boundary and Eigenvalue Problems in Mathematical Physics*. New York: John Wiley, 1961. Сонгодог захын нөхцөлтэй бодлогууд, мөн Штурм–Лиувиллийн бодлого, хувийн утга, хувийн функцэд вариацын аргаар хандахыг авч үздэг.
+
+20. SIMMONS, G. F., *Differential Equations*, 2nd edition. New York: McGraw-Hill, 1991. Сонирхолтой түүхэн тэмдэглэл, гайхалтай хэрэглээтэй, одоо хэвлэгдэж байгаа математикийн номуудын хамгийн уран яруу өмнөх үгтэй оршил сурах бичиг.
+
+21. THOMPSON, J. M. T. and H. B. STEWART, *Nonlinear Dynamics and Chaos*, 2nd edition. New York: John Wiley, 2002. Албадмал Дуффинг, Лоренц, Рёсслерийн системийг (шугаман бус эмх замбараагүй үзэгдэл илэрдэг бусад системийн хамт) илүү дэлгэрэнгүй авч үзсэн.
+
+22. TOLSTOV, G. P., *Fourier Series*. New York: Dover, 1976. Фурьегийн цувааны нийлэлт ба хэрэглээг хоёуланг нь дэлгэрэнгүй авч үзсэн оршил сурах бичиг.
+
+23. WEINBERGER, H. F., *A First Course in Partial Differential Equations*. New York: Blaisdell, 1965. Хувьсагч ялгах арга, Штурм–Лиувиллийн аргууд, Лапласын хувиргалтын аргыг тухайн уламжлалт дифференциал тэгшитгэлд хэрэглэх нь багтсан.
+
+24. WEINSTOCK, R., *Calculus of Variations*. New York: Dover, 1974. Хэлбэлзэх утас, мембран, саваа, дам нурууны тухайн уламжлалт дифференциал тэгшитгэлийг вариацын аргаар гаргасан.
