@@ -141,3 +141,7 @@ format:
     # Эх номын дугаарлалтыг (1.1, Зураг 1.1.1, (1)) гараар бичсэн тул автомат дугаар хэрэглэхгүй
     number-sections: false
     code-copy: true
+    # Хайлтын системд оруулахгүй (зөвхөн холбоос авсан хүн нээнэ)
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
