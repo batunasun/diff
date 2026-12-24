@@ -929,15 +929,15 @@ $$
 [Сонгосон бодлогын хариу →](ans-5.qmd#ans-5-1)
 :::
 
-**1.** $\mathbf{A} = \left[\begin{array}{rr}2 & -3 \\ 4 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}3 & -4 \\ 5 & 1\end{array}\right]$ гэж үз. **(a)** $2\mathbf{A} + 3\mathbf{B}$; **(b)** $3\mathbf{A} - 2\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$-г ол.
+**1.** $\mathbf{A} = \left[\begin{array}{rr}2 & -3 \\ 4 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}3 & -4 \\ 5 & 1\end{array}\right]$ гэж үз. **(a)** $2\mathbf{A} + 3\mathbf{B}$; **(b)** $3\mathbf{A} - 2\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$-г ол. [Хариу](ans-5.qmd#h5-1-1){.ans-btn}
 
-**2.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 1-д өгсөн матрицууд, $\mathbf{C} = \left[\begin{array}{rr}0 & 2 \\ 3 & -1\end{array}\right]$ үед **(a)** $\mathbf{A}(\mathbf{B}\mathbf{C}) = (\mathbf{A}\mathbf{B})\mathbf{C}$ ба **(b)** $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ болохыг шалга.
+**2.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 1-д өгсөн матрицууд, $\mathbf{C} = \left[\begin{array}{rr}0 & 2 \\ 3 & -1\end{array}\right]$ үед **(a)** $\mathbf{A}(\mathbf{B}\mathbf{C}) = (\mathbf{A}\mathbf{B})\mathbf{C}$ ба **(b)** $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ болохыг шалга. [Хариу](ans-5.qmd#h5-1-2){.ans-btn}
 
-**3.** $\mathbf{A} = \left[\begin{array}{rrr}2 & 0 & -1 \\ 3 & -4 & 5\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}1 & 3 \\ -7 & 0 \\ 3 & -2\end{array}\right]$ өгөгдсөн бол $\mathbf{A}\mathbf{B}$ ба $\mathbf{B}\mathbf{A}$-г ол.
+**3.** $\mathbf{A} = \left[\begin{array}{rrr}2 & 0 & -1 \\ 3 & -4 & 5\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}1 & 3 \\ -7 & 0 \\ 3 & -2\end{array}\right]$ өгөгдсөн бол $\mathbf{A}\mathbf{B}$ ба $\mathbf{B}\mathbf{A}$-г ол. [Хариу](ans-5.qmd#h5-1-3){.ans-btn}
 
-**4.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 3-т өгсөн матрицууд, $\mathbf{x} = \left[\begin{array}{c}2t \\ e^{-t}\end{array}\right]$ ба $\mathbf{y} = \left[\begin{array}{c}t^2 \\ \sin t \\ \cos t\end{array}\right]$ байг. $\mathbf{A}\mathbf{y}$ ба $\mathbf{B}\mathbf{x}$-ийг ол. $\mathbf{A}\mathbf{x}$ ба $\mathbf{B}\mathbf{y}$ үржвэрүүд тодорхойлогдох уу? Хариугаа тайлбарла.
+**4.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 3-т өгсөн матрицууд, $\mathbf{x} = \left[\begin{array}{c}2t \\ e^{-t}\end{array}\right]$ ба $\mathbf{y} = \left[\begin{array}{c}t^2 \\ \sin t \\ \cos t\end{array}\right]$ байг. $\mathbf{A}\mathbf{y}$ ба $\mathbf{B}\mathbf{x}$-ийг ол. $\mathbf{A}\mathbf{x}$ ба $\mathbf{B}\mathbf{y}$ үржвэрүүд тодорхойлогдох уу? Хариугаа тайлбарла. [Хариу](ans-5.qmd#h5-1-4){.ans-btn}
 
-**5.** $\mathbf{A} = \left[\begin{array}{rrr}3 & 2 & -1 \\ 0 & 4 & 3 \\ -5 & 2 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rrr}0 & -3 & 2 \\ 1 & 4 & -3 \\ 2 & 5 & -1\end{array}\right]$ гэж үз. **(a)** $7\mathbf{A} + 4\mathbf{B}$; **(b)** $3\mathbf{A} - 5\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$; **(e)** $\mathbf{A} - t\mathbf{I}$-г ол.
+**5.** $\mathbf{A} = \left[\begin{array}{rrr}3 & 2 & -1 \\ 0 & 4 & 3 \\ -5 & 2 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rrr}0 & -3 & 2 \\ 1 & 4 & -3 \\ 2 & 5 & -1\end{array}\right]$ гэж үз. **(a)** $7\mathbf{A} + 4\mathbf{B}$; **(b)** $3\mathbf{A} - 5\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$; **(e)** $\mathbf{A} - t\mathbf{I}$-г ол. [Хариу](ans-5.qmd#h5-1-5){.ans-btn}
 
 **6.** $\mathbf{A}_1 = \left[\begin{array}{rr}2 & 1 \\ -3 & 2\end{array}\right]$, $\mathbf{A}_2 = \left[\begin{array}{rr}1 & 3 \\ -1 & -2\end{array}\right]$, $\mathbf{B} = \left[\begin{array}{rr}2 & 4 \\ 1 & 2\end{array}\right]$ гэж үз.
 
@@ -950,87 +950,87 @@ $$
 \det(\mathbf{A}\mathbf{B}) = \det(\mathbf{A}) \cdot \det(\mathbf{B})
 $$
 
-гэсэн теоремтой нийцэж байна уу?
+гэсэн теоремтой нийцэж байна уу? [Хариу](ans-5.qmd#h5-1-7){.ans-btn}
 
-**8.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 5-ын матрицууд гэж үз. $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$ болохыг шалга.
+**8.** $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 5-ын матрицууд гэж үз. $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$ болохыг шалга. [Хариу](ans-5.qmd#h5-1-8){.ans-btn}
 
 *Бодлого 9 ба 10-т үржвэрийг дифференциалчлах $(\mathbf{A}\mathbf{B})' = \mathbf{A}'\mathbf{B} + \mathbf{A}\mathbf{B}'$ дүрмийг шалга.*
 
-**9.** $\mathbf{A}(t) = \left[\begin{array}{cc}t & 2t - 1 \\ t^3 & \dfrac{1}{t}\end{array}\right]$ ба $\mathbf{B}(t) = \left[\begin{array}{cc}1 - t & 1 + t \\ 3t^2 & 4t^3\end{array}\right]$
+**9.** $\mathbf{A}(t) = \left[\begin{array}{cc}t & 2t - 1 \\ t^3 & \dfrac{1}{t}\end{array}\right]$ ба $\mathbf{B}(t) = \left[\begin{array}{cc}1 - t & 1 + t \\ 3t^2 & 4t^3\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-9){.ans-btn}
 
 **10.** $\mathbf{A}(t) = \left[\begin{array}{ccc}e^t & t & t^2 \\ -t & 0 & 2 \\ 8t & -1 & t^3\end{array}\right]$ ба $\mathbf{B}(t) = \left[\begin{array}{c}3 \\ 2e^{-t} \\ 3t\end{array}\right]$
 
 *Бодлого 11–20-д өгөгдсөн системийг $\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t)$ хэлбэрт бич.*
 
-**11.** $x' = -3y$, $y' = 3x$
+**11.** $x' = -3y$, $y' = 3x$ [Хариу](ans-5.qmd#h5-1-11){.ans-btn}
 
 **12.** $x' = 3x - 2y$, $y' = 2x + y$
 
-**13.** $x' = 2x + 4y + 3e^t$, $y' = 5x - y - t^2$
+**13.** $x' = 2x + 4y + 3e^t$, $y' = 5x - y - t^2$ [Хариу](ans-5.qmd#h5-1-13){.ans-btn}
 
 **14.** $x' = tx - e^ty + \cos t$, $y' = e^{-t}x + t^2y - \sin t$
 
-**15.** $x' = y + z$, $y' = z + x$, $z' = x + y$
+**15.** $x' = y + z$, $y' = z + x$, $z' = x + y$ [Хариу](ans-5.qmd#h5-1-15){.ans-btn}
 
 **16.** $x' = 2x - 3y$, $y' = x + y + 2z$, $z' = 5y - 7z$
 
-**17.** $x' = 3x - 4y + z + t$, $y' = x - 3z + t^2$, $z' = 6y - 7z + t^3$
+**17.** $x' = 3x - 4y + z + t$, $y' = x - 3z + t^2$, $z' = 6y - 7z + t^3$ [Хариу](ans-5.qmd#h5-1-17){.ans-btn}
 
 **18.** $x' = tx - y + e^tz$, $y' = 2x + t^2y - z$, $z' = e^{-t}x + 3ty + t^3z$
 
-**19.** $x_1' = x_2$, $x_2' = 2x_3$, $x_3' = 3x_4$, $x_4' = 4x_1$
+**19.** $x_1' = x_2$, $x_2' = 2x_3$, $x_3' = 3x_4$, $x_4' = 4x_1$ [Хариу](ans-5.qmd#h5-1-19){.ans-btn}
 
 **20.** $x_1' = x_2 + x_3 + 1$, $x_2' = x_3 + x_4 + t$, $x_3' = x_1 + x_4 + t^2$, $x_4' = x_1 + x_2 + t^3$
 
 *Бодлого 21–30-д эхлээд өгөгдсөн векторууд өгөгдсөн системийн шийд болохыг шалга. Дараа нь вронскианыг ашиглан тэдгээр шугаман хамааралгүй болохыг харуул. Эцэст нь системийн ерөнхий шийдийг бич.*
 
-**21.** $\mathbf{x}' = \left[\begin{array}{rr}4 & 2 \\ -3 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}2e^t \\ -3e^t\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{2t} \\ -e^{2t}\end{array}\right]$
+**21.** $\mathbf{x}' = \left[\begin{array}{rr}4 & 2 \\ -3 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}2e^t \\ -3e^t\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{2t} \\ -e^{2t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-21){.ans-btn}
 
-**22.** $\mathbf{x}' = \left[\begin{array}{rr}-3 & 2 \\ -3 & 4\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}e^{3t} \\ 3e^{3t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}2e^{-2t} \\ e^{-2t}\end{array}\right]$
+**22.** $\mathbf{x}' = \left[\begin{array}{rr}-3 & 2 \\ -3 & 4\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}e^{3t} \\ 3e^{3t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}2e^{-2t} \\ e^{-2t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-22){.ans-btn}
 
-**23.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 5 & -3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-2t}\left[\begin{array}{r}1 \\ 5\end{array}\right]$
+**23.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 5 & -3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-2t}\left[\begin{array}{r}1 \\ 5\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-23){.ans-btn}
 
-**24.** $\mathbf{x}' = \left[\begin{array}{rr}4 & 1 \\ -2 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{3t}\left[\begin{array}{r}1 \\ -1\end{array}\right]$, $\mathbf{x}_2 = e^{2t}\left[\begin{array}{r}1 \\ -2\end{array}\right]$
+**24.** $\mathbf{x}' = \left[\begin{array}{rr}4 & 1 \\ -2 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{3t}\left[\begin{array}{r}1 \\ -1\end{array}\right]$, $\mathbf{x}_2 = e^{2t}\left[\begin{array}{r}1 \\ -2\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-24){.ans-btn}
 
-**25.** $\mathbf{x}' = \left[\begin{array}{rr}4 & -3 \\ 6 & -7\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}3e^{2t} \\ 2e^{2t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{-5t} \\ 3e^{-5t}\end{array}\right]$
+**25.** $\mathbf{x}' = \left[\begin{array}{rr}4 & -3 \\ 6 & -7\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}3e^{2t} \\ 2e^{2t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{-5t} \\ 3e^{-5t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-25){.ans-btn}
 
-**26.** $\mathbf{x}' = \left[\begin{array}{rrr}3 & -2 & 0 \\ -1 & 3 & -2 \\ 0 & -1 & 3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^t\left[\begin{array}{r}2 \\ 2 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}-2 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{5t}\left[\begin{array}{r}2 \\ -2 \\ 1\end{array}\right]$
+**26.** $\mathbf{x}' = \left[\begin{array}{rrr}3 & -2 & 0 \\ -1 & 3 & -2 \\ 0 & -1 & 3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^t\left[\begin{array}{r}2 \\ 2 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}-2 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{5t}\left[\begin{array}{r}2 \\ -2 \\ 1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-26){.ans-btn}
 
-**27.** $\mathbf{x}' = \left[\begin{array}{rrr}0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ -1\end{array}\right]$, $\mathbf{x}_3 = e^{-t}\left[\begin{array}{r}0 \\ 1 \\ -1\end{array}\right]$
+**27.** $\mathbf{x}' = \left[\begin{array}{rrr}0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ -1\end{array}\right]$, $\mathbf{x}_3 = e^{-t}\left[\begin{array}{r}0 \\ 1 \\ -1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-27){.ans-btn}
 
-**28.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 2 & 1 \\ 6 & -1 & 0 \\ -1 & -2 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}1 \\ 6 \\ -13\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}2 \\ 3 \\ -2\end{array}\right]$, $\mathbf{x}_3 = e^{-4t}\left[\begin{array}{r}-1 \\ 2 \\ 1\end{array}\right]$
+**28.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 2 & 1 \\ 6 & -1 & 0 \\ -1 & -2 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}1 \\ 6 \\ -13\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}2 \\ 3 \\ -2\end{array}\right]$, $\mathbf{x}_3 = e^{-4t}\left[\begin{array}{r}-1 \\ 2 \\ 1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-28){.ans-btn}
 
-**29.** $\mathbf{x}' = \left[\begin{array}{rrr}-8 & -11 & -2 \\ 6 & 9 & 2 \\ -6 & -6 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-2t}\left[\begin{array}{r}3 \\ -2 \\ 2\end{array}\right]$, $\mathbf{x}_2 = e^t\left[\begin{array}{r}1 \\ -1 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{3t}\left[\begin{array}{r}1 \\ -1 \\ 0\end{array}\right]$
+**29.** $\mathbf{x}' = \left[\begin{array}{rrr}-8 & -11 & -2 \\ 6 & 9 & 2 \\ -6 & -6 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-2t}\left[\begin{array}{r}3 \\ -2 \\ 2\end{array}\right]$, $\mathbf{x}_2 = e^t\left[\begin{array}{r}1 \\ -1 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{3t}\left[\begin{array}{r}1 \\ -1 \\ 0\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-29){.ans-btn}
 
-**30.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & -4 & 0 & -2 \\ 0 & 1 & 0 & 0 \\ 6 & -12 & -1 & -6 \\ 0 & -4 & 0 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}0 \\ 0 \\ 1 \\ 0\end{array}\right]$, $\mathbf{x}_3 = e^t\left[\begin{array}{r}0 \\ 1 \\ 0 \\ -2\end{array}\right]$, $\mathbf{x}_4 = e^t\left[\begin{array}{r}1 \\ 0 \\ 3 \\ 0\end{array}\right]$
+**30.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & -4 & 0 & -2 \\ 0 & 1 & 0 & 0 \\ 6 & -12 & -1 & -6 \\ 0 & -4 & 0 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}0 \\ 0 \\ 1 \\ 0\end{array}\right]$, $\mathbf{x}_3 = e^t\left[\begin{array}{r}0 \\ 1 \\ 0 \\ -2\end{array}\right]$, $\mathbf{x}_4 = e^t\left[\begin{array}{r}1 \\ 0 \\ 3 \\ 0\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-30){.ans-btn}
 
 *Бодлого 31–40-д заасан шугаман системийн өгөгдсөн анхны нөхцөлийг хангах тухайн шийдийг ол.*
 
-**31.** Бодлого 22-ын систем: $x_1(0) = 0$, $x_2(0) = 5$
+**31.** Бодлого 22-ын систем: $x_1(0) = 0$, $x_2(0) = 5$ [Хариу](ans-5.qmd#h5-1-31){.ans-btn}
 
-**32.** Бодлого 23-ын систем: $x_1(0) = 5$, $x_2(0) = -3$
+**32.** Бодлого 23-ын систем: $x_1(0) = 5$, $x_2(0) = -3$ [Хариу](ans-5.qmd#h5-1-32){.ans-btn}
 
-**33.** Бодлого 24-ийн систем: $x_1(0) = 11$, $x_2(0) = -7$
+**33.** Бодлого 24-ийн систем: $x_1(0) = 11$, $x_2(0) = -7$ [Хариу](ans-5.qmd#h5-1-33){.ans-btn}
 
-**34.** Бодлого 25-ын систем: $x_1(0) = 8$, $x_2(0) = 0$
+**34.** Бодлого 25-ын систем: $x_1(0) = 8$, $x_2(0) = 0$ [Хариу](ans-5.qmd#h5-1-34){.ans-btn}
 
-**35.** Бодлого 26-гийн систем: $x_1(0) = 0$, $x_2(0) = 0$, $x_3(0) = 4$
+**35.** Бодлого 26-гийн систем: $x_1(0) = 0$, $x_2(0) = 0$, $x_3(0) = 4$ [Хариу](ans-5.qmd#h5-1-35){.ans-btn}
 
-**36.** Бодлого 27-гийн систем: $x_1(0) = 10$, $x_2(0) = 12$, $x_3(0) = -1$
+**36.** Бодлого 27-гийн систем: $x_1(0) = 10$, $x_2(0) = 12$, $x_3(0) = -1$ [Хариу](ans-5.qmd#h5-1-36){.ans-btn}
 
-**37.** Бодлого 29-ийн систем: $x_1(0) = 1$, $x_2(0) = 2$, $x_3(0) = 3$
+**37.** Бодлого 29-ийн систем: $x_1(0) = 1$, $x_2(0) = 2$, $x_3(0) = 3$ [Хариу](ans-5.qmd#h5-1-37){.ans-btn}
 
-**38.** Бодлого 29-ийн систем: $x_1(0) = 5$, $x_2(0) = -7$, $x_3(0) = 11$
+**38.** Бодлого 29-ийн систем: $x_1(0) = 5$, $x_2(0) = -7$, $x_3(0) = 11$ [Хариу](ans-5.qmd#h5-1-38){.ans-btn}
 
-**39.** Бодлого 30-ын систем: $x_1(0) = x_2(0) = x_3(0) = x_4(0) = 1$
+**39.** Бодлого 30-ын систем: $x_1(0) = x_2(0) = x_3(0) = x_4(0) = 1$ [Хариу](ans-5.qmd#h5-1-39){.ans-btn}
 
-**40.** Бодлого 30-ын систем: $x_1(0) = 1$, $x_2(0) = 3$, $x_3(0) = 4$, $x_4(0) = 7$
+**40.** Бодлого 30-ын систем: $x_1(0) = 1$, $x_2(0) = 3$, $x_3(0) = 4$, $x_4(0) = 7$ [Хариу](ans-5.qmd#h5-1-40){.ans-btn}
 
 ### Шугаман хамааралгүй байдал ба вронскиан {.unnumbered}
 
 *Бодлого 41–45 нь [Теорем 2](#t5-1-2) ба түүний баталгааг гүнзгийрүүлэн ойлгоход тусална.*
 
-**41.**
+**41.** [Хариу](ans-5.qmd#h5-1-41){.ans-btn}
 
 * **(a)**
   $$

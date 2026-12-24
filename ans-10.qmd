@@ -2,71 +2,71 @@
 title: "10-р бүлгийн бодлогын хариу"
 ---
 
-*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.*
+*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг хуудасны доорх «Орчуулагчийн тайлбар» хэсэгт тайлбарлав.*
 
 ::: {.ans}
 ## 10.1 хэсэг {#ans-10-1 .unnumbered}
 
-**7.** $\displaystyle 1=2hL\sum_{n=1}^{\infty} \frac{1- \cos \beta _{n}}{\beta _{n}(hL+ \cos ^{2}\beta _{n})} \sin \frac{\beta _{n}x}{L}$, $0<x<L$[^ans-10-1-7]
+[**7.**]{#h10-1-7} $\displaystyle 1=2hL\sum_{n=1}^{\infty} \frac{1- \cos \beta _{n}}{\beta _{n}(hL+ \cos ^{2}\beta _{n})} \sin \frac{\beta _{n}x}{L}$, $0<x<L$[^ans-10-1-7]
 
-[^ans-10-1-7]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд синусын аргументийг $\displaystyle \frac{\beta_n}{L}$ гэж хэвлэж, $x$-ийг орхижээ.
+[^ans-10-1-7]: Эх номын 789-р хуудсанд синусын аргументийг $\displaystyle \frac{\beta_n}{L}$ гэж хэвлэж, $x$-ийг орхижээ.
 
-**8.** $\displaystyle 1=\sum_{n=1}^{\infty} \frac{4 \sin \beta _{n}}{2\beta _{n}+ \sin 2\beta _{n}} \cos \frac{\beta _{n}x}{L}$, $0<x<L$
+[**8.**]{#h10-1-8} $\displaystyle 1=\sum_{n=1}^{\infty} \frac{4 \sin \beta _{n}}{2\beta _{n}+ \sin 2\beta _{n}} \cos \frac{\beta _{n}x}{L}$, $0<x<L$
 
-**9.** $\displaystyle x=2h(1+h)\sum_{n=1}^{\infty} \frac{\sin \beta _{n} \sin \beta _{n}x}{\beta _{n}^{2}(h+ \cos ^{2}\beta _{n})}$, $0<x<1$
+[**9.**]{#h10-1-9} $\displaystyle x=2h(1+h)\sum_{n=1}^{\infty} \frac{\sin \beta _{n} \sin \beta _{n}x}{\beta _{n}^{2}(h+ \cos ^{2}\beta _{n})}$, $0<x<1$
 
-**10.** $\displaystyle x=\sum_{n=1}^{\infty} \frac{4(\beta _{n} \sin \beta _{n}+ \cos \beta _{n}-1)}{\beta _{n}(2\beta _{n}+ \sin 2\beta _{n})} \cos \beta _{n}x$, $0<x<1$
+[**10.**]{#h10-1-10} $\displaystyle x=\sum_{n=1}^{\infty} \frac{4(\beta _{n} \sin \beta _{n}+ \cos \beta _{n}-1)}{\beta _{n}(2\beta _{n}+ \sin 2\beta _{n})} \cos \beta _{n}x$, $0<x<1$
 
 ## 10.2 хэсэг {#ans-10-2 .unnumbered}
 
-**2.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{\beta _{n}x}{L} \sinh \frac{\beta _{n}(L-y)}{L}$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{4\beta _{n}}{L(\sinh \beta _{n})(2\beta _{n}- \sin 2\beta _{n})} \int_{0}^{L} f(x) \sin \frac{\beta _{n}x}{L}\,dx$.[^ans-10-2-2]
+[**2.**]{#h10-2-2} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{\beta _{n}x}{L} \sinh \frac{\beta _{n}(L-y)}{L}$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{4\beta _{n}}{L(\sinh \beta _{n})(2\beta _{n}- \sin 2\beta _{n})} \int_{0}^{L} f(x) \sin \frac{\beta _{n}x}{L}\,dx$.[^ans-10-2-2]
 
-[^ans-10-2-2]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд $c_n$-ийн интегралд $\displaystyle \sin\frac{\beta_nx}{L}$-ийн оронд $\displaystyle \cos\frac{\beta_nx}{L}$ гэж хэвлэжээ.
+[^ans-10-2-2]: Эх номын 789-р хуудсанд $c_n$-ийн интегралд $\displaystyle \sin\frac{\beta_nx}{L}$-ийн оронд $\displaystyle \cos\frac{\beta_nx}{L}$ гэж хэвлэжээ.
 
-**3.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{\beta _{n}(L-x)}{L} \cos \frac{\beta _{n}y}{L}$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=hL/x$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{2h}{(\sinh \beta _{n})(hL+ \sin ^{2}\beta _{n})}\int_{0}^{L} g(y) \cos \frac{\beta _{n}y}{L}\,dy$.[^ans-10-2-3]
+[**3.**]{#h10-2-3} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{\beta _{n}(L-x)}{L} \cos \frac{\beta _{n}y}{L}$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=hL/x$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{2h}{(\sinh \beta _{n})(hL+ \sin ^{2}\beta _{n})}\int_{0}^{L} g(y) \cos \frac{\beta _{n}y}{L}\,dy$.[^ans-10-2-3]
 
-[^ans-10-2-3]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд тэгшитгэлийг $\tan x=x/hL$ гэж хэвлэжээ; $\tan x=hL/x$ байх ёстой.
+[^ans-10-2-3]: Эх номын 789-р хуудсанд тэгшитгэлийг $\tan x=x/hL$ гэж хэвлэжээ; $\tan x=hL/x$ байх ёстой.
 
-**4.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{\beta _{n}x}{L} \exp \left( -\frac{\beta _{n}y}{L} \right)$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{4\beta _{n}}{L(2\beta _{n}- \sin 2\beta _{n})} \int_{0}^{L} f(x) \sin \frac{\beta _{n}x}{L}\,dx$.[^ans-10-2-4]
+[**4.**]{#h10-2-4} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{\beta _{n}x}{L} \exp \left( -\frac{\beta _{n}y}{L} \right)$, энд $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\frac{4\beta _{n}}{L(2\beta _{n}- \sin 2\beta _{n})} \int_{0}^{L} f(x) \sin \frac{\beta _{n}x}{L}\,dx$.[^ans-10-2-4]
 
-[^ans-10-2-4]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд $c_n$-ийн интегралд $\displaystyle \sin\frac{\beta_nx}{L}$-ийн оронд $\displaystyle \cos\frac{\beta_nx}{L}$ гэж хэвлэжээ.
+[^ans-10-2-4]: Эх номын 789-р хуудсанд $c_n$-ийн интегралд $\displaystyle \sin\frac{\beta_nx}{L}$-ийн оронд $\displaystyle \cos\frac{\beta_nx}{L}$ гэж хэвлэжээ.
 
-**5.** $\displaystyle u(x,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\beta _{n}^{2}kt}{L^{2}} \right) X_{n}(x)$, энд $\displaystyle X_{n}(x)=\beta _{n} \cos \frac{\beta _{n}x}{L}+hL \sin \frac{\beta _{n}x}{L}$, $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\left( \int_{0}^{L} f(x)X_{n}(x)\,dx \right) \Big/ \int_{0}^{L} X_{n}(x)^{2}\,dx$.
+[**5.**]{#h10-2-5} $\displaystyle u(x,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\beta _{n}^{2}kt}{L^{2}} \right) X_{n}(x)$, энд $\displaystyle X_{n}(x)=\beta _{n} \cos \frac{\beta _{n}x}{L}+hL \sin \frac{\beta _{n}x}{L}$, $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=-x/hL$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\left( \int_{0}^{L} f(x)X_{n}(x)\,dx \right) \Big/ \int_{0}^{L} X_{n}(x)^{2}\,dx$.
 
-**6.** $\displaystyle u(x,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\beta _{n}^{2}kt}{L^{2}} \right) X_{n}(x)$, энд $\displaystyle X_{n}(x)=\beta _{n} \cos \frac{\beta _{n}x}{L}+hL \sin \frac{\beta _{n}x}{L}$, $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=2hLx/(x^{2}-h^{2}L^{2})$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\left( \int_{0}^{L} f(x)X_{n}(x)\,dx \right) \Big/ \int_{0}^{L} X_{n}(x)^{2}\,dx$.
+[**6.**]{#h10-2-6} $\displaystyle u(x,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\beta _{n}^{2}kt}{L^{2}} \right) X_{n}(x)$, энд $\displaystyle X_{n}(x)=\beta _{n} \cos \frac{\beta _{n}x}{L}+hL \sin \frac{\beta _{n}x}{L}$, $\{\beta _{n}\}_{1}^{\infty}$ нь $\tan x=2hLx/(x^{2}-h^{2}L^{2})$ тэгшитгэлийн эерэг язгуурууд бөгөөд $\displaystyle c_{n}=\left( \int_{0}^{L} f(x)X_{n}(x)\,dx \right) \Big/ \int_{0}^{L} X_{n}(x)^{2}\,dx$.
 
-**7.** $u(1,1)\approx$ $30.8755+0.4737+0.0074+0.0002+0.0000+\cdots$ $\approx 31.4^\circ$
+[**7.**]{#h10-2-7} $u(1,1)\approx$ $30.8755+0.4737+0.0074+0.0002+0.0000+\cdots$ $\approx 31.4^\circ$
 
-**10.** **(a)** $a\approx 5.08\times 10^{5}$ см/с $\approx$ 11,364 миль/ц. **(b)** $a\approx 1.50\times 10^{5}$ см/с $\approx$ 3355 миль/ц.
+[**10.**]{#h10-2-10} **(a)** $a\approx 5.08\times 10^{5}$ см/с $\approx$ 11,364 миль/ц. **(b)** $a\approx 1.50\times 10^{5}$ см/с $\approx$ 3355 миль/ц.
 
-**15.** $\displaystyle \int_{0}^{L} \sin \frac{\beta _{m}x}{L} \sin \frac{\beta _{n}x}{L}\,dx=-\frac{LM \cos \beta _{m} \cos \beta _{n}}{m\beta _{m}\beta _{n}} \neq 0$
+[**15.**]{#h10-2-15} $\displaystyle \int_{0}^{L} \sin \frac{\beta _{m}x}{L} \sin \frac{\beta _{n}x}{L}\,dx=-\frac{LM \cos \beta _{m} \cos \beta _{n}}{m\beta _{m}\beta _{n}} \neq 0$
 
-**20.** **(b)** $\omega _{1}\approx 1578$ рад/с $\approx$ 251 мөчлөг/с. Ийнхүү бид (ойролцоогоор) дунд октавын до нотыг сонсоно.
+[**20.**]{#h10-2-20} **(b)** $\omega _{1}\approx 1578$ рад/с $\approx$ 251 мөчлөг/с. Ийнхүү бид (ойролцоогоор) дунд октавын до нотыг сонсоно.
 
 ## 10.3 хэсэг {#ans-10-3 .unnumbered}
 
 *Бодлого 1–6-д $\omega _{n}$ нь $n$-р хувийн давтамжийг тэмдэглэнэ.*
 
-**1.** $\displaystyle \omega _{n}=\frac{n\pi}{L}\sqrt{\frac{E}{\delta}}$
+[**1.**]{#h10-3-1} $\displaystyle \omega _{n}=\frac{n\pi}{L}\sqrt{\frac{E}{\delta}}$
 
-**2.** $\displaystyle \omega _{n}=\frac{n\pi}{L}\sqrt{\frac{E}{\delta}}$
+[**2.**]{#h10-3-2} $\displaystyle \omega _{n}=\frac{n\pi}{L}\sqrt{\frac{E}{\delta}}$
 
-**3.** $\displaystyle \omega _{n}=\frac{(2n-1)\pi}{2L}\sqrt{\frac{E}{\delta}}$
+[**3.**]{#h10-3-3} $\displaystyle \omega _{n}=\frac{(2n-1)\pi}{2L}\sqrt{\frac{E}{\delta}}$
 
-**4.** $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $\displaystyle \tan x=\frac{M/m}{x}$ тэгшитгэлийн $n$-р эерэг язгуур.
+[**4.**]{#h10-3-4} $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $\displaystyle \tan x=\frac{M/m}{x}$ тэгшитгэлийн $n$-р эерэг язгуур.
 
-**5.** $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $AE\beta \tan \beta =kL$ тэгшитгэлийн $n$-р эерэг язгуур.
+[**5.**]{#h10-3-5} $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $AE\beta \tan \beta =kL$ тэгшитгэлийн $n$-р эерэг язгуур.
 
-**6.** $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $(m_{0}m_{1}z^{2}-M^{2}) \sin z=M(m_{0}+m_{1})z \cos z$ тэгшитгэлийн $n$-р эерэг язгуур.
+[**6.**]{#h10-3-6} $\displaystyle \omega _{n}=\frac{\beta _{n}}{L}\sqrt{\frac{E}{\delta}}$, энд $\beta _{n}$ нь $(m_{0}m_{1}z^{2}-M^{2}) \sin z=M(m_{0}+m_{1})z \cos z$ тэгшитгэлийн $n$-р эерэг язгуур.
 
-**15.** $1.03$ Гц
+[**15.**]{#h10-3-15} $1.03$ Гц
 
 ## 10.4 хэсэг {#ans-10-4 .unnumbered}
 
-**3.** **(a)** $\displaystyle u(r,t)=\sum_{n=1}^{\infty} c_{n}J_{0}\left( \frac{\gamma _{n}r}{c} \right) \sin \frac{\gamma _{n}at}{c}$, энд $\displaystyle c_{n}=\frac{2aP_{0}}{\pi c\rho a^{2}\gamma _{n}J_{1}(\gamma _{n})^{2}}\cdot \frac{J_{1}(\gamma _{n}\epsilon /c)}{\gamma _{n}\epsilon /c}$. **(b)** $x\to 0$ үед $J_{1}(x)/x\to 1/2$ гэдгийг та яаж мэдэх вэ?
+[**3.**]{#h10-4-3} **(a)** $\displaystyle u(r,t)=\sum_{n=1}^{\infty} c_{n}J_{0}\left( \frac{\gamma _{n}r}{c} \right) \sin \frac{\gamma _{n}at}{c}$, энд $\displaystyle c_{n}=\frac{2aP_{0}}{\pi c\rho a^{2}\gamma _{n}J_{1}(\gamma _{n})^{2}}\cdot \frac{J_{1}(\gamma _{n}\epsilon /c)}{\gamma _{n}\epsilon /c}$. **(b)** $x\to 0$ үед $J_{1}(x)/x\to 1/2$ гэдгийг та яаж мэдэх вэ?
 
-**4.** **(a)** $\displaystyle u(r,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\gamma _{n}^{2}kt}{c^{2}} \right) J_{0}\left( \frac{\gamma _{n}r}{c} \right)$, энд $\displaystyle c_{n}=\frac{2q_{0}}{s\pi c^{2}J_{1}(\gamma _{n})^{2}}\cdot \frac{J_{1}(\gamma _{n}\epsilon /c)}{\gamma _{n}\epsilon /c}$.
+[**4.**]{#h10-4-4} **(a)** $\displaystyle u(r,t)=\sum_{n=1}^{\infty} c_{n} \exp \left( -\frac{\gamma _{n}^{2}kt}{c^{2}} \right) J_{0}\left( \frac{\gamma _{n}r}{c} \right)$, энд $\displaystyle c_{n}=\frac{2q_{0}}{s\pi c^{2}J_{1}(\gamma _{n})^{2}}\cdot \frac{J_{1}(\gamma _{n}\epsilon /c)}{\gamma _{n}\epsilon /c}$.
 
-**11.** $\displaystyle u(r,t)=\frac{F_{0}}{\omega ^{2}J_{0}(\omega b/a)}\left[ J_{0}\left( \frac{\omega r}{a} \right) -J_{0}\left( \frac{\omega b}{a} \right) \right] \sin \omega t$, энд $b$ нь дугуй мембраны радиус.
+[**11.**]{#h10-4-11} $\displaystyle u(r,t)=\frac{F_{0}}{\omega ^{2}J_{0}(\omega b/a)}\left[ J_{0}\left( \frac{\omega r}{a} \right) -J_{0}\left( \frac{\omega b}{a} \right) \right] \sin \omega t$, энд $b$ нь дугуй мембраны радиус.
 
 :::

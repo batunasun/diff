@@ -366,59 +366,59 @@ $$]{#e9-1-29b}
 
 *Бодлого 1–10-д бүх $t$-д өгөгдсөн томьёогоор тодорхойлогдсон $f$ функцийн графикийг тоймлон зурж, үелэх эсэхийг тогтоо. Үелэх бол хамгийн бага үеийг нь ол.*
 
-**1.** $f(t) = \sin 3t$
+**1.** $f(t) = \sin 3t$ [Хариу](ans-9.qmd#h9-1-1){.ans-btn}
 
-**2.** $f(t) = \cos 2\pi t$
+**2.** $f(t) = \cos 2\pi t$ [Хариу](ans-9.qmd#h9-1-2){.ans-btn}
 
-**3.** $f(t) = \cos\dfrac{3t}{2}$
+**3.** $f(t) = \cos\dfrac{3t}{2}$ [Хариу](ans-9.qmd#h9-1-3){.ans-btn}
 
-**4.** $f(t) = \sin\dfrac{\pi t}{3}$
+**4.** $f(t) = \sin\dfrac{\pi t}{3}$ [Хариу](ans-9.qmd#h9-1-4){.ans-btn}
 
-**5.** $f(t) = \tan t$
+**5.** $f(t) = \tan t$ [Хариу](ans-9.qmd#h9-1-5){.ans-btn}
 
-**6.** $f(t) = \cot 2\pi t$
+**6.** $f(t) = \cot 2\pi t$ [Хариу](ans-9.qmd#h9-1-6){.ans-btn}
 
-**7.** $f(t) = \cosh 3t$
+**7.** $f(t) = \cosh 3t$ [Хариу](ans-9.qmd#h9-1-7){.ans-btn}
 
-**8.** $f(t) = \sinh\pi t$
+**8.** $f(t) = \sinh\pi t$ [Хариу](ans-9.qmd#h9-1-8){.ans-btn}
 
-**9.** $f(t) = |\sin t|$
+**9.** $f(t) = |\sin t|$ [Хариу](ans-9.qmd#h9-1-9){.ans-btn}
 
-**10.** $f(t) = \cos^23t$
+**10.** $f(t) = \cos^23t$ [Хариу](ans-9.qmd#h9-1-10){.ans-btn}
 
 *Бодлого 11–26-д $2\pi$ үетэй $f(t)$ функцийн нэг бүтэн үе дэх утгуудыг өгсөн. Графикийг нь хэд хэдэн үеийн туршид тоймлон зурж, Фурьегийн цувааг нь ол.*
 
-**11.** $f(t) \equiv 1$, $-\pi \leq t \leq \pi$
+**11.** $f(t) \equiv 1$, $-\pi \leq t \leq \pi$ [Хариу](ans-9.qmd#h9-1-11){.ans-btn}
 
-**12.** $f(t) = \begin{cases} +3, & -\pi < t \leq 0; \\ -3, & 0 < t \leq \pi \end{cases}$
+**12.** $f(t) = \begin{cases} +3, & -\pi < t \leq 0; \\ -3, & 0 < t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-12){.ans-btn}
 
-**13.** $f(t) = \begin{cases} 0, & -\pi < t \leq 0; \\ 1, & 0 < t \leq \pi \end{cases}$
+**13.** $f(t) = \begin{cases} 0, & -\pi < t \leq 0; \\ 1, & 0 < t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-13){.ans-btn}
 
-**14.** $f(t) = \begin{cases} 3, & -\pi < t \leq 0; \\ -2, & 0 < t \leq \pi \end{cases}$
+**14.** $f(t) = \begin{cases} 3, & -\pi < t \leq 0; \\ -2, & 0 < t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-14){.ans-btn}
 
-**15.** $f(t) = t$, $-\pi < t \leq \pi$
+**15.** $f(t) = t$, $-\pi < t \leq \pi$ [Хариу](ans-9.qmd#h9-1-15){.ans-btn}
 
-**16.** $f(t) = t$, $0 < t < 2\pi$
+**16.** $f(t) = t$, $0 < t < 2\pi$ [Хариу](ans-9.qmd#h9-1-16){.ans-btn}
 
-**17.** $f(t) = |t|$, $-\pi \leq t \leq \pi$
+**17.** $f(t) = |t|$, $-\pi \leq t \leq \pi$ [Хариу](ans-9.qmd#h9-1-17){.ans-btn}
 
-**18.** $f(t) = \begin{cases} \pi + t, & -\pi < t \leq 0; \\ \pi - t, & 0 < t \leq \pi \end{cases}$
+**18.** $f(t) = \begin{cases} \pi + t, & -\pi < t \leq 0; \\ \pi - t, & 0 < t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-18){.ans-btn}
 
-**19.** $f(t) = \begin{cases} \pi + t, & -\pi \leq t < 0; \\ 0, & 0 \leq t \leq \pi \end{cases}$
+**19.** $f(t) = \begin{cases} \pi + t, & -\pi \leq t < 0; \\ 0, & 0 \leq t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-19){.ans-btn}
 
-**20.** $f(t) = \begin{cases} 0, & -\pi \leq t < -\pi/2; \\ 1, & -\pi/2 \leq t \leq \pi/2; \\ 0, & \pi/2 < t \leq \pi \end{cases}$
+**20.** $f(t) = \begin{cases} 0, & -\pi \leq t < -\pi/2; \\ 1, & -\pi/2 \leq t \leq \pi/2; \\ 0, & \pi/2 < t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-20){.ans-btn}
 
-**21.** $f(t) = t^2$, $-\pi \leq t \leq \pi$
+**21.** $f(t) = t^2$, $-\pi \leq t \leq \pi$ [Хариу](ans-9.qmd#h9-1-21){.ans-btn}
 
-**22.** $f(t) = t^2$, $0 \leq t < 2\pi$
+**22.** $f(t) = t^2$, $0 \leq t < 2\pi$ [Хариу](ans-9.qmd#h9-1-22){.ans-btn}
 
-**23.** $f(t) = \begin{cases} 0, & -\pi \leq t \leq 0; \\ t^2, & 0 \leq t < \pi \end{cases}$
+**23.** $f(t) = \begin{cases} 0, & -\pi \leq t \leq 0; \\ t^2, & 0 \leq t < \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-23){.ans-btn}
 
-**24.** $f(t) = |\sin t|$, $-\pi \leq t \leq \pi$
+**24.** $f(t) = |\sin t|$, $-\pi \leq t \leq \pi$ [Хариу](ans-9.qmd#h9-1-24){.ans-btn}
 
-**25.** $f(t) = \cos^22t$, $-\pi \leq t \leq \pi$
+**25.** $f(t) = \cos^22t$, $-\pi \leq t \leq \pi$ [Хариу](ans-9.qmd#h9-1-25){.ans-btn}
 
-**26.** $f(t) = \begin{cases} 0, & -\pi \leq t \leq 0; \\ \sin t, & 0 \leq t \leq \pi \end{cases}$
+**26.** $f(t) = \begin{cases} 0, & -\pi \leq t \leq 0; \\ \sin t, & 0 \leq t \leq \pi \end{cases}$ [Хариу](ans-9.qmd#h9-1-26){.ans-btn}
 
 **27.** [(9)](#e9-1-9) тэгшитгэлийг шалга. (*Зөвлөмж:*
 

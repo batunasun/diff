@@ -2,216 +2,216 @@
 title: "9-р бүлгийн бодлогын хариу"
 ---
 
-*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.*
+*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг хуудасны доорх «Орчуулагчийн тайлбар» хэсэгт тайлбарлав.*
 
 ::: {.ans}
 ## 9.1 хэсэг {#ans-9-1 .unnumbered}
 
-**1.** $\tfrac{2}{3}\pi$
+[**1.**]{#h9-1-1} $\tfrac{2}{3}\pi$
 
 ![](images/ans-9-1-1.png){.ans-fig width=226 fig-alt="Бодлого 1 — зураг"}
 
-**2.** 1
+[**2.**]{#h9-1-2} 1
 
 ![](images/ans-9-1-2.png){.ans-fig width=229 fig-alt="Бодлого 2 — зураг"}
 
-**3.** $\tfrac{4}{3}\pi$
+[**3.**]{#h9-1-3} $\tfrac{4}{3}\pi$
 
 ![](images/ans-9-1-3.png){.ans-fig width=231 fig-alt="Бодлого 3 — зураг"}
 
-**4.** 6
+[**4.**]{#h9-1-4} 6
 
 ![](images/ans-9-1-4.png){.ans-fig width=236 fig-alt="Бодлого 4 — зураг"}
 
-**5.** $\pi$
+[**5.**]{#h9-1-5} $\pi$
 
 ![](images/ans-9-1-5.png){.ans-fig width=256 fig-alt="Бодлого 5 — зураг"}
 
-**6.** $\tfrac{1}{2}$
+[**6.**]{#h9-1-6} $\tfrac{1}{2}$
 
 ![](images/ans-9-1-6.png){.ans-fig width=262 fig-alt="Бодлого 6 — зураг"}
 
-**7.** Үелэх биш
+[**7.**]{#h9-1-7} Үелэх биш
 
 ![](images/ans-9-1-7.png){.ans-fig width=264 fig-alt="Бодлого 7 — зураг"}
 
-**8.** Үелэх биш
+[**8.**]{#h9-1-8} Үелэх биш
 
 ![](images/ans-9-1-8.png){.ans-fig width=262 fig-alt="Бодлого 8 — зураг"}
 
-**9.** $\pi$
+[**9.**]{#h9-1-9} $\pi$
 
 ![](images/ans-9-1-9.png){.ans-fig width=264 fig-alt="Бодлого 9 — зураг"}
 
-**10.** $\tfrac{1}{3}\pi$
+[**10.**]{#h9-1-10} $\tfrac{1}{3}\pi$
 
 ![](images/ans-9-1-10.png){.ans-fig width=264 fig-alt="Бодлого 10 — зураг"}
 
-**11.** $a_{0}=2$; $n\geqq 1$ үед $a_{n}=b_{n}=0$
+[**11.**]{#h9-1-11} $a_{0}=2$; $n\geqq 1$ үед $a_{n}=b_{n}=0$
 
 ![](images/ans-9-1-11.png){.ans-fig width=261 fig-alt="Бодлого 11 — зураг"}
 
-**12.** $\displaystyle -\frac{12}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
+[**12.**]{#h9-1-12} $\displaystyle -\frac{12}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
 
 ![](images/ans-9-1-12.png){.ans-fig width=262 fig-alt="Бодлого 12 — зураг"}
 
-**13.** $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
+[**13.**]{#h9-1-13} $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
 
 ![](images/ans-9-1-13.png){.ans-fig width=264 fig-alt="Бодлого 13 — зураг"}
 
-**14.** $\displaystyle \frac{1}{2}-\frac{10}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
+[**14.**]{#h9-1-14} $\displaystyle \frac{1}{2}-\frac{10}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\cdots \right)$
 
 ![](images/ans-9-1-14.png){.ans-fig width=262 fig-alt="Бодлого 14 — зураг"}
 
-**15.** $\displaystyle 2\left( \sin t-\frac{1}{2} \sin 2t+\frac{1}{3} \sin 3t-\cdots \right)$
+[**15.**]{#h9-1-15} $\displaystyle 2\left( \sin t-\frac{1}{2} \sin 2t+\frac{1}{3} \sin 3t-\cdots \right)$
 
 ![](images/ans-9-1-15.png){.ans-fig width=262 fig-alt="Бодлого 15 — зураг"}
 
-**16.** $\displaystyle \pi -2\left( \sin t+\frac{1}{2} \sin 2t+\frac{1}{3} \sin 3t+\cdots \right)$
+[**16.**]{#h9-1-16} $\displaystyle \pi -2\left( \sin t+\frac{1}{2} \sin 2t+\frac{1}{3} \sin 3t+\cdots \right)$
 
 ![](images/ans-9-1-16.png){.ans-fig width=261 fig-alt="Бодлого 16 — зураг"}
 
-**17.** $\displaystyle \frac{\pi}{2}-\frac{4}{\pi}\left( \cos t+\frac{1}{9} \cos 3t+\frac{1}{25} \cos 5t+\cdots \right)$
+[**17.**]{#h9-1-17} $\displaystyle \frac{\pi}{2}-\frac{4}{\pi}\left( \cos t+\frac{1}{9} \cos 3t+\frac{1}{25} \cos 5t+\cdots \right)$
 
 ![](images/ans-9-1-17.png){.ans-fig width=262 fig-alt="Бодлого 17 — зураг"}
 
-**18.** $\displaystyle \frac{\pi}{2}+\frac{4}{\pi}\left( \cos t+\frac{1}{9} \cos 3t+\frac{1}{25} \cos 5t+\cdots \right)$
+[**18.**]{#h9-1-18} $\displaystyle \frac{\pi}{2}+\frac{4}{\pi}\left( \cos t+\frac{1}{9} \cos 3t+\frac{1}{25} \cos 5t+\cdots \right)$
 
 ![](images/ans-9-1-18.png){.ans-fig width=262 fig-alt="Бодлого 18 — зураг"}
 
-**19.** $\displaystyle a_{0}=\frac{\pi}{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{1-(-1)^{n}}{n^{2}\pi}$; $n\geqq 1$ үед $\displaystyle b_{n}=-\frac{1}{n}$.[^ans-9-1-19]
+[**19.**]{#h9-1-19} $\displaystyle a_{0}=\frac{\pi}{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{1-(-1)^{n}}{n^{2}\pi}$; $n\geqq 1$ үед $\displaystyle b_{n}=-\frac{1}{n}$.[^ans-9-1-19]
 
 ![](images/ans-9-1-19.png){.ans-fig width=264 fig-alt="Бодлого 19 — зураг"}
 
-[^ans-9-1-19]: **Орчуулагчийн тайлбар.** Эх номын 783-р хуудсанд $\displaystyle a_0=\frac{\pi}{4}$ гэж хэвлэжээ; $\displaystyle a_0=\frac{\pi}{2}$ байх ёстой (цувааны тогтмол гишүүн $\displaystyle \frac{1}{2}a_0=\frac{\pi}{4}$).
+[^ans-9-1-19]: Эх номын 783-р хуудсанд $\displaystyle a_0=\frac{\pi}{4}$ гэж хэвлэжээ; $\displaystyle a_0=\frac{\pi}{2}$ байх ёстой (цувааны тогтмол гишүүн $\displaystyle \frac{1}{2}a_0=\frac{\pi}{4}$).
 
-**20.** $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \cos t-\frac{1}{3} \cos 3t+\frac{1}{5} \cos 5t-\cdots \right)$
+[**20.**]{#h9-1-20} $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \cos t-\frac{1}{3} \cos 3t+\frac{1}{5} \cos 5t-\cdots \right)$
 
 ![](images/ans-9-1-20.png){.ans-fig width=261 fig-alt="Бодлого 20 — зураг"}
 
-**21.** $\displaystyle \frac{1}{3}\pi ^{2}-4\left( \cos t-\frac{1}{4} \cos 2t+\frac{1}{9} \cos 3t-\cdots \right)$
+[**21.**]{#h9-1-21} $\displaystyle \frac{1}{3}\pi ^{2}-4\left( \cos t-\frac{1}{4} \cos 2t+\frac{1}{9} \cos 3t-\cdots \right)$
 
 ![](images/ans-9-1-21.png){.ans-fig width=261 fig-alt="Бодлого 21 — зураг"}
 
-**22.** $\displaystyle a_{0}=\frac{8}{3}\pi ^{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{4}{n^{2}}$; $n\geqq 1$ үед $\displaystyle b_{n}=-\frac{4\pi}{n}$.[^ans-9-1-22]
+[**22.**]{#h9-1-22} $\displaystyle a_{0}=\frac{8}{3}\pi ^{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{4}{n^{2}}$; $n\geqq 1$ үед $\displaystyle b_{n}=-\frac{4\pi}{n}$.[^ans-9-1-22]
 
 ![](images/ans-9-1-22.png){.ans-fig width=261 fig-alt="Бодлого 22 — зураг"}
 
-[^ans-9-1-22]: **Орчуулагчийн тайлбар.** Эх номын 783-р хуудсанд $\displaystyle a_n=\frac{4}{n}$ гэж хэвлэжээ; $\displaystyle a_n=\frac{4}{n^2}$ байх ёстой.
+[^ans-9-1-22]: Эх номын 783-р хуудсанд $\displaystyle a_n=\frac{4}{n}$ гэж хэвлэжээ; $\displaystyle a_n=\frac{4}{n^2}$ байх ёстой.
 
-**23.** $\displaystyle a_{0}=\frac{1}{3}\pi ^{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{2\cdot (-1)^{n}}{n^{2}}$; $n\geqq 1$ үед $\displaystyle b_{n}=2\cdot \frac{(-1)^{n}-1}{\pi n^{3}}-\pi \cdot \frac{(-1)^{n}}{n}$
+[**23.**]{#h9-1-23} $\displaystyle a_{0}=\frac{1}{3}\pi ^{2}$; $n\geqq 1$ үед $\displaystyle a_{n}=\frac{2\cdot (-1)^{n}}{n^{2}}$; $n\geqq 1$ үед $\displaystyle b_{n}=2\cdot \frac{(-1)^{n}-1}{\pi n^{3}}-\pi \cdot \frac{(-1)^{n}}{n}$
 
 ![](images/ans-9-1-23.png){.ans-fig width=261 fig-alt="Бодлого 23 — зураг"}
 
-**24.** $n\geqq 1$ үед $b_{n}=0$; $n$ сондгой бол $a_{n}=0$; $n=0$, $2$, $4$, $\ldots .$ үед $\displaystyle a_{n}=-\frac{4}{\pi (n^{2}-1)}$
+[**24.**]{#h9-1-24} $n\geqq 1$ үед $b_{n}=0$; $n$ сондгой бол $a_{n}=0$; $n=0$, $2$, $4$, $\ldots .$ үед $\displaystyle a_{n}=-\frac{4}{\pi (n^{2}-1)}$
 
 ![](images/ans-9-1-24.png){.ans-fig width=261 fig-alt="Бодлого 24 — зураг"}
 
-**25.** $a_{0}=1$, $\displaystyle a_{4}=\frac{1}{2}$, бусад бүх коэффициент тэг.
+[**25.**]{#h9-1-25} $a_{0}=1$, $\displaystyle a_{4}=\frac{1}{2}$, бусад бүх коэффициент тэг.
 
 ![](images/ans-9-1-25.png){.ans-fig width=264 fig-alt="Бодлого 25 — зураг"}
 
-**26.** $\displaystyle \frac{1}{2} \sin t+\frac{1}{\pi}- \frac{2}{\pi}\left( \frac{1}{1\cdot 3} \cos 2t+\frac{1}{3\cdot 5} \cos 4t+\frac{1}{5\cdot 7} \cos 6t+\cdots \right)$
+[**26.**]{#h9-1-26} $\displaystyle \frac{1}{2} \sin t+\frac{1}{\pi}- \frac{2}{\pi}\left( \frac{1}{1\cdot 3} \cos 2t+\frac{1}{3\cdot 5} \cos 4t+\frac{1}{5\cdot 7} \cos 6t+\cdots \right)$
 
 ![](images/ans-9-1-26.png){.ans-fig width=262 fig-alt="Бодлого 26 — зураг"}
 
 ## 9.2 хэсэг {#ans-9-2 .unnumbered}
 
-**1.** $\displaystyle \frac{8}{\pi}\left( \sin \frac{\pi t}{3}+\frac{1}{3} \sin \frac{3\pi t}{3}+\frac{1}{5} \sin \frac{5\pi t}{3}+\cdots \right)$
+[**1.**]{#h9-2-1} $\displaystyle \frac{8}{\pi}\left( \sin \frac{\pi t}{3}+\frac{1}{3} \sin \frac{3\pi t}{3}+\frac{1}{5} \sin \frac{5\pi t}{3}+\cdots \right)$
 
 ![](images/ans-9-2-1.png){.ans-fig width=242 fig-alt="Бодлого 1 — зураг"}
 
-**2.** $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \sin \frac{\pi t}{5}+\frac{1}{3} \sin \frac{3\pi t}{5}+\frac{1}{5} \sin \frac{5\pi t}{5}+\cdots \right)$
+[**2.**]{#h9-2-2} $\displaystyle \frac{1}{2}+\frac{2}{\pi}\left( \sin \frac{\pi t}{5}+\frac{1}{3} \sin \frac{3\pi t}{5}+\frac{1}{5} \sin \frac{5\pi t}{5}+\cdots \right)$
 
 ![](images/ans-9-2-2.png){.ans-fig width=262 fig-alt="Бодлого 2 — зураг"}
 
-**3.** $\displaystyle \frac{1}{2}-\frac{6}{\pi}\left( \sin \frac{t}{2}+\frac{1}{3} \sin \frac{3t}{2}+\frac{1}{5} \sin \frac{5t}{2}+\cdots \right)$
+[**3.**]{#h9-2-3} $\displaystyle \frac{1}{2}-\frac{6}{\pi}\left( \sin \frac{t}{2}+\frac{1}{3} \sin \frac{3t}{2}+\frac{1}{5} \sin \frac{5t}{2}+\cdots \right)$
 
 ![](images/ans-9-2-3.png){.ans-fig width=261 fig-alt="Бодлого 3 — зураг"}
 
-**4.** $\displaystyle \frac{4}{\pi}\left( \sin \frac{\pi t}{2}-\frac{1}{2} \sin \frac{2\pi t}{2}+\frac{1}{3} \sin \frac{3\pi t}{2}-\cdots \right)$
+[**4.**]{#h9-2-4} $\displaystyle \frac{4}{\pi}\left( \sin \frac{\pi t}{2}-\frac{1}{2} \sin \frac{2\pi t}{2}+\frac{1}{3} \sin \frac{3\pi t}{2}-\cdots \right)$
 
 ![](images/ans-9-2-4.png){.ans-fig width=261 fig-alt="Бодлого 4 — зураг"}
 
-**5.** $\displaystyle 4\left( \sin \frac{t}{2}-\frac{1}{2} \sin \frac{2t}{2}+\frac{1}{3} \sin \frac{3t}{2}-\cdots \right)$
+[**5.**]{#h9-2-5} $\displaystyle 4\left( \sin \frac{t}{2}-\frac{1}{2} \sin \frac{2t}{2}+\frac{1}{3} \sin \frac{3t}{2}-\cdots \right)$
 
 ![](images/ans-9-2-5.png){.ans-fig width=261 fig-alt="Бодлого 5 — зураг"}
 
-**6.** $\displaystyle \frac{3}{2}-\frac{3}{\pi}\left( \sin \frac{2\pi t}{3}+\frac{1}{2} \sin \frac{4\pi t}{3}+\frac{1}{3} \sin \frac{6\pi t}{3}+\cdots \right)$
+[**6.**]{#h9-2-6} $\displaystyle \frac{3}{2}-\frac{3}{\pi}\left( \sin \frac{2\pi t}{3}+\frac{1}{2} \sin \frac{4\pi t}{3}+\frac{1}{3} \sin \frac{6\pi t}{3}+\cdots \right)$
 
 ![](images/ans-9-2-6.png){.ans-fig width=264 fig-alt="Бодлого 6 — зураг"}
 
-**7.** $\displaystyle \frac{1}{2}-\frac{4}{\pi ^{2}}\left( \cos \pi t+\frac{1}{9} \cos 3\pi t+\frac{1}{25} \cos 5\pi t+\cdots \right)$
+[**7.**]{#h9-2-7} $\displaystyle \frac{1}{2}-\frac{4}{\pi ^{2}}\left( \cos \pi t+\frac{1}{9} \cos 3\pi t+\frac{1}{25} \cos 5\pi t+\cdots \right)$
 
 ![](images/ans-9-2-7.png){.ans-fig width=262 fig-alt="Бодлого 7 — зураг"}
 
-**8.** $\displaystyle \frac{1}{3}-\frac{\sqrt{3}}{\pi}\left(\cos \frac{2\pi t}{3}-\frac{1}{2} \cos \frac{4\pi t}{3}+\frac{1}{4} \cos \frac{8\pi t}{3}-\frac{1}{5} \cos \frac{10\pi t}{3}+\cdots \right)$
+[**8.**]{#h9-2-8} $\displaystyle \frac{1}{3}-\frac{\sqrt{3}}{\pi}\left(\cos \frac{2\pi t}{3}-\frac{1}{2} \cos \frac{4\pi t}{3}+\frac{1}{4} \cos \frac{8\pi t}{3}-\frac{1}{5} \cos \frac{10\pi t}{3}+\cdots \right)$
 
 ![](images/ans-9-2-8.png){.ans-fig width=261 fig-alt="Бодлого 8 — зураг"}
 
-**9.** $\displaystyle \frac{1}{3}-\frac{4}{\pi ^{2}}\left( \cos \pi t-\tfrac{1}{4} \cos 2\pi t+\tfrac{1}{9} \cos 3\pi t-\cdots \right)$
+[**9.**]{#h9-2-9} $\displaystyle \frac{1}{3}-\frac{4}{\pi ^{2}}\left( \cos \pi t-\tfrac{1}{4} \cos 2\pi t+\tfrac{1}{9} \cos 3\pi t-\cdots \right)$
 
 ![](images/ans-9-2-9.png){.ans-fig width=262 fig-alt="Бодлого 9 — зураг"}
 
-**10.** $\displaystyle \frac{2}{3}-\frac{8}{\pi ^{2}}\left( \cos \frac{\pi t}{2}-\frac{1}{4} \cos \frac{2\pi t}{2}+\frac{1}{9} \cos \frac{3\pi t}{2}-\cdots \right) + \frac{4}{\pi}\left( \sin \frac{\pi t}{2}-\frac{1}{2} \sin \frac{2\pi t}{2}+\frac{1}{3} \sin \frac{3\pi t}{2}-\cdots \right) - \frac{16}{\pi ^{3}}\left( \sin \frac{\pi t}{2}+\frac{1}{27} \sin \frac{3\pi t}{2}+\frac{1}{125} \sin \frac{5\pi t}{2}+\cdots \right)$
+[**10.**]{#h9-2-10} $\displaystyle \frac{2}{3}-\frac{8}{\pi ^{2}}\left( \cos \frac{\pi t}{2}-\frac{1}{4} \cos \frac{2\pi t}{2}+\frac{1}{9} \cos \frac{3\pi t}{2}-\cdots \right) + \frac{4}{\pi}\left( \sin \frac{\pi t}{2}-\frac{1}{2} \sin \frac{2\pi t}{2}+\frac{1}{3} \sin \frac{3\pi t}{2}-\cdots \right) - \frac{16}{\pi ^{3}}\left( \sin \frac{\pi t}{2}+\frac{1}{27} \sin \frac{3\pi t}{2}+\frac{1}{125} \sin \frac{5\pi t}{2}+\cdots \right)$
 
 ![](images/ans-9-2-10.png){.ans-fig width=262 fig-alt="Бодлого 10 — зураг"}
 
-**11.** $\displaystyle a_{0}=\frac{4}{\pi}$; $\displaystyle a_{n}=\frac{4\cdot (-1)^{n+1}}{\pi (4n^{2}-1)}$; бүх $n\geqq 1$-ийн хувьд $b_{n}=0$.
+[**11.**]{#h9-2-11} $\displaystyle a_{0}=\frac{4}{\pi}$; $\displaystyle a_{n}=\frac{4\cdot (-1)^{n+1}}{\pi (4n^{2}-1)}$; бүх $n\geqq 1$-ийн хувьд $b_{n}=0$.
 
 ![](images/ans-9-2-11.png){.ans-fig width=261 fig-alt="Бодлого 11 — зураг"}
 
-**12.** $\displaystyle L=\frac{1}{2}$; $\displaystyle a_{0}=\frac{4}{\pi}$; $n\geqq 1$ үед $\displaystyle a_{n}=-\frac{4}{\pi (4n^{2}-1)}$; бүх $n\geqq 1$-ийн хувьд $b_{n}=0$.
+[**12.**]{#h9-2-12} $\displaystyle L=\frac{1}{2}$; $\displaystyle a_{0}=\frac{4}{\pi}$; $n\geqq 1$ үед $\displaystyle a_{n}=-\frac{4}{\pi (4n^{2}-1)}$; бүх $n\geqq 1$-ийн хувьд $b_{n}=0$.
 
 ![](images/ans-9-2-12.png){.ans-fig width=261 fig-alt="Бодлого 12 — зураг"}
 
-**13.** $\displaystyle a_{0}=\frac{2}{\pi}$; $a_{1}=0$; $n\geqq 2$ үед $\displaystyle a_{n}=-\frac{1+(-1)^{n}}{\pi (n^{2}-1)}$; $b_{1}=\tfrac{1}{2}$; $n\geqq 2$ бол $b_{n}=0$.
+[**13.**]{#h9-2-13} $\displaystyle a_{0}=\frac{2}{\pi}$; $a_{1}=0$; $n\geqq 2$ үед $\displaystyle a_{n}=-\frac{1+(-1)^{n}}{\pi (n^{2}-1)}$; $b_{1}=\tfrac{1}{2}$; $n\geqq 2$ бол $b_{n}=0$.
 
 ![](images/ans-9-2-13.png){.ans-fig width=292 fig-alt="Бодлого 13 — зураг"}
 
-**14.** $\displaystyle \frac{1}{2} \sin t+\frac{4}{\pi}\left( \frac{1}{3} \cos \frac{t}{2}-\frac{1}{5} \cos \frac{3t}{2}-\frac{1}{21} \cos \frac{5t}{2}-\cdots \right)$
+[**14.**]{#h9-2-14} $\displaystyle \frac{1}{2} \sin t+\frac{4}{\pi}\left( \frac{1}{3} \cos \frac{t}{2}-\frac{1}{5} \cos \frac{3t}{2}-\frac{1}{21} \cos \frac{5t}{2}-\cdots \right)$
 
 ![](images/ans-9-2-14.png){.ans-fig width=298 fig-alt="Бодлого 14 — зураг"}
 
-**15.**
+[**15.**]{#h9-2-15}
 
 ![](images/ans-9-2-15.png){.ans-fig width=280 fig-alt="Бодлого 15 — зураг"}
 
-**16.**
+[**16.**]{#h9-2-16}
 
 ![](images/ans-9-2-16.png){.ans-fig width=280 fig-alt="Бодлого 16 — зураг"}
 
-**17.**
+[**17.**]{#h9-2-17}
 
 ![](images/ans-9-2-17.png){.ans-fig width=280 fig-alt="Бодлого 17 — зураг"}
 
-**18.**
+[**18.**]{#h9-2-18}
 
 ![](images/ans-9-2-18.png){.ans-fig width=280 fig-alt="Бодлого 18 — зураг"}
 
-**19.**
+[**19.**]{#h9-2-19}
 
 ![](images/ans-9-2-19.png){.ans-fig width=280 fig-alt="Бодлого 19 — зураг"}
 
-**20.**
+[**20.**]{#h9-2-20}
 
 ![](images/ans-9-2-20.png){.ans-fig width=280 fig-alt="Бодлого 20 — зураг"}
 
-**21.**
+[**21.**]{#h9-2-21}
 
 ![](images/ans-9-2-21.png){.ans-fig width=276 fig-alt="Бодлого 21 — зураг"}
 
-**24.**
+[**24.**]{#h9-2-24}
 
 ![](images/ans-9-2-24.png){.ans-fig width=276 fig-alt="Бодлого 24 — зураг"}
 
-**25.**
+[**25.**]{#h9-2-25}
 
 ![](images/ans-9-2-25.png){.ans-fig width=276 fig-alt="Бодлого 25 — зураг"}
 
 ## 9.3 хэсэг {#ans-9-3 .unnumbered}
 
-**1.** Косинусын цуваа: $f(t)=1$
+[**1.**]{#h9-3-1} Косинусын цуваа: $f(t)=1$
 
 Синусын цуваа: $\displaystyle f(t)=\frac{4}{\pi}\left( \sin t+\frac{1}{3} \sin 3t+\frac{1}{5} \sin 5t+\frac{1}{7} \sin 7t+\cdots \right)$
 
@@ -219,7 +219,7 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-1b.png){.ans-fig width=261 fig-alt="Бодлого 1 — зураг"}
 
-**2.** Косинусын цуваа: $\displaystyle f(t)= \frac{1}{2}+\frac{4}{\pi ^{2}}\left( \cos \pi t+ \frac{\cos 3\pi t}{3^{2}}+ \frac{\cos 5\pi t}{5^{2}}+ \frac{\cos 7\pi t}{7^{2}}+\cdots \right)$
+[**2.**]{#h9-3-2} Косинусын цуваа: $\displaystyle f(t)= \frac{1}{2}+\frac{4}{\pi ^{2}}\left( \cos \pi t+ \frac{\cos 3\pi t}{3^{2}}+ \frac{\cos 5\pi t}{5^{2}}+ \frac{\cos 7\pi t}{7^{2}}+\cdots \right)$
 
 Синусын цуваа: $\displaystyle f(t)=\frac{2}{\pi}\left( \sin \pi t+ \frac{\sin 2\pi t}{2}+ \frac{\sin 3\pi t}{3}+ \frac{\sin 4\pi t}{4}+\cdots \right)$
 
@@ -227,7 +227,7 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-2b.png){.ans-fig width=261 fig-alt="Бодлого 2 — зураг"}
 
-**3.** Косинусын цуваа: $\displaystyle f(t)=\frac{8}{\pi ^{2}}\left( \cos \frac{\pi t}{2}+\frac{1}{3^{2}}\cos \frac{3\pi t}{2}+\frac{1}{5^{2}}\cos \frac{5\pi t}{2}+\frac{1}{7^{2}}\cos \frac{7\pi t}{2}+\cdots \right)$
+[**3.**]{#h9-3-3} Косинусын цуваа: $\displaystyle f(t)=\frac{8}{\pi ^{2}}\left( \cos \frac{\pi t}{2}+\frac{1}{3^{2}}\cos \frac{3\pi t}{2}+\frac{1}{5^{2}}\cos \frac{5\pi t}{2}+\frac{1}{7^{2}}\cos \frac{7\pi t}{2}+\cdots \right)$
 
 ![](images/ans-9-3-3a.png){.ans-fig width=262 fig-alt="Бодлого 3 — зураг"}
 
@@ -235,7 +235,7 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-3b.png){.ans-fig width=261 fig-alt="Бодлого 3 — зураг"}
 
-**4.** Косинусын цуваа: $\displaystyle f(t)=\frac{1}{2}-\frac{16}{\pi ^{2}}\left( \frac{\cos \pi t}{2^{2}}+ \frac{\cos 3\pi t}{6^{2}}+ \frac{\cos 5\pi t}{10^{2}}+ \frac{\cos 7\pi t}{14^{2}}+\cdots \right)$[^ans-9-3-4]
+[**4.**]{#h9-3-4} Косинусын цуваа: $\displaystyle f(t)=\frac{1}{2}-\frac{16}{\pi ^{2}}\left( \frac{\cos \pi t}{2^{2}}+ \frac{\cos 3\pi t}{6^{2}}+ \frac{\cos 5\pi t}{10^{2}}+ \frac{\cos 7\pi t}{14^{2}}+\cdots \right)$[^ans-9-3-4]
 
 ![](images/ans-9-3-4a.png){.ans-fig width=261 fig-alt="Бодлого 4 — зураг"}
 
@@ -243,9 +243,9 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-4b.png){.ans-fig width=261 fig-alt="Бодлого 4 — зураг"}
 
-[^ans-9-3-4]: **Орчуулагчийн тайлбар.** Эх номын 786-р хуудсанд тогтмол гишүүнийг 1 гэж хэвлэжээ; функцийн дундаж утга нь $\displaystyle \frac{1}{2}$.
+[^ans-9-3-4]: Эх номын 786-р хуудсанд тогтмол гишүүнийг 1 гэж хэвлэжээ; функцийн дундаж утга нь $\displaystyle \frac{1}{2}$.
 
-**5.** Косинусын цуваа: $\displaystyle f(t)=\frac{1}{3}-\frac{2\sqrt{3}}{\pi}\left(\frac{1}{2} \cos \frac{2\pi t}{3}-\frac{1}{4} \cos \frac{4\pi t}{3}+ \frac{1}{8} \cos \frac{8\pi t}{3}-\frac{1}{10} \cos \frac{10\pi t}{3}+\cdots \right)$
+[**5.**]{#h9-3-5} Косинусын цуваа: $\displaystyle f(t)=\frac{1}{3}-\frac{2\sqrt{3}}{\pi}\left(\frac{1}{2} \cos \frac{2\pi t}{3}-\frac{1}{4} \cos \frac{4\pi t}{3}+ \frac{1}{8} \cos \frac{8\pi t}{3}-\frac{1}{10} \cos \frac{10\pi t}{3}+\cdots \right)$
 
 ![](images/ans-9-3-5a.png){.ans-fig width=261 fig-alt="Бодлого 5 — зураг"}
 
@@ -253,7 +253,7 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-5b.png){.ans-fig width=261 fig-alt="Бодлого 5 — зураг"}
 
-**6.** Косинусын цуваа: $\displaystyle f(t)= \frac{\pi ^{2}}{3}-4\left( \cos t-\frac{1}{2^{2}} \cos 2t+\frac{1}{3^{2}} \cos 3t-\frac{1}{4^{2}} \cos 4t+\cdots \right)$[^ans-9-3-6]
+[**6.**]{#h9-3-6} Косинусын цуваа: $\displaystyle f(t)= \frac{\pi ^{2}}{3}-4\left( \cos t-\frac{1}{2^{2}} \cos 2t+\frac{1}{3^{2}} \cos 3t-\frac{1}{4^{2}} \cos 4t+\cdots \right)$[^ans-9-3-6]
 
 ![](images/ans-9-3-6a.png){.ans-fig width=264 fig-alt="Бодлого 6 — зураг"}
 
@@ -261,11 +261,11 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-6b.png){.ans-fig width=264 fig-alt="Бодлого 6 — зураг"}
 
-[^ans-9-3-6]: **Орчуулагчийн тайлбар.** Эх номын 787-р хуудсанд $\cos 4t$-ийн өмнөх тэмдгийг нэмэх гэж хэвлэжээ; гишүүдийн тэмдэг ээлжилнэ.
+[^ans-9-3-6]: Эх номын 787-р хуудсанд $\cos 4t$-ийн өмнөх тэмдгийг нэмэх гэж хэвлэжээ; гишүүдийн тэмдэг ээлжилнэ.
 
-[^ans-9-3-6b]: **Орчуулагчийн тайлбар.** Эх номын 787-р хуудсанд $\sin 3t$-ийн коэффициентийг $\displaystyle \frac{1}{3^2}$ гэж хэвлэжээ; $\displaystyle \frac{1}{3^3}$ байх ёстой.
+[^ans-9-3-6b]: Эх номын 787-р хуудсанд $\sin 3t$-ийн коэффициентийг $\displaystyle \frac{1}{3^2}$ гэж хэвлэжээ; $\displaystyle \frac{1}{3^3}$ байх ёстой.
 
-**7.** Косинусын цуваа: $\displaystyle f(t)=\frac{\pi ^{2}}{6}-4\left( \frac{\cos 2t}{2^{2}}+ \frac{\cos 4t}{4^{2}}+ \frac{\cos 6t}{6^{2}}+ \frac{\cos 8t}{8^{2}}+\cdots \right)$
+[**7.**]{#h9-3-7} Косинусын цуваа: $\displaystyle f(t)=\frac{\pi ^{2}}{6}-4\left( \frac{\cos 2t}{2^{2}}+ \frac{\cos 4t}{4^{2}}+ \frac{\cos 6t}{6^{2}}+ \frac{\cos 8t}{8^{2}}+\cdots \right)$
 
 Синусын цуваа: $\displaystyle f(t)=\frac{8}{\pi}\left( \sin t+ \frac{\sin 3t}{3^{3}}+ \frac{\sin 5t}{5^{3}}+ \frac{\sin 7t}{7^{3}}+\cdots \right)$
 
@@ -273,21 +273,21 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-7b.png){.ans-fig width=262 fig-alt="Бодлого 7 — зураг"}
 
-**8.** Косинусын цуваа: $\displaystyle f(t)= \frac{1}{6}-\frac{4}{\pi ^{2}}\left( \frac{\cos 2\pi t}{2^{2}}+ \frac{\cos 4\pi t}{4^{2}}+ \frac{\cos 6\pi t}{6^{2}}+ \frac{\cos 8\pi t}{8^{2}}+\cdots \right)$
+[**8.**]{#h9-3-8} Косинусын цуваа: $\displaystyle f(t)= \frac{1}{6}-\frac{4}{\pi ^{2}}\left( \frac{\cos 2\pi t}{2^{2}}+ \frac{\cos 4\pi t}{4^{2}}+ \frac{\cos 6\pi t}{6^{2}}+ \frac{\cos 8\pi t}{8^{2}}+\cdots \right)$
 
 Синусын цуваа: $\displaystyle f(t)=\frac{8}{\pi ^{3}}\left( \sin \pi t+ \frac{\sin 3\pi t}{3^{3}}+ \frac{\sin 5\pi t}{5^{3}}+ \frac{\sin 7\pi t}{7^{3}}+\cdots \right)$
 
 Эдгээр хоёр цувааны график нь $t$-тэнхлэг дээрх масштаб $-1$-ээс 5 хүртэл ($-\pi$-ээс $5\pi$ хүртэл биш), нумуудын өндөр 1/4 ($\pi ^{2}/4$ биш) байхаас бусдаар Бодлого 7 дэхтэй яг адилхан харагдана.
 
-**9.** Косинусын цуваа: $\displaystyle f(t)=\frac{2}{\pi}-\frac{4}{\pi}\left( \frac{\cos 2t}{3}+ \frac{\cos 4t}{15}+ \frac{\cos 6t}{35}+ \frac{\cos 8t}{63}+\cdots \right)$[^ans-9-3-9]
+[**9.**]{#h9-3-9} Косинусын цуваа: $\displaystyle f(t)=\frac{2}{\pi}-\frac{4}{\pi}\left( \frac{\cos 2t}{3}+ \frac{\cos 4t}{15}+ \frac{\cos 6t}{35}+ \frac{\cos 8t}{63}+\cdots \right)$[^ans-9-3-9]
 
 Синусын цуваа: $f(t)= \sin t$
 
 Эдгээр хоёр цувааны график нь квадрат нумын оронд синусын нумтай байхаас бусдаар Бодлого 7 дахьтай үндсэндээ адилхан харагдана.
 
-[^ans-9-3-9]: **Орчуулагчийн тайлбар.** Эх номын 787-р хуудсанд хаалтны өмнөх коэффициентийг $\displaystyle \frac{4}{\pi^2}$ гэж хэвлэжээ; $\displaystyle \frac{4}{\pi}$ байх ёстой.
+[^ans-9-3-9]: Эх номын 787-р хуудсанд хаалтны өмнөх коэффициентийг $\displaystyle \frac{4}{\pi^2}$ гэж хэвлэжээ; $\displaystyle \frac{4}{\pi}$ байх ёстой.
 
-**10.** Косинусын цуваа: $\displaystyle f(t)=\frac{1}{\pi}-\frac{4}{\pi}\Bigl(-\frac{1}{3} \cos \frac{t}{2}+\frac{1}{5} \cos \frac{3t}{2}+\frac{2}{12} \cos \frac{4t}{2}$ $\displaystyle {}+ \frac{1}{21} \cos \frac{5t}{2}+\frac{1}{45} \cos \frac{7t}{2}+\frac{2}{60} \cos \frac{8t}{2}+\cdots \Bigr)$
+[**10.**]{#h9-3-10} Косинусын цуваа: $\displaystyle f(t)=\frac{1}{\pi}-\frac{4}{\pi}\Bigl(-\frac{1}{3} \cos \frac{t}{2}+\frac{1}{5} \cos \frac{3t}{2}+\frac{2}{12} \cos \frac{4t}{2}$ $\displaystyle {}+ \frac{1}{21} \cos \frac{5t}{2}+\frac{1}{45} \cos \frac{7t}{2}+\frac{2}{60} \cos \frac{8t}{2}+\cdots \Bigr)$
 
 ![](images/ans-9-3-10a.png){.ans-fig width=262 fig-alt="Бодлого 10 — зураг"}
 
@@ -295,168 +295,168 @@ title: "9-р бүлгийн бодлогын хариу"
 
 ![](images/ans-9-3-10b.png){.ans-fig width=262 fig-alt="Бодлого 10 — зураг"}
 
-[^ans-9-3-10]: **Орчуулагчийн тайлбар.** Эх номын 787-р хуудсанд хаалтны өмнөх тэмдгийг хасах гэж хэвлэжээ; нэмэх байх ёстой.
+[^ans-9-3-10]: Эх номын 787-р хуудсанд хаалтны өмнөх тэмдгийг хасах гэж хэвлэжээ; нэмэх байх ёстой.
 
-**11.** $\displaystyle x(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n(2-n^{2})}= \frac{4}{\pi}\left( \sin t- \frac{\sin 3t}{21}- \frac{\sin 5t}{115}- \frac{\sin 7t}{329}-\cdots \right)$
+[**11.**]{#h9-3-11} $\displaystyle x(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n(2-n^{2})}= \frac{4}{\pi}\left( \sin t- \frac{\sin 3t}{21}- \frac{\sin 5t}{115}- \frac{\sin 7t}{329}-\cdots \right)$
 
-**12.** $\displaystyle x(t)=-\frac{4}{\pi}\left( \frac{\sin t}{5}+ \frac{\sin 3t}{39}+ \frac{\sin 5t}{145}+ \frac{\sin 7t}{371}+\cdots \right)$
+[**12.**]{#h9-3-12} $\displaystyle x(t)=-\frac{4}{\pi}\left( \frac{\sin t}{5}+ \frac{\sin 3t}{39}+ \frac{\sin 5t}{145}+ \frac{\sin 7t}{371}+\cdots \right)$
 
-**13.** $\displaystyle x(t)=\frac{2}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n} \sin n\pi t}{n(n^{2}\pi ^{2}-1)}$
+[**13.**]{#h9-3-13} $\displaystyle x(t)=\frac{2}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n} \sin n\pi t}{n(n^{2}\pi ^{2}-1)}$
 
-**14.** $\displaystyle x(t)=\frac{16}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n} \sin (n\pi t/2)}{n(n^{2}\pi ^{2}-8)}$
+[**14.**]{#h9-3-14} $\displaystyle x(t)=\frac{16}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n} \sin (n\pi t/2)}{n(n^{2}\pi ^{2}-8)}$
 
-**15.** $\displaystyle x(t)=\frac{\pi}{4}+\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\cos nt}{n^{2}(n^{2}-2)}= \frac{\pi}{4}+\frac{4}{\pi}\left( - \cos t+ \frac{\cos 3t}{63}+ \frac{\cos 5t}{575}+ \frac{\cos 7t}{2303}+\cdots \right)$
+[**15.**]{#h9-3-15} $\displaystyle x(t)=\frac{\pi}{4}+\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\cos nt}{n^{2}(n^{2}-2)}= \frac{\pi}{4}+\frac{4}{\pi}\left( - \cos t+ \frac{\cos 3t}{63}+ \frac{\cos 5t}{575}+ \frac{\cos 7t}{2303}+\cdots \right)$
 
-**17.** Зөвлөмж: Зүүн гар талын интегралд $u=-t$ орлуулга хий.
+[**17.**]{#h9-3-17} Зөвлөмж: Зүүн гар талын интегралд $u=-t$ орлуулга хий.
 
 ## 9.4 хэсэг {#ans-9-4 .unnumbered}
 
-**1.** $\displaystyle x_{\text{sp}}(t)=\frac{12}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n(5-n^{2})}= \frac{12}{\pi}\left( \frac{\sin t}{4}- \frac{\sin 3t}{12}- \frac{\sin 5t}{100}- \frac{\sin 7t}{308}-\cdots \right)$.
+[**1.**]{#h9-4-1} $\displaystyle x_{\text{sp}}(t)=\frac{12}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n(5-n^{2})}= \frac{12}{\pi}\left( \frac{\sin t}{4}- \frac{\sin 3t}{12}- \frac{\sin 5t}{100}- \frac{\sin 7t}{308}-\cdots \right)$.
 
 ![](images/ans-9-4-1.png){.ans-fig width=261 fig-alt="Бодлого 1 — зураг"}
 
-**2.** $\displaystyle x_{\text{sp}}(t)=\frac{48}{\pi}\sum_{n\ \text{сондгой}} \frac{(-1)^{(n-1)/2}}{n(40-\pi ^{2}n^{2})} \cos \frac{n\pi t}{2}$.
+[**2.**]{#h9-4-2} $\displaystyle x_{\text{sp}}(t)=\frac{48}{\pi}\sum_{n\ \text{сондгой}} \frac{(-1)^{(n-1)/2}}{n(40-\pi ^{2}n^{2})} \cos \frac{n\pi t}{2}$.
 
 ![](images/ans-9-4-2.png){.ans-fig width=262 fig-alt="Бодлого 2 — зураг"}
 
-**3.** $\displaystyle x_{\text{sp}}(t)=4\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \sin nt}{n(3-n^{2})} = 4\left( \frac{\sin t}{2}+ \frac{\sin 2t}{2}- \frac{\sin 3t}{18}+ \frac{\sin 4t}{52}-\cdots \right)$.
+[**3.**]{#h9-4-3} $\displaystyle x_{\text{sp}}(t)=4\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \sin nt}{n(3-n^{2})} = 4\left( \frac{\sin t}{2}+ \frac{\sin 2t}{2}- \frac{\sin 3t}{18}+ \frac{\sin 4t}{52}-\cdots \right)$.
 
 ![](images/ans-9-4-3.png){.ans-fig width=262 fig-alt="Бодлого 3 — зураг"}
 
-**4.** $\displaystyle x_{\text{sp}}(t)=\frac{1}{2}-\frac{64}{\pi ^{2}}\sum_{n\ \text{сондгой}} \frac{\cos (n\pi t/2)}{n^{2}(16-\pi ^{2}n^{2})}$.[^ans-9-4-4]
+[**4.**]{#h9-4-4} $\displaystyle x_{\text{sp}}(t)=\frac{1}{2}-\frac{64}{\pi ^{2}}\sum_{n\ \text{сондгой}} \frac{\cos (n\pi t/2)}{n^{2}(16-\pi ^{2}n^{2})}$.[^ans-9-4-4]
 
 ![](images/ans-9-4-4.png){.ans-fig width=254 fig-alt="Бодлого 4 — зураг"}
 
-[^ans-9-4-4]: **Орчуулагчийн тайлбар.** Эх номын 788-р хуудсанд нийлбэрийн хуваарьт илүү $\pi^2$ үржигдэхүүнтэй ($\pi^2n^2(16-\pi^2n^2)$) хэвлэж, графикийг ч тэр томьёогоор зуржээ. Графикийг дахин зурав.
+[^ans-9-4-4]: Эх номын 788-р хуудсанд нийлбэрийн хуваарьт илүү $\pi^2$ үржигдэхүүнтэй ($\pi^2n^2(16-\pi^2n^2)$) хэвлэж, графикийг ч тэр томьёогоор зуржээ. Графикийг дахин зурав.
 
-**5.** $\displaystyle x_{\text{sp}}(t)=\frac{8}{\pi ^{3}}\sum_{n\ \text{сондгой}} \frac{\sin n\pi t}{n^{3}(10-n^{2}\pi ^{2})}$
+[**5.**]{#h9-4-5} $\displaystyle x_{\text{sp}}(t)=\frac{8}{\pi ^{3}}\sum_{n\ \text{сондгой}} \frac{\sin n\pi t}{n^{3}(10-n^{2}\pi ^{2})}$
 
 ![](images/ans-9-4-5.png){.ans-fig width=264 fig-alt="Бодлого 5 — зураг"}
 
-**6.** $\displaystyle x_{\text{sp}}(t)=\frac{1}{\pi}+\frac{4}{\pi}\sum_{n\ \text{тэгш}} \frac{\cos nt}{(n^{2}-1)(n^{2}-2)}$ $\displaystyle =\frac{1}{\pi}+\frac{4}{\pi}\left( \frac{\cos 2t}{6}+ \frac{\cos 4t}{210}+ \frac{\cos 6t}{1190}+\cdots \right)$, энд $n=2,4,6,\ldots$[^ans-9-4-6]
+[**6.**]{#h9-4-6} $\displaystyle x_{\text{sp}}(t)=\frac{1}{\pi}+\frac{4}{\pi}\sum_{n\ \text{тэгш}} \frac{\cos nt}{(n^{2}-1)(n^{2}-2)}$ $\displaystyle =\frac{1}{\pi}+\frac{4}{\pi}\left( \frac{\cos 2t}{6}+ \frac{\cos 4t}{210}+ \frac{\cos 6t}{1190}+\cdots \right)$, энд $n=2,4,6,\ldots$[^ans-9-4-6]
 
 ![](images/ans-9-4-6.png){.ans-fig width=257 fig-alt="Бодлого 6 — зураг"}
 
-[^ans-9-4-6]: **Орчуулагчийн тайлбар.** Эх номын 788-р хуудсанд $\displaystyle \frac{4}{\pi}-\frac{4}{\pi}\sum$ ба $\displaystyle \frac{4}{\pi}\left(1-\frac{\cos 2t}{6}-\cdots\right)$ гэж хэвлэжээ; тогтмол гишүүн $\displaystyle \frac{1}{\pi}$, нийлбэр нэмэх тэмдэгтэй байх ёстой. Графикийг зөв томьёогоор дахин зурав.
+[^ans-9-4-6]: Эх номын 788-р хуудсанд $\displaystyle \frac{4}{\pi}-\frac{4}{\pi}\sum$ ба $\displaystyle \frac{4}{\pi}\left(1-\frac{\cos 2t}{6}-\cdots\right)$ гэж хэвлэжээ; тогтмол гишүүн $\displaystyle \frac{1}{\pi}$, нийлбэр нэмэх тэмдэгтэй байх ёстой. Графикийг зөв томьёогоор дахин зурав.
 
-**7.** Фурьегийн $\displaystyle F(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n}$ цуваа $\sin 3t$ гишүүнтэй тул резонанс үүснэ.
+[**7.**]{#h9-4-7} Фурьегийн $\displaystyle F(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n}$ цуваа $\sin 3t$ гишүүнтэй тул резонанс үүснэ.
 
-**8.** Резонанс үүсэхгүй.
+[**8.**]{#h9-4-8} Резонанс үүсэхгүй.
 
-**9.** Фурьегийн $\displaystyle F(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n}$ цуваа $\sin 2t$ гишүүнгүй тул резонанс үүсэхгүй.
+[**9.**]{#h9-4-9} Фурьегийн $\displaystyle F(t)=\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin nt}{n}$ цуваа $\sin 2t$ гишүүнгүй тул резонанс үүсэхгүй.
 
-**10.** Резонанс үүснэ.
+[**10.**]{#h9-4-10} Резонанс үүснэ.
 
-**11.** Фурьегийн $\displaystyle F(t)=\frac{\pi}{2}-\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\cos nt}{n^{2}}$ цуваа $\cos 4t$ гишүүнгүй тул резонанс үүсэхгүй.
+[**11.**]{#h9-4-11} Фурьегийн $\displaystyle F(t)=\frac{\pi}{2}-\frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\cos nt}{n^{2}}$ цуваа $\cos 4t$ гишүүнгүй тул резонанс үүсэхгүй.
 
-**12.** Резонанс үүснэ.
+[**12.**]{#h9-4-12} Резонанс үүснэ.
 
-**13.** $x_{\text{sp}}(t)\approx (1.2725) \sin (t-0.0333)+(0.2542) \sin (3t- 3.0817)+(0.0364) \sin (5t-3.1178)+\cdots$
+[**13.**]{#h9-4-13} $x_{\text{sp}}(t)\approx (1.2725) \sin (t-0.0333)+(0.2542) \sin (3t- 3.0817)+(0.0364) \sin (5t-3.1178)+\cdots$
 
-**14.** $x_{\text{sp}}(t)\approx$ $(0.2500) \sin (t-0.0063)-(0.2000) \sin (2t-0.0200)+ (4.444) \sin (3t-1.5708)-(0.0714) \sin (4t-3.1130)+\cdots$
+[**14.**]{#h9-4-14} $x_{\text{sp}}(t)\approx$ $(0.2500) \sin (t-0.0063)-(0.2000) \sin (2t-0.0200)+ (4.444) \sin (3t-1.5708)-(0.0714) \sin (4t-3.1130)+\cdots$
 
-**15.** $x_{\text{sp}}(t)\approx (0.08150) \sin (\pi t-1.44692)+ (0.00004) \sin (3\pi t-3.10176)+\cdots$
+[**15.**]{#h9-4-15} $x_{\text{sp}}(t)\approx (0.08150) \sin (\pi t-1.44692)+ (0.00004) \sin (3\pi t-3.10176)+\cdots$
 
-**16.** $x_{\text{sp}}(t)\approx$ $0.5000-1.0577 \cos (\pi t/2-0.0103)$ ${}-0.0099 \cos (3\pi t/2- 3.1390)$ ${}-0.0011 \cos (5\pi t/2-3.1402)-\cdots$[^ans-9-4-16]
+[**16.**]{#h9-4-16} $x_{\text{sp}}(t)\approx$ $0.5000-1.0577 \cos (\pi t/2-0.0103)$ ${}-0.0099 \cos (3\pi t/2- 3.1390)$ ${}-0.0011 \cos (5\pi t/2-3.1402)-\cdots$[^ans-9-4-16]
 
-[^ans-9-4-16]: **Орчуулагчийн тайлбар.** Эх номын 788-р хуудсанд хоёрдугаар гишүүнийг $+1.0577\cos(\pi t/2-0.0103)$ гэж хэвлэжээ; хасах тэмдэгтэй байх ёстой.
+[^ans-9-4-16]: Эх номын 788-р хуудсанд хоёрдугаар гишүүнийг $+1.0577\cos(\pi t/2-0.0103)$ гэж хэвлэжээ; хасах тэмдэгтэй байх ёстой.
 
-**17.** **(a)** $x_{\text{sp}}(t)\approx (0.5687) \sin (\pi t-0.0562)$ ${}+ (0.4271) \sin (3\pi t-0.3891)$ ${}+(0.1396) \sin (5\pi t- 2.7899)$ ${}+(0.0318) \sin (7\pi t-2.9874)+\cdots$[^ans-9-4-17]
+[**17.**]{#h9-4-17} **(a)** $x_{\text{sp}}(t)\approx (0.5687) \sin (\pi t-0.0562)$ ${}+ (0.4271) \sin (3\pi t-0.3891)$ ${}+(0.1396) \sin (5\pi t- 2.7899)$ ${}+(0.0318) \sin (7\pi t-2.9874)+\cdots$[^ans-9-4-17]
 
-[^ans-9-4-17]: **Орчуулагчийн тайлбар.** Эх номын 788-р хуудсанд хоёр ба гуравдугаар коэффициентийг 0.4721 ба 0.01396 гэж хэвлэжээ; дахин бодоход 0.4271 ба 0.1396 гарна.
+[^ans-9-4-17]: Эх номын 788-р хуудсанд хоёр ба гуравдугаар коэффициентийг 0.4721 ба 0.01396 гэж хэвлэжээ; дахин бодоход 0.4271 ба 0.1396 гарна.
 
-**18.** $x_{\text{sp}}(t)\approx 0.0531 \sin (t-0.0004)-0.0088 \sin (3t-0.0019)+ 1.0186 \sin (5t-1.5708)-0.0011 \sin (7t-3.1387)+\cdots$
+[**18.**]{#h9-4-18} $x_{\text{sp}}(t)\approx 0.0531 \sin (t-0.0004)-0.0088 \sin (3t-0.0019)+ 1.0186 \sin (5t-1.5708)-0.0011 \sin (7t-3.1387)+\cdots$
 
 ## 9.5 хэсэг {#ans-9-5 .unnumbered}
 
-**1.** $u(x,t)=4e^{-12t} \sin 2x$
+[**1.**]{#h9-5-1} $u(x,t)=4e^{-12t} \sin 2x$
 
-**2.** $u(x,t)\equiv 7$
+[**2.**]{#h9-5-2} $u(x,t)\equiv 7$
 
-**3.** $u(x,t)=5 \exp (-2\pi ^{2}t) \sin \pi x-\tfrac{1}{5} \exp (-18\pi ^{2}t) \sin 3\pi x$[^ans-9-5-3]
+[**3.**]{#h9-5-3} $u(x,t)=5 \exp (-2\pi ^{2}t) \sin \pi x-\tfrac{1}{5} \exp (-18\pi ^{2}t) \sin 3\pi x$[^ans-9-5-3]
 
-[^ans-9-5-3]: **Орчуулагчийн тайлбар.** Эх номын 788-р хуудсанд зүүн талыг $u(x,y)$ гэж хэвлэжээ; хувьсагчид нь $x$ ба $t$.
+[^ans-9-5-3]: Эх номын 788-р хуудсанд зүүн талыг $u(x,y)$ гэж хэвлэжээ; хувьсагчид нь $x$ ба $t$.
 
-**4.** $u(x,t)=2e^{-4t} \sin 2x+2e^{-36t} \sin 6x$
+[**4.**]{#h9-5-4} $u(x,t)=2e^{-4t} \sin 2x+2e^{-36t} \sin 6x$
 
-**5.** $\displaystyle u(x,t)= 4 \exp \left( -\frac{8\pi ^{2}t}{9} \right) \cos \left( \frac{2\pi x}{3} \right) -2 \exp \left( -\frac{32\pi ^{2}t}{9} \right) \cos \left( \frac{4\pi x}{3} \right)$
+[**5.**]{#h9-5-5} $\displaystyle u(x,t)= 4 \exp \left( -\frac{8\pi ^{2}t}{9} \right) \cos \left( \frac{2\pi x}{3} \right) -2 \exp \left( -\frac{32\pi ^{2}t}{9} \right) \cos \left( \frac{4\pi x}{3} \right)$
 
-**6.** $u(x,t)= \exp (-2\pi ^{2}t) \sin 2\pi x+\tfrac{1}{2} \exp (-8\pi ^{2}t) \sin 4\pi x$
+[**6.**]{#h9-5-6} $u(x,t)= \exp (-2\pi ^{2}t) \sin 2\pi x+\tfrac{1}{2} \exp (-8\pi ^{2}t) \sin 4\pi x$
 
-**7.** $\displaystyle u(x,t)=\frac{1}{2}+\frac{1}{2} \exp \left( -\frac{16\pi ^{2}t}{3} \right) \cos 4\pi x$
+[**7.**]{#h9-5-7} $\displaystyle u(x,t)=\frac{1}{2}+\frac{1}{2} \exp \left( -\frac{16\pi ^{2}t}{3} \right) \cos 4\pi x$
 
-**8.** $u(x,t)=5 \exp (-4\pi ^{2}t) \cos 2\pi x+5 \exp (-16\pi ^{2}t) \cos 4\pi x$
+[**8.**]{#h9-5-8} $u(x,t)=5 \exp (-4\pi ^{2}t) \cos 2\pi x+5 \exp (-16\pi ^{2}t) \cos 4\pi x$
 
-**9.** $\displaystyle u(x,t)=\frac{100}{\pi}\sum_{n\ \text{сондгой}} \frac{1}{n} \exp \left( -\frac{n^{2}\pi ^{2}t}{250} \right) \sin \frac{n\pi x}{5}$
+[**9.**]{#h9-5-9} $\displaystyle u(x,t)=\frac{100}{\pi}\sum_{n\ \text{сондгой}} \frac{1}{n} \exp \left( -\frac{n^{2}\pi ^{2}t}{250} \right) \sin \frac{n\pi x}{5}$
 
-**10.** $\displaystyle u(x,t)=\frac{80}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} \exp \left( -\frac{n^{2}\pi ^{2}t}{500} \right) \sin \frac{n\pi x}{10}$
+[**10.**]{#h9-5-10} $\displaystyle u(x,t)=\frac{80}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} \exp \left( -\frac{n^{2}\pi ^{2}t}{500} \right) \sin \frac{n\pi x}{10}$
 
-**11.** $\displaystyle u(x,t)=20-\frac{160}{\pi ^{2}}\sum_{n\ \text{сондгой}} \frac{1}{n^{2}} \exp \left( -\frac{n^{2}\pi ^{2}t}{500} \right) \cos \frac{n\pi x}{10}$
+[**11.**]{#h9-5-11} $\displaystyle u(x,t)=20-\frac{160}{\pi ^{2}}\sum_{n\ \text{сондгой}} \frac{1}{n^{2}} \exp \left( -\frac{n^{2}\pi ^{2}t}{500} \right) \cos \frac{n\pi x}{10}$
 
-**12.** $\displaystyle u(x,t)=\frac{80{,}000}{\pi ^{3}}\sum_{n\ \text{сондгой}} \frac{1}{n^{3}} \exp \left( -\frac{n^{2}\pi ^{2}t}{10{,}000} \right) \sin \frac{n\pi x}{100}$
+[**12.**]{#h9-5-12} $\displaystyle u(x,t)=\frac{80{,}000}{\pi ^{3}}\sum_{n\ \text{сондгой}} \frac{1}{n^{3}} \exp \left( -\frac{n^{2}\pi ^{2}t}{10{,}000} \right) \sin \frac{n\pi x}{100}$
 
-**13.** **(a)** $\displaystyle u(x,t)=\frac{400}{\pi}\sum_{n\ \text{сондгой}} \frac{1}{n} \exp \left( -\frac{n^{2}\pi ^{2}kt}{1600} \right) \sin \frac{n\pi x}{40}$; **(b)** $k=1.15$ үед $u(20,300)\approx 15.16^\circ$C; **(c)** ойролцоогоор $19$ ц $16$ мин
+[**13.**]{#h9-5-13} **(a)** $\displaystyle u(x,t)=\frac{400}{\pi}\sum_{n\ \text{сондгой}} \frac{1}{n} \exp \left( -\frac{n^{2}\pi ^{2}kt}{1600} \right) \sin \frac{n\pi x}{40}$; **(b)** $k=1.15$ үед $u(20,300)\approx 15.16^\circ$C; **(c)** ойролцоогоор $19$ ц $16$ мин
 
-**14.** **(b)** $u(10,60)\approx 25.15^\circ$C; **(c)** $6$ мин $54.3$ с
+[**14.**]{#h9-5-14} **(b)** $u(10,60)\approx 25.15^\circ$C; **(c)** $6$ мин $54.3$ с
 
-**16.** **(b)** $15$ ц
+[**16.**]{#h9-5-16} **(b)** $15$ ц
 
 ## 9.6 хэсэг {#ans-9-6 .unnumbered}
 
-**1.** $y(x,t)=\tfrac{1}{10} \cos 4t \sin 2x$
+[**1.**]{#h9-6-1} $y(x,t)=\tfrac{1}{10} \cos 4t \sin 2x$
 
-**2.** $y(x,t)=\tfrac{1}{10} \cos \pi t \sin \pi x-\tfrac{1}{20} \cos 3\pi t \sin 3\pi x$
+[**2.**]{#h9-6-2} $y(x,t)=\tfrac{1}{10} \cos \pi t \sin \pi x-\tfrac{1}{20} \cos 3\pi t \sin 3\pi x$
 
-**3.** $\displaystyle y(x,t)=\frac{1}{10}\left( \cos \frac{t}{2}+2 \sin \frac{t}{2} \right) \sin x$
+[**3.**]{#h9-6-3} $\displaystyle y(x,t)=\frac{1}{10}\left( \cos \frac{t}{2}+2 \sin \frac{t}{2} \right) \sin x$
 
-**4.** $y(x,t)=\tfrac{1}{10} \cos \pi t \sin 2\pi x$[^ans-9-6-4]
+[**4.**]{#h9-6-4} $y(x,t)=\tfrac{1}{10} \cos \pi t \sin 2\pi x$[^ans-9-6-4]
 
-[^ans-9-6-4]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд зүүн талыг $y(x,y)$ гэж хэвлэжээ; хувьсагчид нь $x$ ба $t$.
+[^ans-9-6-4]: Эх номын 789-р хуудсанд зүүн талыг $y(x,y)$ гэж хэвлэжээ; хувьсагчид нь $x$ ба $t$.
 
-**5.** $\displaystyle y(x,t)=\frac{1}{4} \cos 5\pi t \sin \pi x+\frac{1}{\pi} \sin 10\pi t \sin 2\pi x$
+[**5.**]{#h9-6-5} $\displaystyle y(x,t)=\frac{1}{4} \cos 5\pi t \sin \pi x+\frac{1}{\pi} \sin 10\pi t \sin 2\pi x$
 
-**6.** $\displaystyle y(x,t)=\sum_{n\ \text{сондгой}} \frac{8}{\pi n^{3}} \cos 10nt \sin nx$
+[**6.**]{#h9-6-6} $\displaystyle y(x,t)=\sum_{n\ \text{сондгой}} \frac{8}{\pi n^{3}} \cos 10nt \sin nx$
 
-**7.** $\displaystyle y(x,t)=\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{5\pi ^{2}n^{2}} \sin 10n\pi t \sin n\pi x$
+[**7.**]{#h9-6-7} $\displaystyle y(x,t)=\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{5\pi ^{2}n^{2}} \sin 10n\pi t \sin n\pi x$
 
-**8.** $\displaystyle y(x,t)= \cos 2t \sin x+\frac{2}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin 2nt \sin nx}{n^{2}}$[^ans-9-6-8]
+[**8.**]{#h9-6-8} $\displaystyle y(x,t)= \cos 2t \sin x+\frac{2}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin 2nt \sin nx}{n^{2}}$[^ans-9-6-8]
 
-[^ans-9-6-8]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд хоёрдугаар гишүүнийг $\displaystyle \frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin 2nt \sin nx}{n}$ гэж хэвлэжээ; $y_t(x,0)=1$ нөхцөлөөс коэффициент нь $\displaystyle \frac{2}{\pi n^2}$ гарна.
+[^ans-9-6-8]: Эх номын 789-р хуудсанд хоёрдугаар гишүүнийг $\displaystyle \frac{4}{\pi}\sum_{n\ \text{сондгой}} \frac{\sin 2nt \sin nx}{n}$ гэж хэвлэжээ; $y_t(x,0)=1$ нөхцөлөөс коэффициент нь $\displaystyle \frac{2}{\pi n^2}$ гарна.
 
-**9.** $\displaystyle y(x,t)=\frac{4}{\pi ^{4}}\sum_{n\ \text{сондгой}} \frac{\sin 2n\pi t \sin n\pi x}{n^{4}}$
+[**9.**]{#h9-6-9} $\displaystyle y(x,t)=\frac{4}{\pi ^{4}}\sum_{n\ \text{сондгой}} \frac{\sin 2n\pi t \sin n\pi x}{n^{4}}$
 
-**10.** $\displaystyle y(x,t)=\frac{8}{5\pi}\sum_{n\ \text{сондгой}} \frac{(5n \cos 5nt+ \sin 5nt)\sin nx}{n^{2}(4-n^{2})}$[^ans-9-6-10]
+[**10.**]{#h9-6-10} $\displaystyle y(x,t)=\frac{8}{5\pi}\sum_{n\ \text{сондгой}} \frac{(5n \cos 5nt+ \sin 5nt)\sin nx}{n^{2}(4-n^{2})}$[^ans-9-6-10]
 
-[^ans-9-6-10]: **Орчуулагчийн тайлбар.** Эх номын 789-р хуудсанд хүртвэрт $\sin nx$ үржигдэхүүнийг орхижээ.
+[^ans-9-6-10]: Эх номын 789-р хуудсанд хүртвэрт $\sin nx$ үржигдэхүүнийг орхижээ.
 
-**11.** Суурь давтамж: $256$ Гц; хурд: $1024$ фут/с
+[**11.**]{#h9-6-11} Суурь давтамж: $256$ Гц; хурд: $1024$ фут/с
 
 ## 9.7 хэсэг {#ans-9-7 .unnumbered}
 
-**1.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{n\pi x}{b} \sin \frac{n\pi y}{b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/b)} \int_{0}^{b} g(y) \sin \frac{n\pi y}{b}\,dy$
+[**1.**]{#h9-7-1} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{n\pi x}{b} \sin \frac{n\pi y}{b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/b)} \int_{0}^{b} g(y) \sin \frac{n\pi y}{b}\,dy$
 
-**2.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{n\pi (a-x)}{b} \sin \frac{n\pi y}{b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/b)} \int_{0}^{b} g(y) \sin \frac{n\pi y}{b}\,dy$
+[**2.**]{#h9-7-2} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sinh \frac{n\pi (a-x)}{b} \sin \frac{n\pi y}{b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/b)} \int_{0}^{b} g(y) \sin \frac{n\pi y}{b}\,dy$
 
-**3.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{n\pi x}{a} \sinh \frac{n\pi y}{a}$, энд $\displaystyle c_{n}=\frac{2}{a \sinh (n\pi b/a)} \int_{0}^{a} f(x) \sin \frac{n\pi x}{a}\,dx$
+[**3.**]{#h9-7-3} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} c_{n} \sin \frac{n\pi x}{a} \sinh \frac{n\pi y}{a}$, энд $\displaystyle c_{n}=\frac{2}{a \sinh (n\pi b/a)} \int_{0}^{a} f(x) \sin \frac{n\pi x}{a}\,dx$
 
-**4.** $\displaystyle u(x,y)=b_{0}y+\sum_{n=1}^{\infty} b_{n} \cos \frac{n\pi x}{a} \sinh \frac{n\pi y}{a}$, энд $b_{0}=a_{0}/2b$, $b_{n}=a_{n}/(\sinh n\pi b/a)$, харин $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
+[**4.**]{#h9-7-4} $\displaystyle u(x,y)=b_{0}y+\sum_{n=1}^{\infty} b_{n} \cos \frac{n\pi x}{a} \sinh \frac{n\pi y}{a}$, энд $b_{0}=a_{0}/2b$, $b_{n}=a_{n}/(\sinh n\pi b/a)$, харин $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
 
-**5.** $\displaystyle u(x,y)=\frac{a_{0}}{2a}(a-x)+\sum_{n=1}^{\infty} a_{n}\frac{\sinh (n\pi [a-x]/b)}{\sinh (n\pi a/b)} \cos \frac{n\pi y}{b}$, энд $\displaystyle a_{n}=\frac{2}{b}\int_{0}^{b} g(y) \cos \frac{n\pi y}{b}\,dy$
+[**5.**]{#h9-7-5} $\displaystyle u(x,y)=\frac{a_{0}}{2a}(a-x)+\sum_{n=1}^{\infty} a_{n}\frac{\sinh (n\pi [a-x]/b)}{\sinh (n\pi a/b)} \cos \frac{n\pi y}{b}$, энд $\displaystyle a_{n}=\frac{2}{b}\int_{0}^{b} g(y) \cos \frac{n\pi y}{b}\,dy$
 
-**6.** $\displaystyle u(x,y)=A_{0}+\sum_{n=1}^{\infty} A_{n} \cos \frac{n\pi x}{a} \cosh \frac{n\pi y}{a}$, энд $A_{0}=a_{0}/2$, $A_{n}=a_{n}/(\cosh n\pi b/a)$, харин $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
+[**6.**]{#h9-7-6} $\displaystyle u(x,y)=A_{0}+\sum_{n=1}^{\infty} A_{n} \cos \frac{n\pi x}{a} \cosh \frac{n\pi y}{a}$, энд $A_{0}=a_{0}/2$, $A_{n}=a_{n}/(\cosh n\pi b/a)$, харин $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
 
-**7.** $\displaystyle u(x,y)=\sum_{n=1}^{\infty} b_{n} \exp \left( -\frac{n\pi y}{a} \right) \sin \frac{n\pi x}{a}$, энд $\displaystyle b_{n}=\frac{2}{a}\int_{0}^{a} f(x) \sin \frac{n\pi x}{a}\,dx$
+[**7.**]{#h9-7-7} $\displaystyle u(x,y)=\sum_{n=1}^{\infty} b_{n} \exp \left( -\frac{n\pi y}{a} \right) \sin \frac{n\pi x}{a}$, энд $\displaystyle b_{n}=\frac{2}{a}\int_{0}^{a} f(x) \sin \frac{n\pi x}{a}\,dx$
 
-**8.** $\displaystyle u(x,y)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty} a_{n}e^{-n\pi y/a} \cos \frac{n\pi x}{a}$, энд $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
+[**8.**]{#h9-7-8} $\displaystyle u(x,y)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty} a_{n}e^{-n\pi y/a} \cos \frac{n\pi x}{a}$, энд $\{a_{n}\}_{0}^{\infty}$ нь $f(x)$-ийн $0\leqq x\leqq a$ завсар дахь Фурьегийн косинусын коэффициентүүд.
 
-**9.** $u(0,5)\approx 41.53$; $u(5,5)=50$; $u(10,5)\approx 58.47$
+[**9.**]{#h9-7-9} $u(0,5)\approx 41.53$; $u(5,5)=50$; $u(10,5)\approx 58.47$
 
-**11.** $\displaystyle u(x,y)=\sum_{n\ \text{сондгой}} c_{n} \sinh \frac{n\pi (a-x)}{2b} \cos \frac{n\pi y}{2b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/(2b))} \int_{0}^{b} g(y) \cos \frac{n\pi y}{2b}\,dy$
+[**11.**]{#h9-7-11} $\displaystyle u(x,y)=\sum_{n\ \text{сондгой}} c_{n} \sinh \frac{n\pi (a-x)}{2b} \cos \frac{n\pi y}{2b}$, энд $\displaystyle c_{n}=\frac{2}{b \sinh (n\pi a/(2b))} \int_{0}^{b} g(y) \cos \frac{n\pi y}{2b}\,dy$
 
-**13.** $\displaystyle c_{n}=\frac{2}{\pi a^{n}}\int_{0}^{\pi} f(\theta ) \sin n\theta \,d\theta$
+[**13.**]{#h9-7-13} $\displaystyle c_{n}=\frac{2}{\pi a^{n}}\int_{0}^{\pi} f(\theta ) \sin n\theta \,d\theta$
 
-**14.** $\displaystyle c_{n}=\frac{2}{\pi a^{n}}\int_{0}^{\pi} f(\theta ) \cos n\theta \,d\theta$
+[**14.**]{#h9-7-14} $\displaystyle c_{n}=\frac{2}{\pi a^{n}}\int_{0}^{\pi} f(\theta ) \cos n\theta \,d\theta$
 
-**15.** $\displaystyle c_{n}=\frac{2}{\pi a^{n/2}}\int_{0}^{\pi} f(\theta ) \sin \frac{n\theta}{2}\,d\theta$
+[**15.**]{#h9-7-15} $\displaystyle c_{n}=\frac{2}{\pi a^{n/2}}\int_{0}^{\pi} f(\theta ) \sin \frac{n\theta}{2}\,d\theta$
 
 :::

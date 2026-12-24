@@ -132,7 +132,7 @@ $$
 
 ерөнхий шийд [(7)](#e5-5-7)-гийнхтэй эквивалент байх байсан. Ийнхүү давхардсан хувийн утгад харгалзах хамааралгүй хувийн векторуудыг «зөв» сонгох талаар санаа зовох хэрэггүй. Ямар ч сонголт болно; бид ерөнхийдөө чадах чинээгээрээ хамгийн энгийнийг нь сонгодог.
 
-[^ane]: **Орчуулагчийн тайлбар.** Эх номын 340-р хуудсанд «$a$ ба $c$ хоёул зэрэг тэг биш байхад» («not both zero») хангалттай гэжээ. $a = 0$ үед $\mathbf{v} = c\mathbf{v}_2$ болж $\mathbf{v}_2$-оос хамааралтай болох тул $a \neq 0$ гэж тодотгов.
+[^ane]: Эх номын 340-р хуудсанд «$a$ ба $c$ хоёул зэрэг тэг биш байхад» («not both zero») хангалттай гэжээ. $a = 0$ үед $\mathbf{v} = c\mathbf{v}_2$ болж $\mathbf{v}_2$-оос хамааралтай болох тул $a \neq 0$ гэж тодотгов.
 
 ## Дутагдалтай хувийн утга {#s5-5-a .unnumbered}
 
@@ -400,7 +400,7 @@ $$
 
 тэгшитгэлийн $\mathbf{v}_3$ шийдийг л олох хэрэгтэйг харна (гэхдээ, дараа үзэхчлэн, энэ үргэлж боломжтой биш).
 
-[^gev]: **Орчуулагчийн тайлбар.** Эх номын 344-р хуудсанд «generalized eigenvalues» (ерөнхийлсөн хувийн утга) гэж хэвлэжээ. Яриа хувийн векторын тухай тул зассан.
+[^gev]: Эх номын 344-р хуудсанд «generalized eigenvalues» (ерөнхийлсөн хувийн утга) гэж хэвлэжээ. Яриа хувийн векторын тухай тул зассан.
 
 ::: {#ex5-5-4 .book-example}
 **Жишээ 4.**
@@ -745,71 +745,71 @@ $$
 
 *Бодлого 1–22-ын системүүдийн ерөнхий шийдийг ол. Бодлого 1–6-д компьютерийн систем эсвэл график тооны машин ашиглан өгөгдсөн системийн чиглэлийн орон ба ердийн шийдийн муруйнуудыг байгуул.* Тооны машин хэрэг болно.
 
-**1.** $\mathbf{x}' = \left[\begin{array}{rr}-2 & 1 \\ -1 & -4\end{array}\right]\mathbf{x}$
+**1.** $\mathbf{x}' = \left[\begin{array}{rr}-2 & 1 \\ -1 & -4\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-1){.ans-btn}
 
-**2.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 1 & 1\end{array}\right]\mathbf{x}$
+**2.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 1 & 1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-2){.ans-btn}
 
-**3.** $\mathbf{x}' = \left[\begin{array}{rr}1 & -2 \\ 2 & 5\end{array}\right]\mathbf{x}$
+**3.** $\mathbf{x}' = \left[\begin{array}{rr}1 & -2 \\ 2 & 5\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-3){.ans-btn}
 
-**4.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 1 & 5\end{array}\right]\mathbf{x}$
+**4.** $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 1 & 5\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-4){.ans-btn}
 
-**5.** $\mathbf{x}' = \left[\begin{array}{rr}7 & 1 \\ -4 & 3\end{array}\right]\mathbf{x}$
+**5.** $\mathbf{x}' = \left[\begin{array}{rr}7 & 1 \\ -4 & 3\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-5){.ans-btn}
 
-**6.** $\mathbf{x}' = \left[\begin{array}{rr}1 & -4 \\ 4 & 9\end{array}\right]\mathbf{x}$
+**6.** $\mathbf{x}' = \left[\begin{array}{rr}1 & -4 \\ 4 & 9\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-6){.ans-btn}
 
-**7.** $\mathbf{x}' = \left[\begin{array}{rrr}2 & 0 & 0 \\ -7 & 9 & 7 \\ 0 & 0 & 2\end{array}\right]\mathbf{x}$
+**7.** $\mathbf{x}' = \left[\begin{array}{rrr}2 & 0 & 0 \\ -7 & 9 & 7 \\ 0 & 0 & 2\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-7){.ans-btn}
 
-**8.** $\mathbf{x}' = \left[\begin{array}{rrr}25 & 12 & 0 \\ -18 & -5 & 0 \\ 6 & 6 & 13\end{array}\right]\mathbf{x}$
+**8.** $\mathbf{x}' = \left[\begin{array}{rrr}25 & 12 & 0 \\ -18 & -5 & 0 \\ 6 & 6 & 13\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-8){.ans-btn}
 
-**9.** $\mathbf{x}' = \left[\begin{array}{rrr}-19 & 12 & 84 \\ 0 & 5 & 0 \\ -8 & 4 & 33\end{array}\right]\mathbf{x}$
+**9.** $\mathbf{x}' = \left[\begin{array}{rrr}-19 & 12 & 84 \\ 0 & 5 & 0 \\ -8 & 4 & 33\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-9){.ans-btn}
 
-**10.** $\mathbf{x}' = \left[\begin{array}{rrr}-13 & 40 & -48 \\ -8 & 23 & -24 \\ 0 & 0 & 3\end{array}\right]\mathbf{x}$
+**10.** $\mathbf{x}' = \left[\begin{array}{rrr}-13 & 40 & -48 \\ -8 & 23 & -24 \\ 0 & 0 & 3\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-10){.ans-btn}
 
-**11.** $\mathbf{x}' = \left[\begin{array}{rrr}-3 & 0 & -4 \\ -1 & -1 & -1 \\ 1 & 0 & 1\end{array}\right]\mathbf{x}$
+**11.** $\mathbf{x}' = \left[\begin{array}{rrr}-3 & 0 & -4 \\ -1 & -1 & -1 \\ 1 & 0 & 1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-11){.ans-btn}
 
-**12.** $\mathbf{x}' = \left[\begin{array}{rrr}-1 & 0 & 1 \\ 0 & -1 & 1 \\ 1 & -1 & -1\end{array}\right]\mathbf{x}$
+**12.** $\mathbf{x}' = \left[\begin{array}{rrr}-1 & 0 & 1 \\ 0 & -1 & 1 \\ 1 & -1 & -1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-12){.ans-btn}
 
-**13.** $\mathbf{x}' = \left[\begin{array}{rrr}-1 & 0 & 1 \\ 0 & 1 & -4 \\ 0 & 1 & -3\end{array}\right]\mathbf{x}$
+**13.** $\mathbf{x}' = \left[\begin{array}{rrr}-1 & 0 & 1 \\ 0 & 1 & -4 \\ 0 & 1 & -3\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-13){.ans-btn}
 
-**14.** $\mathbf{x}' = \left[\begin{array}{rrr}0 & 0 & 1 \\ -5 & -1 & -5 \\ 4 & 1 & -2\end{array}\right]\mathbf{x}$
+**14.** $\mathbf{x}' = \left[\begin{array}{rrr}0 & 0 & 1 \\ -5 & -1 & -5 \\ 4 & 1 & -2\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-14){.ans-btn}
 
-**15.** $\mathbf{x}' = \left[\begin{array}{rrr}-2 & -9 & 0 \\ 1 & 4 & 0 \\ 1 & 3 & 1\end{array}\right]\mathbf{x}$
+**15.** $\mathbf{x}' = \left[\begin{array}{rrr}-2 & -9 & 0 \\ 1 & 4 & 0 \\ 1 & 3 & 1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-15){.ans-btn}
 
-**16.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ -2 & -2 & -3 \\ 2 & 3 & 4\end{array}\right]\mathbf{x}$
+**16.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ -2 & -2 & -3 \\ 2 & 3 & 4\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-16){.ans-btn}
 
-**17.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ 18 & 7 & 4 \\ -27 & -9 & -5\end{array}\right]\mathbf{x}$
+**17.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ 18 & 7 & 4 \\ -27 & -9 & -5\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-17){.ans-btn}
 
-**18.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ 1 & 3 & 1 \\ -2 & -4 & -1\end{array}\right]\mathbf{x}$
+**18.** $\mathbf{x}' = \left[\begin{array}{rrr}1 & 0 & 0 \\ 1 & 3 & 1 \\ -2 & -4 & -1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-18){.ans-btn}
 
-**19.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & -4 & 0 & -2 \\ 0 & 1 & 0 & 0 \\ 6 & -12 & -1 & -6 \\ 0 & -4 & 0 & -1\end{array}\right]\mathbf{x}$
+**19.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & -4 & 0 & -2 \\ 0 & 1 & 0 & 0 \\ 6 & -12 & -1 & -6 \\ 0 & -4 & 0 & -1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-19){.ans-btn}
 
-**20.** $\mathbf{x}' = \left[\begin{array}{rrrr}2 & 1 & 0 & 1 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 2\end{array}\right]\mathbf{x}$
+**20.** $\mathbf{x}' = \left[\begin{array}{rrrr}2 & 1 & 0 & 1 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 2\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-20){.ans-btn}
 
-**21.** $\mathbf{x}' = \left[\begin{array}{rrrr}-1 & -4 & 0 & 0 \\ 1 & 3 & 0 & 0 \\ 1 & 2 & 1 & 0 \\ 0 & 1 & 0 & 1\end{array}\right]\mathbf{x}$
+**21.** $\mathbf{x}' = \left[\begin{array}{rrrr}-1 & -4 & 0 & 0 \\ 1 & 3 & 0 & 0 \\ 1 & 2 & 1 & 0 \\ 0 & 1 & 0 & 1\end{array}\right]\mathbf{x}$ [Хариу](ans-5.qmd#h5-5-21){.ans-btn}
 
 **22.** $\mathbf{x}' = \left[\begin{array}{rrrr}1 & 3 & 7 & 0 \\ 0 & -1 & -4 & 0 \\ 0 & 1 & 3 & 0 \\ 0 & -6 & -14 & 1\end{array}\right]\mathbf{x}$
 
-*Бодлого 23–32-т $\mathbf{A}$ коэффициентийн матрицын хувийн утгууд өгөгдсөн. Заасан $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн ерөнхий шийдийг ол. Ялангуяа Бодлого 29–32-т (энэ хэсгийн хэрэглээний материалын адил) компьютерийн алгебрын систем ашиглах нь тустай байж болно.* Тооны машин хэрэг болно.
+*Бодлого 23–32-т $\mathbf{A}$ коэффициентийн матрицын хувийн утгууд өгөгдсөн. Заасан $\mathbf{x}' = \mathbf{A}\mathbf{x}$ системийн ерөнхий шийдийг ол. Ялангуяа Бодлого 29–32-т (энэ хэсгийн хэрэглээний материалын адил) компьютерийн алгебрын систем ашиглах нь тустай байж болно.* Тооны машин хэрэг болно. [Хариу](ans-5.qmd#h5-5-22){.ans-btn}
 
-**23.** $\mathbf{x}' = \left[\begin{array}{rrr}39 & 8 & -16 \\ -36 & -5 & 16 \\ 72 & 16 & -29\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, 3, 3$
+**23.** $\mathbf{x}' = \left[\begin{array}{rrr}39 & 8 & -16 \\ -36 & -5 & 16 \\ 72 & 16 & -29\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, 3, 3$ [Хариу](ans-5.qmd#h5-5-23){.ans-btn}
 
-**24.** $\mathbf{x}' = \left[\begin{array}{rrr}28 & 50 & 100 \\ 15 & 33 & 60 \\ -15 & -30 & -57\end{array}\right]\mathbf{x}$; $\quad \lambda = -2, 3, 3$
+**24.** $\mathbf{x}' = \left[\begin{array}{rrr}28 & 50 & 100 \\ 15 & 33 & 60 \\ -15 & -30 & -57\end{array}\right]\mathbf{x}$; $\quad \lambda = -2, 3, 3$ [Хариу](ans-5.qmd#h5-5-24){.ans-btn}
 
-**25.** $\mathbf{x}' = \left[\begin{array}{rrr}-2 & 17 & 4 \\ -1 & 6 & 1 \\ 0 & 1 & 2\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$
+**25.** $\mathbf{x}' = \left[\begin{array}{rrr}-2 & 17 & 4 \\ -1 & 6 & 1 \\ 0 & 1 & 2\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$ [Хариу](ans-5.qmd#h5-5-25){.ans-btn}
 
-**26.** $\mathbf{x}' = \left[\begin{array}{rrr}5 & -1 & 1 \\ 1 & 3 & 0 \\ -3 & 2 & 1\end{array}\right]\mathbf{x}$; $\quad \lambda = 3, 3, 3$
+**26.** $\mathbf{x}' = \left[\begin{array}{rrr}5 & -1 & 1 \\ 1 & 3 & 0 \\ -3 & 2 & 1\end{array}\right]\mathbf{x}$; $\quad \lambda = 3, 3, 3$ [Хариу](ans-5.qmd#h5-5-26){.ans-btn}
 
-**27.** $\mathbf{x}' = \left[\begin{array}{rrr}-3 & 5 & -5 \\ 3 & -1 & 3 \\ 8 & -8 & 10\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$
+**27.** $\mathbf{x}' = \left[\begin{array}{rrr}-3 & 5 & -5 \\ 3 & -1 & 3 \\ 8 & -8 & 10\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$ [Хариу](ans-5.qmd#h5-5-27){.ans-btn}
 
-**28.** $\mathbf{x}' = \left[\begin{array}{rrr}-15 & -7 & 4 \\ 34 & 16 & -11 \\ 17 & 7 & 5\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$
+**28.** $\mathbf{x}' = \left[\begin{array}{rrr}-15 & -7 & 4 \\ 34 & 16 & -11 \\ 17 & 7 & 5\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 2$ [Хариу](ans-5.qmd#h5-5-28){.ans-btn}
 
-**29.** $\mathbf{x}' = \left[\begin{array}{rrrr}-1 & 1 & 1 & -2 \\ 7 & -4 & -6 & 11 \\ 5 & -1 & 1 & 3 \\ 6 & -2 & -2 & 6\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, -1, 2, 2$
+**29.** $\mathbf{x}' = \left[\begin{array}{rrrr}-1 & 1 & 1 & -2 \\ 7 & -4 & -6 & 11 \\ 5 & -1 & 1 & 3 \\ 6 & -2 & -2 & 6\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, -1, 2, 2$ [Хариу](ans-5.qmd#h5-5-29){.ans-btn}
 
-**30.** $\mathbf{x}' = \left[\begin{array}{rrrr}2 & 1 & -2 & 1 \\ 0 & 3 & -5 & 3 \\ 0 & -13 & 22 & -12 \\ 0 & -27 & 45 & -25\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, -1, 2, 2$
+**30.** $\mathbf{x}' = \left[\begin{array}{rrrr}2 & 1 & -2 & 1 \\ 0 & 3 & -5 & 3 \\ 0 & -13 & 22 & -12 \\ 0 & -27 & 45 & -25\end{array}\right]\mathbf{x}$; $\quad \lambda = -1, -1, 2, 2$ [Хариу](ans-5.qmd#h5-5-30){.ans-btn}
 
-**31.** $\mathbf{x}' = \left[\begin{array}{rrrr}35 & -12 & 4 & 30 \\ 22 & -8 & 3 & 19 \\ -10 & 3 & 0 & -9 \\ -27 & 9 & -3 & -23\end{array}\right]\mathbf{x}$; $\quad \lambda = 1, 1, 1, 1$
+**31.** $\mathbf{x}' = \left[\begin{array}{rrrr}35 & -12 & 4 & 30 \\ 22 & -8 & 3 & 19 \\ -10 & 3 & 0 & -9 \\ -27 & 9 & -3 & -23\end{array}\right]\mathbf{x}$; $\quad \lambda = 1, 1, 1, 1$ [Хариу](ans-5.qmd#h5-5-31){.ans-btn}
 
-**32.** $\mathbf{x}' = \left[\begin{array}{rrrrr}11 & -1 & 26 & 6 & -3 \\ 0 & 3 & 0 & 0 & 0 \\ -9 & 0 & -24 & -6 & 3 \\ 3 & 0 & 9 & 5 & -1 \\ -48 & -3 & -138 & -30 & 18\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 3, 3, 3$
+**32.** $\mathbf{x}' = \left[\begin{array}{rrrrr}11 & -1 & 26 & 6 & -3 \\ 0 & 3 & 0 & 0 & 0 \\ -9 & 0 & -24 & -6 & 3 \\ 3 & 0 & 9 & 5 & -1 \\ -48 & -3 & -138 & -30 & 18\end{array}\right]\mathbf{x}$; $\quad \lambda = 2, 2, 3, 3, 3$ [Хариу](ans-5.qmd#h5-5-32){.ans-btn}
 
 **33.**
 
@@ -835,7 +835,7 @@ $$
 \mathbf{v}_1e^{\lambda t} \quad \text{ба} \quad (\mathbf{v}_1t + \mathbf{v}_2)e^{\lambda t}
 $$
 
-шийдүүдийн бодит ба хуурмаг хэсгийг тооцоолж, $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн бодит утгат хамааралгүй дөрвөн шийдийг ол.
+шийдүүдийн бодит ба хуурмаг хэсгийг тооцоолж, $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн бодит утгат хамааралгүй дөрвөн шийдийг ол. [Хариу](ans-5.qmd#h5-5-33){.ans-btn}
 
 **34.**
 
@@ -858,7 +858,7 @@ $$
 \end{aligned}
 $$
 
-векторууд $\lambda = 2 + 3i$ хувийн утгад харгалзах 2 урттай $\{\mathbf{v}_1, \mathbf{v}_2\}$ хэлхээ үүсгэхийг харуул. Дараа нь (Бодлого 33-ын адил) $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн бодит утгат хамааралгүй дөрвөн шийдийг тооцоол.
+векторууд $\lambda = 2 + 3i$ хувийн утгад харгалзах 2 урттай $\{\mathbf{v}_1, \mathbf{v}_2\}$ хэлхээ үүсгэхийг харуул. Дараа нь (Бодлого 33-ын адил) $\mathbf{x}' = \mathbf{A}\mathbf{x}$-ийн бодит утгат хамааралгүй дөрвөн шийдийг тооцоол. [Хариу](ans-5.qmd#h5-5-34){.ans-btn}
 
 ### Төмөр замын хоёр вагон {.unnumbered}
 
@@ -874,9 +874,9 @@ $$
 x_1(0) = x_2(0) = 0, \quad x_1'(0) = x_2'(0) = v_0
 $$
 
-бол [Зураг 5.5.2](#f5-5-2)-ын төмөр замын вагонуудын $x_1(t)$ ба $x_2(t)$ байрлалын функцүүдийг ол. Вагонууд зогсохоосоо өмнө хэр хол явах вэ?
+бол [Зураг 5.5.2](#f5-5-2)-ын төмөр замын вагонуудын $x_1(t)$ ба $x_2(t)$ байрлалын функцүүдийг ол. Вагонууд зогсохоосоо өмнө хэр хол явах вэ? [Хариу](ans-5.qmd#h5-5-35){.ans-btn}
 
-**36.** 1-р вагоныг 2-р вагон агаарын эсэргүүцлээс халхалдаг, өөрөөр хэлбэл одоо $c_1 = 0$ гэж үзээд Бодлого 35-ыг давт. Вагонууд зогсохоосоо өмнө Бодлого 35-ынхоос хоёр дахин хол явахыг харуул.
+**36.** 1-р вагоныг 2-р вагон агаарын эсэргүүцлээс халхалдаг, өөрөөр хэлбэл одоо $c_1 = 0$ гэж үзээд Бодлого 35-ыг давт. Вагонууд зогсохоосоо өмнө Бодлого 35-ынхоос хоёр дахин хол явахыг харуул. [Хариу](ans-5.qmd#h5-5-36){.ans-btn}
 
 ## 5.5 Хэрэглээ. Дутагдалтай хувийн утга ба ерөнхийлсөн хувийн вектор {#s5-5-app .unnumbered}
 

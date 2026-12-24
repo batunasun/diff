@@ -309,7 +309,7 @@ $$]{#e5-7-28}
 
 шийд гарна.
 
-[^pa]: **Орчуулагчийн тайлбар.** Эх номын 370-р хуудсанд (27)–(29)-ийн системийг $\mathbf{P}(t)$-ээр бичсэн хэвээр үлдээжээ. Энд $\mathbf{P}(t) \equiv \mathbf{A}$ тогтмол тул $\mathbf{A}$-гаар бичив. Мөн (28)-ын интегралын хувьсагчийг дээд хязгаараас нь ялгаж $s$-ээр тэмдэглэв.
+[^pa]: Эх номын 370-р хуудсанд (27)–(29)-ийн системийг $\mathbf{P}(t)$-ээр бичсэн хэвээр үлдээжээ. Энд $\mathbf{P}(t) \equiv \mathbf{A}$ тогтмол тул $\mathbf{A}$-гаар бичив. Мөн (28)-ын интегралын хувьсагчийг дээд хязгаараас нь ялгаж $s$-ээр тэмдэглэв.
 
 **Тайлбар.** Үл хамаарах хувьсагчийг $t$ хэвээр үлдээж, интегралчлалын хувьсагчийг $s$ гэвэл [(27)](#e5-7-27) ба [(28)](#e5-7-28) шийдийг
 
@@ -435,41 +435,41 @@ $$
 
 *Тодорхойгүй коэффициентийн аргыг хэрэглэн Бодлого 1–14-ийн систем бүрийн тухайн шийдийг ол. Анхны нөхцөл өгөгдсөн бол тэдгээрийг хангах тухайн шийдийг ол. Штрих нь $t$-ээр авсан уламжлалыг тэмдэглэнэ.*
 
-**1.** $x' = x + 2y + 3$, $y' = 2x + y - 2$
+**1.** $x' = x + 2y + 3$, $y' = 2x + y - 2$ [Хариу](ans-5.qmd#h5-7-1){.ans-btn}
 
-**2.** $x' = 2x + 3y + 5$, $y' = 2x + y - 2t$
+**2.** $x' = 2x + 3y + 5$, $y' = 2x + y - 2t$ [Хариу](ans-5.qmd#h5-7-2){.ans-btn}
 
-**3.** $x' = 3x + 4y$, $y' = 3x + 2y + t^2$; $x(0) = y(0) = 0$
+**3.** $x' = 3x + 4y$, $y' = 3x + 2y + t^2$; $x(0) = y(0) = 0$ [Хариу](ans-5.qmd#h5-7-3){.ans-btn}
 
-**4.** $x' = 4x + y + e^t$, $y' = 6x - y - e^t$; $x(0) = y(0) = 1$
+**4.** $x' = 4x + y + e^t$, $y' = 6x - y - e^t$; $x(0) = y(0) = 1$ [Хариу](ans-5.qmd#h5-7-4){.ans-btn}
 
-**5.** $x' = 6x - 7y + 10$, $y' = x - 2y - 2e^{-t}$
+**5.** $x' = 6x - 7y + 10$, $y' = x - 2y - 2e^{-t}$ [Хариу](ans-5.qmd#h5-7-5){.ans-btn}
 
-**6.** $x' = 9x + y + 2e^t$, $y' = -8x - 2y + te^t$
+**6.** $x' = 9x + y + 2e^t$, $y' = -8x - 2y + te^t$ [Хариу](ans-5.qmd#h5-7-6){.ans-btn}
 
-**7.** $x' = -3x + 4y + \sin t$, $y' = 6x - 5y$; $x(0) = 1$, $y(0) = 0$
+**7.** $x' = -3x + 4y + \sin t$, $y' = 6x - 5y$; $x(0) = 1$, $y(0) = 0$ [Хариу](ans-5.qmd#h5-7-7){.ans-btn}
 
-**8.** $x' = x - 5y + 2\sin t$, $y' = x - y - 3\cos t$
+**8.** $x' = x - 5y + 2\sin t$, $y' = x - y - 3\cos t$ [Хариу](ans-5.qmd#h5-7-8){.ans-btn}
 
-**9.** $x' = x - 5y + \cos 2t$, $y' = x - y$
+**9.** $x' = x - 5y + \cos 2t$, $y' = x - y$ [Хариу](ans-5.qmd#h5-7-9){.ans-btn}
 
-**10.** $x' = x - 2y$, $y' = 2x - y + e^t\sin t$
+**10.** $x' = x - 2y$, $y' = 2x - y + e^t\sin t$ [Хариу](ans-5.qmd#h5-7-10){.ans-btn}
 
-**11.** $x' = 2x + 4y + 2$, $y' = x + 2y + 3$; $x(0) = 1$, $y(0) = -1$
+**11.** $x' = 2x + 4y + 2$, $y' = x + 2y + 3$; $x(0) = 1$, $y(0) = -1$ [Хариу](ans-5.qmd#h5-7-11){.ans-btn}
 
-**12.** $x' = x + y + 2t$, $y' = x + y - 2t$
+**12.** $x' = x + y + 2t$, $y' = x + y - 2t$ [Хариу](ans-5.qmd#h5-7-12){.ans-btn}
 
-**13.** $x' = 2x + y + 2e^t$, $y' = x + 2y - 3e^t$
+**13.** $x' = 2x + y + 2e^t$, $y' = x + 2y - 3e^t$ [Хариу](ans-5.qmd#h5-7-13){.ans-btn}
 
-**14.** $x' = 2x + y + 1$, $y' = 4x + 2y + e^{4t}$
+**14.** $x' = 2x + y + 1$, $y' = 4x + 2y + e^{4t}$ [Хариу](ans-5.qmd#h5-7-14){.ans-btn}
 
 ### Давстай устай хоёр сав {.unnumbered}
 
 *Бодлого 15, 16 нь [Жишээ 2](#ex5-7-2)-той төстэй боловч гурван савны оронд давстай устай ([Зураг 5.7.1](#f5-7-1)-ийн адил $V_1$ ба $V_2$ галлон эзэлхүүнтэй) хоёр савтай. Сав тус бүр анх цэвэр устай бөгөөд 1-р сав руу минутад $r$ галлон хурдтай орох урсгал нь галлонд $c_0$ фунт давсны агууламжтай. **(a)** $t$ минутын дараах хоёр савны $x_1(t)$ ба $x_2(t)$ давсны хэмжээг ол. **(b)** Сав тус бүрийн хязгаарын (урт хугацааны) давсны хэмжээг ол. **(c)** Сав тус бүрийн давсны агууламж 1 фунт/гал хүрэхэд хэр удахыг ол.* Тооны машин хэрэг болно.
 
-**15.** $V_1 = 100$, $V_2 = 200$, $r = 10$, $c_0 = 2$
+**15.** $V_1 = 100$, $V_2 = 200$, $r = 10$, $c_0 = 2$ [Хариу](ans-5.qmd#h5-7-15){.ans-btn}
 
-**16.** $V_1 = 200$, $V_2 = 100$, $r = 10$, $c_0 = 3$
+**16.** $V_1 = 200$, $V_2 = 100$, $r = 10$, $c_0 = 3$ [Хариу](ans-5.qmd#h5-7-16){.ans-btn}
 
 *Бодлого 17–34-т параметр вариацлах аргыг (магадгүй компьютерийн алгебрын системийг) ашиглан анхны нөхцөлтэй*
 
@@ -485,7 +485,9 @@ $$
 e^{\mathbf{A}t} = \tfrac{1}{6}\left[\begin{array}{rr}-e^{-t} + 7e^{5t} & 7e^{-t} - 7e^{5t} \\ -e^{-t} + e^{5t} & 7e^{-t} - e^{5t}\end{array}\right]
 $$
 
-**18.** Бодлого 17-г $\mathbf{f}(t)$-г $\left[\begin{array}{r}100t \\ -50t\end{array}\right]$-ээр сольж давт.
+[Хариу](ans-5.qmd#h5-7-17){.ans-btn}
+
+**18.** Бодлого 17-г $\mathbf{f}(t)$-г $\left[\begin{array}{r}100t \\ -50t\end{array}\right]$-ээр сольж давт. [Хариу](ans-5.qmd#h5-7-18){.ans-btn}
 
 **19.** $\mathbf{A} = \left[\begin{array}{rr}1 & 2 \\ 2 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}180t \\ 90\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
@@ -493,7 +495,9 @@ $$
 e^{\mathbf{A}t} = \tfrac{1}{5}\left[\begin{array}{rr}e^{-3t} + 4e^{2t} & -2e^{-3t} + 2e^{2t} \\ -2e^{-3t} + 2e^{2t} & 4e^{-3t} + e^{2t}\end{array}\right]
 $$
 
-**20.** Бодлого 19-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}75e^{2t} \\ 0\end{array}\right]$-ээр сольж давт.
+[Хариу](ans-5.qmd#h5-7-19){.ans-btn}
+
+**20.** Бодлого 19-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}75e^{2t} \\ 0\end{array}\right]$-ээр сольж давт. [Хариу](ans-5.qmd#h5-7-20){.ans-btn}
 
 **21.** $\mathbf{A} = \left[\begin{array}{rr}4 & -1 \\ 5 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}18e^{2t} \\ 30e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
@@ -501,7 +505,9 @@ $$
 e^{\mathbf{A}t} = \tfrac{1}{4}\left[\begin{array}{rr}-e^{-t} + 5e^{3t} & e^{-t} - e^{3t} \\ -5e^{-t} + 5e^{3t} & 5e^{-t} - e^{3t}\end{array}\right]
 $$
 
-**22.** Бодлого 21-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}28e^{-t} \\ 20e^{3t}\end{array}\right]$-ээр сольж давт.
+[Хариу](ans-5.qmd#h5-7-21){.ans-btn}
+
+**22.** Бодлого 21-ийг $\mathbf{f}(t)$-г $\left[\begin{array}{r}28e^{-t} \\ 20e^{3t}\end{array}\right]$-ээр сольж давт. [Хариу](ans-5.qmd#h5-7-22){.ans-btn}
 
 **23.** $\mathbf{A} = \left[\begin{array}{rr}3 & -1 \\ 9 & -3\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}7 \\ 5\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}3 \\ 5\end{array}\right]$,
 
@@ -509,7 +515,9 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{cc}1 + 3t & -t \\ 9t & 1 - 3t\end{array}\right]
 $$
 
-**24.** Бодлого 23-ыг $\mathbf{f}(t) = \left[\begin{array}{c}0 \\ t^{-2}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}3 \\ 7\end{array}\right]$ гэж давт.
+[Хариу](ans-5.qmd#h5-7-23){.ans-btn}
+
+**24.** Бодлого 23-ыг $\mathbf{f}(t) = \left[\begin{array}{c}0 \\ t^{-2}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}3 \\ 7\end{array}\right]$ гэж давт. [Хариу](ans-5.qmd#h5-7-24){.ans-btn}
 
 **25.** $\mathbf{A} = \left[\begin{array}{rr}2 & -5 \\ 1 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}4t \\ 1\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
@@ -517,7 +525,9 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{cc}\cos t + 2\sin t & -5\sin t \\ \sin t & \cos t - 2\sin t\end{array}\right]
 $$
 
-**26.** Бодлого 25-ыг $\mathbf{f}(t) = \left[\begin{array}{r}4\cos t \\ 6\sin t\end{array}\right]$ ба $\mathbf{x}(0) = \left[\begin{array}{r}3 \\ 5\end{array}\right]$ гэж давт.
+[Хариу](ans-5.qmd#h5-7-25){.ans-btn}
+
+**26.** Бодлого 25-ыг $\mathbf{f}(t) = \left[\begin{array}{r}4\cos t \\ 6\sin t\end{array}\right]$ ба $\mathbf{x}(0) = \left[\begin{array}{r}3 \\ 5\end{array}\right]$ гэж давт. [Хариу](ans-5.qmd#h5-7-26){.ans-btn}
 
 **27.** $\mathbf{A} = \left[\begin{array}{rr}2 & -4 \\ 1 & -2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}36t^2 \\ 6t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
@@ -525,7 +535,9 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{cc}1 + 2t & -4t \\ t & 1 - 2t\end{array}\right]
 $$
 
-**28.** Бодлого 27-г $\mathbf{f}(t) = \left[\begin{array}{c}4\ln t \\ t^{-1}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}1 \\ -1\end{array}\right]$ гэж давт.
+[Хариу](ans-5.qmd#h5-7-27){.ans-btn}
+
+**28.** Бодлого 27-г $\mathbf{f}(t) = \left[\begin{array}{c}4\ln t \\ t^{-1}\end{array}\right]$ ба $\mathbf{x}(1) = \left[\begin{array}{r}1 \\ -1\end{array}\right]$ гэж давт. [Хариу](ans-5.qmd#h5-7-28){.ans-btn}
 
 **29.** $\mathbf{A} = \left[\begin{array}{rr}0 & -1 \\ 1 & 0\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}\sec t \\ 0\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
@@ -533,11 +545,15 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{rr}\cos t & -\sin t \\ \sin t & \cos t\end{array}\right]
 $$
 
+[Хариу](ans-5.qmd#h5-7-29){.ans-btn}
+
 **30.** $\mathbf{A} = \left[\begin{array}{rr}0 & -2 \\ 2 & 0\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{r}t\cos 2t \\ t\sin 2t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0\end{array}\right]$,
 
 $$
 e^{\mathbf{A}t} = \left[\begin{array}{rr}\cos 2t & -\sin 2t \\ \sin 2t & \cos 2t\end{array}\right]
 $$
+
+[Хариу](ans-5.qmd#h5-7-30){.ans-btn}
 
 **31.** $\mathbf{A} = \left[\begin{array}{rrr}1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 1\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 0 \\ 6e^t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right]$,
 
@@ -545,11 +561,15 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^t & 2te^t & (3t + 2t^2)e^t \\ 0 & e^t & 2te^t \\ 0 & 0 & e^t\end{array}\right]
 $$
 
+[Хариу](ans-5.qmd#h5-7-31){.ans-btn}
+
 **32.** $\mathbf{A} = \left[\begin{array}{rrr}1 & 3 & 4 \\ 0 & 1 & 3 \\ 0 & 0 & 2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 0 \\ 2e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0\end{array}\right]$,
 
 $$
 e^{\mathbf{A}t} = \left[\begin{array}{ccc}e^t & 3te^t & (-13 - 9t)e^t + 13e^{2t} \\ 0 & e^t & -3e^t + 3e^{2t} \\ 0 & 0 & e^{2t}\end{array}\right]
 $$
+
+[Хариу](ans-5.qmd#h5-7-32){.ans-btn}
 
 **33.** $\mathbf{A} = \left[\begin{array}{rrrr}0 & 4 & 8 & 0 \\ 0 & 0 & 3 & 8 \\ 0 & 0 & 0 & 4 \\ 0 & 0 & 0 & 0\end{array}\right], \; \mathbf{f}(t) = 30\left[\begin{array}{c}t \\ t \\ t \\ t\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}0 \\ 0 \\ 0 \\ 0\end{array}\right]$,
 
@@ -557,11 +577,15 @@ $$
 e^{\mathbf{A}t} = \left[\begin{array}{cccc}1 & 4t & 8t + 6t^2 & 32t^2 + 8t^3 \\ 0 & 1 & 3t & 8t + 6t^2 \\ 0 & 0 & 1 & 4t \\ 0 & 0 & 0 & 1\end{array}\right]
 $$
 
+[Хариу](ans-5.qmd#h5-7-33){.ans-btn}
+
 **34.** $\mathbf{A} = \left[\begin{array}{rrrr}0 & 4 & 8 & 0 \\ 0 & 0 & 0 & 8 \\ 0 & 0 & 2 & 4 \\ 0 & 0 & 0 & 2\end{array}\right], \; \mathbf{f}(t) = \left[\begin{array}{c}0 \\ 6t \\ 0 \\ e^{2t}\end{array}\right], \; \mathbf{x}(0) = \left[\begin{array}{r}4 \\ 2 \\ 2 \\ 1\end{array}\right]$,
 
 $$
 e^{\mathbf{A}t} = \left[\begin{array}{cccc}1 & 4t & 4(-1 + e^{2t}) & 16t(-1 + e^{2t}) \\ 0 & 1 & 0 & 4(-1 + e^{2t}) \\ 0 & 0 & e^{2t} & 4te^{2t} \\ 0 & 0 & 0 & e^{2t}\end{array}\right]
 $$
+
+[Хариу](ans-5.qmd#h5-7-34){.ans-btn}
 
 ## 5.7 Хэрэглээ. Параметр вариацлах аргыг автоматжуулах нь {#s5-7-app .unnumbered}
 

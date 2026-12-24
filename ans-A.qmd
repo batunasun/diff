@@ -2,33 +2,33 @@
 title: "Хавсралтын бодлогын хариу"
 ---
 
-*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.*
+*Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг хуудасны доорх «Орчуулагчийн тайлбар» хэсэгт тайлбарлав.*
 
 ::: {.ans}
 ## Хавсралтын бодлого {#ans-A .unnumbered}
 
-**1.** $y_{0}=3$, $y_{1}=3+3x$, $y_{2}=3+3x+\tfrac{3}{2}x^{2}$, $y_{3}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}$, $y_{4}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}+\tfrac{1}{8}x^{4}$; $y(x)=3e^{x}$
+[**1.**]{#hA-1} $y_{0}=3$, $y_{1}=3+3x$, $y_{2}=3+3x+\tfrac{3}{2}x^{2}$, $y_{3}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}$, $y_{4}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}+\tfrac{1}{8}x^{4}$; $y(x)=3e^{x}$
 
-**3.** $y_{0}=1$, $y_{1}=1-x^{2}$, $y_{2}=1-x^{2}+\tfrac{1}{2}x^{4}$, $y_{3}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}$, $y_{4}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}$; $y(x)= \exp \left( -x^{2} \right)$
+[**3.**]{#hA-3} $y_{0}=1$, $y_{1}=1-x^{2}$, $y_{2}=1-x^{2}+\tfrac{1}{2}x^{4}$, $y_{3}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}$, $y_{4}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}$; $y(x)= \exp \left( -x^{2} \right)$
 
-**5.** $y_{0}=0$, $y_{1}=2x$, $y_{2}=2x+2x^{2}$, $y_{3}=2x+2x^{2}+\tfrac{4}{3}x^{3}$, $y_{4}=2x+2x^{2}+\tfrac{4}{3}x^{3}+\tfrac{2}{3}x^{4}$; $y(x)=e^{2x}-1$
+[**5.**]{#hA-5} $y_{0}=0$, $y_{1}=2x$, $y_{2}=2x+2x^{2}$, $y_{3}=2x+2x^{2}+\tfrac{4}{3}x^{3}$, $y_{4}=2x+2x^{2}+\tfrac{4}{3}x^{3}+\tfrac{2}{3}x^{4}$; $y(x)=e^{2x}-1$
 
-**7.** $y_{0}=0$, $y_{1}=x^{2}$, $y_{2}=x^{2}+\tfrac{1}{2}x^{4}$, $y_{3}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}$, $y_{4}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}$; $y(x)= \exp (x^{2})-1$
+[**7.**]{#hA-7} $y_{0}=0$, $y_{1}=x^{2}$, $y_{2}=x^{2}+\tfrac{1}{2}x^{4}$, $y_{3}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}$, $y_{4}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}$; $y(x)= \exp (x^{2})-1$
 
-**9.** $y_{0}=1$, $y_{1}=(1+x)+\tfrac{1}{2}x^{2}$, $y_{2}=(1+x+x^{2})+\tfrac{1}{6}x^{3}$, $y_{3}=\left( 1+x+x^{2}+\tfrac{1}{3}x^{3} \right) +\tfrac{1}{24}x^{4}$; $y(x)=2e^{x}-1-x=1+x+x^{2}+\tfrac{1}{3}x^{3}+\cdots$
+[**9.**]{#hA-9} $y_{0}=1$, $y_{1}=(1+x)+\tfrac{1}{2}x^{2}$, $y_{2}=(1+x+x^{2})+\tfrac{1}{6}x^{3}$, $y_{3}=\left( 1+x+x^{2}+\tfrac{1}{3}x^{3} \right) +\tfrac{1}{24}x^{4}$; $y(x)=2e^{x}-1-x=1+x+x^{2}+\tfrac{1}{3}x^{3}+\cdots$
 
-**11.** $y_{0}=1$, $y_{1}=1+x$, $y_{2}=(1+x+x^{2})+\tfrac{1}{3}x^{3}$, $y_{3}=(1+x+x^{2}+x^{3})+\tfrac{2}{3}x^{4}+\tfrac{1}{3}x^{5}+\tfrac{1}{9}x^{6}+\tfrac{1}{63}x^{7}$; $\displaystyle y(x)=\frac{1}{1-x}=1+x+x^{2}+x^{3}+x^{4}+x^{5}+\cdots$
+[**11.**]{#hA-11} $y_{0}=1$, $y_{1}=1+x$, $y_{2}=(1+x+x^{2})+\tfrac{1}{3}x^{3}$, $y_{3}=(1+x+x^{2}+x^{3})+\tfrac{2}{3}x^{4}+\tfrac{1}{3}x^{5}+\tfrac{1}{9}x^{6}+\tfrac{1}{63}x^{7}$; $\displaystyle y(x)=\frac{1}{1-x}=1+x+x^{2}+x^{3}+x^{4}+x^{5}+\cdots$
 
-**12.** $y_{0}=1$, $y_{1}=1+\tfrac{1}{2}x$, $y_{2}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{1}{8}x^{3}+\tfrac{1}{64}x^{4}$, $y_{3}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{5}{16}x^{3}+\tfrac{13}{64}x^{4}+\cdots$; $y(x)=(1-x)^{-1/2}$[^ans-A-5-12]
+[**12.**]{#hA-12} $y_{0}=1$, $y_{1}=1+\tfrac{1}{2}x$, $y_{2}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{1}{8}x^{3}+\tfrac{1}{64}x^{4}$, $y_{3}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{5}{16}x^{3}+\tfrac{13}{64}x^{4}+\cdots$; $y(x)=(1-x)^{-1/2}$[^ans-A-5-12]
 
-[^ans-A-5-12]: **Орчуулагчийн тайлбар.** Эх номын 790-р хуудсанд $y_2$-ийн $\displaystyle \frac{3}{8}x^2$ гишүүнийг $\displaystyle \frac{3}{8}x^3$ гэж хэвлэжээ.
+[^ans-A-5-12]: Эх номын 790-р хуудсанд $y_2$-ийн $\displaystyle \frac{3}{8}x^2$ гишүүнийг $\displaystyle \frac{3}{8}x^3$ гэж хэвлэжээ.
 
-**13.** $\left[\begin{array}{r}x_{0} \\ y_{0}\end{array}\right]=\left[\begin{array}{r}1 \\ -1\end{array}\right]$, $\left[\begin{array}{r}x_{1} \\ y_{1}\end{array}\right]=\left[\begin{array}{r}1+3t \\ -1+5t\end{array}\right]$, $\left[\begin{array}{r}x_{2} \\ y_{2}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2} \\ -1+5t-\tfrac{1}{2}t^{2}\end{array}\right]$, $\left[\begin{array}{r}x_{3} \\ y_{3}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2}+\tfrac{1}{2}t^{3} \\ -1+5t-\tfrac{1}{2}t^{2}+\tfrac{5}{6}t^{3}\end{array}\right]$[^ans-A-5-13]
+[**13.**]{#hA-13} $\left[\begin{array}{r}x_{0} \\ y_{0}\end{array}\right]=\left[\begin{array}{r}1 \\ -1\end{array}\right]$, $\left[\begin{array}{r}x_{1} \\ y_{1}\end{array}\right]=\left[\begin{array}{r}1+3t \\ -1+5t\end{array}\right]$, $\left[\begin{array}{r}x_{2} \\ y_{2}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2} \\ -1+5t-\tfrac{1}{2}t^{2}\end{array}\right]$, $\left[\begin{array}{r}x_{3} \\ y_{3}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2}+\tfrac{1}{2}t^{3} \\ -1+5t-\tfrac{1}{2}t^{2}+\tfrac{5}{6}t^{3}\end{array}\right]$[^ans-A-5-13]
 
-[^ans-A-5-13]: **Орчуулагчийн тайлбар.** Эх номын 790-р хуудсанд $y_1$-ийг $-1+3t$, $x_3$-ийн сүүлийн гишүүнийг $\displaystyle \frac{1}{3}t^3$ гэж хэвлэжээ.
+[^ans-A-5-13]: Эх номын 790-р хуудсанд $y_1$-ийг $-1+3t$, $x_3$-ийн сүүлийн гишүүнийг $\displaystyle \frac{1}{3}t^3$ гэж хэвлэжээ.
 
-**14.** $\mathbf{x}(t)=\left[\begin{array}{r}e^{t}+te^{t} \\ e^{t}\end{array}\right]$
+[**14.**]{#hA-14} $\mathbf{x}(t)=\left[\begin{array}{r}e^{t}+te^{t} \\ e^{t}\end{array}\right]$
 
-**16.** $y_{3}(1)\approx 0.350185$
+[**16.**]{#hA-16} $y_{3}(1)\approx 0.350185$
 
 :::
