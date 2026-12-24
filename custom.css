@@ -43,6 +43,7 @@ body.quarto-dark .quarto-cover-image {
 
 /* Урт математик томьёонууд гар утсан дээр хуудсыг хажуу тийш сунгахаас сэргийлэх */
 .math.display {
+  display: block;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 0;
@@ -70,7 +71,7 @@ body.quarto-dark .book-theorem > p:first-child > strong { color: #5cc4b7; }
 
 /* Бодлогын хариу */
 .ans > p, .ans section > p { margin-bottom: 0.55em; }
-.ans img.ans-fig { background: #fff; max-width: 100%; height: auto; margin: 0.2em 0 0.6em 1.6em; padding: 4px; }
+.ans img.ans-fig { background: #fff; max-width: calc(100% - 1.6em); height: auto; margin: 0.2em 0 0.6em 1.6em; padding: 4px; }
 .ans table { width: auto; margin-left: 1.6em; }
 .ans h2 { clear: both; }
 
@@ -96,4 +97,28 @@ main a[href*="//media.pearsoncmg.com/"]::before {
 }
 :root {
   --online-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 23' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 16H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h19a1 1 0 0 1 1 1v2M7 21h8M11 16v5'/%3E%3Crect x='19' y='8' width='8' height='13' rx='1.5'/%3E%3Cpath d='M23 18h.01'/%3E%3C/svg%3E");
+}
+
+/* Холбоосын агуулгыг харуулах цонх (xref-hover.html) */
+.xref-preview { max-height: 45vh; overflow: auto; padding: 2px 4px 6px 2px; }
+.xref-preview .book-figure img { max-width: min(100%, 320px); max-height: 32vh; width: auto; }
+.xref-preview > * { margin-top: 0; margin-bottom: 0; }
+.xref-preview > .book-example { border-top: 0; padding-top: 0; }
+.xref-preview mjx-container[display="true"] { margin: .5em 0; }
+.xref-preview p:last-child { margin-bottom: 0; }
+
+/* Мөрөнд багтахгүй урт томьёо (классыг xref-hover.html тавина) */
+.math.inline.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-bottom: 4px; }
+
+/* Утасны дэлгэцэд өргөн хүснэгтийг дотор нь гүйлгэнэ */
+@media (max-width: 767.98px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* Урт мөртэй кодыг дотор нь гүйлгэнэ */
+main pre { max-width: 100%; overflow-x: auto; }
+
+/* Утсан дээр цонх дэлгэцээс хэтрэхгүй */
+@media (max-width: 767.98px) {
+  .tippy-box { max-width: calc(100vw - 48px) !important; }
 }
