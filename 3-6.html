@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1346,43 +1351,45 @@ C'(\omega) = \frac{-41(4\omega^3 - 96\omega)}{(676 - 48\omega^2 + \omega^4)^{3/2
 </div>
 <p><em>Энэ хэсгийн олон бодлогод (1–20, 23, 30) тооны машин хэрэг болно.</em></p>
 <p><em>Бодлого 1–6-д өгөгдсөн анхны нөхцөлтэй бодлогын шийдийг <a href="#e3-6-8">(8)</a> дахь шиг хоёр хэлбэлзлийн нийлбэрээр илэрхийл. Энд штрих нь <span class="math inline">\(t\)</span> хугацаагаар авсан уламжлалыг тэмдэглэнэ. Бодлого 1–4-т <span class="math inline">\(x(t)\)</span> шийдийн функцийн графикийг үеийг нь таньж, (<a href="#f3-6-2">Зураг 3.6.2</a> дахь шиг) тэмдэглэж болохоор зур.</em></p>
-<p><strong>1.</strong> <span class="math inline">\(x'' + 9x = 10\cos 2t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(x'' + 4x = 5\sin 3t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(x'' + 100x = 225\cos 5t + 300\sin 5t\)</span>; <span class="math inline">\(x(0) = 375\)</span>, <span class="math inline">\(x'(0) = 0\)</span></p>
-<p><strong>4.</strong> <span class="math inline">\(x'' + 25x = 90\cos 4t\)</span>; <span class="math inline">\(x(0) = 0\)</span>, <span class="math inline">\(x'(0) = 90\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(mx'' + kx = F_0\cos\omega t\)</span>, <span class="math inline">\(\omega \neq \omega_0\)</span>; <span class="math inline">\(x(0) = x_0\)</span>, <span class="math inline">\(x'(0) = 0\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(x'' + 9x = 10\cos 2t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(x'' + 4x = 5\sin 3t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(x'' + 100x = 225\cos 5t + 300\sin 5t\)</span>; <span class="math inline">\(x(0) = 375\)</span>, <span class="math inline">\(x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <span class="math inline">\(x'' + 25x = 90\cos 4t\)</span>; <span class="math inline">\(x(0) = 0\)</span>, <span class="math inline">\(x'(0) = 90\)</span> <a href="./ans-3.html#h3-6-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(mx'' + kx = F_0\cos\omega t\)</span>, <span class="math inline">\(\omega \neq \omega_0\)</span>; <span class="math inline">\(x(0) = x_0\)</span>, <span class="math inline">\(x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-5" class="ans-btn">Хариу</a></p>
 <p><strong>6.</strong> <span class="math inline">\(mx'' + kx = F_0\cos\omega t\)</span>, <span class="math inline">\(\omega = \omega_0\)</span>; <span class="math inline">\(x(0) = 0\)</span>, <span class="math inline">\(x'(0) = v_0\)</span></p>
 <p><em>Бодлого 7–10 тус бүрд <span class="math inline">\(\omega\)</span> давтамжтай үелэх албадах <span class="math inline">\(F(t)\)</span> функц бүхий өгөгдсөн <span class="math inline">\(mx'' + cx' + kx = F(t)\)</span> тэгшитгэлийн тогтворжсон үелэх <span class="math inline">\(x_{\text{sp}}(t) = C\cos(\omega t - \alpha)\)</span> шийдийг ол. Дараа нь <span class="math inline">\(x_{\text{sp}}(t)\)</span>-г (харьцуулахын тулд) тохируулсан албадах <span class="math inline">\(F_1(t) = F(t)/m\omega\)</span> функцтэй хамт зур.</em></p>
-<p><strong>7.</strong> <span class="math inline">\(x'' + 4x' + 4x = 10\cos 3t\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(x'' + 3x' + 5x = -4\cos 5t\)</span></p>
-<p><strong>9.</strong> <span class="math inline">\(2x'' + 2x' + x = 3\sin 10t\)</span></p>
-<p><strong>10.</strong> <span class="math inline">\(x'' + 3x' + 3x = 8\cos 10t + 6\sin 10t\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(x'' + 4x' + 4x = 10\cos 3t\)</span> <a href="./ans-3.html#h3-6-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(x'' + 3x' + 5x = -4\cos 5t\)</span> <a href="./ans-3.html#h3-6-8" class="ans-btn">Хариу</a></p>
+<p><strong>9.</strong> <span class="math inline">\(2x'' + 2x' + x = 3\sin 10t\)</span> <a href="./ans-3.html#h3-6-9" class="ans-btn">Хариу</a></p>
+<p><strong>10.</strong> <span class="math inline">\(x'' + 3x' + 3x = 8\cos 10t + 6\sin 10t\)</span> <a href="./ans-3.html#h3-6-10" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 11–14 тус бүрд өгөгдсөн дифференциал тэгшитгэлийн тогтворжсон үелэх <span class="math inline">\(x_{\text{sp}}(t) = C\cos(\omega t - \alpha)\)</span> шийд ба өгөгдсөн анхны нөхцөлийг хангах бодит <span class="math inline">\(x(t) = x_{\text{sp}}(t) + x_{\text{tr}}(t)\)</span> шийдийг хоёуланг нь олж зур.</em></p>
-<p><strong>11.</strong> <span class="math inline">\(x'' + 4x' + 5x = 10\cos 3t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span></p>
-<p><strong>12.</strong> <span class="math inline">\(x'' + 6x' + 13x = 10\sin 5t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span></p>
-<p><strong>13.</strong> <span class="math inline">\(x'' + 2x' + 26x = 600\cos 10t\)</span>; <span class="math inline">\(x(0) = 10\)</span>, <span class="math inline">\(x'(0) = 0\)</span></p>
-<p><strong>14.</strong> <span class="math inline">\(x'' + 8x' + 25x = 200\cos t + 520\sin t\)</span>; <span class="math inline">\(x(0) = -30\)</span>, <span class="math inline">\(x'(0) = -10\)</span></p>
+<p><strong>11.</strong> <span class="math inline">\(x'' + 4x' + 5x = 10\cos 3t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-11" class="ans-btn">Хариу</a></p>
+<p><strong>12.</strong> <span class="math inline">\(x'' + 6x' + 13x = 10\sin 5t\)</span>; <span class="math inline">\(x(0) = x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(x'' + 2x' + 26x = 600\cos 10t\)</span>; <span class="math inline">\(x(0) = 10\)</span>, <span class="math inline">\(x'(0) = 0\)</span> <a href="./ans-3.html#h3-6-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(x'' + 8x' + 25x = 200\cos t + 520\sin t\)</span>; <span class="math inline">\(x(0) = -30\)</span>, <span class="math inline">\(x'(0) = -10\)</span> <a href="./ans-3.html#h3-6-14" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 15–18 тус бүрд <span class="math inline">\(mx'' + cx' + kx = F_0\cos\omega t\)</span> тэгшитгэлтэй албадмал масс–пүрш–замхруулагчийн системийн параметрүүдийг өгөв. Энэ системд практик резонанс үүсэх боломжийг судал. Тухайлбал, <span class="math inline">\(\omega\)</span> давтамжтай тогтворжсон үелэх албадмал хэлбэлзлийн <span class="math inline">\(C(\omega)\)</span> далайцыг ол. <span class="math inline">\(C(\omega)\)</span>-ийн графикийг тоймлон зурж, практик резонансын <span class="math inline">\(\omega\)</span> давтамжийг (байвал) ол.</em></p>
-<p><strong>15.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 2\)</span>, <span class="math inline">\(k = 2\)</span>, <span class="math inline">\(F_0 = 2\)</span></p>
-<p><strong>16.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 4\)</span>, <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(F_0 = 10\)</span></p>
-<p><strong>17.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 6\)</span>, <span class="math inline">\(k = 45\)</span>, <span class="math inline">\(F_0 = 50\)</span></p>
-<p><strong>18.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 10\)</span>, <span class="math inline">\(k = 650\)</span>, <span class="math inline">\(F_0 = 100\)</span></p>
-<p><strong>19.</strong> 100 фунт жинтэй (fps нэгжээр масс нь <span class="math inline">\(m = 3.125\)</span> слаг) массыг 100 фунт хүчээр 1 инч сунадаг пүршний үзүүрт бэхэлжээ. Массад <span class="math inline">\(F_0\cos\omega t\)</span> хүч үйлчилнэ. Ямар давтамжид (герцээр) резонансын хэлбэлзэл үүсэх вэ? Замхралыг тооцохгүй.</p>
-<p><strong>20.</strong> <strong>Угаалгын машин.</strong> Урдаасаа ачдаг угаалгын машиныг пүрш шиг үйлчлэх зузаан резинэн дэвсгэр дээр суурилуулжээ; машины <span class="math inline">\(W = mg\)</span> жин (<span class="math inline">\(g = 9.8\ \text{м/с}^2\)</span>) дэвсгэрийг яг 0.5 см дарна. Ротор нь секундэд <span class="math inline">\(\omega\)</span> радиан эргэхдээ машинд <span class="math inline">\(F_0\cos\omega t\)</span> ньютон босоо хүч үйлчлүүлнэ. Ямар хурдтай (эрг/мин) эргэхэд резонансын хэлбэлзэл үүсэх вэ? Үрэлтийг тооцохгүй.</p>
+<p><strong>15.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 2\)</span>, <span class="math inline">\(k = 2\)</span>, <span class="math inline">\(F_0 = 2\)</span> <a href="./ans-3.html#h3-6-15" class="ans-btn">Хариу</a></p>
+<p><strong>16.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 4\)</span>, <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(F_0 = 10\)</span> <a href="./ans-3.html#h3-6-16" class="ans-btn">Хариу</a></p>
+<p><strong>17.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 6\)</span>, <span class="math inline">\(k = 45\)</span>, <span class="math inline">\(F_0 = 50\)</span> <a href="./ans-3.html#h3-6-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(c = 10\)</span>, <span class="math inline">\(k = 650\)</span>, <span class="math inline">\(F_0 = 100\)</span> <a href="./ans-3.html#h3-6-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> 100 фунт жинтэй (fps нэгжээр масс нь <span class="math inline">\(m = 3.125\)</span> слаг) массыг 100 фунт хүчээр 1 инч сунадаг пүршний үзүүрт бэхэлжээ. Массад <span class="math inline">\(F_0\cos\omega t\)</span> хүч үйлчилнэ. Ямар давтамжид (герцээр) резонансын хэлбэлзэл үүсэх вэ? Замхралыг тооцохгүй. <a href="./ans-3.html#h3-6-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <strong>Угаалгын машин.</strong> Урдаасаа ачдаг угаалгын машиныг пүрш шиг үйлчлэх зузаан резинэн дэвсгэр дээр суурилуулжээ; машины <span class="math inline">\(W = mg\)</span> жин (<span class="math inline">\(g = 9.8\ \text{м/с}^2\)</span>) дэвсгэрийг яг 0.5 см дарна. Ротор нь секундэд <span class="math inline">\(\omega\)</span> радиан эргэхдээ машинд <span class="math inline">\(F_0\cos\omega t\)</span> ньютон босоо хүч үйлчлүүлнэ. Ямар хурдтай (эрг/мин) эргэхэд резонансын хэлбэлзэл үүсэх вэ? Үрэлтийг тооцохгүй. <a href="./ans-3.html#h3-6-20" class="ans-btn">Хариу</a></p>
 <p><strong>21.</strong> <strong>Дүүжин–пүршний систем.</strong> <a href="#f3-6-10">Зураг 3.6.10</a>-т (<span class="math inline">\(L\)</span> урттай) дүүжингийн үзүүр дэх, мөн (<span class="math inline">\(k\)</span> тогтмолтой) хэвтээ пүршинд бэхлэгдсэн <span class="math inline">\(m\)</span> массыг үзүүлэв. Пүрш үндсэндээ хэвтээ хэвээр байхаар <span class="math inline">\(m\)</span>-ийн хэлбэлзэл бага гэж үзэж, замхралыг тооцохгүй. Массын хөдөлгөөний хувийн <span class="math inline">\(\omega_0\)</span> өнцөг давтамжийг <span class="math inline">\(L\)</span>, <span class="math inline">\(k\)</span>, <span class="math inline">\(m\)</span> ба чөлөөт уналтын <span class="math inline">\(g\)</span> хурдатгалаар ол.</p>
 <div id="f3-6-10" class="book-figure">
 <p><img src="images/fig-3-6-10.png" class="img-fluid"></p>
 <p><strong>Зураг 3.6.10.</strong> Бодлого 21-ийн дүүжин–пүршний систем.</p>
 </div>
+<p><a href="./ans-3.html#h3-6-21" class="ans-btn">Хариу</a></p>
 <p><strong>22.</strong> <strong>Дамар–пүршний систем.</strong> <a href="#f3-6-11">Зураг 3.6.11</a>-д үзүүлсэн шиг <span class="math inline">\(m\)</span> масс <span class="math inline">\(a\)</span> радиустай, <span class="math inline">\(I\)</span> инерцийн моменттой дамрыг ороосон утасны үзүүрээс дүүжлэгдсэн. Дамрын хүрээг (<span class="math inline">\(k\)</span> тогтмолтой) пүршинд бэхэлсэн. Пүрш үндсэндээ хэвтээ хэвээр байхаар хэлбэлзэл бага гэж үзэж, үрэлтийг тооцохгүй. Системийн хувийн өнцөг давтамжийг <span class="math inline">\(m\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(k\)</span>, <span class="math inline">\(I\)</span>, <span class="math inline">\(g\)</span>-ээр ол.</p>
 <div id="f3-6-11" class="book-figure">
 <p><img src="images/fig-3-6-11.png" class="img-fluid"></p>
 <p><strong>Зураг 3.6.11.</strong> Бодлого 22-ын масс–пүрш–дамрын систем.</p>
 </div>
+<p><a href="./ans-3.html#h3-6-22" class="ans-btn">Хариу</a></p>
 <p><strong>23.</strong> <strong>Газар хөдлөлтийн хэлбэлзэл.</strong> Барилга хоёр давхраас тогтоно. Нэгдүгээр давхар газарт хөдөлгөөнгүй бэхлэгдсэн, хоёрдугаар давхар <span class="math inline">\(m = 1000\)</span> слаг масстай (fps нэгжээр), 16 тонн (<span class="math inline">\(32\,000\)</span> фунт) жинтэй. Барилгын уян харимхай хүрээ нь хоёрдугаар давхрын хэвтээ шилжилтийг эсэргүүцэх пүрш шиг үйлчилнэ; хоёрдугаар давхрыг 1 фут шилжүүлэхэд 5 тонн хэвтээ хүч шаардагдана. Газар хөдлөлтийн үед газар <span class="math inline">\(A_0\)</span> далайц, <span class="math inline">\(\omega\)</span> өнцөг давтамжтайгаар хэвтээ хэлбэлзэж, хоёрдугаар давхарт <span class="math inline">\(F(t) = mA_0\omega^2\sin\omega t\)</span> гадны хэвтээ хүч үүсгэдэг гэж үз.</p>
 <ul>
 <li><strong>(a)</strong> Хоёрдугаар давхрын хэлбэлзлийн хувийн давтамж (герцээр) хэд вэ?</li>
-<li><strong>(b)</strong> Газар 2.25 с тутамд 3 инч далайцтай нэг хэлбэлзэл хийвэл хоёрдугаар давхрын үүсэх албадмал хэлбэлзлийн далайц хэд вэ?</li>
+<li><strong>(b)</strong> Газар 2.25 с тутамд 3 инч далайцтай нэг хэлбэлзэл хийвэл хоёрдугаар давхрын үүсэх албадмал хэлбэлзлийн далайц хэд вэ? <a href="./ans-3.html#h3-6-23" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>24.</strong> Замхралгүй пүрш дээрх массад <span class="math inline">\(F(t) = F_0\cos^3\omega t\)</span> гадны хүч үйлчилнэ. Резонанс үүсэх <span class="math inline">\(\omega\)</span>-ийн <em>хоёр</em> утга байгааг харуулж, хоёуланг нь ол.</p>
 <p><strong>25.</strong></p>
@@ -1526,17 +1533,29 @@ x = \pm e^{-t/5}\sqrt{(3t)^2 + (9t^2 - 1)^2}
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 211-р хуудсанд зургийн тайлбарт <span class="math inline">\(3t\cos t\)</span> гэж хэвлэжээ. Бичвэр дэх (зөв) томьёотой нийцүүлж <span class="math inline">\(3t\cos 3t\)</span> болгон зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 211-р хуудсанд зургийн тайлбарт <span class="math inline">\(3t\cos t\)</span> гэж хэвлэжээ. Бичвэр дэх (зөв) томьёотой нийцүүлж <span class="math inline">\(3t\cos 3t\)</span> болгон зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1552,13 +1571,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1570,23 +1618,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1595,8 +1644,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1604,6 +1658,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1284,9 +1289,9 @@ u(r, \theta) = \frac{4T_0}{\pi}\sum_{n \text{ сондгой}}\frac{r^n}{na^n}\s
 <p><a href="./ans-9.html#ans-9-7">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>Бодлого 1–3-т <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> Лапласын тэгшитгэл ба өгөгдсөн хилийн утгын нөхцөлүүдээс бүрдэх, <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгтийн Дирихлегийн бодлогыг бод.</em></p>
-<p><strong>1.</strong> <span class="math inline">\(u(x, 0) = u(x, b) = u(0, y) = 0\)</span>, <span class="math inline">\(u(a, y) = g(y)\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(u(x, 0) = u(x, b) = u(a, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(u(x, 0) = u(0, y) = u(a, y) = 0\)</span>, <span class="math inline">\(u(x, b) = f(x)\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(u(x, 0) = u(x, b) = u(0, y) = 0\)</span>, <span class="math inline">\(u(a, y) = g(y)\)</span> <a href="./ans-9.html#h9-7-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(u(x, 0) = u(x, b) = u(a, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span> <a href="./ans-9.html#h9-7-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(u(x, 0) = u(0, y) = u(a, y) = 0\)</span>, <span class="math inline">\(u(x, b) = f(x)\)</span> <a href="./ans-9.html#h9-7-3" class="ans-btn">Хариу</a></p>
 <p><strong>4.</strong> <strong>Тэгш өнцөгт ялтас.</strong> <span class="math inline">\(x = 0\)</span> ба <span class="math inline">\(x = a\)</span> ирмэгүүд нь дулаан тусгаарлагдсан, <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгт ялтсанд харгалзах</p>
 <p><span class="math display">\[
 \begin{aligned} &amp;u_{xx} + u_{yy} = 0; \\ &amp;u_x(0, y) = u_x(a, y) = u(x, 0) = 0, \\ &amp;u(x, b) = f(x) \end{aligned}
@@ -1299,24 +1304,24 @@ u(x, y) = \frac{a_0y}{2b} + \sum_{n=1}^\infty a_n\left(\cos\frac{n\pi x}{a}\righ
 <p><span class="math display">\[
 a_n = \frac{2}{a}\int_0^a f(x)\cos\frac{n\pi x}{a}\,dx \qquad (n = 0, 1, 2, \ldots).
 \]</span></p>
-<p>(<em>Зөвлөмж:</em> Эхлээд <span class="math inline">\(\lambda_0 = 0\)</span> нь <span class="math inline">\(X_0(x) \equiv 1\)</span> ба <span class="math inline">\(Y_0(y) = y\)</span> байх хувийн утга болохыг харуул.)</p>
+<p>(<em>Зөвлөмж:</em> Эхлээд <span class="math inline">\(\lambda_0 = 0\)</span> нь <span class="math inline">\(X_0(x) \equiv 1\)</span> ба <span class="math inline">\(Y_0(y) = y\)</span> байх хувийн утга болохыг харуул.) <a href="./ans-9.html#h9-7-4" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 5 ба 6-д <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгт дэх <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> Лапласын тэгшитгэлийн, өгөгдсөн захын нөхцөлүүдийг хангах шийдийг ол (Бодлого 4-ийг үз).</em></p>
-<p><strong>5.</strong> <span class="math inline">\(u_y(x, 0) = u_y(x, b) = u(a, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(u_x(0, y) = u_x(a, y) = u_y(x, 0) = 0\)</span>, <span class="math inline">\(u(x, b) = f(x)\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(u_y(x, 0) = u_y(x, b) = u(a, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span> <a href="./ans-9.html#h9-7-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(u_x(0, y) = u_x(a, y) = u_y(x, 0) = 0\)</span>, <span class="math inline">\(u(x, b) = f(x)\)</span> <a href="./ans-9.html#h9-7-6" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 7 ба 8-д <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(y &gt; 0\)</span> хагас төгсгөлгүй зурвас дахь Лапласын тэгшитгэлийн, өгөгдсөн захын нөхцөлүүд ба <span class="math inline">\(y \to +\infty\)</span> үед <span class="math inline">\(u(x, y)\)</span> зааглагдсан байх нэмэлт нөхцөлийг хангах шийдийг ол.</em></p>
-<p><strong>7.</strong> <span class="math inline">\(u(0, y) = u(a, y) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(u_x(0, y) = u_x(a, y) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
+<p><strong>7.</strong> <span class="math inline">\(u(0, y) = u(a, y) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-9.html#h9-7-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(u_x(0, y) = u_x(a, y) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-9.html#h9-7-8" class="ans-btn">Хариу</a></p>
 <p><strong>9.</strong> Бодлого 8-д <span class="math inline">\(a = 10\)</span> ба <span class="math inline">\(f(x) = 10x\)</span> гэж үзье.</p>
 <p><span class="math display">\[
 u(x, y) = 50 - \frac{400}{\pi^2}\sum_{n \text{ сондгой}}\frac{1}{n^2}e^{-n\pi y/10}\cos\frac{n\pi x}{10}
 \]</span></p>
-<p>болохыг харуул. Дараа нь <span class="math inline">\(u(0, 5)\)</span>, <span class="math inline">\(u(5, 5)\)</span>, <span class="math inline">\(u(10, 5)\)</span> утгуудыг (аравтын хоёр орны нарийвчлалтай) бод.</p>
+<p>болохыг харуул. Дараа нь <span class="math inline">\(u(0, 5)\)</span>, <span class="math inline">\(u(5, 5)\)</span>, <span class="math inline">\(u(10, 5)\)</span> утгуудыг (аравтын хоёр орны нарийвчлалтай) бод. <a href="./ans-9.html#h9-7-9" class="ans-btn">Хариу</a></p>
 <p><strong>10.</strong> <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгт ялтасны <span class="math inline">\(x = a\)</span> ирмэг дулаан тусгаарлагдсан, <span class="math inline">\(x = 0\)</span> ба <span class="math inline">\(y = 0\)</span> ирмэг тэг температурт баригдсан бөгөөд <span class="math inline">\(u(x, b) = f(x)\)</span>. <a href="./9-3.html#s9-3-problems">9.3-р хэсгийн Бодлого 21</a>-ийн сондгой хагас үржвэрт синусын цувааг ашиглан</p>
 <p><span class="math display">\[
 u(x, y) = \sum_{n \text{ сондгой}} c_n\sin\frac{n\pi x}{2a}\sinh\frac{n\pi y}{2a}
 \]</span></p>
 <p>хэлбэрийн шийдийг гарга. Дараа нь <span class="math inline">\(c_n\)</span>-ийн томьёог өг.</p>
-<p><strong>11.</strong> <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгт ялтасны <span class="math inline">\(y = 0\)</span> ирмэг дулаан тусгаарлагдсан, <span class="math inline">\(x = a\)</span> ба <span class="math inline">\(y = b\)</span> ирмэг тэг температурт баригдсан бөгөөд <span class="math inline">\(u(0, y) = g(y)\)</span>. <a href="./9-3.html#s9-3-problems">9.3-р хэсгийн Бодлого 22</a>-ын сондгой хагас үржвэрт косинусын цувааг ашиглан <span class="math inline">\(u(x, y)\)</span>-г ол.</p>
+<p><strong>11.</strong> <span class="math inline">\(0 &lt; x &lt; a\)</span>, <span class="math inline">\(0 &lt; y &lt; b\)</span> тэгш өнцөгт ялтасны <span class="math inline">\(y = 0\)</span> ирмэг дулаан тусгаарлагдсан, <span class="math inline">\(x = a\)</span> ба <span class="math inline">\(y = b\)</span> ирмэг тэг температурт баригдсан бөгөөд <span class="math inline">\(u(0, y) = g(y)\)</span>. <a href="./9-3.html#s9-3-problems">9.3-р хэсгийн Бодлого 22</a>-ын сондгой хагас үржвэрт косинусын цувааг ашиглан <span class="math inline">\(u(x, y)\)</span>-г ол. <a href="./ans-9.html#h9-7-11" class="ans-btn">Хариу</a></p>
 <p><strong>12.</strong> 30 см зузаан, урт өндөр хананы босоо хөндлөн огтлол нь <span class="math inline">\(0 &lt; x &lt; 30\)</span>, <span class="math inline">\(y &gt; 0\)</span> хагас төгсгөлгүй зурвас хэлбэртэй. <span class="math inline">\(x = 0\)</span> тал тэг температурт баригдсан, харин <span class="math inline">\(x = 30\)</span> тал дулаан тусгаарлагдсан. <span class="math inline">\(u(x, 0) = 25\)</span> гэж өгөгдсөн бол хана доторх тогтворжсон температурын</p>
 <p><span class="math display">\[
 u(x, y) = \frac{100}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}e^{-n\pi y/60}\sin\frac{n\pi x}{60}
@@ -1333,14 +1338,17 @@ u(x, y) = \frac{100}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}e^{-n\pi y/60
 <p><span class="math display">\[
 u(r, \theta) = \sum_{n=1}^\infty c_nr^n\sin n\theta
 \]</span></p>
+<p><a href="./ans-9.html#h9-7-13" class="ans-btn">Хариу</a></p>
 <p><strong>14.</strong> <span class="math inline">\(u_\theta(r, 0) = u_\theta(r, \pi) = 0\)</span>;</p>
 <p><span class="math display">\[
 u(r, \theta) = \frac{c_0}{2} + \sum_{n=1}^\infty c_nr^n\cos n\theta
 \]</span></p>
+<p><a href="./ans-9.html#h9-7-14" class="ans-btn">Хариу</a></p>
 <p><strong>15.</strong> <span class="math inline">\(u(r, 0) = u_\theta(r, \pi) = 0\)</span>;</p>
 <p><span class="math display">\[
 u(r, \theta) = \sum_{n \text{ сондгой}} c_nr^{n/2}\sin\frac{n\theta}{2}
 \]</span></p>
+<p><a href="./ans-9.html#h9-7-15" class="ans-btn">Хариу</a></p>
 <p><strong>16.</strong> <strong>Тойргийн гадна тал.</strong> <span class="math inline">\(r = a\)</span> тойргийн <em>гаднах</em> мужийн Дирихлегийн бодлогыг авч үзье.</p>
 <p><span class="math display">\[
 r^2u_{rr} + ru_r + u_{\theta\theta} = 0
@@ -1438,18 +1446,30 @@ u(0, t) = 2T_0\sum_{n=1}^\infty(-1)^{n+1}\exp\left(-\frac{n^2\pi^2kt}{a^2}\right
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 648-р хуудсанд <a href="#e9-7-27b">(27b)</a> тэгшитгэлийг <span class="math inline">\(\Theta(\theta) = A + B\Theta\)</span> гэж хэвлэжээ; <span class="math inline">\(A + B\theta\)</span> байх ёстой (Бодлого 22-той харьцуул).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 651-р хуудсанд интеграл дотор <span class="math inline">\(u(x, t)\)</span> гэж хэвлэжээ; интегралчлалын хувьсагч <span class="math inline">\(s\)</span> тул <span class="math inline">\(u(s, t)\)</span> байх ёстой. Мөн <span class="math inline">\(Q'(t)\)</span>-ийн илэрхийлэлд дундаж утгын теоремоос гарах <span class="math inline">\(\overline{r}^2\)</span>-ийн оронд <span class="math inline">\(r^2\)</span> гэж, <span class="math inline">\(\Delta r\)</span> үржигдэхүүнийг орхиж хэвлэснийг засав.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 648-р хуудсанд <a href="#e9-7-27b">(27b)</a> тэгшитгэлийг <span class="math inline">\(\Theta(\theta) = A + B\Theta\)</span> гэж хэвлэжээ; <span class="math inline">\(A + B\theta\)</span> байх ёстой (Бодлого 22-той харьцуул).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 651-р хуудсанд интеграл дотор <span class="math inline">\(u(x, t)\)</span> гэж хэвлэжээ; интегралчлалын хувьсагч <span class="math inline">\(s\)</span> тул <span class="math inline">\(u(s, t)\)</span> байх ёстой. Мөн <span class="math inline">\(Q'(t)\)</span>-ийн илэрхийлэлд дундаж утгын теоремоос гарах <span class="math inline">\(\overline{r}^2\)</span>-ийн оронд <span class="math inline">\(r^2\)</span> гэж, <span class="math inline">\(\Delta r\)</span> үржигдэхүүнийг орхиж хэвлэснийг засав.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1465,13 +1485,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1483,23 +1532,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1508,8 +1558,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1517,6 +1572,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

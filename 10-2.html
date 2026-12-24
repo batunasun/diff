@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1308,16 +1313,16 @@ u(x, t) = \sum_{n=1}^\infty c_n\exp\left(-\frac{\beta_n^2kt}{L^2}\right)\cos\fra
 <p><span class="math display">\[
 c_n = \frac{2h}{hL + \sin^2\beta_n}\int_0^L f(x)\cos\frac{\beta_nx}{L}\,dx.
 \]</span></p>
-<p><strong>2.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(0 &lt; y &lt; L)\)</span>; <span class="math inline">\(u(0, y) = hu(L, y) + u_x(L, y) = 0\)</span>, <span class="math inline">\(u(x, L) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(0 &lt; y &lt; L)\)</span>; <span class="math inline">\(u_y(x, 0) = hu(x, L) + u_y(x, L) = 0\)</span>, <span class="math inline">\(u(L, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span></p>
-<p><strong>4.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(y &gt; 0)\)</span>; <span class="math inline">\(u(0, y) = hu(L, y) + u_x(L, y) = 0\)</span>, <span class="math inline">\(y \to +\infty\)</span> үед <span class="math inline">\(u(x, y)\)</span> зааглагдсан, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(u_t = ku_{xx}\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(t &gt; 0)\)</span>; <span class="math inline">\(hu(0, t) - u_x(0, t) = u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(u_t = ku_{xx}\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(t &gt; 0)\)</span>; <span class="math inline">\(hu(0, t) - u_x(0, t) = hu(L, t) + u_x(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span></p>
+<p><strong>2.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(0 &lt; y &lt; L)\)</span>; <span class="math inline">\(u(0, y) = hu(L, y) + u_x(L, y) = 0\)</span>, <span class="math inline">\(u(x, L) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-10.html#h10-2-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(0 &lt; y &lt; L)\)</span>; <span class="math inline">\(u_y(x, 0) = hu(x, L) + u_y(x, L) = 0\)</span>, <span class="math inline">\(u(L, y) = 0\)</span>, <span class="math inline">\(u(0, y) = g(y)\)</span> <a href="./ans-10.html#h10-2-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(y &gt; 0)\)</span>; <span class="math inline">\(u(0, y) = hu(L, y) + u_x(L, y) = 0\)</span>, <span class="math inline">\(y \to +\infty\)</span> үед <span class="math inline">\(u(x, y)\)</span> зааглагдсан, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-10.html#h10-2-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(u_t = ku_{xx}\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(t &gt; 0)\)</span>; <span class="math inline">\(hu(0, t) - u_x(0, t) = u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-10.html#h10-2-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(u_t = ku_{xx}\)</span> <span class="math inline">\((0 &lt; x &lt; L\)</span>, <span class="math inline">\(t &gt; 0)\)</span>; <span class="math inline">\(hu(0, t) - u_x(0, t) = hu(L, t) + u_x(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span> <a href="./ans-10.html#h10-2-6" class="ans-btn">Хариу</a></p>
 <p><strong>7.</strong> <strong>Төгсгөлгүй өндөр хана.</strong> <span class="math inline">\(u(x, y)\)</span> нь суурь нь <span class="math inline">\(y = 0\)</span>, талууд нь <span class="math inline">\(x = 0\)</span> ба <span class="math inline">\(x = 1\)</span> байх төгсгөлгүй өндөр хана доторх зааглагдсан тогтворжсон температур байг. <span class="math inline">\(x = 0\)</span> тал дулаан тусгаарлагдсан, <span class="math inline">\(y = 0\)</span> суурийг <span class="math inline">\(100^\circ\)</span>C температурт барьсан бөгөөд <span class="math inline">\(x = 1\)</span> тал дээр <span class="math inline">\(h = 1\)</span> байх дулаан солилцоо явагдана.</p>
 <p><span class="math display">\[
 u(x, y) = 200\sum_{n=1}^\infty\frac{\exp(-\alpha_ny)\sin\alpha_n\cos\alpha_nx}{\alpha_n + \sin\alpha_n\cos\alpha_n}
 \]</span></p>
-<p>шийдийг гарга; энд <span class="math inline">\(\{\alpha_n\}_1^\infty\)</span> нь <span class="math inline">\(\cot x = x\)</span> тэгшитгэлийн эерэг язгуурууд. <span class="math inline">\(\alpha_1 = 0.860\)</span>, <span class="math inline">\(\alpha_2 = 3.426\)</span>, <span class="math inline">\(\alpha_3 = 6.437\)</span>, <span class="math inline">\(\alpha_4 = 9.529\)</span> гэж өгөгдсөн бол <span class="math inline">\(u(1, 1)\)</span> температурыг <span class="math inline">\(0.1^\circ\)</span>C хүртэл нарийвчлалтай бод.</p>
+<p>шийдийг гарга; энд <span class="math inline">\(\{\alpha_n\}_1^\infty\)</span> нь <span class="math inline">\(\cot x = x\)</span> тэгшитгэлийн эерэг язгуурууд. <span class="math inline">\(\alpha_1 = 0.860\)</span>, <span class="math inline">\(\alpha_2 = 3.426\)</span>, <span class="math inline">\(\alpha_3 = 6.437\)</span>, <span class="math inline">\(\alpha_4 = 9.529\)</span> гэж өгөгдсөн бол <span class="math inline">\(u(1, 1)\)</span> температурыг <span class="math inline">\(0.1^\circ\)</span>C хүртэл нарийвчлалтай бод. <a href="./ans-10.html#h10-2-7" class="ans-btn">Хариу</a></p>
 <p><strong>8.</strong> <strong>Үзүүртээ массгүй саваа.</strong> <a href="#ex10-2-2">Жишээ 2</a>-ын савааны <span class="math inline">\(x = L\)</span> үзүүрт масс <em>холбоогүй</em> бол <a href="#e10-2-17c">(17c)</a> тэгшитгэлийг <span class="math inline">\(u_x(L, t) = 0\)</span> чөлөөт үзүүрийн нөхцөлөөр солино. Гарах захын нөхцөлтэй бодлогод хувьсагчдыг ялгаж</p>
 <p><span class="math display">\[
 u(x, t) = \sum_{n=1}^\infty c_n\cos\frac{(2n - 1)\pi at}{2L}\sin\frac{(2n - 1)\pi x}{2L}
@@ -1328,7 +1333,7 @@ c_n = \frac{2}{L}\int_0^L bx\sin\frac{(2n - 1)\pi x}{2L}\,dx = \frac{8bL(-1)^{n+
 \]</span></p>
 <p>Тухайлбал савааны дагуу хэлбэлзлийн хувийн давтамжуудыг <a href="#e10-2-28">(28)</a> тэгшитгэл өгнө.</p>
 <p><strong>9.</strong> <strong>(a)</strong> <span class="math inline">\(\lambda = 0\)</span> нь <a href="#e10-2-19">(19)</a> дэх бодлогын хувийн утга биш болохыг харуул. <strong>(b)</strong> Энэ бодлого сөрөг хувийн утгагүй болохыг харуул. (<em>Зөвлөмж:</em> <span class="math inline">\(k &gt; 0\)</span> үеийн <span class="math inline">\(y = \tanh x\)</span> ба <span class="math inline">\(y = -k/x\)</span>-ийн графикийг тоймлон зур.)</p>
-<p><strong>10.</strong> <strong>Дууны дагуу долгион.</strong> Дараах тохиолдол бүрд дууны дагуу долгионы хурдыг (миль/ц) бод. <strong>(a)</strong> Ган: <span class="math inline">\(\delta = 7.75\)</span> г/см³ ба СГС нэгжээр <span class="math inline">\(E = 2 \times 10^{12}\)</span>. <strong>(b)</strong> Ус: <span class="math inline">\(\delta = 1\)</span> г/см³ ба СГС нэгжээр эзлэхүүний харимхайн модуль нь <span class="math inline">\(K = 2.25 \times 10^{10}\)</span>.</p>
+<p><strong>10.</strong> <strong>Дууны дагуу долгион.</strong> Дараах тохиолдол бүрд дууны дагуу долгионы хурдыг (миль/ц) бод. <strong>(a)</strong> Ган: <span class="math inline">\(\delta = 7.75\)</span> г/см³ ба СГС нэгжээр <span class="math inline">\(E = 2 \times 10^{12}\)</span>. <strong>(b)</strong> Ус: <span class="math inline">\(\delta = 1\)</span> г/см³ ба СГС нэгжээр эзлэхүүний харимхайн модуль нь <span class="math inline">\(K = 2.25 \times 10^{10}\)</span>. <a href="./ans-10.html#h10-2-10" class="ans-btn">Хариу</a></p>
 <p><strong>11.</strong> <strong>Идеал хий дэх дууны хурд.</strong> <span class="math inline">\(m_0\)</span> молекул жинтэй идеал хийн <span class="math inline">\(m = nm_0\)</span> массыг авч үзье. Түүний <span class="math inline">\(p\)</span> даралт ба <span class="math inline">\(V\)</span> эзлэхүүн нь <span class="math inline">\(pV = nRT_K\)</span> хуулийг хангана; энд <span class="math inline">\(n\)</span> нь хийн молийн тоо, МКС нэгжээр <span class="math inline">\(R = 8314\)</span>, <span class="math inline">\(T_K = T_C + 273\)</span>, <span class="math inline">\(T_C\)</span> нь Цельсийн температур. Хийн эзлэхүүний харимхайн модуль нь <span class="math inline">\(K = \gamma p\)</span> бөгөөд <span class="math inline">\(m_0 = 29\)</span> молекул жинтэй агаарын хувьд хэмжээсгүй <span class="math inline">\(\gamma\)</span> тогтмолын утга 1.4. <strong>(a)</strong> Энэ хий дэх дууны хурд</p>
 <p><span class="math display">\[
 a = \sqrt{\frac{K}{\delta}} = \sqrt{\frac{\gamma RT_K}{m_0}}
@@ -1353,7 +1358,7 @@ u(x, t) = \sum_{n=1}^\infty c_n\cos\frac{\beta_nat}{L}\sin\frac{\beta_nx}{L}
 <p><span class="math display">\[
 \int_0^L \sin\frac{\beta_mx}{L}\sin\frac{\beta_nx}{L}\,dx
 \]</span></p>
-<p>интегралын ил утгыг олох замаар харуул. (<em>Зөвлөмж:</em> <span class="math inline">\(\{\beta_n\}_1^\infty\)</span> нь <span class="math inline">\(x\tan x = M/m\)</span> тэгшитгэлийн язгуурууд болохыг ашигла.)</p>
+<p>интегралын ил утгыг олох замаар харуул. (<em>Зөвлөмж:</em> <span class="math inline">\(\{\beta_n\}_1^\infty\)</span> нь <span class="math inline">\(x\tan x = M/m\)</span> тэгшитгэлийн язгуурууд болохыг ашигла.) <a href="./ans-10.html#h10-2-15" class="ans-btn">Хариу</a></p>
 <p><strong>16.</strong> <strong>Жигд бөмбөлөг.</strong> <a href="./9-7.html#s9-7-problems">9.7-р хэсгийн Бодлого 19</a>-өөр <span class="math inline">\(a\)</span> радиустай жигд цул бөмбөлөг доторх <span class="math inline">\(u(r, t)\)</span> температур <span class="math inline">\((ru)_t = k(ru)_{rr}\)</span> тухайн уламжлалт дифференциал тэгшитгэлийг хангана. Бөмбөлөг <span class="math inline">\(u(r, 0) = f(r)\)</span> анхны температуртай бөгөөд <span class="math inline">\(r = a\)</span> гадаргуу нь дулаан тусгаарлагдсан, тиймээс <span class="math inline">\(u_r(a, t) = 0\)</span> гэж үзье. <span class="math inline">\(v(r, t) = ru(r, t)\)</span> гэж орлуулж</p>
 <p><span class="math display">\[
 u(r, t) = c_0 + \sum_{n=1}^\infty\frac{c_n}{r}\exp\left(-\frac{\beta_n^2kt}{a^2}\right)\sin\frac{\beta_nr}{a}
@@ -1396,7 +1401,7 @@ C = \frac{2PL}{\pi^2\sqrt{EI\rho}}.
 <p><span class="math display">\[
 y(x, t) = \frac{4v_0L^2}{\pi^3a^2}\sum_{n \text{ сондгой}}\frac{1}{n^3}\sin\frac{n^2\pi^2a^2t}{L^2}\sin\frac{n\pi x}{L}
 \]</span></p>
-<p>болохыг харуул. Энэ нь пикап машины ар талд хөндлөн хэвтэж байгаа нугастай саваа <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(v_0\)</span> хурдтайгаар тоосгон хана мөргөхөд үүсэх хэлбэлзлийг дүрсэлнэ. <strong>(b)</strong> Одоо саваа гангаар хийгдсэн (<span class="math inline">\(E = 2 \times 10^{12}\)</span> дин/см², <span class="math inline">\(\delta = 7.75\)</span> г/см³), <span class="math inline">\(a = 1\)</span> инч ирмэгтэй квадрат хөндлөн огтлолтой (тэгэхээр <span class="math inline">\(I = \frac{1}{12}a^4\)</span>), <span class="math inline">\(L = 19\)</span> инч урттай гэж үзье. Түүний суурь давтамж (герцээр) хэд вэ?</p>
+<p>болохыг харуул. Энэ нь пикап машины ар талд хөндлөн хэвтэж байгаа нугастай саваа <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(v_0\)</span> хурдтайгаар тоосгон хана мөргөхөд үүсэх хэлбэлзлийг дүрсэлнэ. <strong>(b)</strong> Одоо саваа гангаар хийгдсэн (<span class="math inline">\(E = 2 \times 10^{12}\)</span> дин/см², <span class="math inline">\(\delta = 7.75\)</span> г/см³), <span class="math inline">\(a = 1\)</span> инч ирмэгтэй квадрат хөндлөн огтлолтой (тэгэхээр <span class="math inline">\(I = \frac{1}{12}a^4\)</span>), <span class="math inline">\(L = 19\)</span> инч урттай гэж үзье. Түүний суурь давтамж (герцээр) хэд вэ? <a href="./ans-10.html#h10-2-20" class="ans-btn">Хариу</a></p>
 </section>
 <section id="s10-2-app" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="s10-2-app">10.2 Хэрэглээ. Дулааны урсгалын тоон судалгаа</h2>
@@ -1510,22 +1515,34 @@ u[x_, t_] := 2*u0*h*L*Apply[ Plus,
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 665-р хуудсанд «10.1-р хэсгийн Жишээ 3» гэжээ. <a href="#e10-2-6">(6)</a> бодлогыг 10.1-р хэсгийн Жишээ 5-д бодсон; харин доорх интегралыг бодсон нь Жишээ 7 юм (эх номд Жишээ 5 гэсэн).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 665-р хуудсанд хүртвэрийг <span class="math inline">\(2U_0hL(1 - \cos^2\beta_n)\)</span> гэж хэвлэжээ; өмнөх интеграл ба дараагийн <a href="#e10-2-12">(12)</a> томьёоноос харахад <span class="math inline">\(1 - \cos\beta_n\)</span> байх ёстой.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 667-р хуудсанд «даралтын нэгж өсөлтөд ногдох нягтын харьцангуй өсөлт» гэжээ. Энэ нь модулийн урвуу хэмжигдэхүүн (шахагдах чанар) бөгөөд <span class="math inline">\(a^2 = E/\delta\)</span> томьёотой нийцэхгүй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 669–670-р хуудсанд энэ функцийг хоёр газар <span class="math inline">\(X(t)\)</span>, <span class="math inline">\(X''(t)\)</span> гэж хэвлэжээ; <span class="math inline">\(X\)</span> нь <span class="math inline">\(x\)</span>-ийн функц.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 672-р хуудсанд цувааны коэффициентийг <span class="math inline">\(\dfrac{1 - \cos\beta_n}{2\beta_n - \sin 2\beta_n}\)</span> гэж өгсөн. Гэтэл захын нөхцөлд <span class="math inline">\(u_t\)</span> орсон тул <span class="math inline">\(\sin(\beta_nx/L)\)</span> функцүүд ердийн утгаар (жин нь 1) ортогонал биш бөгөөд ингэж авсан цуваа <span class="math inline">\(u(x, 0) = 1\)</span> анхны нөхцөлийг хангахгүй. Энд <span class="math inline">\(m \neq n\)</span> үед <span class="math inline">\(\displaystyle\int_0^L X_mX_n\,dx + \frac{1}{h}X_m(L)X_n(L) = 0\)</span> байхыг ашиглан зөв коэффициентийг бичив.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p><strong>Орчуулагчийн тайлбар.</strong> Тоогоор шалгахад <span class="math inline">\(t = 10\)</span> с үед 20 гишүүний нийлбэр 200 гишүүнийхээс <span class="math inline">\(0.9^\circ\)</span> хүртэл, <span class="math inline">\(t = 20\)</span> с үед <span class="math inline">\(0.05^\circ\)</span> орчим зөрдөг. Аравтын хоёр орны нарийвчлалд ойролцоогоор <span class="math inline">\(t \geq 30\)</span> с-ээс эхлэн хүрнэ.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 665-р хуудсанд «10.1-р хэсгийн Жишээ 3» гэжээ. <a href="#e10-2-6">(6)</a> бодлогыг 10.1-р хэсгийн Жишээ 5-д бодсон; харин доорх интегралыг бодсон нь Жишээ 7 юм (эх номд Жишээ 5 гэсэн).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 665-р хуудсанд хүртвэрийг <span class="math inline">\(2U_0hL(1 - \cos^2\beta_n)\)</span> гэж хэвлэжээ; өмнөх интеграл ба дараагийн <a href="#e10-2-12">(12)</a> томьёоноос харахад <span class="math inline">\(1 - \cos\beta_n\)</span> байх ёстой.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Эх номын 667-р хуудсанд «даралтын нэгж өсөлтөд ногдох нягтын харьцангуй өсөлт» гэжээ. Энэ нь модулийн урвуу хэмжигдэхүүн (шахагдах чанар) бөгөөд <span class="math inline">\(a^2 = E/\delta\)</span> томьёотой нийцэхгүй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Эх номын 669–670-р хуудсанд энэ функцийг хоёр газар <span class="math inline">\(X(t)\)</span>, <span class="math inline">\(X''(t)\)</span> гэж хэвлэжээ; <span class="math inline">\(X\)</span> нь <span class="math inline">\(x\)</span>-ийн функц.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Эх номын 672-р хуудсанд цувааны коэффициентийг <span class="math inline">\(\dfrac{1 - \cos\beta_n}{2\beta_n - \sin 2\beta_n}\)</span> гэж өгсөн. Гэтэл захын нөхцөлд <span class="math inline">\(u_t\)</span> орсон тул <span class="math inline">\(\sin(\beta_nx/L)\)</span> функцүүд ердийн утгаар (жин нь 1) ортогонал биш бөгөөд ингэж авсан цуваа <span class="math inline">\(u(x, 0) = 1\)</span> анхны нөхцөлийг хангахгүй. Энд <span class="math inline">\(m \neq n\)</span> үед <span class="math inline">\(\displaystyle\int_0^L X_mX_n\,dx + \frac{1}{h}X_m(L)X_n(L) = 0\)</span> байхыг ашиглан зөв коэффициентийг бичив.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Тоогоор шалгахад <span class="math inline">\(t = 10\)</span> с үед 20 гишүүний нийлбэр 200 гишүүнийхээс <span class="math inline">\(0.9^\circ\)</span> хүртэл, <span class="math inline">\(t = 20\)</span> с үед <span class="math inline">\(0.05^\circ\)</span> орчим зөрдөг. Аравтын хоёр орны нарийвчлалд ойролцоогоор <span class="math inline">\(t \geq 30\)</span> с-ээс эхлэн хүрнэ.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1541,13 +1558,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1559,23 +1605,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1584,8 +1631,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1593,6 +1645,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

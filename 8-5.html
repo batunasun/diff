@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1361,7 +1366,7 @@ y_k(x) = J_n\left(\frac{\gamma_{nk}}{L}x\right) \tag{34}
 <p><span class="math display">\[
 \Gamma\left(n + \tfrac{1}{2}\right) = \frac{1 \cdot 3 \cdot 5 \cdots (2n - 1)}{2^n}\sqrt{\pi}
 \]</span></p>
-<p>гэж гарга. <strong>(b)</strong> (a) хэсгийн үр дүнг ашиглан <a href="#e8-5-19">(19)</a> тэгшитгэл дэх <span class="math inline">\(J_{1/2}(x)\)</span> ба <span class="math inline">\(J_{-1/2}(x)\)</span>-ийн томьёонуудыг шалгаж, эдгээр функцийн графикийг харуулсан зураг байгуул.</p>
+<p>гэж гарга. <strong>(b)</strong> (a) хэсгийн үр дүнг ашиглан <a href="#e8-5-19">(19)</a> тэгшитгэл дэх <span class="math inline">\(J_{1/2}(x)\)</span> ба <span class="math inline">\(J_{-1/2}(x)\)</span>-ийн томьёонуудыг шалгаж, эдгээр функцийн графикийг харуулсан зураг байгуул. <a href="./ans-8.html#h8-5-2" class="ans-btn">Хариу</a></p>
 <p><strong>3.</strong> <strong>(a)</strong> <span class="math inline">\(m\)</span> нь эерэг бүхэл тоо гэж үзье.</p>
 <p><span class="math display">\[
 \Gamma\left(m + \tfrac{2}{3}\right) = \frac{2 \cdot 5 \cdot 8 \cdots (3m - 1)}{3^m}\Gamma\left(\tfrac{2}{3}\right)
@@ -1379,8 +1384,8 @@ J_{3/2}(x) = \sqrt{\frac{2}{\pi x^3}}(\sin x - x\cos x)
 <p><span class="math display">\[
 J_{-3/2}(x) = -\sqrt{\frac{2}{\pi x^3}}(\cos x + x\sin x)
 \]</span></p>
-<p>болохыг харуул. Энэ хоёр функцийн графикийг харуулсан зураг байгуул.</p>
-<p><strong>5.</strong> <span class="math inline">\(J_4(x)\)</span>-ийг <span class="math inline">\(J_0(x)\)</span> ба <span class="math inline">\(J_1(x)\)</span>-ээр илэрхийл.</p>
+<p>болохыг харуул. Энэ хоёр функцийн графикийг харуулсан зураг байгуул. <a href="./ans-8.html#h8-5-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(J_4(x)\)</span>-ийг <span class="math inline">\(J_0(x)\)</span> ба <span class="math inline">\(J_1(x)\)</span>-ээр илэрхийл. <a href="./ans-8.html#h8-5-5" class="ans-btn">Хариу</a></p>
 <p><strong>6.</strong> Бесселийн тэгшитгэлийн <a href="#e8-5-2">(2)</a> тэгшитгэл дэх рекуррент томьёог гарга.</p>
 <p><strong>7.</strong> <a href="#e8-5-23">(23)</a> дахь адилтгалыг гишүүнчлэн дифференциалчилж шалга.</p>
 <p><strong>8.</strong> <a href="#e8-5-24">(24)</a> ба <a href="#e8-5-25">(25)</a> тэгшитгэлийн адилтгалуудыг <a href="#e8-5-22">(22)</a> ба <a href="#e8-5-23">(23)</a> тэгшитгэлийнхээс гарга.</p>
@@ -1400,16 +1405,16 @@ J_p(x) = \frac{(x/2)^p}{\Gamma(p + 1)}\left[1 + \sum_{m=1}^\infty \frac{(-1)^m(x
 y(x) = x^2\left[\frac{J_{5/2}(x) + J_{-5/2}(x)}{J_{1/2}(x) + J_{-1/2}(x)}\right]
 \]</span></p>
 <p>бол Бодлого 11-ийн цувааг ашиглан <span class="math inline">\(y(0) = \lim_{x \to 0}y(x)\)</span>-ийг ол. Компьютер алгебрын системээр <span class="math inline">\(x\)</span> нь 0-ийн орчимд байх үеийн <span class="math inline">\(y(x)\)</span>-ийн графикийг зур. График нь <span class="math inline">\(y(0)\)</span>-ийн олсон утгыг чинь баталгаажуулж байна уу?</p>
-<p><span class="math inline">\(\int x^mJ_n(x)\,dx\)</span> <em>хэлбэрийн дурын интегралыг Бесселийн функцүүд ба</em> <span class="math inline">\(\int J_0(x)\,dx\)</span> <em>тодорхой бус интегралаар илэрхийлж болно. Сүүлийн интегралыг цааш хялбарчлах боломжгүй боловч</em> <span class="math inline">\(\int_0^x J_0(t)\,dt\)</span> <em>функцийг Abramowitz ба Stegun-ы номын Хүснэгт 11.1-д жагсаасан. Бодлого 13–21-ийн интегралуудыг <a href="#e8-5-22">(22)</a> ба <a href="#e8-5-23">(23)</a> тэгшитгэлийн адилтгалуудыг ашиглан бод.</em></p>
-<p><strong>13.</strong> <span class="math inline">\(\displaystyle\int x^2J_0(x)\,dx\)</span></p>
-<p><strong>14.</strong> <span class="math inline">\(\displaystyle\int x^3J_0(x)\,dx\)</span></p>
-<p><strong>15.</strong> <span class="math inline">\(\displaystyle\int x^4J_0(x)\,dx\)</span></p>
-<p><strong>16.</strong> <span class="math inline">\(\displaystyle\int xJ_1(x)\,dx\)</span></p>
-<p><strong>17.</strong> <span class="math inline">\(\displaystyle\int x^2J_1(x)\,dx\)</span></p>
-<p><strong>18.</strong> <span class="math inline">\(\displaystyle\int x^3J_1(x)\,dx\)</span></p>
-<p><strong>19.</strong> <span class="math inline">\(\displaystyle\int x^4J_1(x)\,dx\)</span></p>
-<p><strong>20.</strong> <span class="math inline">\(\displaystyle\int J_2(x)\,dx\)</span></p>
-<p><strong>21.</strong> <span class="math inline">\(\displaystyle\int J_3(x)\,dx\)</span></p>
+<p><span class="math inline">\(\int x^mJ_n(x)\,dx\)</span> <em>хэлбэрийн дурын интегралыг Бесселийн функцүүд ба</em> <span class="math inline">\(\int J_0(x)\,dx\)</span> <em>тодорхой бус интегралаар илэрхийлж болно. Сүүлийн интегралыг цааш хялбарчлах боломжгүй боловч</em> <span class="math inline">\(\int_0^x J_0(t)\,dt\)</span> <em>функцийг Abramowitz ба Stegun-ы номын Хүснэгт 11.1-д жагсаасан. Бодлого 13–21-ийн интегралуудыг <a href="#e8-5-22">(22)</a> ба <a href="#e8-5-23">(23)</a> тэгшитгэлийн адилтгалуудыг ашиглан бод.</em> <a href="./ans-8.html#h8-5-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(\displaystyle\int x^2J_0(x)\,dx\)</span> <a href="./ans-8.html#h8-5-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(\displaystyle\int x^3J_0(x)\,dx\)</span> <a href="./ans-8.html#h8-5-14" class="ans-btn">Хариу</a></p>
+<p><strong>15.</strong> <span class="math inline">\(\displaystyle\int x^4J_0(x)\,dx\)</span> <a href="./ans-8.html#h8-5-15" class="ans-btn">Хариу</a></p>
+<p><strong>16.</strong> <span class="math inline">\(\displaystyle\int xJ_1(x)\,dx\)</span> <a href="./ans-8.html#h8-5-16" class="ans-btn">Хариу</a></p>
+<p><strong>17.</strong> <span class="math inline">\(\displaystyle\int x^2J_1(x)\,dx\)</span> <a href="./ans-8.html#h8-5-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <span class="math inline">\(\displaystyle\int x^3J_1(x)\,dx\)</span> <a href="./ans-8.html#h8-5-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> <span class="math inline">\(\displaystyle\int x^4J_1(x)\,dx\)</span> <a href="./ans-8.html#h8-5-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <span class="math inline">\(\displaystyle\int J_2(x)\,dx\)</span> <a href="./ans-8.html#h8-5-20" class="ans-btn">Хариу</a></p>
+<p><strong>21.</strong> <span class="math inline">\(\displaystyle\int J_3(x)\,dx\)</span> <a href="./ans-8.html#h8-5-21" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 22–25 нэгдүгээр төрлийн Бесселийн функцүүдийн интеграл томьёонуудыг судална.</em></p>
 <p><strong>22.</strong></p>
 <p><span class="math display">\[
@@ -1435,7 +1440,7 @@ J_0(x) = \frac{1}{2\pi}\int_0^{2\pi} e^{ix\sin\theta}\,d\theta
 \int_0^{2\pi} e^{ix\sin\theta}\,d\theta = \int_0^\pi \left(e^{ix\sin\theta} + e^{-ix\sin\theta}\right)d\theta
 \]</span></p>
 <p>болохыг харуулаад, дараа нь Эйлерийн томьёог ашигла.)</p>
-<p><strong>26.</strong> <strong>Тэгүүдийн сүлжилдээ.</strong> <a href="#e8-5-22">(22)</a> ба <a href="#e8-5-23">(23)</a> тэгшитгэл болон Роллийн теоремыг ашиглан <span class="math inline">\(J_n(x)\)</span>-ийн дараалсан дурын хоёр тэгийн хооронд <span class="math inline">\(J_{n+1}(x)\)</span>-ийн яг нэг тэг байдгийг батал. Компьютер алгебрын системээр (жишээлбэл) <span class="math inline">\(n = 10\)</span> үед энэ баримтыг харуулсан зураг байгуул.</p>
+<p><strong>26.</strong> <strong>Тэгүүдийн сүлжилдээ.</strong> <a href="#e8-5-22">(22)</a> ба <a href="#e8-5-23">(23)</a> тэгшитгэл болон Роллийн теоремыг ашиглан <span class="math inline">\(J_n(x)\)</span>-ийн дараалсан дурын хоёр тэгийн хооронд <span class="math inline">\(J_{n+1}(x)\)</span>-ийн яг нэг тэг байдгийг батал. Компьютер алгебрын системээр (жишээлбэл) <span class="math inline">\(n = 10\)</span> үед энэ баримтыг харуулсан зураг байгуул. <a href="./ans-8.html#h8-5-26" class="ans-btn">Хариу</a></p>
 <p><strong>27.</strong> <strong>Бесселийн ба тригонометрийн функцүүд.</strong> <strong>(a)</strong> <span class="math inline">\(p\)</span> эрэмбийн Бесселийн</p>
 <p><span class="math display">\[
 x^2y'' + xy' + (x^2 - p^2)y = 0
@@ -1472,20 +1477,32 @@ Y_0(x) \approx \sqrt{\frac{2}{\pi x}}\sin\left(x - \tfrac{1}{4}\pi\right).
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 567-р хуудасны (18) тэгшитгэлийн хүртвэрт <span class="math inline">\(x^{2m+1}\)</span>-ийн оронд <span class="math inline">\(2^{2m+1}\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 568-р хуудсанд (13) ба (14)-д харгалзан <span class="math inline">\(p = \frac{1}{2}\)</span> ба <span class="math inline">\(p = -\frac{1}{2}\)</span>-ийг орлуулна гэжээ. (14) нь аль хэдийн <span class="math inline">\(J_{-p}\)</span>-ийн томьёо тул хоёуланд нь <span class="math inline">\(p = \frac{1}{2}\)</span> гэж орлуулна.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 568-р хуудсанд «Жишээ 3» гэж хэвлэжээ; 8.4-р хэсэгт <span class="math inline">\(Y_0(x)\)</span>-ийг Жишээ 4-т гаргасан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 571-р хуудасны (31)-д хаалтны ард <span class="math inline">\(y\)</span> үржигдэхүүнийг орхигдуулжээ. Мөн тэр хуудасны Зураг 8.5.6-гийн муруйг <span class="math inline">\(y = Y_n(x)\)</span> гэж тэмдэглэсэн нь <span class="math inline">\(y = J_n(x)\)</span> байх ёстой (зурагт засав).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 567-р хуудасны (18) тэгшитгэлийн хүртвэрт <span class="math inline">\(x^{2m+1}\)</span>-ийн оронд <span class="math inline">\(2^{2m+1}\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 568-р хуудсанд (13) ба (14)-д харгалзан <span class="math inline">\(p = \frac{1}{2}\)</span> ба <span class="math inline">\(p = -\frac{1}{2}\)</span>-ийг орлуулна гэжээ. (14) нь аль хэдийн <span class="math inline">\(J_{-p}\)</span>-ийн томьёо тул хоёуланд нь <span class="math inline">\(p = \frac{1}{2}\)</span> гэж орлуулна.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Эх номын 568-р хуудсанд «Жишээ 3» гэж хэвлэжээ; 8.4-р хэсэгт <span class="math inline">\(Y_0(x)\)</span>-ийг Жишээ 4-т гаргасан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Эх номын 571-р хуудасны (31)-д хаалтны ард <span class="math inline">\(y\)</span> үржигдэхүүнийг орхигдуулжээ. Мөн тэр хуудасны Зураг 8.5.6-гийн муруйг <span class="math inline">\(y = Y_n(x)\)</span> гэж тэмдэглэсэн нь <span class="math inline">\(y = J_n(x)\)</span> байх ёстой (зурагт засав).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1501,13 +1518,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1519,23 +1565,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1544,8 +1591,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1553,6 +1605,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

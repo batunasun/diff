@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1192,30 +1197,30 @@ f(1) = 1 = \frac{4}{3} + \frac{4}{\pi^2}\sum_{n=1}^\infty\frac{(-1)^n}{n^2}
 <p><a href="./ans-9.html#ans-9-2">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>Бодлого 1–14-т үелэх <span class="math inline">\(f(t)\)</span> функцийн нэг бүтэн үе дэх утгуудыг өгсөн; тасралтын цэг бүр дэх <span class="math inline">\(f(t)\)</span>-ийн утга нь <a href="#e9-2-13">(13)</a> дахь дундаж утгын нөхцөлөөр өгөгдөнө. <span class="math inline">\(f\)</span>-ийн графикийг тоймлон зурж, Фурьегийн цувааг нь ол.</em></p>
-<p><strong>1.</strong> <span class="math inline">\(f(t) = \begin{cases} -2, &amp; -3 &lt; t &lt; 0; \\ 2, &amp; 0 &lt; t &lt; 3 \end{cases}\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -5 &lt; t &lt; 0; \\ 1, &amp; 0 &lt; t &lt; 5 \end{cases}\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(f(t) = \begin{cases} 2, &amp; -2\pi &lt; t &lt; 0; \\ -1, &amp; 0 &lt; t &lt; 2\pi \end{cases}\)</span></p>
-<p><strong>4.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(-2 &lt; t &lt; 2\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(-2\pi &lt; t &lt; 2\pi\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(0 &lt; t &lt; 3\)</span></p>
-<p><strong>7.</strong> <span class="math inline">\(f(t) = |t|\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; 0 &lt; t &lt; 1; \\ 1, &amp; 1 &lt; t &lt; 2; \\ 0, &amp; 2 &lt; t &lt; 3 \end{cases}\)</span></p>
-<p><strong>9.</strong> <span class="math inline">\(f(t) = t^2\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span></p>
-<p><strong>10.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -2 &lt; t &lt; 0; \\ t^2, &amp; 0 &lt; t &lt; 2 \end{cases}\)</span></p>
-<p><strong>11.</strong> <span class="math inline">\(f(t) = \cos\dfrac{\pi t}{2}\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span></p>
-<p><strong>12.</strong> <span class="math inline">\(f(t) = \sin\pi t\)</span>, <span class="math inline">\(0 &lt; t &lt; 1\)</span></p>
-<p><strong>13.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -1 &lt; t &lt; 0; \\ \sin\pi t, &amp; 0 &lt; t &lt; 1 \end{cases}\)</span></p>
-<p><strong>14.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -2\pi &lt; t &lt; 0; \\ \sin t, &amp; 0 &lt; t &lt; 2\pi \end{cases}\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(f(t) = \begin{cases} -2, &amp; -3 &lt; t &lt; 0; \\ 2, &amp; 0 &lt; t &lt; 3 \end{cases}\)</span> <a href="./ans-9.html#h9-2-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -5 &lt; t &lt; 0; \\ 1, &amp; 0 &lt; t &lt; 5 \end{cases}\)</span> <a href="./ans-9.html#h9-2-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(f(t) = \begin{cases} 2, &amp; -2\pi &lt; t &lt; 0; \\ -1, &amp; 0 &lt; t &lt; 2\pi \end{cases}\)</span> <a href="./ans-9.html#h9-2-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(-2 &lt; t &lt; 2\)</span> <a href="./ans-9.html#h9-2-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(-2\pi &lt; t &lt; 2\pi\)</span> <a href="./ans-9.html#h9-2-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(0 &lt; t &lt; 3\)</span> <a href="./ans-9.html#h9-2-6" class="ans-btn">Хариу</a></p>
+<p><strong>7.</strong> <span class="math inline">\(f(t) = |t|\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span> <a href="./ans-9.html#h9-2-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; 0 &lt; t &lt; 1; \\ 1, &amp; 1 &lt; t &lt; 2; \\ 0, &amp; 2 &lt; t &lt; 3 \end{cases}\)</span> <a href="./ans-9.html#h9-2-8" class="ans-btn">Хариу</a></p>
+<p><strong>9.</strong> <span class="math inline">\(f(t) = t^2\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span> <a href="./ans-9.html#h9-2-9" class="ans-btn">Хариу</a></p>
+<p><strong>10.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -2 &lt; t &lt; 0; \\ t^2, &amp; 0 &lt; t &lt; 2 \end{cases}\)</span> <a href="./ans-9.html#h9-2-10" class="ans-btn">Хариу</a></p>
+<p><strong>11.</strong> <span class="math inline">\(f(t) = \cos\dfrac{\pi t}{2}\)</span>, <span class="math inline">\(-1 &lt; t &lt; 1\)</span> <a href="./ans-9.html#h9-2-11" class="ans-btn">Хариу</a></p>
+<p><strong>12.</strong> <span class="math inline">\(f(t) = \sin\pi t\)</span>, <span class="math inline">\(0 &lt; t &lt; 1\)</span> <a href="./ans-9.html#h9-2-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -1 &lt; t &lt; 0; \\ \sin\pi t, &amp; 0 &lt; t &lt; 1 \end{cases}\)</span> <a href="./ans-9.html#h9-2-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(f(t) = \begin{cases} 0, &amp; -2\pi &lt; t &lt; 0; \\ \sin t, &amp; 0 &lt; t &lt; 2\pi \end{cases}\)</span> <a href="./ans-9.html#h9-2-14" class="ans-btn">Хариу</a></p>
 <p><strong>15.</strong> <strong>(a)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(0 &lt; t &lt; 2\pi\)</span> үед <span class="math inline">\(f(t) = t^2\)</span> байх, <span class="math inline">\(2\pi\)</span> үетэй функц гэж үзье.</p>
 <p><span class="math display">\[
 f(t) = \frac{4\pi^2}{3} + 4\sum_{n=1}^\infty\frac{\cos nt}{n^2} - 4\pi\sum_{n=1}^\infty\frac{\sin nt}{n}
 \]</span></p>
-<p>болохыг харуулж, <span class="math inline">\(f\)</span>-ийн графикийг тасралтын цэг бүр дэх утгыг нь заан тоймлон зур. <strong>(b)</strong> (a) хэсгийн Фурьегийн цуваанаас <a href="#e9-2-16">(16)</a> ба <a href="#e9-2-17">(17)</a> тэгшитгэлийн цувааны нийлбэрүүдийг гарга.</p>
+<p>болохыг харуулж, <span class="math inline">\(f\)</span>-ийн графикийг тасралтын цэг бүр дэх утгыг нь заан тоймлон зур. <strong>(b)</strong> (a) хэсгийн Фурьегийн цуваанаас <a href="#e9-2-16">(16)</a> ба <a href="#e9-2-17">(17)</a> тэгшитгэлийн цувааны нийлбэрүүдийг гарга. <a href="./ans-9.html#h9-2-15" class="ans-btn">Хариу</a></p>
 <p><strong>16.</strong> <strong>(a)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(-1 &lt; t &lt; 0\)</span> бол <span class="math inline">\(f(t) = 0\)</span>, <span class="math inline">\(0 &lt; t &lt; 1\)</span> бол <span class="math inline">\(f(t) = t\)</span> байх, 2 үетэй функц гэж үзье.</p>
 <p><span class="math display">\[
 f(t) = \frac{1}{4} - \frac{2}{\pi^2}\sum_{n \text{ сондгой}}\frac{\cos n\pi t}{n^2} + \frac{1}{\pi}\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin n\pi t}{n}
 \]</span></p>
-<p>болохыг харуулж, <span class="math inline">\(f\)</span>-ийн графикийг тасралтын цэг бүр дэх утгыг нь заан тоймлон зур. <strong>(b)</strong> (a) хэсгийн Фурьегийн цуваанаас <a href="#e9-2-18">(18)</a> тэгшитгэлийн цувааны нийлбэрийг гарга.</p>
+<p>болохыг харуулж, <span class="math inline">\(f\)</span>-ийн графикийг тасралтын цэг бүр дэх утгыг нь заан тоймлон зур. <strong>(b)</strong> (a) хэсгийн Фурьегийн цуваанаас <a href="#e9-2-18">(18)</a> тэгшитгэлийн цувааны нийлбэрийг гарга. <a href="./ans-9.html#h9-2-16" class="ans-btn">Хариу</a></p>
 <p><strong>17.</strong> <strong>(a)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(0 &lt; t &lt; 2\)</span> үед <span class="math inline">\(f(t) = t\)</span> байх, 2 үетэй функц гэж үзье.</p>
 <p><span class="math display">\[
 f(t) = 1 - \frac{2}{\pi}\sum_{n=1}^\infty\frac{\sin n\pi t}{n}
@@ -1224,12 +1229,12 @@ f(t) = 1 - \frac{2}{\pi}\sum_{n=1}^\infty\frac{\sin n\pi t}{n}
 <p><span class="math display">\[
 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots = \frac{\pi}{4}
 \]</span></p>
-<p>гарга.</p>
+<p>гарга. <a href="./ans-9.html#h9-2-17" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 18–21-д жагсаасан Фурьегийн цуваануудыг гаргаж, цуваа тус бүрийн нийлэх <span class="math inline">\(2\pi\)</span> үетэй функцийн графикийг зур.</em></p>
-<p><strong>18.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{\sin nt}{n} = \frac{\pi - t}{2} \quad (0 &lt; t &lt; 2\pi)\)</span></p>
-<p><strong>19.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nt}{n} = \frac{t}{2} \quad (-\pi &lt; t &lt; \pi)\)</span></p>
-<p><strong>20.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{\cos nt}{n^2} = \frac{3t^2 - 6\pi t + 2\pi^2}{12} \quad (0 &lt; t &lt; 2\pi)\)</span></p>
-<p><strong>21.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}\cos nt}{n^2} = \frac{\pi^2 - 3t^2}{12} \quad (-\pi &lt; t &lt; \pi)\)</span></p>
+<p><strong>18.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{\sin nt}{n} = \frac{\pi - t}{2} \quad (0 &lt; t &lt; 2\pi)\)</span> <a href="./ans-9.html#h9-2-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nt}{n} = \frac{t}{2} \quad (-\pi &lt; t &lt; \pi)\)</span> <a href="./ans-9.html#h9-2-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{\cos nt}{n^2} = \frac{3t^2 - 6\pi t + 2\pi^2}{12} \quad (0 &lt; t &lt; 2\pi)\)</span> <a href="./ans-9.html#h9-2-20" class="ans-btn">Хариу</a></p>
+<p><strong>21.</strong> <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}\cos nt}{n^2} = \frac{\pi^2 - 3t^2}{12} \quad (-\pi &lt; t &lt; \pi)\)</span> <a href="./ans-9.html#h9-2-21" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 22–25 нь <a href="#e9-2-16">(16)</a>–<a href="#e9-2-18">(18)</a> нийлбэрүүдийг өргөтгөнө.</em></p>
 <p><strong>22.</strong> <span class="math inline">\(p(t)\)</span> нь <span class="math inline">\(n\)</span> зэргийн олон гишүүнт гэж үзье. Давтан хэсэгчлэн интегралчилж</p>
 <p><span class="math display">\[
@@ -1257,7 +1262,7 @@ f(t) = 1 - \frac{2}{\pi}\sum_{n=1}^\infty\frac{\sin n\pi t}{n}
 <p><span class="math display">\[
 \sum_{n \text{ сондгой}}\frac{1}{n^4} = \frac{\pi^4}{96}
 \]</span></p>
-<p>нийлбэрүүдийг гарга.</p>
+<p>нийлбэрүүдийг гарга. <a href="./ans-9.html#h9-2-24" class="ans-btn">Хариу</a></p>
 <p><strong>25.</strong> <strong>(a)</strong> <span class="math inline">\(-\pi &lt; t &lt; \pi\)</span> бол <span class="math inline">\(f(t) = t^3\)</span> байх, <span class="math inline">\(2\pi\)</span> үетэй <span class="math inline">\(f\)</span> функцийн Фурьегийн цувааг ол. <strong>(b)</strong> (a) хэсгийн цувааг ашиглан</p>
 <p><span class="math display">\[
 1 - \frac{1}{3^3} + \frac{1}{5^3} - \frac{1}{7^3} + \cdots = \frac{\pi^3}{32}
@@ -1266,7 +1271,7 @@ f(t) = 1 - \frac{2}{\pi}\sum_{n=1}^\infty\frac{\sin n\pi t}{n}
 <p><span class="math display">\[
 \sum_{n=1}^\infty\frac{1}{n^3} = 1 + \frac{1}{2^3} + \frac{1}{3^3} + \frac{1}{4^3} + \cdots
 \]</span></p>
-<p>цувааг бодохыг <em>оролд</em>. Оролдлого тань амжилттай болов уу? Тайлбарла. <em>Тайлбар:</em> Хэрэв та энэ урвуу куб цувааны нийлбэрийг танил тоонуудаар, жишээлбэл <a href="#e9-2-16">(16)</a> дахь Эйлерийн нийлбэртэй төстэйгөөр <span class="math inline">\(\pi^3\)</span>-ийн рационал үржвэрээр илэрхийлж чадвал агуу алдар хүндэд хүрнэ;<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> учир нь Эйлерээс хойшхи хоёр зуунд олон хүн оролдоод бүтээгээгүй. Үнэндээ урвуу куб цувааны нийлбэр (эртнээс таамаглаж байсанчлан) иррационал тоо болохыг 1979 онд л баталсан.</p>
+<p>цувааг бодохыг <em>оролд</em>. Оролдлого тань амжилттай болов уу? Тайлбарла. <em>Тайлбар:</em> Хэрэв та энэ урвуу куб цувааны нийлбэрийг танил тоонуудаар, жишээлбэл <a href="#e9-2-16">(16)</a> дахь Эйлерийн нийлбэртэй төстэйгөөр <span class="math inline">\(\pi^3\)</span>-ийн рационал үржвэрээр илэрхийлж чадвал агуу алдар хүндэд хүрнэ;<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> учир нь Эйлерээс хойшхи хоёр зуунд олон хүн оролдоод бүтээгээгүй. Үнэндээ урвуу куб цувааны нийлбэр (эртнээс таамаглаж байсанчлан) иррационал тоо болохыг 1979 онд л баталсан. <a href="./ans-9.html#h9-2-25" class="ans-btn">Хариу</a></p>
 </section>
 <section id="s9-2-app" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="s9-2-app">9.2 Хэрэглээ. Фурьегийн коэффициентийг компьютер алгебраар бодох нь</h2>
@@ -1321,20 +1326,32 @@ Plot[fourierSum, {t, -2*Pi, 4*Pi}]</code></pre>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 590-р хуудсанд цувааны сүүлийн гишүүнд <span class="math inline">\(\sin\)</span> орхигдож, <span class="math inline">\(b_n\frac{n\pi t}{L}\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 592-р хуудсанд <span class="math inline">\(b_n\)</span>-ийн хоёр дахь мөр <span class="math inline">\(=\)</span> тэмдгийн оронд <span class="math inline">\(+\)</span> тэмдгээр эхэлжээ.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 593-р хуудсанд «<span class="math inline">\(n\)</span> тэгш бүхэл тоо бол» гэж хэвлэжээ; <span class="math inline">\(n\)</span> нь нийлбэрийн индекс тул «<span class="math inline">\(t\)</span> тэгш бүхэл тоо бол» байх ёстой.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 596-р хуудсанд «(a) хэсэг дэх Эйлерийн нийлбэр» гэжээ; энэ бодлогын (a) хэсэгт ийм нийлбэр байхгүй тул <a href="#e9-2-16">(16)</a> тэгшитгэл рүү заав.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 590-р хуудсанд цувааны сүүлийн гишүүнд <span class="math inline">\(\sin\)</span> орхигдож, <span class="math inline">\(b_n\frac{n\pi t}{L}\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 592-р хуудсанд <span class="math inline">\(b_n\)</span>-ийн хоёр дахь мөр <span class="math inline">\(=\)</span> тэмдгийн оронд <span class="math inline">\(+\)</span> тэмдгээр эхэлжээ.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Эх номын 593-р хуудсанд «<span class="math inline">\(n\)</span> тэгш бүхэл тоо бол» гэж хэвлэжээ; <span class="math inline">\(n\)</span> нь нийлбэрийн индекс тул «<span class="math inline">\(t\)</span> тэгш бүхэл тоо бол» байх ёстой.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Эх номын 596-р хуудсанд «(a) хэсэг дэх Эйлерийн нийлбэр» гэжээ; энэ бодлогын (a) хэсэгт ийм нийлбэр байхгүй тул <a href="#e9-2-16">(16)</a> тэгшитгэл рүү заав.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1350,13 +1367,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1368,23 +1414,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1393,8 +1440,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1402,6 +1454,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

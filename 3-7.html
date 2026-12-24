@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1282,15 +1287,15 @@ LI' + RI = E(t)
 <p><img src="images/fig-3-7-7.png" class="img-fluid"></p>
 <p><strong>Зураг 3.7.7.</strong> Бодлого 1–6-гийн хэлхээ.</p>
 </div>
-<p><strong>1.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(R = 25\)</span> Ω, ЦХХ-ний <span class="math inline">\(E\)</span> үүсгүүр нь хэлхээнд 100 В өгөх батарей гэж үз. Мөн сэлгүүр 1-р байрлалд удаан хугацаанд байсан тул хэлхээнд тогтворжсон 4 А гүйдэл гүйж байна гэж үз. <span class="math inline">\(t = 0\)</span> хугацаанд сэлгүүрийг 2-р байрлалд шилжүүлэх тул <span class="math inline">\(I(0) = 4\)</span>, <span class="math inline">\(t \geqq 0\)</span> үед <span class="math inline">\(E = 0\)</span>. <span class="math inline">\(I(t)\)</span>-г ол.</p>
-<p><strong>2.</strong> Бодлого 1-ийн мөн хэлхээнд сэлгүүр эхэндээ 2-р байрлалд байсан ч <span class="math inline">\(t = 0\)</span> хугацаанд 1-р байрлалд шилжсэн, иймд <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(t \geqq 0\)</span> үед <span class="math inline">\(E = 100\)</span> гэж үз. <span class="math inline">\(I(t)\)</span>-г олж, <span class="math inline">\(t \to +\infty\)</span> үед <span class="math inline">\(I(t) \to 4\)</span> болохыг харуул.</p>
-<p><strong>3.</strong> <strong>Хувьсах гүйдэл.</strong> Бодлого 2-ын батарейг <span class="math inline">\(E(t) = 100\cos 60t\)</span> вольт хүчдэл өгөх хувьсах гүйдлийн генератороор сольсон гэж үз. Бусад бүхэн хэвээр бол одоо <span class="math inline">\(I(t)\)</span>-г ол.</p>
-<p><strong>4.</strong> <strong>Хамгийн их гүйдэл.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд сэлгүүр 1-р байрлалд, <span class="math inline">\(L = 2\)</span>, <span class="math inline">\(R = 40\)</span>, <span class="math inline">\(E(t) = 100e^{-10t}\)</span>, <span class="math inline">\(I(0) = 0\)</span> гэж үз. <span class="math inline">\(t \geqq 0\)</span> үеийн хэлхээн дэх хамгийн их гүйдлийг ол.</p>
-<p><strong>5.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд сэлгүүр 1-р байрлалд, <span class="math inline">\(E(t) = 100e^{-10t}\cos 60t\)</span>, <span class="math inline">\(R = 20\)</span>, <span class="math inline">\(L = 2\)</span>, <span class="math inline">\(I(0) = 0\)</span> гэж үз. <span class="math inline">\(I(t)\)</span>-г ол.</p>
+<p><strong>1.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(R = 25\)</span> Ω, ЦХХ-ний <span class="math inline">\(E\)</span> үүсгүүр нь хэлхээнд 100 В өгөх батарей гэж үз. Мөн сэлгүүр 1-р байрлалд удаан хугацаанд байсан тул хэлхээнд тогтворжсон 4 А гүйдэл гүйж байна гэж үз. <span class="math inline">\(t = 0\)</span> хугацаанд сэлгүүрийг 2-р байрлалд шилжүүлэх тул <span class="math inline">\(I(0) = 4\)</span>, <span class="math inline">\(t \geqq 0\)</span> үед <span class="math inline">\(E = 0\)</span>. <span class="math inline">\(I(t)\)</span>-г ол. <a href="./ans-3.html#h3-7-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> Бодлого 1-ийн мөн хэлхээнд сэлгүүр эхэндээ 2-р байрлалд байсан ч <span class="math inline">\(t = 0\)</span> хугацаанд 1-р байрлалд шилжсэн, иймд <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(t \geqq 0\)</span> үед <span class="math inline">\(E = 100\)</span> гэж үз. <span class="math inline">\(I(t)\)</span>-г олж, <span class="math inline">\(t \to +\infty\)</span> үед <span class="math inline">\(I(t) \to 4\)</span> болохыг харуул. <a href="./ans-3.html#h3-7-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <strong>Хувьсах гүйдэл.</strong> Бодлого 2-ын батарейг <span class="math inline">\(E(t) = 100\cos 60t\)</span> вольт хүчдэл өгөх хувьсах гүйдлийн генератороор сольсон гэж үз. Бусад бүхэн хэвээр бол одоо <span class="math inline">\(I(t)\)</span>-г ол. <a href="./ans-3.html#h3-7-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <strong>Хамгийн их гүйдэл.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд сэлгүүр 1-р байрлалд, <span class="math inline">\(L = 2\)</span>, <span class="math inline">\(R = 40\)</span>, <span class="math inline">\(E(t) = 100e^{-10t}\)</span>, <span class="math inline">\(I(0) = 0\)</span> гэж үз. <span class="math inline">\(t \geqq 0\)</span> үеийн хэлхээн дэх хамгийн их гүйдлийг ол. <a href="./ans-3.html#h3-7-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд сэлгүүр 1-р байрлалд, <span class="math inline">\(E(t) = 100e^{-10t}\cos 60t\)</span>, <span class="math inline">\(R = 20\)</span>, <span class="math inline">\(L = 2\)</span>, <span class="math inline">\(I(0) = 0\)</span> гэж үз. <span class="math inline">\(I(t)\)</span>-г ол. <a href="./ans-3.html#h3-7-5" class="ans-btn">Хариу</a></p>
 <p><strong>6.</strong> <strong>Тогтворжсон гүйдэл.</strong> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд сэлгүүр 1-р байрлалд, <span class="math inline">\(L = 1\)</span>, <span class="math inline">\(R = 10\)</span>, <span class="math inline">\(E(t) = 30\cos 60t + 40\sin 60t\)</span> гэж ав.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(I_{\text{sp}}(t) = A\cos 60t + B\sin 60t\)</span> гэж орлуулаад, <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span>-г тодорхойлж хэлхээн дэх тогтворжсон <span class="math inline">\(I_{\text{sp}}\)</span> гүйдлийг ол.</li>
-<li><strong>(b)</strong> Шийдийг <span class="math inline">\(I_{\text{sp}}(t) = C\cos(\omega t - \alpha)\)</span> хэлбэрт бич.</li>
+<li><strong>(b)</strong> Шийдийг <span class="math inline">\(I_{\text{sp}}(t) = C\cos(\omega t - \alpha)\)</span> хэлбэрт бич. <a href="./ans-3.html#h3-7-6" class="ans-btn">Хариу</a></li>
 </ul>
 </section>
 <section id="rc-хэлхээ" class="level3 unnumbered">
@@ -1309,18 +1314,18 @@ R\frac{dQ}{dt} + \frac{1}{C}Q = E(t)
 <li><strong>(a)</strong> <span class="math inline">\(E(t) \equiv E_0\)</span> (батарейн өгөх тогтмол хүчдэл) бөгөөд унтраалгыг <span class="math inline">\(t = 0\)</span> хугацаанд залгасан, иймд <span class="math inline">\(Q(0) = 0\)</span> бол <em>RC</em> хэлхээн дэх <span class="math inline">\(Q(t)\)</span> цэнэг ба <span class="math inline">\(I(t)\)</span> гүйдлийг ол.</li>
 <li><strong>(b)</strong> <span class="math display">\[
 \lim_{t \to +\infty} Q(t) = E_0C \quad \text{ба} \quad \lim_{t \to +\infty} I(t) = 0
-\]</span> болохыг харуул.</li>
+\]</span> болохыг харуул. <a href="./ans-3.html#h3-7-7" class="ans-btn">Хариу</a></li>
 </ul>
 <p><em>Дараах хоёр бодлогод тооны машин хэрэг болно.</em></p>
 <p><strong>8.</strong> <a href="#f3-7-8">Зураг 3.7.8</a>-ын хэлхээнд <span class="math inline">\(R = 10\)</span>, <span class="math inline">\(C = 0.02\)</span>, <span class="math inline">\(Q(0) = 0\)</span>, <span class="math inline">\(E(t) = 100e^{-5t}\)</span> (вольт) гэж үз.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(Q(t)\)</span> ба <span class="math inline">\(I(t)\)</span>-г ол.</li>
-<li><strong>(b)</strong> <span class="math inline">\(t \geqq 0\)</span> үед конденсатор дээрх хамгийн их цэнэг хэд вэ, хэзээ үүсэх вэ?</li>
+<li><strong>(b)</strong> <span class="math inline">\(t \geqq 0\)</span> үед конденсатор дээрх хамгийн их цэнэг хэд вэ, хэзээ үүсэх вэ? <a href="./ans-3.html#h3-7-8" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>9.</strong> <a href="#f3-7-8">Зураг 3.7.8</a>-ын хэлхээнд <span class="math inline">\(R = 200\)</span>, <span class="math inline">\(C = 2.5 \times 10^{-4}\)</span>, <span class="math inline">\(Q(0) = 0\)</span>, <span class="math inline">\(E(t) = 100\cos 120t\)</span> гэж үз.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(Q(t)\)</span> ба <span class="math inline">\(I(t)\)</span>-г ол.</li>
-<li><strong>(b)</strong> Тогтворжсон гүйдлийн далайц хэд вэ?</li>
+<li><strong>(b)</strong> Тогтворжсон гүйдлийн далайц хэд вэ? <a href="./ans-3.html#h3-7-9" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>10.</strong> <span class="math inline">\(t = 0\)</span> хугацаанд (унтраалга залгаастай) <a href="#f3-7-8">Зураг 3.7.8</a>-ын <em>RC</em> хэлхээнд <span class="math inline">\(E(t) = E_0\cos\omega t\)</span> хүчдэлтэй ЦХХ өгсөн бөгөөд <span class="math inline">\(Q(0) = 0\)</span>. Дифференциал тэгшитгэлд <span class="math inline">\(Q_{\text{sp}}(t) = A\cos\omega t + B\sin\omega t\)</span> гэж орлуулж, конденсатор дээрх тогтворжсон үелэх цэнэг нь</p>
 <p><span class="math display">\[
@@ -1335,20 +1340,20 @@ Q_{\text{sp}}(t) = \frac{E_0C}{\sqrt{1 + \omega^2R^2C^2}}\cos(\omega t - \beta)
 I_{\text{sp}}(t) = A\cos\omega t + B\sin\omega t
 \]</span></p>
 <p><em>гэж <a href="#e3-7-4">(4)</a>-т <span class="math inline">\(\omega\)</span>-ийн зохих утгаар орлуулж, тогтворжсон үелэх гүйдлийг <span class="math inline">\(I_{\text{sp}}(t) = I_0\sin(\omega t - \delta)\)</span> хэлбэрээр ол.</em></p>
-<p><strong>11.</strong> <span class="math inline">\(R = 30\)</span> Ω, <span class="math inline">\(L = 10\)</span> Гн, <span class="math inline">\(C = 0.02\)</span> Ф; <span class="math inline">\(E(t) = 50\sin 2t\)</span> В</p>
-<p><strong>12.</strong> <span class="math inline">\(R = 200\)</span> Ω, <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(C = 0.001\)</span> Ф; <span class="math inline">\(E(t) = 100\sin 10t\)</span> В</p>
-<p><strong>13.</strong> <span class="math inline">\(R = 20\)</span> Ω, <span class="math inline">\(L = 10\)</span> Гн, <span class="math inline">\(C = 0.01\)</span> Ф; <span class="math inline">\(E(t) = 200\cos 5t\)</span> В</p>
-<p><strong>14.</strong> <span class="math inline">\(R = 50\)</span> Ω, <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(C = 0.005\)</span> Ф; <span class="math inline">\(E(t) = 300\cos 100t + 400\sin 100t\)</span> В</p>
-<p><strong>15.</strong> <span class="math inline">\(R = 100\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 5 \times 10^{-6}\)</span> Ф; <span class="math inline">\(E(t) = 110\sin 60\pi t\)</span> В</p>
-<p><strong>16.</strong> <span class="math inline">\(R = 25\)</span> Ω, <span class="math inline">\(L = 0.2\)</span> Гн, <span class="math inline">\(C = 5 \times 10^{-4}\)</span> Ф; <span class="math inline">\(E(t) = 120\cos 377t\)</span> В</p>
+<p><strong>11.</strong> <span class="math inline">\(R = 30\)</span> Ω, <span class="math inline">\(L = 10\)</span> Гн, <span class="math inline">\(C = 0.02\)</span> Ф; <span class="math inline">\(E(t) = 50\sin 2t\)</span> В <a href="./ans-3.html#h3-7-11" class="ans-btn">Хариу</a></p>
+<p><strong>12.</strong> <span class="math inline">\(R = 200\)</span> Ω, <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(C = 0.001\)</span> Ф; <span class="math inline">\(E(t) = 100\sin 10t\)</span> В <a href="./ans-3.html#h3-7-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(R = 20\)</span> Ω, <span class="math inline">\(L = 10\)</span> Гн, <span class="math inline">\(C = 0.01\)</span> Ф; <span class="math inline">\(E(t) = 200\cos 5t\)</span> В <a href="./ans-3.html#h3-7-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(R = 50\)</span> Ω, <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(C = 0.005\)</span> Ф; <span class="math inline">\(E(t) = 300\cos 100t + 400\sin 100t\)</span> В <a href="./ans-3.html#h3-7-14" class="ans-btn">Хариу</a></p>
+<p><strong>15.</strong> <span class="math inline">\(R = 100\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 5 \times 10^{-6}\)</span> Ф; <span class="math inline">\(E(t) = 110\sin 60\pi t\)</span> В <a href="./ans-3.html#h3-7-15" class="ans-btn">Хариу</a></p>
+<p><strong>16.</strong> <span class="math inline">\(R = 25\)</span> Ω, <span class="math inline">\(L = 0.2\)</span> Гн, <span class="math inline">\(C = 5 \times 10^{-4}\)</span> Ф; <span class="math inline">\(E(t) = 120\cos 377t\)</span> В <a href="./ans-3.html#h3-7-16" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 17–22-т тооны машин хэрэг болно. Эдгээрт оролтын <span class="math inline">\(E(t)\)</span> хүчдэлтэй RLC хэлхээг тодорхойлов. Өгөгдсөн анхны гүйдэл (ампераар) ба конденсатор дээрх цэнэгийг (кулоноор) ашиглан <span class="math inline">\(I(t)\)</span> гүйдлийг ол.</em></p>
-<p><strong>17.</strong> <span class="math inline">\(R = 16\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.02\)</span> Ф; <span class="math inline">\(E(t) = 100\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 5\)</span></p>
-<p><strong>18.</strong> <span class="math inline">\(R = 60\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.0025\)</span> Ф; <span class="math inline">\(E(t) = 100e^{-t}\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span></p>
-<p><strong>19.</strong> <span class="math inline">\(R = 60\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.0025\)</span> Ф; <span class="math inline">\(E(t) = 100e^{-10t}\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 1\)</span></p>
+<p><strong>17.</strong> <span class="math inline">\(R = 16\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.02\)</span> Ф; <span class="math inline">\(E(t) = 100\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 5\)</span> <a href="./ans-3.html#h3-7-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <span class="math inline">\(R = 60\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.0025\)</span> Ф; <span class="math inline">\(E(t) = 100e^{-t}\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span> <a href="./ans-3.html#h3-7-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> <span class="math inline">\(R = 60\)</span> Ω, <span class="math inline">\(L = 2\)</span> Гн, <span class="math inline">\(C = 0.0025\)</span> Ф; <span class="math inline">\(E(t) = 100e^{-10t}\)</span> В; <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 1\)</span> <a href="./ans-3.html#h3-7-19" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 20–22 тус бүрд тогтворжсон үелэх <span class="math inline">\(I_{\text{sp}}(t)\)</span> гүйдэл ба нийт <span class="math inline">\(I(t) = I_{\text{sp}}(t) + I_{\text{tr}}(t)\)</span> гүйдлийг хоёуланг нь зур.</em></p>
-<p><strong>20.</strong> Бодлого 11-ийн хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span></p>
-<p><strong>21.</strong> Бодлого 13-ын хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 3\)</span></p>
-<p><strong>22.</strong> Бодлого 15-ын хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span></p>
+<p><strong>20.</strong> Бодлого 11-ийн хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span> <a href="./ans-3.html#h3-7-20" class="ans-btn">Хариу</a></p>
+<p><strong>21.</strong> Бодлого 13-ын хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 3\)</span> <a href="./ans-3.html#h3-7-21" class="ans-btn">Хариу</a></p>
+<p><strong>22.</strong> Бодлого 15-ын хэлхээ ба оролтын хүчдэл, <span class="math inline">\(I(0) = 0\)</span>, <span class="math inline">\(Q(0) = 0\)</span> <a href="./ans-3.html#h3-7-22" class="ans-btn">Хариу</a></p>
 <p><strong>23.</strong> <strong><em>LC</em> хэлхээ.</strong> <em>LC</em> хэлхээг, өөрөөр хэлбэл <span class="math inline">\(R = 0\)</span> байх <em>RLC</em> хэлхээг оролтын <span class="math inline">\(E(t) = E_0\sin\omega t\)</span> хүчдэлтэй авч үзье. Тодорхой резонансын давтамжид гүйдлийн хязгааргүй өсөх хэлбэлзэл үүсэхийг харуул; энэ давтамжийг <span class="math inline">\(L\)</span> ба <span class="math inline">\(C\)</span>-ээр илэрхийл.</p>
 <p><strong>24.</strong> Бичвэрт <span class="math inline">\(R\)</span>, <span class="math inline">\(L\)</span>, <span class="math inline">\(C\)</span> эерэг бол <span class="math inline">\(LI'' + RI' + I/C = 0\)</span>-ийн дурын шийд шилжилтийн шийд, өөрөөр хэлбэл <span class="math inline">\(t \to +\infty\)</span> үед тэг рүү тэмүүлнэ гэж өгүүлсэн. Үүнийг батал.</p>
 <p><strong>25.</strong> <a href="#e3-7-6">(6)</a>-гийн тогтворжсон үелэх шийдийн <span class="math inline">\(I_0\)</span> далайц <span class="math inline">\(\omega = 1/\sqrt{LC}\)</span> давтамжид максимум болохыг батал.</p>
@@ -1359,11 +1364,23 @@ I_{\text{sp}}(t) = A\cos\omega t + B\sin\omega t
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1379,13 +1396,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1397,23 +1443,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1422,8 +1469,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1431,6 +1483,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1523,39 +1528,39 @@ x_1'(t) &amp;= x_2'(t) = v_0e^{-2t}.
 <p><a href="./ans-5.html#ans-5-5">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>Бодлого 1–22-ын системүүдийн ерөнхий шийдийг ол. Бодлого 1–6-д компьютерийн систем эсвэл график тооны машин ашиглан өгөгдсөн системийн чиглэлийн орон ба ердийн шийдийн муруйнуудыг байгуул.</em> Тооны машин хэрэг болно.</p>
-<p><strong>1.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}-2 &amp; 1 \\ -1 &amp; -4\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}3 &amp; -1 \\ 1 &amp; 1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}1 &amp; -2 \\ 2 &amp; 5\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>4.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}3 &amp; -1 \\ 1 &amp; 5\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}7 &amp; 1 \\ -4 &amp; 3\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}1 &amp; -4 \\ 4 &amp; 9\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>7.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}2 &amp; 0 &amp; 0 \\ -7 &amp; 9 &amp; 7 \\ 0 &amp; 0 &amp; 2\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}25 &amp; 12 &amp; 0 \\ -18 &amp; -5 &amp; 0 \\ 6 &amp; 6 &amp; 13\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>9.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-19 &amp; 12 &amp; 84 \\ 0 &amp; 5 &amp; 0 \\ -8 &amp; 4 &amp; 33\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>10.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-13 &amp; 40 &amp; -48 \\ -8 &amp; 23 &amp; -24 \\ 0 &amp; 0 &amp; 3\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>11.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-3 &amp; 0 &amp; -4 \\ -1 &amp; -1 &amp; -1 \\ 1 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>12.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-1 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 1 \\ 1 &amp; -1 &amp; -1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>13.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -4 \\ 0 &amp; 1 &amp; -3\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>14.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}0 &amp; 0 &amp; 1 \\ -5 &amp; -1 &amp; -5 \\ 4 &amp; 1 &amp; -2\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>15.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-2 &amp; -9 &amp; 0 \\ 1 &amp; 4 &amp; 0 \\ 1 &amp; 3 &amp; 1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>16.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ -2 &amp; -2 &amp; -3 \\ 2 &amp; 3 &amp; 4\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>17.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ 18 &amp; 7 &amp; 4 \\ -27 &amp; -9 &amp; -5\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>18.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 1 \\ -2 &amp; -4 &amp; -1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>19.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}1 &amp; -4 &amp; 0 &amp; -2 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 6 &amp; -12 &amp; -1 &amp; -6 \\ 0 &amp; -4 &amp; 0 &amp; -1\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>20.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}2 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 2\end{array}\right]\mathbf{x}\)</span></p>
-<p><strong>21.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}-1 &amp; -4 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 0 &amp; 0 \\ 1 &amp; 2 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}-2 &amp; 1 \\ -1 &amp; -4\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}3 &amp; -1 \\ 1 &amp; 1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}1 &amp; -2 \\ 2 &amp; 5\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}3 &amp; -1 \\ 1 &amp; 5\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}7 &amp; 1 \\ -4 &amp; 3\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rr}1 &amp; -4 \\ 4 &amp; 9\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-6" class="ans-btn">Хариу</a></p>
+<p><strong>7.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}2 &amp; 0 &amp; 0 \\ -7 &amp; 9 &amp; 7 \\ 0 &amp; 0 &amp; 2\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}25 &amp; 12 &amp; 0 \\ -18 &amp; -5 &amp; 0 \\ 6 &amp; 6 &amp; 13\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-8" class="ans-btn">Хариу</a></p>
+<p><strong>9.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-19 &amp; 12 &amp; 84 \\ 0 &amp; 5 &amp; 0 \\ -8 &amp; 4 &amp; 33\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-9" class="ans-btn">Хариу</a></p>
+<p><strong>10.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-13 &amp; 40 &amp; -48 \\ -8 &amp; 23 &amp; -24 \\ 0 &amp; 0 &amp; 3\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-10" class="ans-btn">Хариу</a></p>
+<p><strong>11.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-3 &amp; 0 &amp; -4 \\ -1 &amp; -1 &amp; -1 \\ 1 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-11" class="ans-btn">Хариу</a></p>
+<p><strong>12.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-1 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 1 \\ 1 &amp; -1 &amp; -1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -4 \\ 0 &amp; 1 &amp; -3\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}0 &amp; 0 &amp; 1 \\ -5 &amp; -1 &amp; -5 \\ 4 &amp; 1 &amp; -2\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-14" class="ans-btn">Хариу</a></p>
+<p><strong>15.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-2 &amp; -9 &amp; 0 \\ 1 &amp; 4 &amp; 0 \\ 1 &amp; 3 &amp; 1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-15" class="ans-btn">Хариу</a></p>
+<p><strong>16.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ -2 &amp; -2 &amp; -3 \\ 2 &amp; 3 &amp; 4\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-16" class="ans-btn">Хариу</a></p>
+<p><strong>17.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ 18 &amp; 7 &amp; 4 \\ -27 &amp; -9 &amp; -5\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}1 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 1 \\ -2 &amp; -4 &amp; -1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}1 &amp; -4 &amp; 0 &amp; -2 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 6 &amp; -12 &amp; -1 &amp; -6 \\ 0 &amp; -4 &amp; 0 &amp; -1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}2 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 2\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-20" class="ans-btn">Хариу</a></p>
+<p><strong>21.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}-1 &amp; -4 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 0 &amp; 0 \\ 1 &amp; 2 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 1\end{array}\right]\mathbf{x}\)</span> <a href="./ans-5.html#h5-5-21" class="ans-btn">Хариу</a></p>
 <p><strong>22.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}1 &amp; 3 &amp; 7 &amp; 0 \\ 0 &amp; -1 &amp; -4 &amp; 0 \\ 0 &amp; 1 &amp; 3 &amp; 0 \\ 0 &amp; -6 &amp; -14 &amp; 1\end{array}\right]\mathbf{x}\)</span></p>
-<p><em>Бодлого 23–32-т <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матрицын хувийн утгууд өгөгдсөн. Заасан <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн ерөнхий шийдийг ол. Ялангуяа Бодлого 29–32-т (энэ хэсгийн хэрэглээний материалын адил) компьютерийн алгебрын систем ашиглах нь тустай байж болно.</em> Тооны машин хэрэг болно.</p>
-<p><strong>23.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}39 &amp; 8 &amp; -16 \\ -36 &amp; -5 &amp; 16 \\ 72 &amp; 16 &amp; -29\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, 3, 3\)</span></p>
-<p><strong>24.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}28 &amp; 50 &amp; 100 \\ 15 &amp; 33 &amp; 60 \\ -15 &amp; -30 &amp; -57\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -2, 3, 3\)</span></p>
-<p><strong>25.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-2 &amp; 17 &amp; 4 \\ -1 &amp; 6 &amp; 1 \\ 0 &amp; 1 &amp; 2\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span></p>
-<p><strong>26.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}5 &amp; -1 &amp; 1 \\ 1 &amp; 3 &amp; 0 \\ -3 &amp; 2 &amp; 1\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 3, 3, 3\)</span></p>
-<p><strong>27.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-3 &amp; 5 &amp; -5 \\ 3 &amp; -1 &amp; 3 \\ 8 &amp; -8 &amp; 10\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span></p>
-<p><strong>28.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-15 &amp; -7 &amp; 4 \\ 34 &amp; 16 &amp; -11 \\ 17 &amp; 7 &amp; 5\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span></p>
-<p><strong>29.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}-1 &amp; 1 &amp; 1 &amp; -2 \\ 7 &amp; -4 &amp; -6 &amp; 11 \\ 5 &amp; -1 &amp; 1 &amp; 3 \\ 6 &amp; -2 &amp; -2 &amp; 6\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, -1, 2, 2\)</span></p>
-<p><strong>30.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}2 &amp; 1 &amp; -2 &amp; 1 \\ 0 &amp; 3 &amp; -5 &amp; 3 \\ 0 &amp; -13 &amp; 22 &amp; -12 \\ 0 &amp; -27 &amp; 45 &amp; -25\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, -1, 2, 2\)</span></p>
-<p><strong>31.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}35 &amp; -12 &amp; 4 &amp; 30 \\ 22 &amp; -8 &amp; 3 &amp; 19 \\ -10 &amp; 3 &amp; 0 &amp; -9 \\ -27 &amp; 9 &amp; -3 &amp; -23\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 1, 1, 1, 1\)</span></p>
-<p><strong>32.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrrr}11 &amp; -1 &amp; 26 &amp; 6 &amp; -3 \\ 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 \\ -9 &amp; 0 &amp; -24 &amp; -6 &amp; 3 \\ 3 &amp; 0 &amp; 9 &amp; 5 &amp; -1 \\ -48 &amp; -3 &amp; -138 &amp; -30 &amp; 18\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 3, 3, 3\)</span></p>
+<p><em>Бодлого 23–32-т <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матрицын хувийн утгууд өгөгдсөн. Заасан <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> системийн ерөнхий шийдийг ол. Ялангуяа Бодлого 29–32-т (энэ хэсгийн хэрэглээний материалын адил) компьютерийн алгебрын систем ашиглах нь тустай байж болно.</em> Тооны машин хэрэг болно. <a href="./ans-5.html#h5-5-22" class="ans-btn">Хариу</a></p>
+<p><strong>23.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}39 &amp; 8 &amp; -16 \\ -36 &amp; -5 &amp; 16 \\ 72 &amp; 16 &amp; -29\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, 3, 3\)</span> <a href="./ans-5.html#h5-5-23" class="ans-btn">Хариу</a></p>
+<p><strong>24.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}28 &amp; 50 &amp; 100 \\ 15 &amp; 33 &amp; 60 \\ -15 &amp; -30 &amp; -57\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -2, 3, 3\)</span> <a href="./ans-5.html#h5-5-24" class="ans-btn">Хариу</a></p>
+<p><strong>25.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-2 &amp; 17 &amp; 4 \\ -1 &amp; 6 &amp; 1 \\ 0 &amp; 1 &amp; 2\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span> <a href="./ans-5.html#h5-5-25" class="ans-btn">Хариу</a></p>
+<p><strong>26.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}5 &amp; -1 &amp; 1 \\ 1 &amp; 3 &amp; 0 \\ -3 &amp; 2 &amp; 1\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 3, 3, 3\)</span> <a href="./ans-5.html#h5-5-26" class="ans-btn">Хариу</a></p>
+<p><strong>27.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-3 &amp; 5 &amp; -5 \\ 3 &amp; -1 &amp; 3 \\ 8 &amp; -8 &amp; 10\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span> <a href="./ans-5.html#h5-5-27" class="ans-btn">Хариу</a></p>
+<p><strong>28.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrr}-15 &amp; -7 &amp; 4 \\ 34 &amp; 16 &amp; -11 \\ 17 &amp; 7 &amp; 5\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 2\)</span> <a href="./ans-5.html#h5-5-28" class="ans-btn">Хариу</a></p>
+<p><strong>29.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}-1 &amp; 1 &amp; 1 &amp; -2 \\ 7 &amp; -4 &amp; -6 &amp; 11 \\ 5 &amp; -1 &amp; 1 &amp; 3 \\ 6 &amp; -2 &amp; -2 &amp; 6\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, -1, 2, 2\)</span> <a href="./ans-5.html#h5-5-29" class="ans-btn">Хариу</a></p>
+<p><strong>30.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}2 &amp; 1 &amp; -2 &amp; 1 \\ 0 &amp; 3 &amp; -5 &amp; 3 \\ 0 &amp; -13 &amp; 22 &amp; -12 \\ 0 &amp; -27 &amp; 45 &amp; -25\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = -1, -1, 2, 2\)</span> <a href="./ans-5.html#h5-5-30" class="ans-btn">Хариу</a></p>
+<p><strong>31.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrr}35 &amp; -12 &amp; 4 &amp; 30 \\ 22 &amp; -8 &amp; 3 &amp; 19 \\ -10 &amp; 3 &amp; 0 &amp; -9 \\ -27 &amp; 9 &amp; -3 &amp; -23\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 1, 1, 1, 1\)</span> <a href="./ans-5.html#h5-5-31" class="ans-btn">Хариу</a></p>
+<p><strong>32.</strong> <span class="math inline">\(\mathbf{x}' = \left[\begin{array}{rrrrr}11 &amp; -1 &amp; 26 &amp; 6 &amp; -3 \\ 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 \\ -9 &amp; 0 &amp; -24 &amp; -6 &amp; 3 \\ 3 &amp; 0 &amp; 9 &amp; 5 &amp; -1 \\ -48 &amp; -3 &amp; -138 &amp; -30 &amp; 18\end{array}\right]\mathbf{x}\)</span>; <span class="math inline">\(\quad \lambda = 2, 2, 3, 3, 3\)</span> <a href="./ans-5.html#h5-5-32" class="ans-btn">Хариу</a></p>
 <p><strong>33.</strong></p>
 <p><span class="math display">\[
 \mathbf{x}' = \left[\begin{array}{rrrr}3 &amp; -4 &amp; 1 &amp; 0 \\ 4 &amp; 3 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 3 &amp; -4 \\ 0 &amp; 0 &amp; 4 &amp; 3\end{array}\right]\mathbf{x}
@@ -1572,7 +1577,7 @@ x_1'(t) &amp;= x_2'(t) = v_0e^{-2t}.
 <p><span class="math display">\[
 \mathbf{v}_1e^{\lambda t} \quad \text{ба} \quad (\mathbf{v}_1t + \mathbf{v}_2)e^{\lambda t}
 \]</span></p>
-<p>шийдүүдийн бодит ба хуурмаг хэсгийг тооцоолж, <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн бодит утгат хамааралгүй дөрвөн шийдийг ол.</p>
+<p>шийдүүдийн бодит ба хуурмаг хэсгийг тооцоолж, <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн бодит утгат хамааралгүй дөрвөн шийдийг ол. <a href="./ans-5.html#h5-5-33" class="ans-btn">Хариу</a></p>
 <p><strong>34.</strong></p>
 <p><span class="math display">\[
 \mathbf{x}' = \left[\begin{array}{rrrr}2 &amp; 0 &amp; -8 &amp; -3 \\ -18 &amp; -1 &amp; 0 &amp; 0 \\ -9 &amp; -3 &amp; -25 &amp; -9 \\ 33 &amp; 10 &amp; 90 &amp; 32\end{array}\right]\mathbf{x}
@@ -1588,7 +1593,7 @@ x_1'(t) &amp;= x_2'(t) = v_0e^{-2t}.
 \mathbf{v}_2 &amp;= [\,3 \quad -10 + 9i \quad -i \quad 0\,]^T
 \end{aligned}
 \]</span></p>
-<p>векторууд <span class="math inline">\(\lambda = 2 + 3i\)</span> хувийн утгад харгалзах 2 урттай <span class="math inline">\(\{\mathbf{v}_1, \mathbf{v}_2\}\)</span> хэлхээ үүсгэхийг харуул. Дараа нь (Бодлого 33-ын адил) <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн бодит утгат хамааралгүй дөрвөн шийдийг тооцоол.</p>
+<p>векторууд <span class="math inline">\(\lambda = 2 + 3i\)</span> хувийн утгад харгалзах 2 урттай <span class="math inline">\(\{\mathbf{v}_1, \mathbf{v}_2\}\)</span> хэлхээ үүсгэхийг харуул. Дараа нь (Бодлого 33-ын адил) <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span>-ийн бодит утгат хамааралгүй дөрвөн шийдийг тооцоол. <a href="./ans-5.html#h5-5-34" class="ans-btn">Хариу</a></p>
 <section id="төмөр-замын-хоёр-вагон" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="төмөр-замын-хоёр-вагон">Төмөр замын хоёр вагон</h3>
 <p><strong>35.</strong> Физик параметрүүд нь</p>
@@ -1599,8 +1604,8 @@ m_1 = m_2 = c_1 = c_2 = c = k = 1,
 <p><span class="math display">\[
 x_1(0) = x_2(0) = 0, \quad x_1'(0) = x_2'(0) = v_0
 \]</span></p>
-<p>бол <a href="#f5-5-2">Зураг 5.5.2</a>-ын төмөр замын вагонуудын <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span> байрлалын функцүүдийг ол. Вагонууд зогсохоосоо өмнө хэр хол явах вэ?</p>
-<p><strong>36.</strong> 1-р вагоныг 2-р вагон агаарын эсэргүүцлээс халхалдаг, өөрөөр хэлбэл одоо <span class="math inline">\(c_1 = 0\)</span> гэж үзээд Бодлого 35-ыг давт. Вагонууд зогсохоосоо өмнө Бодлого 35-ынхоос хоёр дахин хол явахыг харуул.</p>
+<p>бол <a href="#f5-5-2">Зураг 5.5.2</a>-ын төмөр замын вагонуудын <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span> байрлалын функцүүдийг ол. Вагонууд зогсохоосоо өмнө хэр хол явах вэ? <a href="./ans-5.html#h5-5-35" class="ans-btn">Хариу</a></p>
+<p><strong>36.</strong> 1-р вагоныг 2-р вагон агаарын эсэргүүцлээс халхалдаг, өөрөөр хэлбэл одоо <span class="math inline">\(c_1 = 0\)</span> гэж үзээд Бодлого 35-ыг давт. Вагонууд зогсохоосоо өмнө Бодлого 35-ынхоос хоёр дахин хол явахыг харуул. <a href="./ans-5.html#h5-5-36" class="ans-btn">Хариу</a></p>
 </section>
 </section>
 <section id="s5-5-app" class="level2 unnumbered">
@@ -1646,18 +1651,30 @@ x_1(0) = x_2(0) = 0, \quad x_1'(0) = x_2'(0) = v_0
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 340-р хуудсанд «<span class="math inline">\(a\)</span> ба <span class="math inline">\(c\)</span> хоёул зэрэг тэг биш байхад» («not both zero») хангалттай гэжээ. <span class="math inline">\(a = 0\)</span> үед <span class="math inline">\(\mathbf{v} = c\mathbf{v}_2\)</span> болж <span class="math inline">\(\mathbf{v}_2\)</span>-оос хамааралтай болох тул <span class="math inline">\(a \neq 0\)</span> гэж тодотгов.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 344-р хуудсанд «generalized eigenvalues» (ерөнхийлсөн хувийн утга) гэж хэвлэжээ. Яриа хувийн векторын тухай тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 340-р хуудсанд «<span class="math inline">\(a\)</span> ба <span class="math inline">\(c\)</span> хоёул зэрэг тэг биш байхад» («not both zero») хангалттай гэжээ. <span class="math inline">\(a = 0\)</span> үед <span class="math inline">\(\mathbf{v} = c\mathbf{v}_2\)</span> болж <span class="math inline">\(\mathbf{v}_2\)</span>-оос хамааралтай болох тул <span class="math inline">\(a \neq 0\)</span> гэж тодотгов.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 344-р хуудсанд «generalized eigenvalues» (ерөнхийлсөн хувийн утга) гэж хэвлэжээ. Яриа хувийн векторын тухай тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1673,13 +1690,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1691,23 +1737,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1716,8 +1763,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1725,6 +1777,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

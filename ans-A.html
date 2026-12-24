@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -984,37 +989,49 @@ window.Quarto = {
 </header>
 
 
-<p><em>Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг «Орчуулагчийн тайлбар» зүүлтээр тэмдэглэв.</em></p>
+<p><em>Сонгосон бодлогын хариу. Эх номын хариунд байсан алдааг засаж, засвар бүрийг хуудасны доорх «Орчуулагчийн тайлбар» хэсэгт тайлбарлав.</em></p>
 <section id="ans-A" class="level2 unnumbered ans">
 <h2 class="unnumbered anchored" data-anchor-id="ans-A">Хавсралтын бодлого</h2>
-<p><strong>1.</strong> <span class="math inline">\(y_{0}=3\)</span>, <span class="math inline">\(y_{1}=3+3x\)</span>, <span class="math inline">\(y_{2}=3+3x+\tfrac{3}{2}x^{2}\)</span>, <span class="math inline">\(y_{3}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}\)</span>, <span class="math inline">\(y_{4}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}+\tfrac{1}{8}x^{4}\)</span>; <span class="math inline">\(y(x)=3e^{x}\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1-x^{2}\)</span>, <span class="math inline">\(y_{2}=1-x^{2}+\tfrac{1}{2}x^{4}\)</span>, <span class="math inline">\(y_{3}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}\)</span>, <span class="math inline">\(y_{4}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}\)</span>; <span class="math inline">\(y(x)= \exp \left( -x^{2} \right)\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(y_{0}=0\)</span>, <span class="math inline">\(y_{1}=2x\)</span>, <span class="math inline">\(y_{2}=2x+2x^{2}\)</span>, <span class="math inline">\(y_{3}=2x+2x^{2}+\tfrac{4}{3}x^{3}\)</span>, <span class="math inline">\(y_{4}=2x+2x^{2}+\tfrac{4}{3}x^{3}+\tfrac{2}{3}x^{4}\)</span>; <span class="math inline">\(y(x)=e^{2x}-1\)</span></p>
-<p><strong>7.</strong> <span class="math inline">\(y_{0}=0\)</span>, <span class="math inline">\(y_{1}=x^{2}\)</span>, <span class="math inline">\(y_{2}=x^{2}+\tfrac{1}{2}x^{4}\)</span>, <span class="math inline">\(y_{3}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}\)</span>, <span class="math inline">\(y_{4}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}\)</span>; <span class="math inline">\(y(x)= \exp (x^{2})-1\)</span></p>
-<p><strong>9.</strong> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=(1+x)+\tfrac{1}{2}x^{2}\)</span>, <span class="math inline">\(y_{2}=(1+x+x^{2})+\tfrac{1}{6}x^{3}\)</span>, <span class="math inline">\(y_{3}=\left( 1+x+x^{2}+\tfrac{1}{3}x^{3} \right) +\tfrac{1}{24}x^{4}\)</span>; <span class="math inline">\(y(x)=2e^{x}-1-x=1+x+x^{2}+\tfrac{1}{3}x^{3}+\cdots\)</span></p>
-<p><strong>11.</strong> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1+x\)</span>, <span class="math inline">\(y_{2}=(1+x+x^{2})+\tfrac{1}{3}x^{3}\)</span>, <span class="math inline">\(y_{3}=(1+x+x^{2}+x^{3})+\tfrac{2}{3}x^{4}+\tfrac{1}{3}x^{5}+\tfrac{1}{9}x^{6}+\tfrac{1}{63}x^{7}\)</span>; <span class="math inline">\(\displaystyle y(x)=\frac{1}{1-x}=1+x+x^{2}+x^{3}+x^{4}+x^{5}+\cdots\)</span></p>
-<p><strong>12.</strong> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1+\tfrac{1}{2}x\)</span>, <span class="math inline">\(y_{2}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{1}{8}x^{3}+\tfrac{1}{64}x^{4}\)</span>, <span class="math inline">\(y_{3}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{5}{16}x^{3}+\tfrac{13}{64}x^{4}+\cdots\)</span>; <span class="math inline">\(y(x)=(1-x)^{-1/2}\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p><strong>13.</strong> <span class="math inline">\(\left[\begin{array}{r}x_{0} \\ y_{0}\end{array}\right]=\left[\begin{array}{r}1 \\ -1\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{1} \\ y_{1}\end{array}\right]=\left[\begin{array}{r}1+3t \\ -1+5t\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{2} \\ y_{2}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2} \\ -1+5t-\tfrac{1}{2}t^{2}\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{3} \\ y_{3}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2}+\tfrac{1}{2}t^{3} \\ -1+5t-\tfrac{1}{2}t^{2}+\tfrac{5}{6}t^{3}\end{array}\right]\)</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<p><strong>14.</strong> <span class="math inline">\(\mathbf{x}(t)=\left[\begin{array}{r}e^{t}+te^{t} \\ e^{t}\end{array}\right]\)</span></p>
-<p><strong>16.</strong> <span class="math inline">\(y_{3}(1)\approx 0.350185\)</span></p>
+<p><span id="hA-1"><strong>1.</strong></span> <span class="math inline">\(y_{0}=3\)</span>, <span class="math inline">\(y_{1}=3+3x\)</span>, <span class="math inline">\(y_{2}=3+3x+\tfrac{3}{2}x^{2}\)</span>, <span class="math inline">\(y_{3}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}\)</span>, <span class="math inline">\(y_{4}=3+3x+\tfrac{3}{2}x^{2}+\tfrac{1}{2}x^{3}+\tfrac{1}{8}x^{4}\)</span>; <span class="math inline">\(y(x)=3e^{x}\)</span></p>
+<p><span id="hA-3"><strong>3.</strong></span> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1-x^{2}\)</span>, <span class="math inline">\(y_{2}=1-x^{2}+\tfrac{1}{2}x^{4}\)</span>, <span class="math inline">\(y_{3}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}\)</span>, <span class="math inline">\(y_{4}=1-x^{2}+\tfrac{1}{2}x^{4}-\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}\)</span>; <span class="math inline">\(y(x)= \exp \left( -x^{2} \right)\)</span></p>
+<p><span id="hA-5"><strong>5.</strong></span> <span class="math inline">\(y_{0}=0\)</span>, <span class="math inline">\(y_{1}=2x\)</span>, <span class="math inline">\(y_{2}=2x+2x^{2}\)</span>, <span class="math inline">\(y_{3}=2x+2x^{2}+\tfrac{4}{3}x^{3}\)</span>, <span class="math inline">\(y_{4}=2x+2x^{2}+\tfrac{4}{3}x^{3}+\tfrac{2}{3}x^{4}\)</span>; <span class="math inline">\(y(x)=e^{2x}-1\)</span></p>
+<p><span id="hA-7"><strong>7.</strong></span> <span class="math inline">\(y_{0}=0\)</span>, <span class="math inline">\(y_{1}=x^{2}\)</span>, <span class="math inline">\(y_{2}=x^{2}+\tfrac{1}{2}x^{4}\)</span>, <span class="math inline">\(y_{3}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}\)</span>, <span class="math inline">\(y_{4}=x^{2}+\tfrac{1}{2}x^{4}+\tfrac{1}{6}x^{6}+\tfrac{1}{24}x^{8}\)</span>; <span class="math inline">\(y(x)= \exp (x^{2})-1\)</span></p>
+<p><span id="hA-9"><strong>9.</strong></span> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=(1+x)+\tfrac{1}{2}x^{2}\)</span>, <span class="math inline">\(y_{2}=(1+x+x^{2})+\tfrac{1}{6}x^{3}\)</span>, <span class="math inline">\(y_{3}=\left( 1+x+x^{2}+\tfrac{1}{3}x^{3} \right) +\tfrac{1}{24}x^{4}\)</span>; <span class="math inline">\(y(x)=2e^{x}-1-x=1+x+x^{2}+\tfrac{1}{3}x^{3}+\cdots\)</span></p>
+<p><span id="hA-11"><strong>11.</strong></span> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1+x\)</span>, <span class="math inline">\(y_{2}=(1+x+x^{2})+\tfrac{1}{3}x^{3}\)</span>, <span class="math inline">\(y_{3}=(1+x+x^{2}+x^{3})+\tfrac{2}{3}x^{4}+\tfrac{1}{3}x^{5}+\tfrac{1}{9}x^{6}+\tfrac{1}{63}x^{7}\)</span>; <span class="math inline">\(\displaystyle y(x)=\frac{1}{1-x}=1+x+x^{2}+x^{3}+x^{4}+x^{5}+\cdots\)</span></p>
+<p><span id="hA-12"><strong>12.</strong></span> <span class="math inline">\(y_{0}=1\)</span>, <span class="math inline">\(y_{1}=1+\tfrac{1}{2}x\)</span>, <span class="math inline">\(y_{2}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{1}{8}x^{3}+\tfrac{1}{64}x^{4}\)</span>, <span class="math inline">\(y_{3}=1+\tfrac{1}{2}x+\tfrac{3}{8}x^{2}+\tfrac{5}{16}x^{3}+\tfrac{13}{64}x^{4}+\cdots\)</span>; <span class="math inline">\(y(x)=(1-x)^{-1/2}\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span id="hA-13"><strong>13.</strong></span> <span class="math inline">\(\left[\begin{array}{r}x_{0} \\ y_{0}\end{array}\right]=\left[\begin{array}{r}1 \\ -1\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{1} \\ y_{1}\end{array}\right]=\left[\begin{array}{r}1+3t \\ -1+5t\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{2} \\ y_{2}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2} \\ -1+5t-\tfrac{1}{2}t^{2}\end{array}\right]\)</span>, <span class="math inline">\(\left[\begin{array}{r}x_{3} \\ y_{3}\end{array}\right]=\left[\begin{array}{r}1+3t+\tfrac{1}{2}t^{2}+\tfrac{1}{2}t^{3} \\ -1+5t-\tfrac{1}{2}t^{2}+\tfrac{5}{6}t^{3}\end{array}\right]\)</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span id="hA-14"><strong>14.</strong></span> <span class="math inline">\(\mathbf{x}(t)=\left[\begin{array}{r}e^{t}+te^{t} \\ e^{t}\end{array}\right]\)</span></p>
+<p><span id="hA-16"><strong>16.</strong></span> <span class="math inline">\(y_{3}(1)\approx 0.350185\)</span></p>
 </section>
 
 
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 790-р хуудсанд <span class="math inline">\(y_2\)</span>-ийн <span class="math inline">\(\displaystyle \frac{3}{8}x^2\)</span> гишүүнийг <span class="math inline">\(\displaystyle \frac{3}{8}x^3\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 790-р хуудсанд <span class="math inline">\(y_1\)</span>-ийг <span class="math inline">\(-1+3t\)</span>, <span class="math inline">\(x_3\)</span>-ийн сүүлийн гишүүнийг <span class="math inline">\(\displaystyle \frac{1}{3}t^3\)</span> гэж хэвлэжээ.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 790-р хуудсанд <span class="math inline">\(y_2\)</span>-ийн <span class="math inline">\(\displaystyle \frac{3}{8}x^2\)</span> гишүүнийг <span class="math inline">\(\displaystyle \frac{3}{8}x^3\)</span> гэж хэвлэжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 790-р хуудсанд <span class="math inline">\(y_1\)</span>-ийг <span class="math inline">\(-1+3t\)</span>, <span class="math inline">\(x_3\)</span>-ийн сүүлийн гишүүнийг <span class="math inline">\(\displaystyle \frac{1}{3}t^3\)</span> гэж хэвлэжээ.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1030,13 +1047,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1048,23 +1094,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1073,8 +1120,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1082,6 +1134,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

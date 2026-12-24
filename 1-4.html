@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1420,114 +1425,115 @@ t = 72 \cdot \tfrac{448}{15} \approx 2150\ (\text{с}),
 <p><a href="./ans-1.html#ans-1-4">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>Бодлого 1–18-ын дифференциал тэгшитгэлийн ерөнхий шийдийг (шаардлагатай бол далд, тохиромжтой бол ил хэлбэрээр) ол. Штрих нь <span class="math inline">\(x\)</span>-ээр авсан уламжлалыг тэмдэглэнэ.</em></p>
-<p><strong>1.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 2xy = 0\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 2xy^2 = 0\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y\sin x\)</span></p>
-<p><strong>4.</strong> <span class="math inline">\((1 + x)\dfrac{dy}{dx} = 4y\)</span></p>
-<p><strong>5.</strong> <span class="math inline">\(2\sqrt{x}\,\dfrac{dy}{dx} = \sqrt{1 - y^2}\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 3\sqrt{xy}\)</span></p>
-<p><strong>7.</strong> <span class="math inline">\(\dfrac{dy}{dx} = (64xy)^{1/3}\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2x\sec y\)</span></p>
-<p><strong>9.</strong> <span class="math inline">\((1 - x^2)\dfrac{dy}{dx} = 2y\)</span></p>
-<p><strong>10.</strong> <span class="math inline">\((1 + x)^2\dfrac{dy}{dx} = (1 + y)^2\)</span></p>
-<p><strong>11.</strong> <span class="math inline">\(y' = xy^3\)</span></p>
-<p><strong>12.</strong> <span class="math inline">\(yy' = x(y^2 + 1)\)</span></p>
-<p><strong>13.</strong> <span class="math inline">\(y^3\dfrac{dy}{dx} = (y^4 + 1)\cos x\)</span></p>
-<p><strong>14.</strong> <span class="math inline">\(\dfrac{dy}{dx} = \dfrac{1 + \sqrt{x}}{1 + \sqrt{y}}\)</span></p>
-<p><strong>15.</strong> <span class="math inline">\(\dfrac{dy}{dx} = \dfrac{(x - 1)y^5}{x^2(2y^3 - y)}\)</span></p>
-<p><strong>16.</strong> <span class="math inline">\((x^2 + 1)(\tan y)y' = x\)</span></p>
-<p><strong>17.</strong> <span class="math inline">\(y' = 1 + x + y + xy\)</span> (<em>Санаа:</em> Баруун талыг үржигдэхүүнд задал.)</p>
-<p><strong>18.</strong> <span class="math inline">\(x^2y' = 1 - x^2 + y^2 - x^2y^2\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 2xy = 0\)</span> <a href="./ans-1.html#h1-4-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 2xy^2 = 0\)</span> <a href="./ans-1.html#h1-4-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y\sin x\)</span> <a href="./ans-1.html#h1-4-3" class="ans-btn">Хариу</a></p>
+<p><strong>4.</strong> <span class="math inline">\((1 + x)\dfrac{dy}{dx} = 4y\)</span> <a href="./ans-1.html#h1-4-4" class="ans-btn">Хариу</a></p>
+<p><strong>5.</strong> <span class="math inline">\(2\sqrt{x}\,\dfrac{dy}{dx} = \sqrt{1 - y^2}\)</span> <a href="./ans-1.html#h1-4-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 3\sqrt{xy}\)</span> <a href="./ans-1.html#h1-4-6" class="ans-btn">Хариу</a></p>
+<p><strong>7.</strong> <span class="math inline">\(\dfrac{dy}{dx} = (64xy)^{1/3}\)</span> <a href="./ans-1.html#h1-4-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2x\sec y\)</span> <a href="./ans-1.html#h1-4-8" class="ans-btn">Хариу</a></p>
+<p><strong>9.</strong> <span class="math inline">\((1 - x^2)\dfrac{dy}{dx} = 2y\)</span> <a href="./ans-1.html#h1-4-9" class="ans-btn">Хариу</a></p>
+<p><strong>10.</strong> <span class="math inline">\((1 + x)^2\dfrac{dy}{dx} = (1 + y)^2\)</span> <a href="./ans-1.html#h1-4-10" class="ans-btn">Хариу</a></p>
+<p><strong>11.</strong> <span class="math inline">\(y' = xy^3\)</span> <a href="./ans-1.html#h1-4-11" class="ans-btn">Хариу</a></p>
+<p><strong>12.</strong> <span class="math inline">\(yy' = x(y^2 + 1)\)</span> <a href="./ans-1.html#h1-4-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(y^3\dfrac{dy}{dx} = (y^4 + 1)\cos x\)</span> <a href="./ans-1.html#h1-4-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(\dfrac{dy}{dx} = \dfrac{1 + \sqrt{x}}{1 + \sqrt{y}}\)</span> <a href="./ans-1.html#h1-4-14" class="ans-btn">Хариу</a></p>
+<p><strong>15.</strong> <span class="math inline">\(\dfrac{dy}{dx} = \dfrac{(x - 1)y^5}{x^2(2y^3 - y)}\)</span> <a href="./ans-1.html#h1-4-15" class="ans-btn">Хариу</a></p>
+<p><strong>16.</strong> <span class="math inline">\((x^2 + 1)(\tan y)y' = x\)</span> <a href="./ans-1.html#h1-4-16" class="ans-btn">Хариу</a></p>
+<p><strong>17.</strong> <span class="math inline">\(y' = 1 + x + y + xy\)</span> (<em>Санаа:</em> Баруун талыг үржигдэхүүнд задал.) <a href="./ans-1.html#h1-4-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <span class="math inline">\(x^2y' = 1 - x^2 + y^2 - x^2y^2\)</span> <a href="./ans-1.html#h1-4-18" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 19–28-ын анхны нөхцөлтэй бодлогын ил тухайн шийдийг ол.</em></p>
-<p><strong>19.</strong> <span class="math inline">\(\dfrac{dy}{dx} = ye^x\)</span>, <span class="math inline">\(y(0) = 2e\)</span></p>
-<p><strong>20.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 3x^2(y^2 + 1)\)</span>, <span class="math inline">\(y(0) = 1\)</span></p>
-<p><strong>21.</strong> <span class="math inline">\(2y\dfrac{dy}{dx} = \dfrac{x}{\sqrt{x^2 - 16}}\)</span>, <span class="math inline">\(y(5) = 2\)</span></p>
-<p><strong>22.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 4x^3y - y\)</span>, <span class="math inline">\(y(1) = -3\)</span></p>
-<p><strong>23.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 1 = 2y\)</span>, <span class="math inline">\(y(1) = 1\)</span></p>
-<p><strong>24.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y\cot x\)</span>, <span class="math inline">\(y\left(\frac{1}{2}\pi\right) = \frac{1}{2}\pi\)</span></p>
-<p><strong>25.</strong> <span class="math inline">\(x\dfrac{dy}{dx} - y = 2x^2y\)</span>, <span class="math inline">\(y(1) = 1\)</span></p>
-<p><strong>26.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2xy^2 + 3x^2y^2\)</span>, <span class="math inline">\(y(1) = -1\)</span></p>
-<p><strong>27.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 6e^{2x - y}\)</span>, <span class="math inline">\(y(0) = 0\)</span></p>
-<p><strong>28.</strong> <span class="math inline">\(2\sqrt{x}\,\dfrac{dy}{dx} = \cos^2 y\)</span>, <span class="math inline">\(y(4) = \pi/4\)</span></p>
+<p><strong>19.</strong> <span class="math inline">\(\dfrac{dy}{dx} = ye^x\)</span>, <span class="math inline">\(y(0) = 2e\)</span> <a href="./ans-1.html#h1-4-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 3x^2(y^2 + 1)\)</span>, <span class="math inline">\(y(0) = 1\)</span> <a href="./ans-1.html#h1-4-20" class="ans-btn">Хариу</a></p>
+<p><strong>21.</strong> <span class="math inline">\(2y\dfrac{dy}{dx} = \dfrac{x}{\sqrt{x^2 - 16}}\)</span>, <span class="math inline">\(y(5) = 2\)</span> <a href="./ans-1.html#h1-4-21" class="ans-btn">Хариу</a></p>
+<p><strong>22.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 4x^3y - y\)</span>, <span class="math inline">\(y(1) = -3\)</span> <a href="./ans-1.html#h1-4-22" class="ans-btn">Хариу</a></p>
+<p><strong>23.</strong> <span class="math inline">\(\dfrac{dy}{dx} + 1 = 2y\)</span>, <span class="math inline">\(y(1) = 1\)</span> <a href="./ans-1.html#h1-4-23" class="ans-btn">Хариу</a></p>
+<p><strong>24.</strong> <span class="math inline">\(\dfrac{dy}{dx} = y\cot x\)</span>, <span class="math inline">\(y\left(\frac{1}{2}\pi\right) = \frac{1}{2}\pi\)</span> <a href="./ans-1.html#h1-4-24" class="ans-btn">Хариу</a></p>
+<p><strong>25.</strong> <span class="math inline">\(x\dfrac{dy}{dx} - y = 2x^2y\)</span>, <span class="math inline">\(y(1) = 1\)</span> <a href="./ans-1.html#h1-4-25" class="ans-btn">Хариу</a></p>
+<p><strong>26.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 2xy^2 + 3x^2y^2\)</span>, <span class="math inline">\(y(1) = -1\)</span> <a href="./ans-1.html#h1-4-26" class="ans-btn">Хариу</a></p>
+<p><strong>27.</strong> <span class="math inline">\(\dfrac{dy}{dx} = 6e^{2x - y}\)</span>, <span class="math inline">\(y(0) = 0\)</span> <a href="./ans-1.html#h1-4-27" class="ans-btn">Хариу</a></p>
+<p><strong>28.</strong> <span class="math inline">\(2\sqrt{x}\,\dfrac{dy}{dx} = \cos^2 y\)</span>, <span class="math inline">\(y(4) = \pi/4\)</span> <a href="./ans-1.html#h1-4-28" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 29–32-т ерөнхий ба онцгой шийд, шийд оршин байх ба цор ганц байхын хоорондын холбоог судална.</em></p>
 <p><strong>29.</strong></p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(dy/dx = y^2\)</span> дифференциал тэгшитгэлийн ерөнхий шийдийг ол.</li>
 <li><strong>(b)</strong> Ерөнхий шийдэд багтаагүй онцгой шийдийг ол.</li>
-<li><strong>(c)</strong> Төлөөлөх шийдийн муруйнуудын зургийг ажиглаж, <span class="math inline">\(y' = y^2\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого цор ганц шийдтэй байх <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл.</li>
+<li><strong>(c)</strong> Төлөөлөх шийдийн муруйнуудын зургийг ажиглаж, <span class="math inline">\(y' = y^2\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого цор ганц шийдтэй байх <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл. <a href="./ans-1.html#h1-4-29" class="ans-btn">Хариу</a></li>
 </ul>
-<p><strong>30.</strong> <span class="math inline">\((dy/dx)^2 = 4y\)</span> дифференциал тэгшитгэлийг бодож, <a href="#f1-4-5">Зураг 1.4.5</a>-д үзүүлсэн ерөнхий шийдийн муруйнууд ба онцгой шийдийн муруйг баталгаажуул. Дараа нь <span class="math inline">\((y')^2 = 4y\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> бүх <span class="math inline">\(x\)</span>-ийн хувьд тодорхойлогдсон төгсгөлгүй олон шийдтэй, <strong>(c)</strong> <span class="math inline">\(x = a\)</span> цэгийн ямар нэг орчинд зөвхөн төгсгөлтэй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл.</p>
-<p><strong>31.</strong> <span class="math inline">\((dy/dx)^2 = 4y\)</span> ба <span class="math inline">\(dy/dx = 2\sqrt{y}\)</span> дифференциал тэгшитгэлүүдийн ялгааг хэлэлц. Тэдгээр ижил шийдийн муруйтай юу? Яагаад? <span class="math inline">\(y' = 2\sqrt{y}\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> цор ганц шийдтэй, <strong>(c)</strong> төгсгөлгүй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл.</p>
-<p><strong>32.</strong> <span class="math inline">\(dy/dx = y\sqrt{y^2 - 1}\)</span> дифференциал тэгшитгэлийн ерөнхий шийд ба бүх онцгой шийдийг ол. <span class="math inline">\(y' = y\sqrt{y^2 - 1}\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> цор ганц шийдтэй, <strong>(c)</strong> төгсгөлгүй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл.</p>
+<p><strong>30.</strong> <span class="math inline">\((dy/dx)^2 = 4y\)</span> дифференциал тэгшитгэлийг бодож, <a href="#f1-4-5">Зураг 1.4.5</a>-д үзүүлсэн ерөнхий шийдийн муруйнууд ба онцгой шийдийн муруйг баталгаажуул. Дараа нь <span class="math inline">\((y')^2 = 4y\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> бүх <span class="math inline">\(x\)</span>-ийн хувьд тодорхойлогдсон төгсгөлгүй олон шийдтэй, <strong>(c)</strong> <span class="math inline">\(x = a\)</span> цэгийн ямар нэг орчинд зөвхөн төгсгөлтэй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл. <a href="./ans-1.html#h1-4-30" class="ans-btn">Хариу</a></p>
+<p><strong>31.</strong> <span class="math inline">\((dy/dx)^2 = 4y\)</span> ба <span class="math inline">\(dy/dx = 2\sqrt{y}\)</span> дифференциал тэгшитгэлүүдийн ялгааг хэлэлц. Тэдгээр ижил шийдийн муруйтай юу? Яагаад? <span class="math inline">\(y' = 2\sqrt{y}\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> цор ганц шийдтэй, <strong>(c)</strong> төгсгөлгүй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл. <a href="./ans-1.html#h1-4-31" class="ans-btn">Хариу</a></p>
+<p><strong>32.</strong> <span class="math inline">\(dy/dx = y\sqrt{y^2 - 1}\)</span> дифференциал тэгшитгэлийн ерөнхий шийд ба бүх онцгой шийдийг ол. <span class="math inline">\(y' = y\sqrt{y^2 - 1}\)</span>, <span class="math inline">\(y(a) = b\)</span> анхны нөхцөлтэй бодлого <strong>(a)</strong> шийдгүй, <strong>(b)</strong> цор ганц шийдтэй, <strong>(c)</strong> төгсгөлгүй олон шийдтэй байх хавтгайн <span class="math inline">\((a, b)\)</span> цэгүүдийг тодорхойл. <a href="./ans-1.html#h1-4-32" class="ans-btn">Хариу</a></p>
 <p><em>Дараах олон бодлогод тооны машин хэрэг болно.</em></p>
-<p><strong>33.</strong> <strong>Хүн амын өсөлт.</strong> Нэгэн хот 1960 онд 25 000, 1970 онд 30 000 хүн амтай байв. Хүн ам нь тогтмол хурдаар экспоненциалаар үргэлжлэн өснө гэж үз. Хотын төлөвлөгчид 2000 онд хэдэн хүн амтай болно гэж хүлээж болох вэ?</p>
-<p><strong>34.</strong> <strong>Популяцын өсөлт.</strong> Бактерийн нэгэн өсгөвөрт бактерийн тоо <span class="math inline">\(10\ \text{ц}\)</span>-ийн дотор зургаа дахин өсөв. Популяц хоёр дахин өсөхөд хэр удсан бэ?</p>
-<p><strong>35.</strong> <strong>Радио нүүрстөрөгчийн аргаар нас тогтоох.</strong> Эртний гавлын яснаас гаргаж авсан нүүрстөрөгч нь өнөө үеийн яснаас гаргасан нүүрстөрөгчид агуулагдах <span class="math inline">\({}^{14}\text{C}\)</span>-ийн ердөө зургааны нэгийг агуулж байв. Гавлын яс хэдэн настай вэ?</p>
-<p><strong>36.</strong> <strong>Радио нүүрстөрөгчийн аргаар нас тогтоох.</strong> Христийн үеийнх гэгдэх дурсгалт зүйлээс авсан нүүрстөрөгч нэг граммдаа <span class="math inline">\({}^{14}\text{C}\)</span>-ийн <span class="math inline">\(4.6 \times 10^{10}\)</span> атом агуулж байв. Ижил бодисын өнөө үеийн дээжээс авсан нүүрстөрөгч нэг граммдаа <span class="math inline">\({}^{14}\text{C}\)</span>-ийн <span class="math inline">\(5.0 \times 10^{10}\)</span> атом агуулж байв. Дурсгалт зүйлийн ойролцоо насыг тооцоол. Жинхэнэ эсэхийн талаар таны бодол ямар вэ?</p>
-<p><strong>37.</strong> <strong>Тасралтгүй нийлмэл хүү.</strong> Хосууд анхны хүүхдээ төрөхөд <span class="math inline">\(8\%\)</span>-ийн тасралтгүй нийлмэл хүүтэй дансанд <span class="math inline">\(5000\)</span> доллар хийв. Хүүгийн орлогыг хуримтлуулж үлдээнэ. Хүүхдийн арван найман насны төрсөн өдрөөр дансанд хэдэн доллар байх вэ?</p>
-<p><strong>38.</strong> <strong>Тасралтгүй нийлмэл хүү.</strong> Та дээврийн хөндийгөөсөө номын сангийн хугацаа хэтэрсэн ном олов. Түүний төлөө өвөө тань 100 жилийн өмнө 30 центийн торгуультай байжээ. Хэрэв хугацаа хэтэрсний торгууль жилийн <span class="math inline">\(5\%\)</span>-ийн тасралтгүй нийлмэл хүүгээр экспоненциалаар өсдөг бол та номыг өнөөдөр буцааж өгөхөд хэдийг төлөх ёстой вэ?</p>
-<p><strong>39.</strong> <strong>Эмийн ялгаралт.</strong> Нохойг мэдээгүйжүүлэхэд натрийн пентобарбитал хэрэглэдэг гэж үзье. Нохойн цусанд биеийн жингийн килограмм тутамд дор хаяж <span class="math inline">\(45\)</span> миллиграмм (<span class="math inline">\(\text{мг}\)</span>) натрийн пентобарбитал байвал нохой мэдээгүйжинэ. Мөн натрийн пентобарбитал нохойн цуснаас <span class="math inline">\(5\ \text{ц}\)</span>-ийн хагас ялгаралтын хугацаатайгаар экспоненциалаар ялгардаг гэж үзье. <span class="math inline">\(50\ \text{кг}\)</span> жинтэй нохойг <span class="math inline">\(1\ \text{ц}\)</span> мэдээгүйжүүлэхийн тулд нэг удаад ямар тун өгөх ёстой вэ?</p>
-<p><strong>40.</strong> <strong>Радиометрийн тооцоо.</strong> Цацраг идэвхт кобальтын хагас задралын хугацаа 5.27 жил. Цөмийн ослын улмаас нэгэн бүс нутагт кобальтын цацрагийн түвшин хүн амьдрахад зөвшөөрөгдөх хэмжээнээс 100 дахин их болсон гэж үзье. Энэ бүс нутагт дахин амьдрах боломжтой болтол хэр удах вэ? (Бусад цацраг идэвхт изотоп байх магадлалыг үл тооц.)</p>
-<p><strong>41.</strong> <strong>Изотоп үүсэх.</strong> Эртний сүйрлийн үед (магадгүй дэлхий өөрөө үүсэх үед) үүссэн нэгэн эрдсийн биет анхандаа ураны изотоп <span class="math inline">\({}^{238}\text{U}\)</span> (хагас задралын хугацаа нь <span class="math inline">\(4.51 \times 10^9\)</span> жил) агуулж байсан боловч <span class="math inline">\({}^{238}\text{U}\)</span>-ийн цацраг идэвхт задралын эцсийн бүтээгдэхүүн болох хар тугалга агуулаагүй гэж үзье. Хэрэв өнөөдөр эрдсийн биет дэх <span class="math inline">\({}^{238}\text{U}\)</span> атом ба хар тугалганы атомын харьцаа 0.9 бол сүйрэл хэзээ болсон бэ?</p>
-<p><strong>42.</strong> <strong>Радиометрийн аргаар нас тогтоох.</strong> Сарны нэгэн чулуулагт кали ба аргоны атом тэнцүү тоотой байв. Бүх аргон калийн цацраг идэвхт задралын үр дүн (хагас задралын хугацаа нь ойролцоогоор <span class="math inline">\(1.28 \times 10^9\)</span> жил) бөгөөд калийн есөн атомын задрал тутмын нэг нь аргоны атом үүсгэдэг гэж үз. Зөвхөн кали агуулж байсан үеэс нь тооцвол чулуулгийн нас хэд вэ?</p>
-<p><strong>43.</strong> <strong>Хөрөлт.</strong> Анх <span class="math inline">\(25^\circ\text{C}\)</span> температуртай тараг бүхий лонхыг температур нь <span class="math inline">\(0^\circ\text{C}\)</span> байх үүдний тавцан дээр тавьж хөргөхөөр болов. 20 минутын дараа тарагны температур <span class="math inline">\(15^\circ\text{C}\)</span> болж буурсан гэж үзье. Хэзээ <span class="math inline">\(5^\circ\text{C}\)</span> болох вэ?</p>
-<p><strong>44.</strong> <strong>Уусах хурд.</strong> Элсэн чихрийг усанд уусгахад <span class="math inline">\(t\)</span> минутын дараа уусаагүй үлдсэн хэмжээ <span class="math inline">\(A\)</span> нь <span class="math inline">\(dA/dt = -kA\)</span> (<span class="math inline">\(k &gt; 0\)</span>) дифференциал тэгшитгэлийг хангана. Элсэн чихрийн <span class="math inline">\(25\%\)</span> нь 1 минутын дараа уусдаг бол тал нь уусахад хэр удах вэ?</p>
+<p><strong>33.</strong> <strong>Хүн амын өсөлт.</strong> Нэгэн хот 1960 онд 25 000, 1970 онд 30 000 хүн амтай байв. Хүн ам нь тогтмол хурдаар экспоненциалаар үргэлжлэн өснө гэж үз. Хотын төлөвлөгчид 2000 онд хэдэн хүн амтай болно гэж хүлээж болох вэ? <a href="./ans-1.html#h1-4-33" class="ans-btn">Хариу</a></p>
+<p><strong>34.</strong> <strong>Популяцын өсөлт.</strong> Бактерийн нэгэн өсгөвөрт бактерийн тоо <span class="math inline">\(10\ \text{ц}\)</span>-ийн дотор зургаа дахин өсөв. Популяц хоёр дахин өсөхөд хэр удсан бэ? <a href="./ans-1.html#h1-4-34" class="ans-btn">Хариу</a></p>
+<p><strong>35.</strong> <strong>Радио нүүрстөрөгчийн аргаар нас тогтоох.</strong> Эртний гавлын яснаас гаргаж авсан нүүрстөрөгч нь өнөө үеийн яснаас гаргасан нүүрстөрөгчид агуулагдах <span class="math inline">\({}^{14}\text{C}\)</span>-ийн ердөө зургааны нэгийг агуулж байв. Гавлын яс хэдэн настай вэ? <a href="./ans-1.html#h1-4-35" class="ans-btn">Хариу</a></p>
+<p><strong>36.</strong> <strong>Радио нүүрстөрөгчийн аргаар нас тогтоох.</strong> Христийн үеийнх гэгдэх дурсгалт зүйлээс авсан нүүрстөрөгч нэг граммдаа <span class="math inline">\({}^{14}\text{C}\)</span>-ийн <span class="math inline">\(4.6 \times 10^{10}\)</span> атом агуулж байв. Ижил бодисын өнөө үеийн дээжээс авсан нүүрстөрөгч нэг граммдаа <span class="math inline">\({}^{14}\text{C}\)</span>-ийн <span class="math inline">\(5.0 \times 10^{10}\)</span> атом агуулж байв. Дурсгалт зүйлийн ойролцоо насыг тооцоол. Жинхэнэ эсэхийн талаар таны бодол ямар вэ? <a href="./ans-1.html#h1-4-36" class="ans-btn">Хариу</a></p>
+<p><strong>37.</strong> <strong>Тасралтгүй нийлмэл хүү.</strong> Хосууд анхны хүүхдээ төрөхөд <span class="math inline">\(8\%\)</span>-ийн тасралтгүй нийлмэл хүүтэй дансанд <span class="math inline">\(5000\)</span> доллар хийв. Хүүгийн орлогыг хуримтлуулж үлдээнэ. Хүүхдийн арван найман насны төрсөн өдрөөр дансанд хэдэн доллар байх вэ? <a href="./ans-1.html#h1-4-37" class="ans-btn">Хариу</a></p>
+<p><strong>38.</strong> <strong>Тасралтгүй нийлмэл хүү.</strong> Та дээврийн хөндийгөөсөө номын сангийн хугацаа хэтэрсэн ном олов. Түүний төлөө өвөө тань 100 жилийн өмнө 30 центийн торгуультай байжээ. Хэрэв хугацаа хэтэрсний торгууль жилийн <span class="math inline">\(5\%\)</span>-ийн тасралтгүй нийлмэл хүүгээр экспоненциалаар өсдөг бол та номыг өнөөдөр буцааж өгөхөд хэдийг төлөх ёстой вэ? <a href="./ans-1.html#h1-4-38" class="ans-btn">Хариу</a></p>
+<p><strong>39.</strong> <strong>Эмийн ялгаралт.</strong> Нохойг мэдээгүйжүүлэхэд натрийн пентобарбитал хэрэглэдэг гэж үзье. Нохойн цусанд биеийн жингийн килограмм тутамд дор хаяж <span class="math inline">\(45\)</span> миллиграмм (<span class="math inline">\(\text{мг}\)</span>) натрийн пентобарбитал байвал нохой мэдээгүйжинэ. Мөн натрийн пентобарбитал нохойн цуснаас <span class="math inline">\(5\ \text{ц}\)</span>-ийн хагас ялгаралтын хугацаатайгаар экспоненциалаар ялгардаг гэж үзье. <span class="math inline">\(50\ \text{кг}\)</span> жинтэй нохойг <span class="math inline">\(1\ \text{ц}\)</span> мэдээгүйжүүлэхийн тулд нэг удаад ямар тун өгөх ёстой вэ? <a href="./ans-1.html#h1-4-39" class="ans-btn">Хариу</a></p>
+<p><strong>40.</strong> <strong>Радиометрийн тооцоо.</strong> Цацраг идэвхт кобальтын хагас задралын хугацаа 5.27 жил. Цөмийн ослын улмаас нэгэн бүс нутагт кобальтын цацрагийн түвшин хүн амьдрахад зөвшөөрөгдөх хэмжээнээс 100 дахин их болсон гэж үзье. Энэ бүс нутагт дахин амьдрах боломжтой болтол хэр удах вэ? (Бусад цацраг идэвхт изотоп байх магадлалыг үл тооц.) <a href="./ans-1.html#h1-4-40" class="ans-btn">Хариу</a></p>
+<p><strong>41.</strong> <strong>Изотоп үүсэх.</strong> Эртний сүйрлийн үед (магадгүй дэлхий өөрөө үүсэх үед) үүссэн нэгэн эрдсийн биет анхандаа ураны изотоп <span class="math inline">\({}^{238}\text{U}\)</span> (хагас задралын хугацаа нь <span class="math inline">\(4.51 \times 10^9\)</span> жил) агуулж байсан боловч <span class="math inline">\({}^{238}\text{U}\)</span>-ийн цацраг идэвхт задралын эцсийн бүтээгдэхүүн болох хар тугалга агуулаагүй гэж үзье. Хэрэв өнөөдөр эрдсийн биет дэх <span class="math inline">\({}^{238}\text{U}\)</span> атом ба хар тугалганы атомын харьцаа 0.9 бол сүйрэл хэзээ болсон бэ? <a href="./ans-1.html#h1-4-41" class="ans-btn">Хариу</a></p>
+<p><strong>42.</strong> <strong>Радиометрийн аргаар нас тогтоох.</strong> Сарны нэгэн чулуулагт кали ба аргоны атом тэнцүү тоотой байв. Бүх аргон калийн цацраг идэвхт задралын үр дүн (хагас задралын хугацаа нь ойролцоогоор <span class="math inline">\(1.28 \times 10^9\)</span> жил) бөгөөд калийн есөн атомын задрал тутмын нэг нь аргоны атом үүсгэдэг гэж үз. Зөвхөн кали агуулж байсан үеэс нь тооцвол чулуулгийн нас хэд вэ? <a href="./ans-1.html#h1-4-42" class="ans-btn">Хариу</a></p>
+<p><strong>43.</strong> <strong>Хөрөлт.</strong> Анх <span class="math inline">\(25^\circ\text{C}\)</span> температуртай тараг бүхий лонхыг температур нь <span class="math inline">\(0^\circ\text{C}\)</span> байх үүдний тавцан дээр тавьж хөргөхөөр болов. 20 минутын дараа тарагны температур <span class="math inline">\(15^\circ\text{C}\)</span> болж буурсан гэж үзье. Хэзээ <span class="math inline">\(5^\circ\text{C}\)</span> болох вэ? <a href="./ans-1.html#h1-4-43" class="ans-btn">Хариу</a></p>
+<p><strong>44.</strong> <strong>Уусах хурд.</strong> Элсэн чихрийг усанд уусгахад <span class="math inline">\(t\)</span> минутын дараа уусаагүй үлдсэн хэмжээ <span class="math inline">\(A\)</span> нь <span class="math inline">\(dA/dt = -kA\)</span> (<span class="math inline">\(k &gt; 0\)</span>) дифференциал тэгшитгэлийг хангана. Элсэн чихрийн <span class="math inline">\(25\%\)</span> нь 1 минутын дараа уусдаг бол тал нь уусахад хэр удах вэ? <a href="./ans-1.html#h1-4-44" class="ans-btn">Хариу</a></p>
 <p><strong>45.</strong> <strong>Усан доорх гэрлийн эрчим.</strong> Нуурын гадаргуугаас доош <span class="math inline">\(x\)</span> метрийн гүн дэх гэрлийн эрчим <span class="math inline">\(I\)</span> нь <span class="math inline">\(dI/dx = (-1.4)I\)</span> дифференциал тэгшитгэлийг хангана.</p>
 <ul>
 <li><strong>(a)</strong> Ямар гүнд эрчим нь гадаргуу дээрх (<span class="math inline">\(x = 0\)</span>) <span class="math inline">\(I_0\)</span> эрчмийн хагастай тэнцэх вэ?</li>
 <li><strong>(b)</strong> <span class="math inline">\(10\ \text{м}\)</span>-ийн гүнд эрчим (<span class="math inline">\(I_0\)</span>-ийн хэсгээр) хэд байх вэ?</li>
-<li><strong>(c)</strong> Ямар гүнд эрчим нь гадаргуугийнхаа <span class="math inline">\(1\%\)</span> болох вэ?</li>
+<li><strong>(c)</strong> Ямар гүнд эрчим нь гадаргуугийнхаа <span class="math inline">\(1\%\)</span> болох вэ? <a href="./ans-1.html#h1-4-45" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>46.</strong> <strong>Барометрийн даралт ба өндөр.</strong> Далайн түвшнээс дээш <span class="math inline">\(x\)</span> милийн өндөр дэх барометрийн даралт <span class="math inline">\(p\)</span> (мөнгөн усны баганын инчээр) нь <span class="math inline">\(dp/dx = (-0.2)p\)</span>, <span class="math inline">\(p(0) = 29.92\)</span> анхны нөхцөлтэй бодлогыг хангана.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(10\,000\)</span> футын, мөн <span class="math inline">\(30\,000\)</span> футын өндөр дэх барометрийн даралтыг тооцоол.</li>
-<li><strong>(b)</strong> Даралт мөнгөн усны баганын <span class="math inline">\(15\)</span> инчээс доош буувал урьдчилсан бэлтгэлгүй цөөн хүн л амьд үлдэж чадна. Энэ нь ямар өндөр вэ?</li>
+<li><strong>(b)</strong> Даралт мөнгөн усны баганын <span class="math inline">\(15\)</span> инчээс доош буувал урьдчилсан бэлтгэлгүй цөөн хүн л амьд үлдэж чадна. Энэ нь ямар өндөр вэ? <a href="./ans-1.html#h1-4-46" class="ans-btn">Хариу</a></li>
 </ul>
-<p><strong>47.</strong> <strong>Цуу ярианы тархалт.</strong> Ундны усан дахь фенилэтиламины тухай эргэлзээтэй мэдээлэл нэг өдөр 100 000 хүн амтай хотод тархаж эхлэв. Долоо хоногийн дотор 10 000 хүн энэ цуу яриаг сонссон байв. Цуу яриа сонссон хүний тооны өсөлтийн хурд нь хараахан сонсоогүй хүний тоотой пропорциональ гэж үз. Хотын хүн амын тал нь цуу яриаг сонстол хэр удах вэ?</p>
-<p><strong>48.</strong> <strong>Изотоп үүсэх.</strong> Сансар судлалын нэгэн онолоор орчлон ертөнц «Их тэсрэлт»-ээр үүсэх үед ураны <span class="math inline">\({}^{235}\text{U}\)</span> ба <span class="math inline">\({}^{238}\text{U}\)</span> хоёр изотоп тэнцүү хэмжээтэй байжээ. Одоогоор <span class="math inline">\({}^{235}\text{U}\)</span>-ийн атом бүрд <span class="math inline">\({}^{238}\text{U}\)</span>-ийн 137.7 атом ногддог. Хагас задралын хугацаа нь <span class="math inline">\({}^{238}\text{U}\)</span>-ийн хувьд <span class="math inline">\(4.51 \times 10^9\)</span> жил, <span class="math inline">\({}^{235}\text{U}\)</span>-ийн хувьд <span class="math inline">\(7.10 \times 10^8\)</span> жил гэдгийг ашиглан орчлон ертөнцийн насыг тооцоол.</p>
-<p><strong>49.</strong> <strong>Хөрөлт.</strong> <span class="math inline">\(210^\circ\text{F}\)</span> температуртай бялууг шарах шүүгээнээс гаргаж, <span class="math inline">\(70^\circ\text{F}\)</span> өрөөний температурт хөргөхөөр орхив. 30 минутын дараа бялууны температур <span class="math inline">\(140^\circ\text{F}\)</span> болов. Хэзээ <span class="math inline">\(100^\circ\text{F}\)</span> болох вэ?</p>
+<p><strong>47.</strong> <strong>Цуу ярианы тархалт.</strong> Ундны усан дахь фенилэтиламины тухай эргэлзээтэй мэдээлэл нэг өдөр 100 000 хүн амтай хотод тархаж эхлэв. Долоо хоногийн дотор 10 000 хүн энэ цуу яриаг сонссон байв. Цуу яриа сонссон хүний тооны өсөлтийн хурд нь хараахан сонсоогүй хүний тоотой пропорциональ гэж үз. Хотын хүн амын тал нь цуу яриаг сонстол хэр удах вэ? <a href="./ans-1.html#h1-4-47" class="ans-btn">Хариу</a></p>
+<p><strong>48.</strong> <strong>Изотоп үүсэх.</strong> Сансар судлалын нэгэн онолоор орчлон ертөнц «Их тэсрэлт»-ээр үүсэх үед ураны <span class="math inline">\({}^{235}\text{U}\)</span> ба <span class="math inline">\({}^{238}\text{U}\)</span> хоёр изотоп тэнцүү хэмжээтэй байжээ. Одоогоор <span class="math inline">\({}^{235}\text{U}\)</span>-ийн атом бүрд <span class="math inline">\({}^{238}\text{U}\)</span>-ийн 137.7 атом ногддог. Хагас задралын хугацаа нь <span class="math inline">\({}^{238}\text{U}\)</span>-ийн хувьд <span class="math inline">\(4.51 \times 10^9\)</span> жил, <span class="math inline">\({}^{235}\text{U}\)</span>-ийн хувьд <span class="math inline">\(7.10 \times 10^8\)</span> жил гэдгийг ашиглан орчлон ертөнцийн насыг тооцоол. <a href="./ans-1.html#h1-4-48" class="ans-btn">Хариу</a></p>
+<p><strong>49.</strong> <strong>Хөрөлт.</strong> <span class="math inline">\(210^\circ\text{F}\)</span> температуртай бялууг шарах шүүгээнээс гаргаж, <span class="math inline">\(70^\circ\text{F}\)</span> өрөөний температурт хөргөхөөр орхив. 30 минутын дараа бялууны температур <span class="math inline">\(140^\circ\text{F}\)</span> болов. Хэзээ <span class="math inline">\(100^\circ\text{F}\)</span> болох вэ? <a href="./ans-1.html#h1-4-49" class="ans-btn">Хариу</a></p>
 <p><strong>50.</strong> <strong>Бохирдлын өсөлт.</strong> Уулын нэгэн хөндийн агаар бохирдуулагч бодисын хэмжээ <span class="math inline">\(A(t)\)</span> нь байгалийн хуулиар өсөж, 7.5 жил тутамд гурав дахин нэмэгдэж байна.</p>
 <ul>
 <li><strong>(a)</strong> Анхны хэмжээ нь 10 pu (бохирдуулагчийн нэгж) бол <span class="math inline">\(t\)</span> жилийн дараах хэмжээг (pu-ээр) өгөх <span class="math inline">\(A(t)\)</span>-ийн томьёог бич.</li>
 <li><strong>(b)</strong> 5 жилийн дараа хөндийн агаарт бохирдуулагч бодис (pu-ээр) хэд байх вэ?</li>
-<li><strong>(c)</strong> Бохирдуулагчийн хэмжээ 100 pu хүрэхэд хөндийд үлдэх нь аюултай бол энэ хүртэл хэр удах вэ?</li>
+<li><strong>(c)</strong> Бохирдуулагчийн хэмжээ 100 pu хүрэхэд хөндийд үлдэх нь аюултай бол энэ хүртэл хэр удах вэ? <a href="./ans-1.html#h1-4-50" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>51.</strong> <strong>Цацраг идэвхт задрал.</strong> Цөмийн цахилгаан станцын ослоор эргэн тойрны нутаг байгалийн хуулиар задардаг цацраг идэвхт бодисоор бохирджээ. Цацраг идэвхт бодисын анхны хэмжээ 15 su (аюулгүйн нэгж) байсан бөгөөд 5 сарын дараа 10 su хэвээр байв.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(t\)</span> сарын дараа үлдэх цацраг идэвхт бодисын <span class="math inline">\(A(t)\)</span> хэмжээг (su-ээр) өгөх томьёог бич.</li>
 <li><strong>(b)</strong> 8 сарын дараа ямар хэмжээний цацраг идэвхт бодис үлдэх вэ?</li>
-<li><strong>(c)</strong> <span class="math inline">\(A = 1\)</span> su болж, хүмүүс буцаж ирэхэд аюулгүй болтол хэдэн сар (бутархай сар оролцуулан) өнгөрөх вэ?</li>
+<li><strong>(c)</strong> <span class="math inline">\(A = 1\)</span> su болж, хүмүүс буцаж ирэхэд аюулгүй болтол хэдэн сар (бутархай сар оролцуулан) өнгөрөх вэ? <a href="./ans-1.html#h1-4-51" class="ans-btn">Хариу</a></li>
 </ul>
-<p><strong>52.</strong> <strong>Хэлний өсөлт.</strong> Одоо дэлхий дээр ойролцоогоор 3300 ялгаатай «хэлний бүл» байна. Эдгээр нь бүгд нэг эх хэлнээс гаралтай бөгөөд нэг хэлний бүл 6 мянган жил тутамд 1.5 хэлний бүл болон хөгждөг гэж үз. Хүн төрөлхтний тэр ганц анхны хэлээр ойролцоогоор хэдэн жилийн өмнө ярьж байсан бэ?</p>
-<p><strong>53.</strong> <strong>Хэлний өсөлт.</strong> Олон мянган жилийн өмнө уугуул америкчуудын өвөг дээдэс Азиас Берингийн хоолойг гатлан дэлхийн баруун хагаст орж ирсэн. Түүнээс хойш тэд Хойд ба Өмнөд Америк даяар тархсан. Анхны уугуул америкчуудын ярьж байсан ганц хэл олон «хэлний бүл» болон салсан. (Бодлого 52-ын адил) эдгээр хэлний бүлийн тоо 6000 жил тутамд 1.5 дахин өссөн гэж үз. Одоо дэлхийн баруун хагаст уугуул америкчуудын 150 хэлний бүл байна. Өнөөгийн уугуул америкчуудын өвөг дээдэс ойролцоогоор хэзээ ирсэн бэ?</p>
+<p><strong>52.</strong> <strong>Хэлний өсөлт.</strong> Одоо дэлхий дээр ойролцоогоор 3300 ялгаатай «хэлний бүл» байна. Эдгээр нь бүгд нэг эх хэлнээс гаралтай бөгөөд нэг хэлний бүл 6 мянган жил тутамд 1.5 хэлний бүл болон хөгждөг гэж үз. Хүн төрөлхтний тэр ганц анхны хэлээр ойролцоогоор хэдэн жилийн өмнө ярьж байсан бэ? <a href="./ans-1.html#h1-4-52" class="ans-btn">Хариу</a></p>
+<p><strong>53.</strong> <strong>Хэлний өсөлт.</strong> Олон мянган жилийн өмнө уугуул америкчуудын өвөг дээдэс Азиас Берингийн хоолойг гатлан дэлхийн баруун хагаст орж ирсэн. Түүнээс хойш тэд Хойд ба Өмнөд Америк даяар тархсан. Анхны уугуул америкчуудын ярьж байсан ганц хэл олон «хэлний бүл» болон салсан. (Бодлого 52-ын адил) эдгээр хэлний бүлийн тоо 6000 жил тутамд 1.5 дахин өссөн гэж үз. Одоо дэлхийн баруун хагаст уугуул америкчуудын 150 хэлний бүл байна. Өнөөгийн уугуул америкчуудын өвөг дээдэс ойролцоогоор хэзээ ирсэн бэ? <a href="./ans-1.html#h1-4-53" class="ans-btn">Хариу</a></p>
 <section id="торричеллийн-хууль" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="торричеллийн-хууль">Торричеллийн хууль</h3>
 <p><em>Бодлого 54–64-т Торричеллийн хуулийн хэрэглээг үзүүлнэ.</em></p>
-<p><strong>54.</strong> Босоо цилиндр хэлбэртэй сав анх <span class="math inline">\(9\)</span> футын гүн устай байсан бөгөөд <span class="math inline">\(t = 0\)</span> (цаг) агшинд ёроолын бөглөөг авав. <span class="math inline">\(1\ \text{ц}\)</span>-ийн дараа усны гүн <span class="math inline">\(4\)</span> фут болж буурав. Савнаас бүх ус гадагшлахад хэр удах вэ?</p>
-<p><strong>55.</strong> Бодлого 54-ийн савны радиус <span class="math inline">\(3\)</span> фут, ёроолын нүх нь <span class="math inline">\(1\)</span> инч радиустай дугуй гэж үзье. (Анх <span class="math inline">\(9\)</span> футын гүнтэй) ус бүрэн гадагшлахад хэр удах вэ?</p>
-<p><strong>56.</strong> <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(16\)</span> фут өндөр, усаар дүүрэн конус савны ёроолын (оройн) бөглөөг авав. <span class="math inline">\(1\ \text{ц}\)</span>-ийн дараа савны ус <span class="math inline">\(9\)</span> фут гүнтэй болсон байв. Сав хэзээ хоосрох вэ?</p>
+<p><strong>54.</strong> Босоо цилиндр хэлбэртэй сав анх <span class="math inline">\(9\)</span> футын гүн устай байсан бөгөөд <span class="math inline">\(t = 0\)</span> (цаг) агшинд ёроолын бөглөөг авав. <span class="math inline">\(1\ \text{ц}\)</span>-ийн дараа усны гүн <span class="math inline">\(4\)</span> фут болж буурав. Савнаас бүх ус гадагшлахад хэр удах вэ? <a href="./ans-1.html#h1-4-54" class="ans-btn">Хариу</a></p>
+<p><strong>55.</strong> Бодлого 54-ийн савны радиус <span class="math inline">\(3\)</span> фут, ёроолын нүх нь <span class="math inline">\(1\)</span> инч радиустай дугуй гэж үзье. (Анх <span class="math inline">\(9\)</span> футын гүнтэй) ус бүрэн гадагшлахад хэр удах вэ? <a href="./ans-1.html#h1-4-55" class="ans-btn">Хариу</a></p>
+<p><strong>56.</strong> <span class="math inline">\(t = 0\)</span> агшинд <span class="math inline">\(16\)</span> фут өндөр, усаар дүүрэн конус савны ёроолын (оройн) бөглөөг авав. <span class="math inline">\(1\ \text{ц}\)</span>-ийн дараа савны ус <span class="math inline">\(9\)</span> фут гүнтэй болсон байв. Сав хэзээ хоосрох вэ? <a href="./ans-1.html#h1-4-56" class="ans-btn">Хариу</a></p>
 <p><strong>57.</strong> Анх <span class="math inline">\(V_0\)</span> галлон устай цилиндр савны ус (ёроолын нүхээр) <span class="math inline">\(T\)</span> минутад гадагшилдаг гэж үзье. <span class="math inline">\(t \leqq T\)</span> минутын дараах савны усны эзэлхүүн <span class="math inline">\(V = V_0[1 - (t/T)]^2\)</span> болохыг Торричеллийн хууль ашиглан харуул.</p>
-<p><strong>58.</strong> Усны сав нь <span class="math inline">\(y = x^{4/3}\)</span> муруйг <span class="math inline">\(y\)</span> тэнхлэгийг тойруулан эргүүлэхэд гарах хэлбэртэй. Үд дундын 12 цагт савны усны гүн <span class="math inline">\(12\)</span> фут байхад ёроолын бөглөөг авав. 13 цагт усны гүн <span class="math inline">\(6\)</span> фут болов. Сав хэзээ хоосрох вэ?</p>
+<p><strong>58.</strong> Усны сав нь <span class="math inline">\(y = x^{4/3}\)</span> муруйг <span class="math inline">\(y\)</span> тэнхлэгийг тойруулан эргүүлэхэд гарах хэлбэртэй. Үд дундын 12 цагт савны усны гүн <span class="math inline">\(12\)</span> фут байхад ёроолын бөглөөг авав. 13 цагт усны гүн <span class="math inline">\(6\)</span> фут болов. Сав хэзээ хоосрох вэ? <a href="./ans-1.html#h1-4-58" class="ans-btn">Хариу</a></p>
 <p><strong>59.</strong> Усны сав нь <span class="math inline">\(x^2 = by\)</span> параболыг <span class="math inline">\(y\)</span> тэнхлэгийг тойруулан эргүүлэхэд гарах хэлбэртэй. Үд дундын 12 цагт усны гүн <span class="math inline">\(4\)</span> фут байхад савны ёроолын дугуй бөглөөг авав. 13 цагт усны гүн <span class="math inline">\(1\)</span> фут болов.</p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(t\)</span> цагийн дараа үлдэх усны гүн <span class="math inline">\(y(t)\)</span>-г ол.</li>
 <li><strong>(b)</strong> Сав хэзээ хоосрох вэ?</li>
-<li><strong>(c)</strong> Усны дээд гадаргуугийн анхны радиус <span class="math inline">\(2\)</span> фут бол ёроолын дугуй нүхний радиус хэд вэ?</li>
+<li><strong>(c)</strong> Усны дээд гадаргуугийн анхны радиус <span class="math inline">\(2\)</span> фут бол ёроолын дугуй нүхний радиус хэд вэ? <a href="./ans-1.html#h1-4-59" class="ans-btn">Хариу</a></li>
 </ul>
-<p><strong>60.</strong> <span class="math inline">\(5\)</span> фут урт, <span class="math inline">\(3\)</span> фут радиустай цилиндр савыг тэнхлэгийг нь хэвтээ байрлуулжээ. <span class="math inline">\(1\)</span> инч радиустай ёроолын дугуй нүхийг нээхэд сав анх талаасаа дүүрсэн устай байсан бол шингэн бүрэн гадагшлахад хэр удах вэ?</p>
-<p><strong>61.</strong> <span class="math inline">\(4\)</span> фут радиустай бөмбөрцөг сав усаар дүүрэн байхад <span class="math inline">\(1\)</span> инч радиустай ёроолын дугуй нүх нээгдэв. Савнаас бүх ус гадагшлахад хэр удах вэ?</p>
-<p><strong>62.</strong> Анх дүүрэн, <span class="math inline">\(1\ \text{м}\)</span> радиустай хагас бөмбөрцөг усны савны хавтгай тал нь ёроол нь гэж үзье. Ёроолдоо <span class="math inline">\(1\ \text{см}\)</span> радиустай нүхтэй. Энэ нүхийг 13 цагт нээвэл сав хэзээ хоосрох вэ?</p>
+<p><strong>60.</strong> <span class="math inline">\(5\)</span> фут урт, <span class="math inline">\(3\)</span> фут радиустай цилиндр савыг тэнхлэгийг нь хэвтээ байрлуулжээ. <span class="math inline">\(1\)</span> инч радиустай ёроолын дугуй нүхийг нээхэд сав анх талаасаа дүүрсэн устай байсан бол шингэн бүрэн гадагшлахад хэр удах вэ? <a href="./ans-1.html#h1-4-60" class="ans-btn">Хариу</a></p>
+<p><strong>61.</strong> <span class="math inline">\(4\)</span> фут радиустай бөмбөрцөг сав усаар дүүрэн байхад <span class="math inline">\(1\)</span> инч радиустай ёроолын дугуй нүх нээгдэв. Савнаас бүх ус гадагшлахад хэр удах вэ? <a href="./ans-1.html#h1-4-61" class="ans-btn">Хариу</a></p>
+<p><strong>62.</strong> Анх дүүрэн, <span class="math inline">\(1\ \text{м}\)</span> радиустай хагас бөмбөрцөг усны савны хавтгай тал нь ёроол нь гэж үзье. Ёроолдоо <span class="math inline">\(1\ \text{см}\)</span> радиустай нүхтэй. Энэ нүхийг 13 цагт нээвэл сав хэзээ хоосрох вэ? <a href="./ans-1.html#h1-4-62" class="ans-btn">Хариу</a></p>
 <p><strong>63.</strong> <a href="#ex1-4-6">Жишээ 6</a>-гийн<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> анх дүүрэн байсан хагас бөмбөрцөг усны савыг, харин ёроолын дугуй нүхний радиус <span class="math inline">\(r\)</span> нь одоо үл мэдэгдэх гэж авч үз. Ёроолын нүхийг 13 цагт нээхэд 13:30 цагт савны усны гүн <span class="math inline">\(2\)</span> фут болов.</p>
 <ul>
 <li><strong>(a)</strong> Торричеллийн хуулийг (урсгалын нарийслыг тооцсон) <span class="math inline">\(dV/dt = -(0.6)\pi r^2\sqrt{2gy}\)</span> хэлбэрээр ашиглаж, сав хэзээ хоосрохыг тодорхойл.</li>
-<li><strong>(b)</strong> Ёроолын нүхний радиус хэд вэ?</li>
+<li><strong>(b)</strong> Ёроолын нүхний радиус хэд вэ? <a href="./ans-1.html#h1-4-63" class="ans-btn">Хариу</a></li>
 </ul>
 <p><strong>64.</strong> <strong>Клепсидра буюу усан цаг.</strong> <span class="math inline">\(12\)</span> цагийн усан цагийг <a href="#f1-4-10">Зураг 1.4.10</a>-д үзүүлсэн хэмжээстэй, <span class="math inline">\(y = f(x)\)</span> муруйг <span class="math inline">\(y\)</span> тэнхлэгийг тойруулан эргүүлэхэд гарах гадаргуу хэлбэртэй зохион бүтээх гэж байна. Усны түвшин цагт <span class="math inline">\(4\)</span> инчийн (<span class="math inline">\(\text{инч/ц}\)</span>) <em>тогтмол</em> хурдаар буурахын тулд энэ муруй ямар байх, ёроолын дугуй нүхний радиус хэд байх ёстой вэ?</p>
 <div id="f1-4-10" class="book-figure">
 <p><img src="images/fig-1-4-10.png" class="img-fluid"></p>
 <p><strong>Зураг 1.4.10.</strong> Клепсидра.</p>
 </div>
-<p><strong>65.</strong> <strong>Нас барсан цаг.</strong> Үд дундын өмнөхөн <span class="math inline">\(70^\circ\text{F}\)</span> тогтмол температуртай өрөөнөөс алагдсан бололтой хохирогчийн цогцос олдов. Үд дундын 12 цагт биеийн температур <span class="math inline">\(80^\circ\text{F}\)</span>, 13 цагт <span class="math inline">\(75^\circ\text{F}\)</span> байв. Нас барах үед биеийн температур <span class="math inline">\(98.6^\circ\text{F}\)</span> байсан бөгөөд Ньютоны хуулийн дагуу хөрсөн гэж үз. Нас барсан цаг хэд вэ?</p>
+<p><a href="./ans-1.html#h1-4-64" class="ans-btn">Хариу</a></p>
+<p><strong>65.</strong> <strong>Нас барсан цаг.</strong> Үд дундын өмнөхөн <span class="math inline">\(70^\circ\text{F}\)</span> тогтмол температуртай өрөөнөөс алагдсан бололтой хохирогчийн цогцос олдов. Үд дундын 12 цагт биеийн температур <span class="math inline">\(80^\circ\text{F}\)</span>, 13 цагт <span class="math inline">\(75^\circ\text{F}\)</span> байв. Нас барах үед биеийн температур <span class="math inline">\(98.6^\circ\text{F}\)</span> байсан бөгөөд Ньютоны хуулийн дагуу хөрсөн гэж үз. Нас барсан цаг хэд вэ? <a href="./ans-1.html#h1-4-65" class="ans-btn">Хариу</a></p>
 <p><strong>66.</strong> <strong>Цас цэвэрлэгчийн бодлого.</strong> Нэгэн өглөө эрт тогтмол хурдаар цас орж эхлэв. 7 цагт цас цэвэрлэгч машин зам цэвэрлэхээр гарав. 8 цаг гэхэд 2 миль явсан боловч дараагийн 2 милийг явахад дахин хоёр цаг (10 цаг хүртэл) зарцуулав.</p>
 <ul>
 <li><strong>(a)</strong> Цас орж эхэлсэн агшинг <span class="math inline">\(t = 0\)</span>, <span class="math inline">\(t\)</span> агшин дахь цас цэвэрлэгчийн туулсан зайг <span class="math inline">\(x\)</span> гэж тэмдэглэе. Цас цэвэрлэгч замаас цасыг тогтмол хурдаар (жишээлбэл, цагт куб футаар) цэвэрлэдэг гэж үзэн <span class="math display">\[
@@ -1636,18 +1642,30 @@ x(t) = \frac{100x_0e^{t/100}}{100 - x_0 + x_0e^{t/100}} \tag{5}
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 43-р хуудсанд «Example 8» гэж хэвлэжээ. Энэ хэсэгт Жишээ 8 байхгүй бөгөөд хагас бөмбөрцөг савны бодлого нь Жишээ 6 тул зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 44-р хуудсанд «either side of the <span class="math inline">\(x\)</span>-axis» гэж хэвлэжээ. <span class="math inline">\((\pm L, H)\)</span> цэгүүд <span class="math inline">\(y\)</span> тэнхлэгийн хувьд тэгш хэмтэй (<a href="#f1-4-12">Зураг 1.4.12</a>-ыг үз) тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 43-р хуудсанд «Example 8» гэж хэвлэжээ. Энэ хэсэгт Жишээ 8 байхгүй бөгөөд хагас бөмбөрцөг савны бодлого нь Жишээ 6 тул зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 44-р хуудсанд «either side of the <span class="math inline">\(x\)</span>-axis» гэж хэвлэжээ. <span class="math inline">\((\pm L, H)\)</span> цэгүүд <span class="math inline">\(y\)</span> тэнхлэгийн хувьд тэгш хэмтэй (<a href="#f1-4-12">Зураг 1.4.12</a>-ыг үз) тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1663,13 +1681,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1681,23 +1728,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1706,8 +1754,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1715,6 +1768,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1425,33 +1430,34 @@ T &amp;= \frac{2\pi}{\omega}\left[1 + \sum_{n=1}^\infty\left(\frac{1 \cdot 3 \cd
 <p><a href="./ans-6.html#ans-6-4">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>Бодлого 1–4-т өгөгдсөн систем <span class="math inline">\((0, 0)\)</span> критик цэгтэй бараг шугаман систем болохыг харуулж, энэ критик цэгийг төрөл, тогтвортой байдлаар нь ангил. Компьютерийн систем эсвэл график тооны машинаар дүгнэлтээ дүрслэх фазын хавтгайн зургийг байгуул.</em></p>
-<p><strong>1.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^x + 2y, \quad \dfrac{dy}{dt} = -x - 4\sin y\)</span></p>
-<p><strong>2.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 2\sin x + \sin y, \quad \dfrac{dy}{dt} = \sin x + 2\sin y\)</span></p>
-<p><strong>3.</strong> <span class="math inline">\(\dfrac{dx}{dt} = e^x + 2y - 1, \quad \dfrac{dy}{dt} = 8x + e^y - 1\)</span></p>
+<p><strong>1.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^x + 2y, \quad \dfrac{dy}{dt} = -x - 4\sin y\)</span> <a href="./ans-6.html#h6-4-1" class="ans-btn">Хариу</a></p>
+<p><strong>2.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 2\sin x + \sin y, \quad \dfrac{dy}{dt} = \sin x + 2\sin y\)</span> <a href="./ans-6.html#h6-4-2" class="ans-btn">Хариу</a></p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{dx}{dt} = e^x + 2y - 1, \quad \dfrac{dy}{dt} = 8x + e^y - 1\)</span> <a href="./ans-6.html#h6-4-3" class="ans-btn">Хариу</a></p>
 <p><strong>4.</strong> <span class="math inline">\(\dfrac{dx}{dt} = \sin x\cos y - 2y, \quad \dfrac{dy}{dt} = 4x - 3\cos x\sin y\)</span></p>
 <div id="f6-4-11" class="book-figure">
 <p><img src="images/fig-6-4-11.png" class="img-fluid"></p>
 <p><strong>Зураг 6.4.11.</strong> Бодлого 2-ын системийн траекториуд.</p>
 </div>
+<p><a href="./ans-6.html#h6-4-4" class="ans-btn">Хариу</a></p>
 <p><em>Бодлого 5–8-ын бараг шугаман системийн критик цэг бүрийг олж ангил. Компьютерийн систем эсвэл график тооны машинаар үр дүнгээ дүрслэх фазын хавтгайн зургийг байгуул.</em></p>
-<p><strong>5.</strong> <span class="math inline">\(\dfrac{dx}{dt} = -x + \sin y, \quad \dfrac{dy}{dt} = 2x\)</span></p>
-<p><strong>6.</strong> <span class="math inline">\(\dfrac{dx}{dt} = y, \quad \dfrac{dy}{dt} = \sin\pi x - y\)</span></p>
-<p><strong>7.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^{x-y}, \quad \dfrac{dy}{dt} = 2\sin x\)</span></p>
-<p><strong>8.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 3\sin x + y, \quad \dfrac{dy}{dt} = \sin x + 2y\)</span></p>
+<p><strong>5.</strong> <span class="math inline">\(\dfrac{dx}{dt} = -x + \sin y, \quad \dfrac{dy}{dt} = 2x\)</span> <a href="./ans-6.html#h6-4-5" class="ans-btn">Хариу</a></p>
+<p><strong>6.</strong> <span class="math inline">\(\dfrac{dx}{dt} = y, \quad \dfrac{dy}{dt} = \sin\pi x - y\)</span> <a href="./ans-6.html#h6-4-6" class="ans-btn">Хариу</a></p>
+<p><strong>7.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 1 - e^{x-y}, \quad \dfrac{dy}{dt} = 2\sin x\)</span> <a href="./ans-6.html#h6-4-7" class="ans-btn">Хариу</a></p>
+<p><strong>8.</strong> <span class="math inline">\(\dfrac{dx}{dt} = 3\sin x + y, \quad \dfrac{dy}{dt} = \sin x + 2y\)</span> <a href="./ans-6.html#h6-4-8" class="ans-btn">Хариу</a></p>
 <section id="замхралтай-дүүжингийн-критик-цэг" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="замхралтай-дүүжингийн-критик-цэг">Замхралтай дүүжингийн критик цэг</h3>
 <p><em>Бодлого 9–11 нь замхралтай дүүжингийн <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2\sin x - cy\)</span> системд хамаарна.</em></p>
-<p><strong>9.</strong> <span class="math inline">\(n\)</span> сондгой бүхэл тоо бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн эмээлийн цэг болохыг харуул.</p>
-<p><strong>10.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &gt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн зангилаат шингээгч болохыг харуул.</p>
-<p><strong>11.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &lt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн мушгиа шингээгч болохыг харуул.</p>
+<p><strong>9.</strong> <span class="math inline">\(n\)</span> сондгой бүхэл тоо бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн эмээлийн цэг болохыг харуул. <a href="./ans-6.html#h6-4-9" class="ans-btn">Хариу</a></p>
+<p><strong>10.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &gt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн зангилаат шингээгч болохыг харуул. <a href="./ans-6.html#h6-4-10" class="ans-btn">Хариу</a></p>
+<p><strong>11.</strong> <span class="math inline">\(n\)</span> тэгш бүхэл тоо, <span class="math inline">\(c^2 &lt; 4\omega^2\)</span> бол <span class="math inline">\((n\pi, 0)\)</span> критик цэг замхралтай дүүжингийн системийн мушгиа шингээгч болохыг харуул. <a href="./ans-6.html#h6-4-11" class="ans-btn">Хариу</a></p>
 </section>
 <section id="масс-пүршний-системийн-критик-цэг" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="масс-пүршний-системийн-критик-цэг">Масс-пүршний системийн критик цэг</h3>
 <p><em>Бодлого 12–16 тус бүрд тодорхой масс-пүршний системд харгалзах, хоёрдугаар эрэмбийн <span class="math inline">\(x'' + f(x, x') = 0\)</span> хэлбэрийн тэгшитгэл өгөгдсөн. Нэгдүгээр эрэмбийн эквивалент системийн критик цэгүүдийг олж ангил.</em></p>
-<p><strong>12.</strong> <span class="math inline">\(x'' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-4">Зураг 6.4.4</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
-<p><strong>13.</strong> <span class="math inline">\(x'' + 2x' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-6">Зураг 6.4.6</a>-д үзүүлсэнтэй төстэй болохыг шалга.</p>
-<p><strong>14.</strong> <span class="math inline">\(x'' - 8x + 2x^3 = 0\)</span>: Энд хүчний шугаман хэсэг (ердийн пүршнийх шиг) татах биш түлхэх үйлчлэлтэй. Критик цэгүүд <a href="#f6-4-12">Зураг 6.4.12</a>-т үзүүлсэнтэй төстэй болохыг шалга. Ийнхүү хоёр тогтвортой тэнцвэрийн цэг, гурван төрлийн үелэх хэлбэлзэл байна.</p>
-<p><strong>15.</strong> <span class="math inline">\(x'' + 4x - x^2 = 0\)</span>: Энд хүчний функц тэгш хэмтэй биш. Критик цэгүүд <a href="#f6-4-13">Зураг 6.4.13</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
+<p><strong>12.</strong> <span class="math inline">\(x'' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-4">Зураг 6.4.4</a>-т үзүүлсэнтэй төстэй болохыг шалга. <a href="./ans-6.html#h6-4-12" class="ans-btn">Хариу</a></p>
+<p><strong>13.</strong> <span class="math inline">\(x'' + 2x' + 20x - 5x^3 = 0\)</span>: Критик цэгүүд <a href="#f6-4-6">Зураг 6.4.6</a>-д үзүүлсэнтэй төстэй болохыг шалга. <a href="./ans-6.html#h6-4-13" class="ans-btn">Хариу</a></p>
+<p><strong>14.</strong> <span class="math inline">\(x'' - 8x + 2x^3 = 0\)</span>: Энд хүчний шугаман хэсэг (ердийн пүршнийх шиг) татах биш түлхэх үйлчлэлтэй. Критик цэгүүд <a href="#f6-4-12">Зураг 6.4.12</a>-т үзүүлсэнтэй төстэй болохыг шалга. Ийнхүү хоёр тогтвортой тэнцвэрийн цэг, гурван төрлийн үелэх хэлбэлзэл байна. <a href="./ans-6.html#h6-4-14" class="ans-btn">Хариу</a></p>
+<p><strong>15.</strong> <span class="math inline">\(x'' + 4x - x^2 = 0\)</span>: Энд хүчний функц тэгш хэмтэй биш. Критик цэгүүд <a href="#f6-4-13">Зураг 6.4.13</a>-т үзүүлсэнтэй төстэй болохыг шалга. <a href="./ans-6.html#h6-4-15" class="ans-btn">Хариу</a></p>
 <p><strong>16.</strong> <span class="math inline">\(x'' + 4x - 5x^3 + x^5 = 0\)</span>: Энд сондгой хүчний функцийн тавдугаар зэрэг хүртэлх гишүүдийг үлдээсэн гэсэн санаа юм. Критик цэгүүд <a href="#f6-4-14">Зураг 6.4.14</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
 <div id="f6-4-12" class="book-figure">
 <p><img src="images/fig-6-4-12.png" class="img-fluid"></p>
@@ -1465,14 +1471,15 @@ T &amp;= \frac{2\pi}{\omega}\left[1 + \sum_{n=1}^\infty\left(\frac{1 \cdot 3 \cd
 <p><img src="images/fig-6-4-14.png" class="img-fluid"></p>
 <p><strong>Зураг 6.4.14.</strong> Бодлого 16-гийн фазын зураг.</p>
 </div>
+<p><a href="./ans-6.html#h6-4-16" class="ans-btn">Хариу</a></p>
 </section>
 <section id="физик-системийн-критик-цэг" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="физик-системийн-критик-цэг">Физик системийн критик цэг</h3>
 <p><em>Бодлого 17–20-д заасан системийн критик цэгүүдийг шинжилж, компьютерийн системээр байрлал–хурдны фазын хавтгайн дүрслэх зургийг байгуулж, үүсэх хэлбэлзлийг тайлбарла.</em></p>
-<p><strong>17.</strong> Энэ хэсгийн <a href="#ex6-4-2">Жишээ 2</a> нь зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, зөвхөн <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> байх хатуу масс-пүршний системийн замхралтай хэлбэлзлийн жишээг судал.</p>
-<p><strong>18.</strong> <a href="#ex6-4-2">Жишээ 2</a> нь эсэргүүцэл нь хурдтай пропорционал, зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, харин <a href="#e6-4-12">(12)</a>-ын <span class="math inline">\(-cx'\)</span>-ийн оронд <span class="math inline">\(-cx'|x'|\)</span> эсэргүүцлийн гишүүнтэй, өөрөөр хэлбэл эсэргүүцэл нь хурдны <em>квадраттай</em> пропорционал байх жишээг судал.</p>
-<p><strong>19.</strong> Одоо <a href="#ex6-4-2">Жишээ 2</a>-ыг Бодлого 17 ба 18-д харгалзах хоёр өөрчлөлттэйгөөр давт. Өөрөөр хэлбэл <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> гэж авч, <em>бас</em> <a href="#e6-4-12">(12)</a>-ын эсэргүүцлийн гишүүнийг <span class="math inline">\(-cx'|x'|\)</span>-аар соль.</p>
-<p><strong>20.</strong> <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\sin x - \frac{1}{4}y|y|\)</span> тэгшитгэлүүд нь <a href="#e6-4-34">(34)</a> ба <a href="#f6-4-10">Зураг 6.4.10</a>-ынх шиг замхралтай дүүжингийн системийг загварчилна. Харин одоо эсэргүүцэл дүүжингийн өнцөг хурдны <em>квадраттай</em> пропорционал. Үүсэх хэлбэлзлийг эсэргүүцэл өнцөг хурдтай өөртэй нь пропорционал үеийн хэлбэлзэлтэй харьцуул.</p>
+<p><strong>17.</strong> Энэ хэсгийн <a href="#ex6-4-2">Жишээ 2</a> нь зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, зөвхөн <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> байх хатуу масс-пүршний системийн замхралтай хэлбэлзлийн жишээг судал. <a href="./ans-6.html#h6-4-17" class="ans-btn">Хариу</a></p>
+<p><strong>18.</strong> <a href="#ex6-4-2">Жишээ 2</a> нь эсэргүүцэл нь хурдтай пропорционал, зөөлөн масс-пүршний системийн замхралтай хэлбэлзлийн тохиолдлыг дүрсэлдэг. <a href="#ex6-4-2">Жишээ 2</a>-ынхтай ижил параметртэй, харин <a href="#e6-4-12">(12)</a>-ын <span class="math inline">\(-cx'\)</span>-ийн оронд <span class="math inline">\(-cx'|x'|\)</span> эсэргүүцлийн гишүүнтэй, өөрөөр хэлбэл эсэргүүцэл нь хурдны <em>квадраттай</em> пропорционал байх жишээг судал. <a href="./ans-6.html#h6-4-18" class="ans-btn">Хариу</a></p>
+<p><strong>19.</strong> Одоо <a href="#ex6-4-2">Жишээ 2</a>-ыг Бодлого 17 ба 18-д харгалзах хоёр өөрчлөлттэйгөөр давт. Өөрөөр хэлбэл <span class="math inline">\(\beta = -\frac{5}{4} &lt; 0\)</span> гэж авч, <em>бас</em> <a href="#e6-4-12">(12)</a>-ын эсэргүүцлийн гишүүнийг <span class="math inline">\(-cx'|x'|\)</span>-аар соль. <a href="./ans-6.html#h6-4-19" class="ans-btn">Хариу</a></p>
+<p><strong>20.</strong> <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\sin x - \frac{1}{4}y|y|\)</span> тэгшитгэлүүд нь <a href="#e6-4-34">(34)</a> ба <a href="#f6-4-10">Зураг 6.4.10</a>-ынх шиг замхралтай дүүжингийн системийг загварчилна. Харин одоо эсэргүүцэл дүүжингийн өнцөг хурдны <em>квадраттай</em> пропорционал. Үүсэх хэлбэлзлийг эсэргүүцэл өнцөг хурдтай өөртэй нь пропорционал үеийн хэлбэлзэлтэй харьцуул. <a href="./ans-6.html#h6-4-20" class="ans-btn">Хариу</a></p>
 </section>
 <section id="хэлбэлзлийн-үе" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="хэлбэлзлийн-үе">Хэлбэлзлийн үе</h3>
@@ -1782,29 +1789,41 @@ I = \frac{(\delta + \alpha)(\sigma - 1)}{\beta + \alpha\sigma} &gt; 0
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><span class="math inline">\(t\)</span> хугацааг зайлуулснаар <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн, хувьсагч нь ялгагдах дифференциал тэгшитгэл гарав.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 413-р хуудсанд «Жишээ 4» гэж хэвлэжээ. <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2x\)</span> системийг 6.1-р хэсгийн Жишээ 3-т үзсэн тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 414-р хуудсанд <span class="math inline">\(mx'' = kx + \beta x^3\)</span> гэж хасах тэмдэггүй хэвлэжээ. (3)-тай нийцүүлж зассан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 417-р хуудсанд зөвхөн эхний хоёр боломжийг дурджээ. Эмээлийн цэг рүү орох сепаратрис дээр эхэлсэн траектори (Зураг 6.4.6-г үз) эмээлийн цэг рүүгээ дөхдөг тул гурав дахийг нэмэв.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын тайлбарт «хар» гэсэн боловч зурагт сепаратрисууд ногоон өнгөтэй.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 420-р хуудсанд чиглэлүүдийг эсрэгээр нь хэвлэжээ. Зураг 6.4.7-д <span class="math inline">\(\theta\)</span> өнцгийг цагийн зүүний эсрэг тоолсон тул <span class="math inline">\(y = \theta' &gt; 0\)</span> нь цагийн зүүний эсрэг эргэлтэд харгалзана.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 421-р хуудсанд «(19)-тэй эквивалент» гэж хэвлэжээ. (19) нь замхралгүй систем; замхралтай (34) систем (18) тэгшитгэлтэй эквивалент.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 424-р хуудсанд (39)-ийн хүртвэрт <span class="math inline">\(dx\)</span> гэж хэвлэжээ. Интегралчлах хувьсагч нь <span class="math inline">\(u\)</span> тул <span class="math inline">\(du\)</span> болгон зассан.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 426-р хуудсанд шийдийг яг үелэх гэжээ. Үнэндээ <span class="math inline">\(\mu &gt; 0\)</span> үед хязгаарын цикл <span class="math inline">\(x\)</span> тэнхлэгийг яг 2 дээр биш, түүнд маш ойрхон цэгт огтолдог (жишээ нь <span class="math inline">\(\mu = 1\)</span> үед <span class="math inline">\(x \approx 2.009\)</span>); <span class="math inline">\((2, 0)\)</span>-оос гарсан траектори тэр цикл рүү маш хурдан нийлнэ.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 429-р хуудсанд «нимгэн хөх муруй» гэсэн боловч Зураг 6.4.25-д <span class="math inline">\(I = -0.15\)</span>-ын муруйг ногоон, цэгэн шугамаар зурсан.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 431-р хуудсанд «6.1.5-р хэсэг» ба доор «6.2.1-р хэсэг» гэж хэвлэжээ. Холимгийн бодлого 1.5-р хэсэгт, популяцын загвар 2.1-р хэсэгт байгаа тул зассан.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 432-р хуудсанд хоёр дахь мөрийн <span class="math inline">\((\delta + \alpha)N\)</span>-ийг <span class="math inline">\((\delta + \alpha N)\)</span> гэж хэвлэжээ.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 435-р хуудсанд <span class="math inline">\(I_{\max} = 630\)</span> гэжээ. Өгсөн параметрээр <span class="math inline">\(I_{\max} = 1001 - 100 - 100\ln 10 \approx 671\)</span> бөгөөд Зураг 6.4.28 ч үүнийг харуулж байгаа тул зассан.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p><strong>Зохиогчийн тайлбар.</strong> <span class="math inline">\(t\)</span> хугацааг зайлуулснаар <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн, хувьсагч нь ялгагдах дифференциал тэгшитгэл гарав.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 413-р хуудсанд «Жишээ 4» гэж хэвлэжээ. <span class="math inline">\(x' = y\)</span>, <span class="math inline">\(y' = -\omega^2x\)</span> системийг 6.1-р хэсгийн Жишээ 3-т үзсэн тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Эх номын 414-р хуудсанд <span class="math inline">\(mx'' = kx + \beta x^3\)</span> гэж хасах тэмдэггүй хэвлэжээ. (3)-тай нийцүүлж зассан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Эх номын 417-р хуудсанд зөвхөн эхний хоёр боломжийг дурджээ. Эмээлийн цэг рүү орох сепаратрис дээр эхэлсэн траектори (Зураг 6.4.6-г үз) эмээлийн цэг рүүгээ дөхдөг тул гурав дахийг нэмэв.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Эх номын тайлбарт «хар» гэсэн боловч зурагт сепаратрисууд ногоон өнгөтэй.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Эх номын 420-р хуудсанд чиглэлүүдийг эсрэгээр нь хэвлэжээ. Зураг 6.4.7-д <span class="math inline">\(\theta\)</span> өнцгийг цагийн зүүний эсрэг тоолсон тул <span class="math inline">\(y = \theta' &gt; 0\)</span> нь цагийн зүүний эсрэг эргэлтэд харгалзана.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Эх номын 421-р хуудсанд «(19)-тэй эквивалент» гэж хэвлэжээ. (19) нь замхралгүй систем; замхралтай (34) систем (18) тэгшитгэлтэй эквивалент.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Эх номын 424-р хуудсанд (39)-ийн хүртвэрт <span class="math inline">\(dx\)</span> гэж хэвлэжээ. Интегралчлах хувьсагч нь <span class="math inline">\(u\)</span> тул <span class="math inline">\(du\)</span> болгон зассан.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Эх номын 426-р хуудсанд шийдийг яг үелэх гэжээ. Үнэндээ <span class="math inline">\(\mu &gt; 0\)</span> үед хязгаарын цикл <span class="math inline">\(x\)</span> тэнхлэгийг яг 2 дээр биш, түүнд маш ойрхон цэгт огтолдог (жишээ нь <span class="math inline">\(\mu = 1\)</span> үед <span class="math inline">\(x \approx 2.009\)</span>); <span class="math inline">\((2, 0)\)</span>-оос гарсан траектори тэр цикл рүү маш хурдан нийлнэ.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Эх номын 429-р хуудсанд «нимгэн хөх муруй» гэсэн боловч Зураг 6.4.25-д <span class="math inline">\(I = -0.15\)</span>-ын муруйг ногоон, цэгэн шугамаар зурсан.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Эх номын 431-р хуудсанд «6.1.5-р хэсэг» ба доор «6.2.1-р хэсэг» гэж хэвлэжээ. Холимгийн бодлого 1.5-р хэсэгт, популяцын загвар 2.1-р хэсэгт байгаа тул зассан.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Эх номын 432-р хуудсанд хоёр дахь мөрийн <span class="math inline">\((\delta + \alpha)N\)</span>-ийг <span class="math inline">\((\delta + \alpha N)\)</span> гэж хэвлэжээ.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Эх номын 435-р хуудсанд <span class="math inline">\(I_{\max} = 630\)</span> гэжээ. Өгсөн параметрээр <span class="math inline">\(I_{\max} = 1001 - 100 - 100\ln 10 \approx 671\)</span> бөгөөд Зураг 6.4.28 ч үүнийг харуулж байгаа тул зассан.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -1820,13 +1839,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -1838,23 +1886,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -1863,8 +1912,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -1872,6 +1926,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });

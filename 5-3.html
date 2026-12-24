@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-286d76f00d1603fbd2c0a44e9aeb3bfe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6e72ec287ee66efa3d50f1b0da24ac16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d51e2a9cd1a309938e49cfad884c91a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-566be7d0eb6ba3379b28ff1b366fd2d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,11 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+// Том хуудсыг хурдасгана: дэлгэц уншигчид томьёо бүрийн дуут тайлбарын оронд MathML хувилбарыг өгнө
+window.MathJax = { options: { enableSpeech: false, enableBraille: false, enableAssistiveMml: true,
+  menuOptions: { settings: { speech: false, braille: false, assistiveMml: true } } } };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1809,6 +1814,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <p><a href="./ans-5.html#ans-5-3">Сонгосон бодлогын хариу →</a></p>
 </div>
 <p><em>5.2-р хэсгийн <a href="./5-2.html#s5-2-problems">Бодлого 1–16</a>-гийн систем бүрд <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матрицын хувийн утга, хувийн векторуудыг <a href="#f5-3-16">Зураг 5.3.16</a>-гийн дагуу ангилж, системийн фазын зургийг гараар тойм зур. Дараа нь компьютерийн систем эсвэл график тооны машин ашиглан хариугаа шалга.</em></p>
+<p>Хариу: <a href="./ans-5.html#h5-3-1" class="ans-btn">1</a> <a href="./ans-5.html#h5-3-2" class="ans-btn">2</a> <a href="./ans-5.html#h5-3-3" class="ans-btn">3</a> <a href="./ans-5.html#h5-3-4" class="ans-btn">4</a> <a href="./ans-5.html#h5-3-5" class="ans-btn">5</a> <a href="./ans-5.html#h5-3-6" class="ans-btn">6</a> <a href="./ans-5.html#h5-3-7" class="ans-btn">7</a> <a href="./ans-5.html#h5-3-8" class="ans-btn">8</a> <a href="./ans-5.html#h5-3-9" class="ans-btn">9</a> <a href="./ans-5.html#h5-3-10" class="ans-btn">10</a> <a href="./ans-5.html#h5-3-11" class="ans-btn">11</a> <a href="./ans-5.html#h5-3-12" class="ans-btn">12</a> <a href="./ans-5.html#h5-3-13" class="ans-btn">13</a> <a href="./ans-5.html#h5-3-14" class="ans-btn">14</a> <a href="./ans-5.html#h5-3-15" class="ans-btn">15</a> <a href="./ans-5.html#h5-3-16" class="ans-btn">16</a></p>
 <p><em>Бодлого 17–28-ын фазын зургууд нь <span class="math inline">\(\mathbf{A}\)</span> матриц шугаман хамааралгүй хоёр хувийн вектортой байх <span class="math inline">\(\mathbf{x}' = \mathbf{A}\mathbf{x}\)</span> хэлбэрийн шугаман системүүдэд харгалзана. Систем бүрийн хувийн утга, хувийн векторуудын шинжийг тодорхойл. Жишээлбэл, систем цэвэр хуурмаг хувийн утгатай, эсвэл эсрэг тэмдэгтэй бодит хувийн утгуудтай, эерэг хувийн утгад харгалзах хувийн вектор нь ойролцоогоор <span class="math inline">\([\,2 \quad -1\,]^T\)</span> гэх мэтийг та ялган таньж болно.</em></p>
 <div class="book-figure">
 <div class="quarto-layout-panel" data-layout-ncol="2">
@@ -1817,7 +1823,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p17.png" class="img-fluid figure-img"></p>
-<figcaption><strong>17.</strong></figcaption>
+<figcaption><strong>17.</strong> <a href="./ans-5.html#h5-3-17" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1825,7 +1831,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p18.png" class="img-fluid figure-img"></p>
-<figcaption><strong>18.</strong></figcaption>
+<figcaption><strong>18.</strong> <a href="./ans-5.html#h5-3-18" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1835,7 +1841,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p19.png" class="img-fluid figure-img"></p>
-<figcaption><strong>19.</strong></figcaption>
+<figcaption><strong>19.</strong> <a href="./ans-5.html#h5-3-19" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1843,7 +1849,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p20.png" class="img-fluid figure-img"></p>
-<figcaption><strong>20.</strong></figcaption>
+<figcaption><strong>20.</strong> <a href="./ans-5.html#h5-3-20" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1853,7 +1859,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p21.png" class="img-fluid figure-img"></p>
-<figcaption><strong>21.</strong></figcaption>
+<figcaption><strong>21.</strong> <a href="./ans-5.html#h5-3-21" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1861,7 +1867,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p22.png" class="img-fluid figure-img"></p>
-<figcaption><strong>22.</strong></figcaption>
+<figcaption><strong>22.</strong> <a href="./ans-5.html#h5-3-22" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1871,7 +1877,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p23.png" class="img-fluid figure-img"></p>
-<figcaption><strong>23.</strong></figcaption>
+<figcaption><strong>23.</strong> <a href="./ans-5.html#h5-3-23" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1879,7 +1885,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p24.png" class="img-fluid figure-img"></p>
-<figcaption><strong>24.</strong></figcaption>
+<figcaption><strong>24.</strong> <a href="./ans-5.html#h5-3-24" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1889,7 +1895,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p25.png" class="img-fluid figure-img"></p>
-<figcaption><strong>25.</strong></figcaption>
+<figcaption><strong>25.</strong> <a href="./ans-5.html#h5-3-25" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1897,7 +1903,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p26.png" class="img-fluid figure-img"></p>
-<figcaption><strong>26.</strong></figcaption>
+<figcaption><strong>26.</strong> <a href="./ans-5.html#h5-3-26" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1907,7 +1913,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p27.png" class="img-fluid figure-img"></p>
-<figcaption><strong>27.</strong></figcaption>
+<figcaption><strong>27.</strong> <a href="./ans-5.html#h5-3-27" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -1915,7 +1921,7 @@ x_2(t) &amp;= e^t(2\cos 10t - 2\sin 10t).
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/fig-5-3-p28.png" class="img-fluid figure-img"></p>
-<figcaption><strong>28.</strong></figcaption>
+<figcaption><strong>28.</strong> <a href="./ans-5.html#h5-3-28" class="ans-btn">Хариу</a></figcaption>
 </figure>
 </div>
 </div>
@@ -2092,25 +2098,37 @@ Manipulate[
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 303-р хуудсанд <span class="math inline">\(\tilde{\mathbf{x}}'(t) = -\mathbf{x}'(t)\)</span> гэж хэвлэжээ. Гинжин дүрмээр баруун талын уламжлалыг <span class="math inline">\(-t\)</span> дээр авах ёстой тул <span class="math inline">\(-\mathbf{x}'(-t)\)</span> болгон зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 304-р хуудсанд <span class="math inline">\(l_2\)</span> шулууныг «<span class="math inline">\(\mathbf{v}_1\)</span>-тэй параллель» гэж хэвлэжээ. <span class="math inline">\(l_2\)</span> нь <span class="math inline">\(\mathbf{v}_2\)</span>-той параллель (Зураг 5.3.4-ийг үз) тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><strong>Орчуулагчийн тайлбар.</strong> Зураг 5.3.4 ба 5.3.5-ын зүүн дээд ба баруун доод хэсгийн тэмдэглэгээ эх номд хоорондоо солигдсон байна. Зурсан <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span> векторын хувьд зүүн дээд хэсэгт <span class="math inline">\(c_1 &lt; 0\)</span>, <span class="math inline">\(c_2 &gt; 0\)</span>, баруун доод хэсэгт <span class="math inline">\(c_1 &gt; 0\)</span>, <span class="math inline">\(c_2 &lt; 0\)</span> байх ёстой. Мөн зурсан <span class="math inline">\(\mathbf{v}_2\)</span> нь Жишээ 4 ба 5-ын <span class="math inline">\(\mathbf{v}_2\)</span>-ын эсрэг чиглэлтэй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 310-р хуудсанд <span class="math inline">\(\lambda = -2\)</span> гэж хэвлэжээ. Энэ матрицын характеристик тэгшитгэл <span class="math inline">\((\lambda + 4)^2 = 0\)</span> бөгөөд (39), (40) шийдэд <span class="math inline">\(e^{-4t}\)</span> байгаа тул зассан.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p><strong>Орчуулагчийн тайлбар.</strong> Энд хэлж буй зүйл нь <span class="math inline">\((s, 0)\)</span> цэгээс эхэлсэн урсгал <span class="math inline">\(x_1\)</span> тэнхлэгийн дээш (нэгдүгээр мөч) эсвэл доош (дөрөвдүгээр мөч) орохыг заана. <span class="math inline">\(a &lt; 0\)</span> үед <span class="math inline">\([\,a \quad c\,]^T\)</span> вектор өөрөө зүүн тийш хазайж болох ч дүгнэлт хэвээр.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 316-р хуудсанд матрицын баруун доод элементийг 1 гэж хэвлэжээ. Дараах тайлбарт <span class="math inline">\([\,0 \quad 0 \quad 1\,]^T\)</span> хувийн векторт <span class="math inline">\(-1\)</span> хувийн утга харгалзана гэсэн тул <span class="math inline">\(-1\)</span> болгон зассан.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 317-р хуудсанд «<span class="math inline">\(t \to 0\)</span>» гэж хэвлэжээ. <span class="math inline">\(e^{-t}\)</span> нь <span class="math inline">\(t \to +\infty\)</span> үед тэг рүү дөхөх тул зассан.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 323-р хуудсанд <span class="math inline">\((ae^{-t})\)</span>-ийн <span class="math inline">\(k\)</span> зэрэг орхигджээ. Тэнцэтгэл биелэхийн тулд нэмэв.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p><strong>Орчуулагчийн тайлбар.</strong> Эх номын 324-р хуудсанд «өмнөх хэсгийн Жишээ 13» гэж хэвлэжээ. Жишээ 13 нь энэ хэсэгт байгаа тул зассан.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Эх номын 303-р хуудсанд <span class="math inline">\(\tilde{\mathbf{x}}'(t) = -\mathbf{x}'(t)\)</span> гэж хэвлэжээ. Гинжин дүрмээр баруун талын уламжлалыг <span class="math inline">\(-t\)</span> дээр авах ёстой тул <span class="math inline">\(-\mathbf{x}'(-t)\)</span> болгон зассан.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Эх номын 304-р хуудсанд <span class="math inline">\(l_2\)</span> шулууныг «<span class="math inline">\(\mathbf{v}_1\)</span>-тэй параллель» гэж хэвлэжээ. <span class="math inline">\(l_2\)</span> нь <span class="math inline">\(\mathbf{v}_2\)</span>-той параллель (Зураг 5.3.4-ийг үз) тул зассан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Зураг 5.3.4 ба 5.3.5-ын зүүн дээд ба баруун доод хэсгийн тэмдэглэгээ эх номд хоорондоо солигдсон байна. Зурсан <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span> векторын хувьд зүүн дээд хэсэгт <span class="math inline">\(c_1 &lt; 0\)</span>, <span class="math inline">\(c_2 &gt; 0\)</span>, баруун доод хэсэгт <span class="math inline">\(c_1 &gt; 0\)</span>, <span class="math inline">\(c_2 &lt; 0\)</span> байх ёстой. Мөн зурсан <span class="math inline">\(\mathbf{v}_2\)</span> нь Жишээ 4 ба 5-ын <span class="math inline">\(\mathbf{v}_2\)</span>-ын эсрэг чиглэлтэй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Эх номын 310-р хуудсанд <span class="math inline">\(\lambda = -2\)</span> гэж хэвлэжээ. Энэ матрицын характеристик тэгшитгэл <span class="math inline">\((\lambda + 4)^2 = 0\)</span> бөгөөд (39), (40) шийдэд <span class="math inline">\(e^{-4t}\)</span> байгаа тул зассан.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Энд хэлж буй зүйл нь <span class="math inline">\((s, 0)\)</span> цэгээс эхэлсэн урсгал <span class="math inline">\(x_1\)</span> тэнхлэгийн дээш (нэгдүгээр мөч) эсвэл доош (дөрөвдүгээр мөч) орохыг заана. <span class="math inline">\(a &lt; 0\)</span> үед <span class="math inline">\([\,a \quad c\,]^T\)</span> вектор өөрөө зүүн тийш хазайж болох ч дүгнэлт хэвээр.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Эх номын 316-р хуудсанд матрицын баруун доод элементийг 1 гэж хэвлэжээ. Дараах тайлбарт <span class="math inline">\([\,0 \quad 0 \quad 1\,]^T\)</span> хувийн векторт <span class="math inline">\(-1\)</span> хувийн утга харгалзана гэсэн тул <span class="math inline">\(-1\)</span> болгон зассан.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Эх номын 317-р хуудсанд «<span class="math inline">\(t \to 0\)</span>» гэж хэвлэжээ. <span class="math inline">\(e^{-t}\)</span> нь <span class="math inline">\(t \to +\infty\)</span> үед тэг рүү дөхөх тул зассан.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Эх номын 323-р хуудсанд <span class="math inline">\((ae^{-t})\)</span>-ийн <span class="math inline">\(k\)</span> зэрэг орхигджээ. Тэнцэтгэл биелэхийн тулд нэмэв.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Эх номын 324-р хуудсанд «өмнөх хэсгийн Жишээ 13» гэж хэвлэжээ. Жишээ 13 нь энэ хэсэгт байгаа тул зассан.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
 </main> <!-- /main -->
 <script>
+// Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
+document.addEventListener("DOMContentLoaded", function () {
+  const list = document.querySelector("section.footnotes > ol");
+  if (!list || !Array.from(list.children).some(function (li) {
+    return !li.textContent.trim().startsWith("Зохиогчийн тайлбар.");
+  })) return;
+  const title = document.createElement("p");
+  title.className = "footnotes-title";
+  title.textContent = "Орчуулагчийн тайлбар";
+  list.before(title);
+});
+
 // Томьёо, зураг, жишээ, теоремын холбоос дээр хулгана аваачихад агуулгыг нь цонхоор харуулна.
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -2126,13 +2144,42 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  function answerOf(el) {
+    const parts = [el.closest("p")];
+    for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
+      const group = n.tagName === "P" && n.children.length === 1 && n.firstElementChild.tagName === "EM" &&
+        n.textContent.trim() === n.firstElementChild.textContent.trim();
+      if (group || /^(H\d|SECTION|NAV|HR)$/.test(n.tagName) || n.id.startsWith(el.id[0]) || n.querySelector('[id^="' + el.id[0] + '"]') ||
+        n.matches(".to-ans, .book-def, .book-theorem")) break;
+      parts.push(n);
+    }
+    return parts[0] ? parts : [el];
+  }
+
   function preview(doc, id) {
     let el = doc.getElementById(id);
     if (!el) return null;
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    box.appendChild(document.importNode(el, true));
+    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+      box.appendChild(document.importNode(n, true));
+    });
+    // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
+    box.querySelectorAll("a.footnote-ref").forEach(function (r) {
+      const li = doc.getElementById(r.getAttribute("href").split("#")[1]);
+      if (!li) return;
+      const note = document.createElement("div");
+      note.className = "xref-note";
+      const mark = document.createElement("sup");
+      mark.textContent = r.textContent.trim();
+      note.append(mark, " ");
+      li.querySelectorAll(":scope > p").forEach(function (p) { note.append(...document.importNode(p, true).childNodes); });
+      note.querySelectorAll(".footnote-back").forEach(function (b) { b.remove(); });
+      box.appendChild(note);
+    });
+    box.querySelectorAll(".ans-btn").forEach(function (b) { b.remove(); });
     box.querySelectorAll(".anchorjs-link").forEach(function (a) { a.remove(); });
     box.querySelectorAll("[id]").forEach(function (n) {
       if (!n.closest("svg")) n.removeAttribute("id");
@@ -2144,23 +2191,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = decodeURIComponent(a.hash.slice(1));
     if (!isTarget.test(id) || a.origin !== location.origin) return;
     const url = a.href.split("#")[0];
-    let ready = false, loading = false;
-    window.tippy(a, {
-      theme: "quarto", arrow: false, delay: [150, 100], maxWidth: "min(640px, 94vw)",
+    let ready = false, loading = false, tapped = false, open = false;
+    const answer = a.classList.contains("ans-btn");
+    const tip = window.tippy(a, {
+      theme: "quarto", arrow: false, delay: [answer ? 300 : 150, 100], maxWidth: "min(640px, 94vw)",
       interactive: true, interactiveBorder: 10, placement: "bottom-start",
       appendTo: function () { return document.body; },
-      touch: false,
+      touch: true,
       onShow: function (tip) {
         if (ready) return;
         if (!loading) {
           loading = true;
           page(url).then(function (doc) {
             const box = preview(doc, id);
-            if (!box) return;
+            if (!box) { if (tapped) location.href = a.href; return; }
             tip.setContent(box);
             ready = true;
-            if (a.matches(":hover") || document.activeElement === a) tip.show();
-          }).catch(function () {}).finally(function () { loading = false; });
+            if (tapped || a.matches(":hover") || document.activeElement === a) tip.show();
+          }).catch(function () { if (tapped) location.href = a.href; }).finally(function () { loading = false; });
         }
         return false;
       },
@@ -2169,8 +2217,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const raw = Array.from(tip.popper.querySelectorAll("span.math")).some(function (m) {
           return !m.querySelector("mjx-container");
         });
-        if (!raw || !window.MathJax || !MathJax.typeset) return;
-        const done = function () { if (tip.popperInstance) tip.popperInstance.update(); };
+        const done = function () {
+          // Томьёо доод ирмэгээс хэдхэн цэгээр илүү гарвал гүйлгэх зурвас гаргахгүй, цонхыг сунгана
+          const box = tip.popper.querySelector(".xref-preview"), extra = box ? box.scrollHeight - box.clientHeight : 0;
+          if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
+          if (tip.popperInstance) tip.popperInstance.update();
+        };
+        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
@@ -2178,6 +2231,14 @@ document.addEventListener("DOMContentLoaded", function () {
           MathJax.typesetPromise([tip.popper]).then(done).catch(function () {});
         }
       }
+    });
+    if (answer) a.addEventListener("pointerenter", function () { page(url).catch(function () {}); }, { once: true });
+    // Утсанд: эхний хүрэлтээр цонх нээгдэнэ, цонх нээлттэй үед дахин хүрвэл тэр газар руу очно
+    a.addEventListener("pointerdown", function (e) { tapped = e.pointerType === "touch"; open = tip.state.isShown; });
+    a.addEventListener("click", function (e) {
+      if (!tapped || open) return;
+      e.preventDefault();
+      tip.show();
     });
   });
 });
