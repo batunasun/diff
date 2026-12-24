@@ -35,6 +35,7 @@ language:
   navigation-breadcrumbs-label: "Байрлал"
   scrollable-code-label: "Гүйлгэж үзэх код"
   scrollable-output-label: "Гүйлгэж үзэх үр дүн"
+  link-external-newwindow-label: "(шинэ tab-д нээгдэнэ)"
 
 book:
   title: "Дифференциал тэгшитгэл ба захын нөхцөлтэй бодлого"
@@ -170,6 +171,8 @@ format:
     # Эх номын дугаарлалтыг (1.1, Зураг 1.1.1, (1)) гараар бичсэн тул автомат дугаар хэрэглэхгүй
     number-sections: false
     code-copy: true
+    # Гадаад холбоосыг шинэ tab-д нээнэ (номын доторх нь нэг tab-д)
+    link-external-newwindow: true
     # Хайлтын системд оруулахгүй (зөвхөн холбоос авсан хүн нээнэ)
     include-in-header:
       text: |
