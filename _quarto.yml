@@ -4,7 +4,7 @@ project:
 lang: mn
 
 language:
-  title-block-author-single: "Зохиогч"
+  title-block-author-single: "Зохиогчид"
   title-block-author-plural: "Зохиогчид"
   copy-button-tooltip: "Кодыг хуулах"
   copy-button-tooltip-success: "Хууллаа!"
@@ -44,6 +44,8 @@ book:
   cover-image: images/cover.png
   sidebar:
     logo: images/must-logo.png
+    # Зөвхөн уншиж байгаа бүлэг дэлгээстэй байна
+    collapse-level: 1
   chapters:
     - index.qmd
     - apps.qmd
