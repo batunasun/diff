@@ -141,3 +141,48 @@ body.quarto-dark .ans-btn { border-color: #4b5a57; color: #a5b5b2 !important; }
 body.quarto-dark .ans-btn:hover, body.quarto-dark .ans-btn:focus { border-color: #5cc4b7; color: #5cc4b7 !important; }
 .xref-note { font-size: .88em; opacity: .85; margin-top: .5em; padding-top: .35em; border-top: 1px solid rgba(128, 128, 128, .3); }
 @media print { .ans-btn { display: none; } }
+
+/* Тодорхойлолт */
+.book-def { border-left: 4px solid #237a70; background: rgba(35, 122, 112, .06); padding: .7em 1em .1em; margin: 1.3em 0; }
+body.quarto-dark .book-def { border-color: #5cc4b7; background: rgba(92, 196, 183, .08); }
+.book-def > p:first-child > strong:first-child { color: #237a70; }
+body.quarto-dark .book-def > p:first-child > strong:first-child { color: #5cc4b7; }
+
+/* Зүүн цэс: "Хавсралт", "Бодлогын хариу", "Толь"-ийг бүлгүүдээс ялгах */
+#quarto-sidebar .sidebar-item-section:has(a[href$="/A.html"]) { border-top: 1px solid #c9d3d1; margin-top: .8em; padding-top: .8em; }
+#quarto-sidebar .sidebar-item-section:has(a[href$="/A.html"]) > .sidebar-item-container .menu-text,
+#quarto-sidebar .sidebar-item:not(.sidebar-item-section) a:is([href$="/refs.html"], [href$="/laplace.html"], [href$="/integrals.html"]) .menu-text,
+#quarto-sidebar .sidebar-item a[href$="glossary.html"] .menu-text { color: #237a70; font-weight: 600; }
+body.quarto-dark #quarto-sidebar .sidebar-item-section:has(a[href$="/A.html"]) { border-color: #4a5553; }
+body.quarto-dark #quarto-sidebar .sidebar-item-section:has(a[href$="/A.html"]) > .sidebar-item-container .menu-text,
+body.quarto-dark #quarto-sidebar .sidebar-item:not(.sidebar-item-section) a:is([href$="/refs.html"], [href$="/laplace.html"], [href$="/integrals.html"]) .menu-text,
+body.quarto-dark #quarto-sidebar .sidebar-item a[href$="glossary.html"] .menu-text { color: #5cc4b7; }
+
+/* Өмнөх үг: эх номын мэдээллийг эвхэх */
+details.src-book { margin: .2em 0 .8em; }
+details.src-book > summary { cursor: pointer; font-weight: 600; color: #237a70; margin-bottom: .4em; }
+body.quarto-dark details.src-book > summary { color: #5cc4b7; }
+
+/* Дараалсан хоёр гарчгийн хоорондох зайг багасгах (## дараа шууд ###) */
+main section.level2 > h2 + section.level3 > h3 { margin-top: .6rem; }
+main h1 + section.level2 > h2 { margin-top: 1.2rem; }
+
+/* Зүүн цэс: хоёр мөр болсон урт нэрийн мөр хоорондын зай */
+#quarto-sidebar .sidebar-item .menu-text { line-height: 1.2; }
+
+/* Зүүлт тайлбарын нийтлэг гарчиг (xref-hover.html тавина) */
+.footnotes-title { font-weight: 700; margin: 0 0 .6em; }
+
+/* Дэлгэц уншигчийн нуугдмал MathML хуудас, цонхны хэмжээг ихэсгэхгүй */
+mjx-container mjx-assistive-mml { width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.xref-preview mjx-assistive-mml { display: none !important; }
+.xref-preview mjx-stretchy-v { overflow-x: visible; overflow-y: clip; }
+.xref-preview > p + p { margin-top: .45em; }
+
+/* Бодлогын төгсгөл дэх «Хариу» (хулгана очиход хариу нь цонхонд гарна) */
+.ans-btn { font-size: .78em; white-space: nowrap; margin-left: .35em; padding: 0 .45em; border: 1px solid #c9d3d1; border-radius: .7em; color: #5b6b68 !important; text-decoration: none !important; }
+.ans-btn:hover, .ans-btn:focus { border-color: #237a70; color: #237a70 !important; }
+body.quarto-dark .ans-btn { border-color: #4b5a57; color: #a5b5b2 !important; }
+body.quarto-dark .ans-btn:hover, body.quarto-dark .ans-btn:focus { border-color: #5cc4b7; color: #5cc4b7 !important; }
+.xref-note { font-size: .88em; opacity: .85; margin-top: .5em; padding-top: .35em; border-top: 1px solid rgba(128, 128, 128, .3); }
+@media print { .ans-btn { display: none; } }
