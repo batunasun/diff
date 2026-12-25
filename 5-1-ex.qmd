@@ -1,0 +1,194 @@
+# 5.1 Бодлого ба хэрэглээ {#s5-1-ex .unnumbered}
+
+## 5.1 Бодлогууд {#s5-1-problems .unnumbered}
+
+::: {.to-ans}
+[Сонгосон бодлогын хариу →](ans-5.qmd#ans-5-1)
+:::
+
+[**1.**]{#b5-1-1} $\mathbf{A} = \left[\begin{array}{rr}2 & -3 \\ 4 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}3 & -4 \\ 5 & 1\end{array}\right]$ гэж үз. **(a)** $2\mathbf{A} + 3\mathbf{B}$; **(b)** $3\mathbf{A} - 2\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$-г ол. [Хариу](ans-5.qmd#h5-1-1){.ans-btn}
+
+[**2.**]{#b5-1-2} $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 1-д өгсөн матрицууд, $\mathbf{C} = \left[\begin{array}{rr}0 & 2 \\ 3 & -1\end{array}\right]$ үед **(a)** $\mathbf{A}(\mathbf{B}\mathbf{C}) = (\mathbf{A}\mathbf{B})\mathbf{C}$ ба **(b)** $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ болохыг шалга. [Хариу](ans-5.qmd#h5-1-2){.ans-btn}
+
+[**3.**]{#b5-1-3} $\mathbf{A} = \left[\begin{array}{rrr}2 & 0 & -1 \\ 3 & -4 & 5\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rr}1 & 3 \\ -7 & 0 \\ 3 & -2\end{array}\right]$ өгөгдсөн бол $\mathbf{A}\mathbf{B}$ ба $\mathbf{B}\mathbf{A}$-г ол. [Хариу](ans-5.qmd#h5-1-3){.ans-btn}
+
+[**4.**]{#b5-1-4} $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 3-т өгсөн матрицууд, $\mathbf{x} = \left[\begin{array}{c}2t \\ e^{-t}\end{array}\right]$ ба $\mathbf{y} = \left[\begin{array}{c}t^2 \\ \sin t \\ \cos t\end{array}\right]$ байг. $\mathbf{A}\mathbf{y}$ ба $\mathbf{B}\mathbf{x}$-ийг ол. $\mathbf{A}\mathbf{x}$ ба $\mathbf{B}\mathbf{y}$ үржвэрүүд тодорхойлогдох уу? Хариугаа тайлбарла. [Хариу](ans-5.qmd#h5-1-4){.ans-btn}
+
+[**5.**]{#b5-1-5} $\mathbf{A} = \left[\begin{array}{rrr}3 & 2 & -1 \\ 0 & 4 & 3 \\ -5 & 2 & 7\end{array}\right]$ ба $\mathbf{B} = \left[\begin{array}{rrr}0 & -3 & 2 \\ 1 & 4 & -3 \\ 2 & 5 & -1\end{array}\right]$ гэж үз. **(a)** $7\mathbf{A} + 4\mathbf{B}$; **(b)** $3\mathbf{A} - 5\mathbf{B}$; **(c)** $\mathbf{A}\mathbf{B}$; **(d)** $\mathbf{B}\mathbf{A}$; **(e)** $\mathbf{A} - t\mathbf{I}$-г ол. [Хариу](ans-5.qmd#h5-1-5){.ans-btn}
+
+[**6.**]{#b5-1-6} $\mathbf{A}_1 = \left[\begin{array}{rr}2 & 1 \\ -3 & 2\end{array}\right]$, $\mathbf{A}_2 = \left[\begin{array}{rr}1 & 3 \\ -1 & -2\end{array}\right]$, $\mathbf{B} = \left[\begin{array}{rr}2 & 4 \\ 1 & 2\end{array}\right]$ гэж үз.
+
+* **(a)** $\mathbf{A}_1\mathbf{B} = \mathbf{A}_2\mathbf{B}$ болохыг харуулж, $\mathbf{A}_1 \neq \mathbf{A}_2$ гэдгийг анхаар. Ийнхүү хураах хууль матрицын хувьд хүчингүй; өөрөөр хэлбэл, $\mathbf{A}_1\mathbf{B} = \mathbf{A}_2\mathbf{B}$ ба $\mathbf{B} \neq \mathbf{0}$ бол $\mathbf{A}_1 = \mathbf{A}_2$ гэж гарахгүй.
+* **(b)** $\mathbf{A} = \mathbf{A}_1 - \mathbf{A}_2$ гэж аваад (a) хэсгийг ашиглан $\mathbf{A}\mathbf{B} = \mathbf{0}$ болохыг харуул. Ийнхүү тэг биш хоёр матрицын үржвэр тэг матриц байж болно.
+
+[**7.**]{#b5-1-7} Бодлого 6-гийн $\mathbf{A}$ ба $\mathbf{B}$ матрицын тодорхойлогчийг тооцоол. Таны үр дүн ижил эрэмбийн дурын хоёр $\mathbf{A}$, $\mathbf{B}$ квадрат матрицын хувьд
+
+$$
+\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{A}) \cdot \det(\mathbf{B})
+$$
+
+гэсэн теоремтой нийцэж байна уу? [Хариу](ans-5.qmd#h5-1-7){.ans-btn}
+
+[**8.**]{#b5-1-8} $\mathbf{A}$ ба $\mathbf{B}$ нь Бодлого 5-ын матрицууд гэж үз. $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$ болохыг шалга. [Хариу](ans-5.qmd#h5-1-8){.ans-btn}
+
+*Бодлого 9 ба 10-т үржвэрийг дифференциалчлах $(\mathbf{A}\mathbf{B})' = \mathbf{A}'\mathbf{B} + \mathbf{A}\mathbf{B}'$ дүрмийг шалга.*
+
+[**9.**]{#b5-1-9} $\mathbf{A}(t) = \left[\begin{array}{cc}t & 2t - 1 \\ t^3 & \dfrac{1}{t}\end{array}\right]$ ба $\mathbf{B}(t) = \left[\begin{array}{cc}1 - t & 1 + t \\ 3t^2 & 4t^3\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-9){.ans-btn}
+
+[**10.**]{#b5-1-10} $\mathbf{A}(t) = \left[\begin{array}{ccc}e^t & t & t^2 \\ -t & 0 & 2 \\ 8t & -1 & t^3\end{array}\right]$ ба $\mathbf{B}(t) = \left[\begin{array}{c}3 \\ 2e^{-t} \\ 3t\end{array}\right]$
+
+*Бодлого 11–20-д өгөгдсөн системийг $\mathbf{x}' = \mathbf{P}(t)\mathbf{x} + \mathbf{f}(t)$ хэлбэрт бич.*
+
+[**11.**]{#b5-1-11} $x' = -3y$, $y' = 3x$ [Хариу](ans-5.qmd#h5-1-11){.ans-btn}
+
+[**12.**]{#b5-1-12} $x' = 3x - 2y$, $y' = 2x + y$
+
+[**13.**]{#b5-1-13} $x' = 2x + 4y + 3e^t$, $y' = 5x - y - t^2$ [Хариу](ans-5.qmd#h5-1-13){.ans-btn}
+
+[**14.**]{#b5-1-14} $x' = tx - e^ty + \cos t$, $y' = e^{-t}x + t^2y - \sin t$
+
+[**15.**]{#b5-1-15} $x' = y + z$, $y' = z + x$, $z' = x + y$ [Хариу](ans-5.qmd#h5-1-15){.ans-btn}
+
+[**16.**]{#b5-1-16} $x' = 2x - 3y$, $y' = x + y + 2z$, $z' = 5y - 7z$
+
+[**17.**]{#b5-1-17} $x' = 3x - 4y + z + t$, $y' = x - 3z + t^2$, $z' = 6y - 7z + t^3$ [Хариу](ans-5.qmd#h5-1-17){.ans-btn}
+
+[**18.**]{#b5-1-18} $x' = tx - y + e^tz$, $y' = 2x + t^2y - z$, $z' = e^{-t}x + 3ty + t^3z$
+
+[**19.**]{#b5-1-19} $x_1' = x_2$, $x_2' = 2x_3$, $x_3' = 3x_4$, $x_4' = 4x_1$ [Хариу](ans-5.qmd#h5-1-19){.ans-btn}
+
+[**20.**]{#b5-1-20} $x_1' = x_2 + x_3 + 1$, $x_2' = x_3 + x_4 + t$, $x_3' = x_1 + x_4 + t^2$, $x_4' = x_1 + x_2 + t^3$
+
+*Бодлого 21–30-д эхлээд өгөгдсөн векторууд өгөгдсөн системийн шийд болохыг шалга. Дараа нь вронскианыг ашиглан тэдгээр шугаман хамааралгүй болохыг харуул. Эцэст нь системийн ерөнхий шийдийг бич.*
+
+[**21.**]{#b5-1-21} $\mathbf{x}' = \left[\begin{array}{rr}4 & 2 \\ -3 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}2e^t \\ -3e^t\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{2t} \\ -e^{2t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-21){.ans-btn}
+
+[**22.**]{#b5-1-22} $\mathbf{x}' = \left[\begin{array}{rr}-3 & 2 \\ -3 & 4\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}e^{3t} \\ 3e^{3t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}2e^{-2t} \\ e^{-2t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-22){.ans-btn}
+
+[**23.**]{#b5-1-23} $\mathbf{x}' = \left[\begin{array}{rr}3 & -1 \\ 5 & -3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-2t}\left[\begin{array}{r}1 \\ 5\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-23){.ans-btn}
+
+[**24.**]{#b5-1-24} $\mathbf{x}' = \left[\begin{array}{rr}4 & 1 \\ -2 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{3t}\left[\begin{array}{r}1 \\ -1\end{array}\right]$, $\mathbf{x}_2 = e^{2t}\left[\begin{array}{r}1 \\ -2\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-24){.ans-btn}
+
+[**25.**]{#b5-1-25} $\mathbf{x}' = \left[\begin{array}{rr}4 & -3 \\ 6 & -7\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}3e^{2t} \\ 2e^{2t}\end{array}\right]$, $\mathbf{x}_2 = \left[\begin{array}{r}e^{-5t} \\ 3e^{-5t}\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-25){.ans-btn}
+
+[**26.**]{#b5-1-26} $\mathbf{x}' = \left[\begin{array}{rrr}3 & -2 & 0 \\ -1 & 3 & -2 \\ 0 & -1 & 3\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^t\left[\begin{array}{r}2 \\ 2 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}-2 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{5t}\left[\begin{array}{r}2 \\ -2 \\ 1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-26){.ans-btn}
+
+[**27.**]{#b5-1-27} $\mathbf{x}' = \left[\begin{array}{rrr}0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{2t}\left[\begin{array}{r}1 \\ 1 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ -1\end{array}\right]$, $\mathbf{x}_3 = e^{-t}\left[\begin{array}{r}0 \\ 1 \\ -1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-27){.ans-btn}
+
+[**28.**]{#b5-1-28} $\mathbf{x}' = \left[\begin{array}{rrr}1 & 2 & 1 \\ 6 & -1 & 0 \\ -1 & -2 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = \left[\begin{array}{r}1 \\ 6 \\ -13\end{array}\right]$, $\mathbf{x}_2 = e^{3t}\left[\begin{array}{r}2 \\ 3 \\ -2\end{array}\right]$, $\mathbf{x}_3 = e^{-4t}\left[\begin{array}{r}-1 \\ 2 \\ 1\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-28){.ans-btn}
+
+[**29.**]{#b5-1-29} $\mathbf{x}' = \left[\begin{array}{rrr}-8 & -11 & -2 \\ 6 & 9 & 2 \\ -6 & -6 & 1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-2t}\left[\begin{array}{r}3 \\ -2 \\ 2\end{array}\right]$, $\mathbf{x}_2 = e^t\left[\begin{array}{r}1 \\ -1 \\ 1\end{array}\right]$, $\mathbf{x}_3 = e^{3t}\left[\begin{array}{r}1 \\ -1 \\ 0\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-29){.ans-btn}
+
+[**30.**]{#b5-1-30} $\mathbf{x}' = \left[\begin{array}{rrrr}1 & -4 & 0 & -2 \\ 0 & 1 & 0 & 0 \\ 6 & -12 & -1 & -6 \\ 0 & -4 & 0 & -1\end{array}\right]\mathbf{x}$; $\mathbf{x}_1 = e^{-t}\left[\begin{array}{r}1 \\ 0 \\ 0 \\ 1\end{array}\right]$, $\mathbf{x}_2 = e^{-t}\left[\begin{array}{r}0 \\ 0 \\ 1 \\ 0\end{array}\right]$, $\mathbf{x}_3 = e^t\left[\begin{array}{r}0 \\ 1 \\ 0 \\ -2\end{array}\right]$, $\mathbf{x}_4 = e^t\left[\begin{array}{r}1 \\ 0 \\ 3 \\ 0\end{array}\right]$ [Хариу](ans-5.qmd#h5-1-30){.ans-btn}
+
+*Бодлого 31–40-д заасан шугаман системийн өгөгдсөн анхны нөхцөлийг хангах тухайн шийдийг ол.*
+
+[**31.**]{#b5-1-31} Бодлого 22-ын систем: $x_1(0) = 0$, $x_2(0) = 5$ [Хариу](ans-5.qmd#h5-1-31){.ans-btn}
+
+[**32.**]{#b5-1-32} Бодлого 23-ын систем: $x_1(0) = 5$, $x_2(0) = -3$ [Хариу](ans-5.qmd#h5-1-32){.ans-btn}
+
+[**33.**]{#b5-1-33} Бодлого 24-ийн систем: $x_1(0) = 11$, $x_2(0) = -7$ [Хариу](ans-5.qmd#h5-1-33){.ans-btn}
+
+[**34.**]{#b5-1-34} Бодлого 25-ын систем: $x_1(0) = 8$, $x_2(0) = 0$ [Хариу](ans-5.qmd#h5-1-34){.ans-btn}
+
+[**35.**]{#b5-1-35} Бодлого 26-гийн систем: $x_1(0) = 0$, $x_2(0) = 0$, $x_3(0) = 4$ [Хариу](ans-5.qmd#h5-1-35){.ans-btn}
+
+[**36.**]{#b5-1-36} Бодлого 27-гийн систем: $x_1(0) = 10$, $x_2(0) = 12$, $x_3(0) = -1$ [Хариу](ans-5.qmd#h5-1-36){.ans-btn}
+
+[**37.**]{#b5-1-37} Бодлого 29-ийн систем: $x_1(0) = 1$, $x_2(0) = 2$, $x_3(0) = 3$ [Хариу](ans-5.qmd#h5-1-37){.ans-btn}
+
+[**38.**]{#b5-1-38} Бодлого 29-ийн систем: $x_1(0) = 5$, $x_2(0) = -7$, $x_3(0) = 11$ [Хариу](ans-5.qmd#h5-1-38){.ans-btn}
+
+[**39.**]{#b5-1-39} Бодлого 30-ын систем: $x_1(0) = x_2(0) = x_3(0) = x_4(0) = 1$ [Хариу](ans-5.qmd#h5-1-39){.ans-btn}
+
+[**40.**]{#b5-1-40} Бодлого 30-ын систем: $x_1(0) = 1$, $x_2(0) = 3$, $x_3(0) = 4$, $x_4(0) = 7$ [Хариу](ans-5.qmd#h5-1-40){.ans-btn}
+
+### Шугаман хамааралгүй байдал ба вронскиан {.unnumbered}
+
+*Бодлого 41–45 нь [Теорем 2](5-1-2.qmd#t5-1-2) ба түүний баталгааг гүнзгийрүүлэн ойлгоход тусална.*
+
+[**41.**]{#b5-1-41} [Хариу](ans-5.qmd#h5-1-41){.ans-btn}
+
+* **(a)**
+  $$
+  \mathbf{x}_1(t) = \left[\begin{array}{c}t \\ t^2\end{array}\right] \quad \text{ба} \quad \mathbf{x}_2 = \left[\begin{array}{c}t^2 \\ t^3\end{array}\right]
+  $$
+  вектор функцүүд бодит тоон шулуун дээр шугаман хамааралгүй болохыг харуул.
+* **(b)** $\mathbf{x}_1$ ба $\mathbf{x}_2$ хоёул $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$-ийн шийд байх тасралтгүй $\mathbf{P}(t)$ матриц *байхгүй* гэж [Теорем 2](5-1-2.qmd#t5-1-2)-оос яагаад гардаг вэ?
+
+[**42.**]{#b5-1-42}
+
+$$
+\mathbf{x}_1(t) = \left[\begin{array}{c}x_{11}(t) \\ x_{21}(t)\end{array}\right] \quad \text{ба} \quad \mathbf{x}_2(t) = \left[\begin{array}{c}x_{12}(t) \\ x_{22}(t)\end{array}\right]
+$$
+
+вектор функцүүдийн нэг нь задгай $I$ завсар дээр нөгөөгийнхөө тогтмол үржвэр гэж үз. Тэдгээрийн $W(t) = |[\,x_{ij}(t)\,]|$ вронскиан $I$ дээр адилтгалаар тэг байх ёстойг харуул. Энэ нь $n = 2$ тохиолдолд [Теорем 2](5-1-2.qmd#t5-1-2)-ын эхний хэсгийг батална.
+
+[**43.**]{#b5-1-43} Бодлого 42-ын $\mathbf{x}_1(t)$ ба $\mathbf{x}_2(t)$ векторууд $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$ тэгшитгэлийн шийд бөгөөд $2 \times 2$ хэмжээтэй $\mathbf{P}(t)$ матриц задгай $I$ завсар дээр тасралтгүй гэж үз. Хэрэв $I$-ийн ямар нэг $a$ цэгт тэдгээрийн $W(a)$ вронскиан тэг бол $c_1\mathbf{x}_1(a) + c_2\mathbf{x}_2(a) = \mathbf{0}$ байх, хоёул зэрэг тэг биш $c_1$, $c_2$ тоо оршин байхыг харуул. Дараа нь $\mathbf{x}' = \mathbf{P}(t)\mathbf{x}$ тэгшитгэлийн шийд цор ганц байдгаас $I$-ийн бүх $t$-ийн хувьд
+
+$$
+c_1\mathbf{x}_1(t) + c_2\mathbf{x}_2(t) = \mathbf{0},
+$$
+
+өөрөөр хэлбэл $\mathbf{x}_1$ ба $\mathbf{x}_2$ шугаман хамааралтай гэж дүгнэ. Энэ нь $n = 2$ тохиолдолд [Теорем 2](5-1-2.qmd#t5-1-2)-ын хоёр дахь хэсгийг батална.
+
+[**44.**]{#b5-1-44} Бодлого 42 ба 43-ыг ерөнхийлж, $n$ дурын эерэг бүхэл тоо үед [Теорем 2](5-1-2.qmd#t5-1-2)-ыг батал.
+
+[**45.**]{#b5-1-45} $\mathbf{x}_1(t)$, $\mathbf{x}_2(t)$, …, $\mathbf{x}_n(t)$ нь (ямар нэг тогтсон $i$-ийн хувьд) $i$-р байгуулагчид нь болох $x_{i1}(t)$, $x_{i2}(t)$, …, $x_{in}(t)$ шугаман хамааралгүй бодит утгат функцүүд байх вектор функцүүд байг. Вектор функцүүд өөрсдөө шугаман хамааралгүй гэж дүгнэ.
+
+## 5.1 Хэрэглээ. Шугаман системийг автоматаар бодох {#s5-1-app .unnumbered}
+
+Хоёр, гурваас олон тэгшитгэлтэй шугаман системийг ихэвчлэн тооны машин эсвэл компьютерийн тусламжтай боддог. (Компьютерийн хэрэгсэл ашигласан нэмэлт материал: [bit.ly/2Zt81FY](https://bit.ly/2Zt81FY).) Жишээлбэл, [Жишээ 8](5-1-2.qmd#ex5-1-8)-д шугаман
+
+[$$
+\begin{alignedat}{3}
+2c_1 &+ 2c_2 &&+ 2c_3 &&= 0, \\
+2c_1 & &&- 2c_3 &&= 2, \\
+c_1 &- c_2 &&+ c_3 &&= 6
+\end{alignedat} \tag{1}
+$$]{#a5-1-1}
+
+системийг бодох шаардлагатай болсныг сана. Үүнийг $3 \times 3$ хэмжээтэй $\mathbf{A}$ коэффициентийн матриц, баруун талын $3 \times 1$ хэмжээтэй $\mathbf{B} = [\,0 \quad 2 \quad 6\,]^T$ багана вектор, үл мэдэгдэх $\mathbf{C} = [\,c_1 \quad c_2 \quad c_3\,]^T$ багана вектортойгоор $\mathbf{A}\mathbf{C} = \mathbf{B}$ хэлбэрт бичиж болно. [Зураг 5.1.1](#f5-1-1)-д $\mathbf{C} = \mathbf{A}^{-1}\mathbf{B}$-г TI-Nspire™-ээр бодсоныг үзүүлэв. Үр дүн нь $c_1 = 2$, $c_2 = -3$, $c_3 = 1$.
+
+::: {#f5-1-1 .book-figure}
+![](images/fig-5-1-1.png)
+
+**Зураг 5.1.1.** [(1)](#a5-1-1)-ийн $\mathbf{A}\mathbf{C} = \mathbf{B}$ системийг TI-Nspire™ CX II CAS-аар бодсон нь. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)
+:::
+
+Ижил үр дүнг *Maple*-ийн
+
+```
+with(linalg):
+A := array([[2, 2, 2], [2, 0, -2], [1, -1, 1]]):
+B := array([[0], [2], [6] ]):
+C := multiply(inverse(A),B);
+```
+
+командууд, *Mathematica*-гийн
+
+```
+A = {{2, 2, 2}, {2, 0, -2}, {1, -1, 1}};
+B = {{0}, {2}, {6}};
+C = Inverse[A].B
+```
+
+командууд эсвэл MATLAB-ийн
+
+```
+A = [[2  2  2]; [2  0  -2]; [1  -1  1]];
+B = [0; 2; 6];
+C = inv(A)*B
+```
+
+командуудаар олж болно. Мөн Wolfram|Alpha-гийн
+
+```
+2c1 + 2c2 + 2c3 = 0, 2c1 - 2c3 = 2, c1 - c2 + c3 = 6
+```
+
+хүсэлтийг ашиглаж болно.
+
+### Одоо таны ээлж {.unnumbered}
+
+Өөрийн тооны машин эсвэл боломжтой компьютер алгебрын системээ ашиглан энэ хэсгийн Бодлого 31–40-ийг «автоматаар» бод.

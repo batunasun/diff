@@ -1,5 +1,7 @@
 project:
   type: book
+  render:
+    - "*.qmd"
 
 lang: mn
 
@@ -52,86 +54,153 @@ book:
     - part: "1. Нэгдүгээр эрэмбийн дифференциал тэгшитгэл"
       chapters:
         - 1-1.qmd
+        - 1-1-ex.qmd
         - 1-2.qmd
+        - 1-2-ex.qmd
         - 1-3.qmd
+        - 1-3-ex.qmd
         - 1-4.qmd
+        - 1-4-ex.qmd
         - 1-5.qmd
+        - 1-5-ex.qmd
         - 1-6.qmd
+        - 1-6-ex.qmd
         - 1-7.qmd
     - part: "2. Математик загвар ба тоон арга"
       chapters:
         - 2-1.qmd
+        - 2-1-ex.qmd
         - 2-2.qmd
+        - 2-2-ex.qmd
         - 2-3.qmd
+        - 2-3-ex.qmd
         - 2-4.qmd
+        - 2-4-ex.qmd
         - 2-5.qmd
+        - 2-5-ex.qmd
         - 2-6.qmd
+        - 2-6-ex.qmd
     - part: "3. Өндөр эрэмбийн шугаман тэгшитгэл"
       chapters:
         - 3-1.qmd
+        - 3-1-ex.qmd
         - 3-2.qmd
+        - 3-2-ex.qmd
         - 3-3.qmd
+        - 3-3-ex.qmd
         - 3-4.qmd
+        - 3-4-ex.qmd
         - 3-5.qmd
+        - 3-5-ex.qmd
         - 3-6.qmd
+        - 3-6-ex.qmd
         - 3-7.qmd
+        - 3-7-ex.qmd
         - 3-8.qmd
+        - 3-8-ex.qmd
     - part: "4. Дифференциал тэгшитгэлийн системийн оршил"
       chapters:
         - 4-1.qmd
+        - 4-1-ex.qmd
         - 4-2.qmd
+        - 4-2-ex.qmd
         - 4-3.qmd
+        - 4-3-ex.qmd
     - part: "5. Дифференциал тэгшитгэлийн шугаман систем"
       chapters:
         - 5-1.qmd
+        - 5-1-2.qmd
+        - 5-1-ex.qmd
         - 5-2.qmd
+        - 5-2-ex.qmd
         - 5-3.qmd
+        - 5-3-2.qmd
+        - 5-3-3.qmd
+        - 5-3-ex.qmd
         - 5-4.qmd
+        - 5-4-ex.qmd
         - 5-5.qmd
+        - 5-5-ex.qmd
         - 5-6.qmd
+        - 5-6-ex.qmd
         - 5-7.qmd
+        - 5-7-ex.qmd
     - part: "6. Шугаман бус систем ба үзэгдэл"
       chapters:
         - 6-1.qmd
+        - 6-1-ex.qmd
         - 6-2.qmd
+        - 6-2-ex.qmd
         - 6-3.qmd
+        - 6-3-ex.qmd
         - 6-4.qmd
+        - 6-4-ex.qmd
+        - 6-4-app.qmd
         - 6-5.qmd
+        - 6-5-2.qmd
     - part: "7. Лапласын хувиргалтын аргууд"
       chapters:
         - 7-1.qmd
+        - 7-1-ex.qmd
         - 7-2.qmd
+        - 7-2-ex.qmd
         - 7-3.qmd
+        - 7-3-ex.qmd
         - 7-4.qmd
+        - 7-4-ex.qmd
         - 7-5.qmd
+        - 7-5-ex.qmd
         - 7-6.qmd
+        - 7-6-ex.qmd
     - part: "8. Зэрэгт цувааны аргууд"
       chapters:
         - 8-1.qmd
+        - 8-1-ex.qmd
         - 8-2.qmd
+        - 8-2-ex.qmd
         - 8-3.qmd
+        - 8-3-ex.qmd
         - 8-4.qmd
+        - 8-4-ex.qmd
         - 8-5.qmd
+        - 8-5-ex.qmd
         - 8-6.qmd
+        - 8-6-ex.qmd
     - part: "9. Фурьегийн цувааны аргууд ба тухайн уламжлалт дифференциал тэгшитгэл"
       chapters:
         - 9-1.qmd
+        - 9-1-ex.qmd
         - 9-2.qmd
+        - 9-2-ex.qmd
         - 9-3.qmd
+        - 9-3-ex.qmd
         - 9-4.qmd
+        - 9-4-ex.qmd
         - 9-5.qmd
+        - 9-5-ex.qmd
         - 9-6.qmd
+        - 9-6-ex.qmd
         - 9-7.qmd
+        - 9-7-ex.qmd
     - part: "10. Хувийн утгын арга ба захын нөхцөлтэй бодлого"
       chapters:
         - 10-1.qmd
+        - 10-1-ex.qmd
         - 10-2.qmd
+        - 10-2-ex.qmd
         - 10-3.qmd
+        - 10-3-ex.qmd
         - 10-4.qmd
+        - 10-4-ex.qmd
         - 10-5.qmd
+        - 10-5-2.qmd
     - part: "Хавсралт"
       chapters:
         - A.qmd
+        - A-2.qmd
+        - A-3.qmd
+        - A-4.qmd
+        - A-5.qmd
     - part: "Хавсралт B. Python"
       chapters:
         - B-1.qmd
@@ -170,6 +239,9 @@ format:
       dark: darkly
     css: custom.css
     toc: true
+    # Зүүн цэсэнд урт гарчиг багтахаар бага зэрэг өргөсгөв (анхны утга 250px)
+    grid:
+      sidebar-width: 290px
     # Эх номын дугаарлалтыг (1.1, Зураг 1.1.1, (1)) гараар бичсэн тул автомат дугаар хэрэглэхгүй
     number-sections: false
     code-copy: true

@@ -1,4 +1,20 @@
 <script>
+// Урт хэсгүүдийг хэд хэдэн хуудас болгон хуваасан: хуучин холбоосоор ирсэн уншигчийг агуулга нь байгаа хуудас руу хүргэнэ.
+document.addEventListener("DOMContentLoaded", async function () {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const m = location.pathname.match(/^(.*\/)(\d+-\d|A)(?:\.html)?$/);
+  if (!m || !/^[a-z]+[\dA]/.test(id) || document.getElementById(id)) return;
+  for (const part of ["-ex", "-app", "-2", "-3", "-4", "-5"]) {
+    if (!document.querySelector('#quarto-sidebar a[href$="/' + m[2] + part + '.html"]')) continue;
+    const url = m[1] + m[2] + part + ".html";
+    try {
+      const text = await (await fetch(url)).text();
+      if (text.includes('id="' + id + '"')) { location.replace(url + "#" + id); return; }
+    } catch (e) {}
+  }
+});
+</script>
+<script>
 // Хуудасны доорх зүүлт тайлбарын дээр нэг гарчиг тавина («Зохиогчийн тайлбар.» гэж тэмдэглэснээс бусад нь орчуулагчийнх).
 document.addEventListener("DOMContentLoaded", function () {
   const list = document.querySelector("section.footnotes > ol");
@@ -15,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // (Дугаарлалт гараар бичигдсэн тул Quarto-гийн өөрийн цонх эдгээр холбоост ажилладаггүй.)
 document.addEventListener("DOMContentLoaded", function () {
   if (!window.tippy) return;
-  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h)[A\d]|int-\d)/;
+  const isTarget = /^(?:(?:ex|e|a|f|t|d|r|p|h|b)[A\d]|int-\d)/;
   const pages = {};
   const here = location.href.split("#")[0];
 
@@ -31,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
-  // Хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн хариу, гарчиг хүртэл цуглуулна.
+  // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
     for (let n = parts[0] && parts[0].nextElementSibling; n; n = n.nextElementSibling) {
@@ -50,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (id.startsWith("int-")) el = el.closest("p") || el;
     const box = document.createElement("div");
     box.className = "xref-preview";
-    (el.tagName === "SPAN" && /^h/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
+    (el.tagName === "SPAN" && /^[bh]/.test(id) ? answerOf(el) : [el]).forEach(function (n) {
       box.appendChild(document.importNode(n, true));
     });
     // Цонхонд орсон зүүлтийн агуулгыг доор нь бичнэ
