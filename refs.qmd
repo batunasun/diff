@@ -42,7 +42,7 @@
 
 20. SIMMONS, G. F., *Differential Equations*, 2nd edition. New York: McGraw-Hill, 1991. Сонирхолтой түүхэн тэмдэглэл, гайхалтай хэрэглээтэй, одоо хэвлэгдэж байгаа математикийн номуудын хамгийн уран яруу өмнөх үгтэй оршил сурах бичиг.
 
-21. THOMPSON, J. M. T. and H. B. STEWART, *Nonlinear Dynamics and Chaos*, 2nd edition. New York: John Wiley, 2002. Албадмал Дуффинг, Лоренц, Рёсслерийн системийг (шугаман бус эмх замбараагүй үзэгдэл илэрдэг бусад системийн хамт) илүү дэлгэрэнгүй авч үзсэн.
+21. THOMPSON, J. M. T. and H. B. STEWART, *Nonlinear Dynamics and Chaos*, 2nd edition. New York: John Wiley, 2002. Албадмал Дуффинг, Лоренц, Рёсслерийн системийг (шугаман бус хаост үзэгдэл илэрдэг бусад системийн хамт) илүү дэлгэрэнгүй авч үзсэн.
 
 22. TOLSTOV, G. P., *Fourier Series*. New York: Dover, 1976. Фурьегийн цувааны нийлэлт ба хэрэглээг хоёуланг нь дэлгэрэнгүй авч үзсэн оршил сурах бичиг.
 
