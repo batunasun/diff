@@ -1506,7 +1506,7 @@ y'' + (\operatorname{sgn} x)y = 0 \tag{25}
 </ul>
 <p>(<em>Санамж:</em> <span class="math inline">\(y_i(x)\)</span> бүр <span class="math inline">\(x &lt; 0\)</span> үед нэг томьёогоор, <span class="math inline">\(x \geqq 0\)</span> үед өөр томьёогоор тодорхойлогдоно.) Эдгээр хоёр шийдийн графикийг <a href="#f3-3-2">Зураг 3.3.2</a>-т үзүүлэв.</p>
 <div id="f3-3-2" class="book-figure">
-<p><img src="images/fig-3-3-2.png" class="img-fluid"></p>
+<p><img src="images/fig-3-3-2.png" loading="lazy" width="639" height="408"></p>
 <p><strong>Зураг 3.3.2.</strong> Бодлого 50-ийн <span class="math inline">\(y_1(x)\)</span> ба <span class="math inline">\(y_2(x)\)</span>-ийн график.</p>
 </div>
 <p><span id="b3-3-51"><strong>51.</strong></span> 3.1-р хэсгийн <a href="./3-1-ex.html#b3-1-51">Бодлого 51</a> ёсоор <span class="math inline">\(v = \ln x\)</span> (<span class="math inline">\(x &gt; 0\)</span>) орлуулга хоёрдугаар эрэмбийн Эйлерийн <span class="math inline">\(ax^2y'' + bxy' + cy = 0\)</span> тэгшитгэлийг тогтмол коэффициенттэй нэгэн төрлийн шугаман тэгшитгэл болгон хувиргадаг. Үүнтэй адил энэ орлуулга гуравдугаар эрэмбийн Эйлерийн</p>
@@ -1573,11 +1573,11 @@ y(x) = c_1e^{-(0.5321)x} + c_2e^{(0.6527)x} + c_3e^{(2.8794)x} \tag{3}
 \]</span></span></p>
 <p>гэж гарна.</p>
 <div id="f3-3-3" class="book-figure">
-<p><img src="images/fig-3-3-3.png" class="img-fluid"></p>
+<p><img src="images/fig-3-3-3.png" loading="lazy" width="580" height="445"></p>
 <p><strong>Зураг 3.3.3.</strong> Язгуур бүрийн ойролцоо утгыг шаарддаг TI-84 Plus CE тооны машинаар <span class="math inline">\(r^3 - 3r^2 + 1 = 0\)</span> тэгшитгэлийг бодох нь. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <div id="f3-3-4" class="book-figure">
-<p><img src="images/fig-3-3-4.png" class="img-fluid"></p>
+<p><img src="images/fig-3-3-4.png" loading="lazy" width="564" height="430"></p>
 <p><strong>Зураг 3.3.4.</strong> Характеристик тэгшитгэлийг TI-Nspire™ CX II CAS-аар бодох нь. <code>approx</code> командгүй бол компьютер алгебрын систем куб олон гишүүнтийн тэгшитгэлийн онолоос гарах яг тэмдэгт шийдийг буцаана. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1650,6 +1650,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1731,7 +1747,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

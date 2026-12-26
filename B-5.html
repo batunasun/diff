@@ -1467,7 +1467,7 @@ x' = v, \quad v' = \frac{F(t) - cv - kx}{m}.
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">abs</span>(oscillator(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">50</span>, <span class="dv">1</span>, <span class="op">-</span><span class="dv">5</span>, t) <span class="op">-</span> book)<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>номын томьёотой хамгийн их зөрүү: 1e-09</code></pre>
 <div id="fB-5-1" class="book-figure">
-<p><img src="images/B-5-1.png" class="wide img-fluid"></p>
+<p><img src="images/B-5-1.png" class="wide" loading="lazy" width="893" height="533"></p>
 <p><strong>Зураг B.5.1.</strong> Нэг системийн дутуу, критик, хэт замхралтай хөдөлгөөн.</p>
 </div>
 <p><span class="math inline">\(c = 1\)</span> үеийн тоон шийд номын <span class="math inline">\(x(t) = e^{-t}\left(\cos\sqrt{99}\,t - \frac{4}{\sqrt{99}}\sin\sqrt{99}\,t\right)\)</span> томьёотой таарч байна.</p>
@@ -1489,7 +1489,7 @@ x' = v, \quad v' = \frac{F(t) - cv - kx}{m}.
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fB-5-2" class="book-figure">
-<p><img src="images/B-5-2.png" class="wide img-fluid"></p>
+<p><img src="images/B-5-2.png" class="wide" loading="lazy" width="880" height="464"></p>
 <p><strong>Зураг B.5.2.</strong> <span class="math inline">\(x(t) = \sin 5t\sin 50t\)</span>. Далайц нь <span class="math inline">\(\sin 5t\)</span> муруйгаар аажим өөрчлөгдөнө. <a href="./3-6.html#f3-6-3">Зураг 3.6.3</a>-тай харьцуул.</p>
 </div>
 </section>
@@ -1528,7 +1528,7 @@ w = 7.0000: тоон шийдийн далайц 3.0454, томьёо 3.0454</co
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fB-5-3" class="book-figure">
-<p><img src="images/B-5-3.png" class="img-fluid"></p>
+<p><img src="images/B-5-3.png" loading="lazy" width="797" height="533"></p>
 <p><strong>Зураг B.5.3.</strong> Замхрал багасах тусам оргил өндөр болж, <span class="math inline">\(\omega_0 = \sqrt{26}\)</span> (цэгтэй шугам) руу ойртоно.</p>
 </div>
 <p>Гүүр, автомашины хийц зохиохдоо гадны хүчний давтамжийг энэ оргилоос хол байлгах, эсвэл замхралыг нэмэх шаардлагатай байдгийн учир энэ.</p>
@@ -1592,6 +1592,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1673,7 +1689,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

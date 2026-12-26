@@ -1614,7 +1614,7 @@ x_2(t) &amp;= (3c_2t + 3c_1)e^{4t}.
 \]</span></p>
 <p><span class="math inline">\(c_2 = 0\)</span> үед эдгээр тэгшитгэл <span class="math inline">\(x_1(t) = -3c_1e^{4t}\)</span>, <span class="math inline">\(x_2(t) = 3c_1e^{4t}\)</span> болж хялбарчлагдах ба энэ нь <span class="math inline">\(x_1x_2\)</span> хавтгай дахь <span class="math inline">\(x_1 = -x_2\)</span> шулууныг параметрчилнэ. Тэгвэл <span class="math inline">\((x_1(t), x_2(t))\)</span> цэг <span class="math inline">\(t \to +\infty\)</span> үед энэ шулууны дагуу координатын эхээс <span class="math inline">\(c_1 &gt; 0\)</span> бол зүүн дээш, <span class="math inline">\(c_1 &lt; 0\)</span> бол баруун доош холдоно. <a href="#f5-5-1">Зураг 5.5.1</a>-д харуулснаар <span class="math inline">\(c_2 \neq 0\)</span> байх шийдийн муруй бүр координатын эх дээр <span class="math inline">\(x_1 = -x_2\)</span> шулууныг шүргэнэ; <span class="math inline">\((x_1(t), x_2(t))\)</span> цэг <span class="math inline">\(t \to -\infty\)</span> үед координатын эх рүү дөхөж, <span class="math inline">\(t \to +\infty\)</span> үед шийдийн муруйн дагуу хязгааргүй холдоно.</p>
 <div id="f5-5-1" class="book-figure">
-<p><img src="images/fig-5-5-1.png" class="img-fluid"></p>
+<p><img src="images/fig-5-5-1.png" loading="lazy" width="531" height="542"></p>
 <p><strong>Зураг 5.5.1.</strong> Жишээ 3-ын <span class="math inline">\(x_1' = x_1 - 3x_2\)</span>, <span class="math inline">\(x_2' = 3x_1 + 7x_2\)</span> шугаман системийн чиглэлийн орон ба шийдийн муруйнууд.</p>
 </div>
 </div>
@@ -1798,7 +1798,7 @@ m_2x_2'' &amp;= k(x_1 - x_2) - c_2x_2' - c(x_2' - x_1')
 \]</span></p>
 <p>нь <em>эсэргүүцлийн матриц</em>. Харамсалтай нь <span class="math inline">\(\mathbf{x}'\)</span> орсон гишүүн байгаа тул <a href="./5-4.html">5.4-р хэсгийн</a> аргуудыг ашиглах боломжгүй.</p>
 <div id="f5-5-2" class="book-figure">
-<p><img src="images/fig-5-5-2.png" class="img-fluid"></p>
+<p><img src="images/fig-5-5-2.png" loading="lazy" width="569" height="205"></p>
 <p><strong>Зураг 5.5.2.</strong> Жишээ 6-гийн төмөр замын вагонууд.</p>
 </div>
 <p>Оронд нь <a href="#e5-5-28">(28)</a>-ыг <span class="math inline">\(x_1(t)\)</span>, <span class="math inline">\(x_2(t)\)</span>, <span class="math inline">\(x_3(t) = x_1'(t)\)</span>, <span class="math inline">\(x_4(t) = x_2'(t)\)</span> гэсэн үл мэдэгдэх дөрвөн функцийн нэгдүгээр эрэмбийн систем болгон бичнэ. (Бодож чаддаг болохын тулд системийн хэмжээ нэмэгдэхийг зөвшөөрч байна.) <span class="math inline">\(m_1 = m_2 = 1\)</span> бол</p>
@@ -1976,6 +1976,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -2055,7 +2071,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

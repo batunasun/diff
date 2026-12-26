@@ -1516,7 +1516,7 @@ y(x) = \sum_{n=1}^\infty\frac{c_n}{EI\alpha_n^4}y_n(x). \tag{38}
 \]</span></p>
 <p>болохыг харуул.</p>
 <div id="f10-1-3" class="book-figure">
-<p><img src="images/fig-10-1-3.png" class="img-fluid"></p>
+<p><img src="images/fig-10-1-3.png" loading="lazy" width="568" height="285"></p>
 <p><strong>Зураг 10.1.3.</strong> <span class="math inline">\(\cosh x\cos x = 1\)</span> тэгшитгэлийн шийдүүд (графикийг масштабаар зураагүй).</p>
 </div>
 <p><span id="b10-1-20"><strong>20.</strong></span> Консол (бэхэлсэн/чөлөөт) дам нурууны тохиолдолд</p>
@@ -1615,7 +1615,7 @@ for n = 1 : 4
     plot(x, sin(b(n)*x))
 end</code></pre>
 <div id="f10-1-5" class="book-figure">
-<p><img src="images/fig-10-1-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-1-5.png" loading="lazy" width="575" height="545"></p>
 <p><strong>Зураг 10.1.5.</strong> <span class="math inline">\(n = 1, 2, 3, 4\)</span> үеийн <span class="math inline">\(y_n(x) = \sin\beta_nx\)</span> хувийн функцүүд.</p>
 </div>
 <p><code>diff(b)</code> MATLAB командыг хэрэглэж, <span class="math inline">\(n \geq 65\)</span> үед <span class="math inline">\(\beta_n - \beta_{n-1} \approx 3.1416\)</span> болохыг шалгах нь танд сонирхолтой байж магадгүй. Ийнхүү дараалсан <span class="math inline">\(\beta_n\)</span> утгууд үнэхээр <span class="math inline">\(\pi\)</span> зайтай байх бололтой.</p>
@@ -1633,7 +1633,7 @@ end
 plot(x,y)</code></pre>
 <p>командууд энэ хэсэгчилсэн нийлбэрийн графикийг зурна (<a href="#f10-1-6">Зураг 10.1.6</a>). <span class="math inline">\(x = 0\)</span> дээр гарах Гиббсийн үзэгдлийг анхаар.</p>
 <div id="f10-1-6" class="book-figure">
-<p><img src="images/fig-10-1-6.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-1-6.png" class="wide" loading="lazy" width="1940" height="630"></p>
 <p><strong>Зураг 10.1.6.</strong> <a href="#a10-1-1">(1)</a> тэгшитгэлийн хувийн функцийн цувааны <span class="math inline">\(\sum_{n=1}^N c_n\sin\beta_nx\)</span> хэсэгчилсэн нийлбэрийн <span class="math inline">\(N = 25\)</span>, <span class="math inline">\(N = 50\)</span>, <span class="math inline">\(N = 100\)</span> үеийн график.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1699,6 +1699,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1780,7 +1796,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

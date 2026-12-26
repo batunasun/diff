@@ -1508,7 +1508,7 @@ x(t) = 3*exp(3*t)/5 + 7*exp(-2*t)/5</code></pre>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">abs</span>(u2[<span class="dv">0</span>] <span class="op">-</span> np.pi<span class="op">/</span><span class="dv">2</span><span class="op">*</span>np.sin(<span class="dv">2</span><span class="op">*</span>t2))<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>зөрүү: 3e-10, 8e-10</code></pre>
 <div id="fB-8-1" class="book-figure">
-<p><img src="images/B-8-1.png" class="wide img-fluid"></p>
+<p><img src="images/B-8-1.png" class="wide" loading="lazy" width="880" height="498"></p>
 <p><strong>Зураг B.8.1.</strong> Хүч үйлчилж байхад далайц өсөж, хүчийг авмагц тогтворжино. <a href="./7-5.html#f7-5-6">Зураг 7.5.6</a>-тай харьцуул.</p>
 </div>
 </section>
@@ -1531,7 +1531,7 @@ x(t) = 3*exp(3*t)/5 + 7*exp(-2*t)/5</code></pre>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"далайц: өмнө"</span>, np.<span class="bu">abs</span>(u1[<span class="dv">0</span>]).<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>), <span class="st">" дараа"</span>, np.<span class="bu">abs</span>(u2[<span class="dv">0</span>]).<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>далайц: өмнө 3.0  дараа 5.0</code></pre>
 <div id="fB-8-2" class="book-figure">
-<p><img src="images/B-8-2.png" class="wide img-fluid"></p>
+<p><img src="images/B-8-2.png" class="wide" loading="lazy" width="860" height="498"></p>
 <p><strong>Зураг B.8.2.</strong> <span class="math inline">\(t = 2\pi\)</span> үеийн цохилт далайцыг 3-аас 5 болгоно. <a href="./7-6.html#f7-6-3">Зураг 7.6.3</a>-тай харьцуул.</p>
 </div>
 </section>
@@ -1594,6 +1594,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1675,7 +1691,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

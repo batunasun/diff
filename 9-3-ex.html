@@ -1480,7 +1480,7 @@ f(t) = \sum_{n \text{ сондгой}} b_n\sin\frac{n\pi t}{2L}
 b_n = \frac{2}{L}\int_0^L f(t)\sin\frac{n\pi t}{2L}\,dt \quad (n \text{ сондгой}).
 \]</span></p>
 <div id="f9-3-7" class="book-figure">
-<p><img src="images/fig-9-3-7.png" class="img-fluid"></p>
+<p><img src="images/fig-9-3-7.png" loading="lazy" width="580" height="335"></p>
 <p><strong>Зураг 9.3.7.</strong> Бодлого 21-д <span class="math inline">\(f\)</span>-ээс <span class="math inline">\(F\)</span>-ийг байгуулах нь.</p>
 </div>
 <p><span id="b9-3-22"><strong>22.</strong></span> <strong>Сондгой хагас үржвэрт косинусын цуваа.</strong> <span class="math inline">\(0 &lt; t &lt; L\)</span> үед <span class="math inline">\(f(t)\)</span> өгөгдсөн байг. <span class="math inline">\(0 &lt; t &lt; 2L\)</span> үед <span class="math inline">\(G(t)\)</span>-г</p>
@@ -1544,7 +1544,7 @@ A_n = -\frac{L}{n\pi}b_n \quad \text{ба} \quad B_n = \frac{L}{n\pi}a_n
 \]</span></span></p>
 <p>гэж тодорхойлогдоно.</p>
 <div id="f9-3-8" class="book-figure">
-<p><img src="images/fig-9-3-8.png" class="img-fluid"></p>
+<p><img src="images/fig-9-3-8.png" loading="lazy" width="835" height="565"></p>
 <p><strong>Зураг 9.3.8.</strong> <span class="math inline">\(2\pi\)</span> үетэй тэгш трапец долгионы функц.</p>
 </div>
 <p>(<span class="math inline">\(t &lt; 0\)</span> үед 0, <span class="math inline">\(t &gt; 0\)</span> үед 1 утгатай) нэгж алхмын функц <em>Maple</em>-д «Heaviside функц» нэрээр байдаг. Жишээлбэл <span class="math inline">\(\operatorname{Heaviside}(-2) = 0\)</span> ба <span class="math inline">\(\operatorname{Heaviside}(3) = 1\)</span>. <span class="math inline">\([a, b]\)</span> завсар дээрх нэгж функцийг</p>
@@ -1577,11 +1577,11 @@ f(t) = \frac{2\sqrt{3}}{\pi}\sum\frac{(\pm)\cos nt}{n^2} \tag{2}
 </ol>
 <p>Дараа нь өөрийн сонгосон хэсэгчлэн гөлгөр зарим функцийн, магадгүй <span class="math inline">\(2\pi\)</span>-ээс өөр үетэй, тэгш ч биш сондгой ч биш функцүүдийн Фурьегийн цувааг мөн ийм байдлаар ол.</p>
 <div id="f9-3-9" class="book-figure">
-<p><img src="images/fig-9-3-9.png" class="wide img-fluid"></p>
+<p><img src="images/fig-9-3-9.png" class="wide" loading="lazy" width="825" height="555"></p>
 <p><strong>Зураг 9.3.9.</strong> <span class="math inline">\(2\pi\)</span> үетэй тэгш дөрвөлжин долгионы функц.</p>
 </div>
 <div id="f9-3-10" class="book-figure">
-<p><img src="images/fig-9-3-10.png" class="wide img-fluid"></p>
+<p><img src="images/fig-9-3-10.png" class="wide" loading="lazy" width="828" height="555"></p>
 <p><strong>Зураг 9.3.10.</strong> <span class="math inline">\(2\pi\)</span> үетэй тэгш гурвалжин долгионы функц.</p>
 </div>
 
@@ -1637,6 +1637,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1718,7 +1734,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1442,7 +1442,7 @@ u(x, t) = \sum_{n=1}^\infty c_n\cos\frac{\beta_nat}{L}\sin\frac{\beta_nx}{L}
 \]</span></p>
 <p>хэлбэрийн шийдийг гарга; энд <span class="math inline">\(\{\beta_n\}_1^\infty\)</span> нь <span class="math inline">\(\tan x = -AEx/kL\)</span> тэгшитгэлийн эерэг язгуурууд.</p>
 <div id="f10-2-5" class="book-figure">
-<p><img src="images/fig-10-2-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-5.png" loading="lazy" width="575" height="140"></p>
 <p><strong>Зураг 10.2.5.</strong> Бодлого 12-ын саваа.</p>
 </div>
 <p><span id="b10-2-13"><strong>13.</strong></span> Саваа байгалийн <span class="math inline">\(L\)</span> урт, <span class="math inline">\(A\)</span> хөндлөн огтлолын талбай, <span class="math inline">\(E\)</span> Юнгийн модультай бол (Гукийн хуулийн мөрдлөгөө болгож) түүнийг бага <span class="math inline">\(\Delta L\)</span> хэмжээгээр сунгахад үзүүр бүрд шаардагдах тэнхлэгийн хүч нь <span class="math inline">\(F = (AE\,\Delta L)/L\)</span>. Энэ үр дүнг савааны <span class="math inline">\(x\)</span> ба <span class="math inline">\(x + \Delta x\)</span> хөндлөн огтлолын хоорондох, байгалийн урт нь <span class="math inline">\(L = \Delta x\)</span> бөгөөд <span class="math inline">\(\Delta L = u(x + \Delta x, t) - u(x, t)\)</span> хэмжээгээр сунасан хэсэгт хэрэглэ. Дараа нь <span class="math inline">\(\Delta x \to 0\)</span> гэж <a href="./10-2.html#e10-2-13">(13)</a> тэгшитгэлийг гарга.</p>
@@ -1586,15 +1586,15 @@ u[x_, t_] := 2*u0*h*L*Apply[ Plus,
 <pre><code>FindMinimum[-u[x,t1], {x, 30}]</code></pre>
 <p>команд хамгийн их утга нь <span class="math inline">\(u(29.36, t_1) \approx 53.80^\circ\)</span> гэсэн үр дүн өгнө.</p>
 <div id="f10-2-7" class="book-figure">
-<p><img src="images/fig-10-2-7.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-7.png" loading="lazy" width="575" height="550"></p>
 <p><strong>Зураг 10.2.7.</strong> Хавтан доторх 15 минутын дараах температур.</p>
 </div>
 <div id="f10-2-8" class="book-figure">
-<p><img src="images/fig-10-2-8.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-8.png" loading="lazy" width="570" height="555"></p>
 <p><strong>Зураг 10.2.8.</strong> Хавтангийн баруун хилийн температур.</p>
 </div>
 <div id="f10-2-9" class="book-figure">
-<p><img src="images/fig-10-2-9.png" class="img-fluid"></p>
+<p><img src="images/fig-10-2-9.png" loading="lazy" width="575" height="555"></p>
 <p><strong>Зураг 10.2.9.</strong> Баруун хилийн температур <span class="math inline">\(25^\circ\)</span> байх үеийн дотоод температур.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1665,6 +1665,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1746,7 +1762,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

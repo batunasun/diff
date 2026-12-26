@@ -1468,7 +1468,7 @@ window.Quarto = {
 <li><strong>(c)</strong> <a href="#f1-1-8">Зураг 1.1.8</a>-д <span class="math inline">\(y(x) = 1/(C - x)\)</span> хэлбэрийн шийдүүдийн төлөөлөх графикийг үзүүлэв. Эдгээр шийдийн муруй <span class="math inline">\(xy\)</span> хавтгайг бүхэлд нь дүүргэж байх шиг байна уу? Хавтгайн дурын <span class="math inline">\((a, b)\)</span> цэг өгөгдөхөд <span class="math inline">\(dy/dx = y^2\)</span> дифференциал тэгшитгэл нь <span class="math inline">\(y(a) = b\)</span> нөхцөлийг хангах яг нэг <span class="math inline">\(y(x)\)</span> шийдтэй гэж дүгнэж болох уу?</li>
 </ul>
 <div id="f1-1-8" class="book-figure">
-<p><img src="images/fig-1-1-8.png" class="img-fluid"></p>
+<p><img src="images/fig-1-1-8.png" loading="lazy" width="675" height="607"></p>
 <p><strong>Зураг 1.1.8.</strong> <span class="math inline">\(dy/dx = y^2\)</span> тэгшитгэлийн шийдүүдийн графикууд.</p>
 </div>
 <p><a href="./ans-1.html#h1-1-47" class="ans-btn">Хариу</a></p>
@@ -1481,7 +1481,7 @@ y(x) = \begin{cases} -x^4 &amp; x &lt; 0 \text{ бол}, \\ \phantom{-}x^4 &amp;
 <li><strong>(c)</strong> Дурын хоёр бодит тоо <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> өгөгдөхөд, Бодлого 47-ийн (c) хэсгийн нөхцөл байдлаас ялгаатай нь, <span class="math inline">\(y(a) = b\)</span> нөхцөлийг бүгд хангах <span class="math inline">\(xy' = 4y\)</span>-ийн төгсгөлгүй олон дифференциалчлагдах шийд оршин байдаг шалтгааныг тайлбарла.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
 </ul>
 <div id="f1-1-9" class="book-figure">
-<p><img src="images/fig-1-1-9.png" class="img-fluid"></p>
+<p><img src="images/fig-1-1-9.png" loading="lazy" width="589" height="555"></p>
 <p><strong>Зураг 1.1.9.</strong> <span class="math inline">\(C\)</span>-ийн янз бүрийн утгад харгалзах <span class="math inline">\(y = Cx^4\)</span>-ийн график.</p>
 </div>
 
@@ -1542,6 +1542,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1623,7 +1639,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

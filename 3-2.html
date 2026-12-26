@@ -1461,7 +1461,7 @@ y^{(3)} + 3y'' + 4y' + 12y = 0
 <p>тэгшитгэлийн шийд болохыг үзсэн. Энэ тухайн шийдийн анхны утгууд <span class="math inline">\(y(0) = 0\)</span>, <span class="math inline">\(y'(0) = 5\)</span>, <span class="math inline">\(y''(0) = -39\)</span> бөгөөд <a href="#t3-2-2">Теорем 2</a>-оос ийм анхны утгатай өөр шийд байхгүй гэж гарна. Түүний (<a href="#f3-2-1">Зураг 3.2.1</a> дэх) график баруун талдаа үелэх мэт харагдаж байгааг анхаар. Үнэхээр сөрөг илтгэгчээс болж их эерэг <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(y(x) \approx 3\cos 2x - 2\sin 2x\)</span> байна.</p>
 </div>
 <div id="f3-2-1" class="book-figure">
-<p><img src="images/fig-3-2-1.png" class="img-fluid"></p>
+<p><img src="images/fig-3-2-1.png" loading="lazy" width="542" height="548"></p>
 <p><strong>Зураг 3.2.1.</strong> <span class="math inline">\(y(x) = -3e^{-3x} + 3\cos 2x - 2\sin 2x\)</span> тухайн шийд.</p>
 </div>
 <p><strong>Тайлбар.</strong> <a href="#ex3-2-1">Жишээ 1</a>-ийн гуравдугаар эрэмбийн тэгшитгэлийн ерөнхий шийдэд <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span>, <span class="math inline">\(c_3\)</span> гурван дурын тогтмол орсон тул энэ тэгшитгэл «гурав дахин хязгааргүй олон» шийдтэй. Үүнд онцгой энгийн гурван бүл шийд багтана:</p>
@@ -1472,15 +1472,15 @@ y^{(3)} + 3y'' + 4y' + 12y = 0
 </ul>
 <p>Нөгөө талаас <a href="#t3-2-2">Теорем 2</a> нь <span class="math inline">\(y(0) = b_0\)</span>, <span class="math inline">\(y'(0) = b_1\)</span>, <span class="math inline">\(y''(0) = b_2\)</span> гурван анхны утгын хамааралгүй сонголтод харгалзах тухайн шийдийн гурав дахин хязгааргүй олныг илтгэнэ. <a href="#f3-2-2">Зураг 3.2.2</a>–<a href="#f3-2-4">3.2.4</a>-т харгалзах гурван бүл шийдийг дүрслэв. Бүл бүрд эдгээр гурван анхны утгын хоёр нь тэг байна.</p>
 <div id="f3-2-2" class="book-figure">
-<p><img src="images/fig-3-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-3-2-2.png" loading="lazy" width="563" height="552"></p>
 <p><strong>Зураг 3.2.2.</strong> <span class="math inline">\(y^{(3)} + 3y'' + 4y' + 12y = 0\)</span>-ийн <span class="math inline">\(y'(0) = y''(0) = 0\)</span> боловч <span class="math inline">\(y(0)\)</span>-ийн утга нь өөр өөр шийдүүд. Интерактив хувилбар: <a href="https://bit.ly/3ALMRQo">bit.ly/3ALMRQo</a>.</p>
 </div>
 <div id="f3-2-3" class="book-figure">
-<p><img src="images/fig-3-2-3.png" class="img-fluid"></p>
+<p><img src="images/fig-3-2-3.png" loading="lazy" width="553" height="552"></p>
 <p><strong>Зураг 3.2.3.</strong> <span class="math inline">\(y^{(3)} + 3y'' + 4y' + 12y = 0\)</span>-ийн <span class="math inline">\(y(0) = y''(0) = 0\)</span> боловч <span class="math inline">\(y'(0)\)</span>-ийн утга нь өөр өөр шийдүүд.</p>
 </div>
 <div id="f3-2-4" class="book-figure">
-<p><img src="images/fig-3-2-4.png" class="img-fluid"></p>
+<p><img src="images/fig-3-2-4.png" loading="lazy" width="574" height="552"></p>
 <p><strong>Зураг 3.2.4.</strong> <span class="math inline">\(y^{(3)} + 3y'' + 4y' + 12y = 0\)</span>-ийн <span class="math inline">\(y(0) = y'(0) = 0\)</span> боловч <span class="math inline">\(y''(0)\)</span>-ийн утга нь өөр өөр шийдүүд.</p>
 </div>
 <p><a href="#t3-2-2">Теорем 2</a>-оос <em>нэгэн төрлийн</em></p>
@@ -1833,6 +1833,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1912,7 +1928,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1409,25 +1409,25 @@ window.Quarto = {
 <p><span id="b7-1-6"><strong>6.</strong></span> <span class="math inline">\(f(t) = \sin^2 t\)</span> <a href="./ans-7.html#h7-1-6" class="ans-btn">Хариу</a></p>
 <p><span id="b7-1-7"><strong>7.</strong></span> <a href="#f7-1-6">Зураг 7.1.6</a>-д графикаар өгсөн функц.</p>
 <div id="f7-1-6" class="book-figure">
-<p><img src="images/fig-7-1-6.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-6.png" loading="lazy" width="575" height="226"></p>
 <p><strong>Зураг 7.1.6.</strong> Бодлого 7-гийн функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-1-7" class="ans-btn">Хариу</a></p>
 <p><span id="b7-1-8"><strong>8.</strong></span> <a href="#f7-1-7">Зураг 7.1.7</a>-д графикаар өгсөн функц.</p>
 <div id="f7-1-7" class="book-figure">
-<p><img src="images/fig-7-1-7.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-7.png" loading="lazy" width="574" height="226"></p>
 <p><strong>Зураг 7.1.7.</strong> Бодлого 8-ын функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-1-8" class="ans-btn">Хариу</a></p>
 <p><span id="b7-1-9"><strong>9.</strong></span> <a href="#f7-1-8">Зураг 7.1.8</a>-д графикаар өгсөн функц.</p>
 <div id="f7-1-8" class="book-figure">
-<p><img src="images/fig-7-1-8.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-8.png" loading="lazy" width="574" height="220"></p>
 <p><strong>Зураг 7.1.8.</strong> Бодлого 9-ийн функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-1-9" class="ans-btn">Хариу</a></p>
 <p><span id="b7-1-10"><strong>10.</strong></span> <a href="#f7-1-9">Зураг 7.1.9</a>-д графикаар өгсөн функц.</p>
 <div id="f7-1-9" class="book-figure">
-<p><img src="images/fig-7-1-9.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-9.png" loading="lazy" width="574" height="226"></p>
 <p><strong>Зураг 7.1.9.</strong> Бодлого 10-ын функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-1-10" class="ans-btn">Хариу</a></p>
@@ -1489,7 +1489,7 @@ f(t) = \sum_{n=0}^\infty (-1)^nu(t - n)
 \]</span></p>
 <p>болохыг харуул.</p>
 <div id="f7-1-10" class="book-figure">
-<p><img src="images/fig-7-1-10.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-10.png" loading="lazy" width="710" height="306"></p>
 <p><strong>Зураг 7.1.10.</strong> Бодлого 40-ийн функцийн график.</p>
 </div>
 <p><span id="b7-1-41"><strong>41.</strong></span> <strong>Дөрвөлжин долгионы функц.</strong> <em>Дөрвөлжин долгионы</em> <span class="math inline">\(g(t)\)</span> <em>функцийн</em> графикийг <a href="#f7-1-11">Зураг 7.1.11</a>-д үзүүлэв. <span class="math inline">\(g\)</span>-г Бодлого 40-ийн <span class="math inline">\(f\)</span> функцээр илэрхийлж, улмаар</p>
@@ -1498,7 +1498,7 @@ f(t) = \sum_{n=0}^\infty (-1)^nu(t - n)
 \]</span></p>
 <p>гэж гарга.</p>
 <div id="f7-1-11" class="book-figure">
-<p><img src="images/fig-7-1-11.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-11.png" loading="lazy" width="710" height="306"></p>
 <p><strong>Зураг 7.1.11.</strong> Бодлого 41-ийн функцийн график.</p>
 </div>
 <p><span id="b7-1-42"><strong>42.</strong></span> Өгөгдсөн <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> тогтмолын хувьд <span class="math inline">\(h(t)\)</span>-г <span class="math inline">\(t \geq 0\)</span> үед</p>
@@ -1596,6 +1596,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1675,7 +1691,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

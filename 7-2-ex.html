@@ -1459,7 +1459,7 @@ window.Quarto = {
 \]</span></p>
 <p>(<em>Зөвлөмж</em>: Геометр цуваа ашигла.)</p>
 <div id="f7-2-9" class="book-figure">
-<p><img src="images/fig-7-2-9.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-9.png" loading="lazy" width="425" height="215"></p>
 <p><strong>Зураг 7.2.9.</strong> Бодлого 34-ийн дөрвөлжин долгионы функцийн график.</p>
 </div>
 <p><span id="b7-2-35"><strong>35.</strong></span> <span class="math inline">\(f(t)\)</span> нь графикийг нь <a href="#f7-2-10">Зураг 7.2.10</a>-т үзүүлсэн <em>нэгж асаах–унтраах функц</em> бол</p>
@@ -1467,7 +1467,7 @@ window.Quarto = {
 \mathcal{L}\{f(t)\} = \frac{1}{s(1 + e^{-s})}.
 \]</span></p>
 <div id="f7-2-10" class="book-figure">
-<p><img src="images/fig-7-2-10.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-10.png" loading="lazy" width="424" height="162"></p>
 <p><strong>Зураг 7.2.10.</strong> Бодлого 35-ын асаах–унтраах функцийн график.</p>
 </div>
 <p><span id="b7-2-36"><strong>36.</strong></span> <span class="math inline">\(g(t)\)</span> нь графикийг нь <a href="#f7-2-11">Зураг 7.2.11</a>-д үзүүлсэн <em>гурвалжин долгионы функц</em> бол</p>
@@ -1475,7 +1475,7 @@ window.Quarto = {
 \mathcal{L}\{g(t)\} = \frac{1}{s^2}\tanh\frac{s}{2}.
 \]</span></p>
 <div id="f7-2-11" class="book-figure">
-<p><img src="images/fig-7-2-11.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-11.png" loading="lazy" width="569" height="242"></p>
 <p><strong>Зураг 7.2.11.</strong> Бодлого 36-гийн гурвалжин долгионы функцийн график.</p>
 </div>
 <p><span id="b7-2-37"><strong>37.</strong></span> <span class="math inline">\(f(t)\)</span> нь графикийг нь <a href="#f7-2-12">Зураг 7.2.12</a>-т үзүүлсэн <em>хөрөөний шүдэн функц</em> бол</p>
@@ -1484,7 +1484,7 @@ window.Quarto = {
 \]</span></p>
 <p>(<em>Зөвлөмж</em>: <span class="math inline">\(f'(t)\)</span> тодорхойлогдсон газартаа <span class="math inline">\(f'(t) \equiv 1\)</span> гэдгийг анхаар.)</p>
 <div id="f7-2-12" class="book-figure">
-<p><img src="images/fig-7-2-12.png" class="img-fluid"></p>
+<p><img src="images/fig-7-2-12.png" loading="lazy" width="563" height="242"></p>
 <p><strong>Зураг 7.2.12.</strong> Бодлого 37-гийн хөрөөний шүдэн функцийн график.</p>
 </div>
 </section>
@@ -1578,6 +1578,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1657,7 +1673,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

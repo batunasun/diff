@@ -1491,7 +1491,7 @@ c_1 &amp;- c_2 &amp;&amp;+ c_3 &amp;&amp;= 6
 \]</span></span></p>
 <p>системийг бодох шаардлагатай болсныг сана. Үүнийг <span class="math inline">\(3 \times 3\)</span> хэмжээтэй <span class="math inline">\(\mathbf{A}\)</span> коэффициентийн матриц, баруун талын <span class="math inline">\(3 \times 1\)</span> хэмжээтэй <span class="math inline">\(\mathbf{B} = [\,0 \quad 2 \quad 6\,]^T\)</span> багана вектор, үл мэдэгдэх <span class="math inline">\(\mathbf{C} = [\,c_1 \quad c_2 \quad c_3\,]^T\)</span> багана вектортойгоор <span class="math inline">\(\mathbf{A}\mathbf{C} = \mathbf{B}\)</span> хэлбэрт бичиж болно. <a href="#f5-1-1">Зураг 5.1.1</a>-д <span class="math inline">\(\mathbf{C} = \mathbf{A}^{-1}\mathbf{B}\)</span>-г TI-Nspire™-ээр бодсоныг үзүүлэв. Үр дүн нь <span class="math inline">\(c_1 = 2\)</span>, <span class="math inline">\(c_2 = -3\)</span>, <span class="math inline">\(c_3 = 1\)</span>.</p>
 <div id="f5-1-1" class="book-figure">
-<p><img src="images/fig-5-1-1.png" class="img-fluid"></p>
+<p><img src="images/fig-5-1-1.png" loading="lazy" width="552" height="413"></p>
 <p><strong>Зураг 5.1.1.</strong> <a href="#a5-1-1">(1)</a>-ийн <span class="math inline">\(\mathbf{A}\mathbf{C} = \mathbf{B}\)</span> системийг TI-Nspire™ CX II CAS-аар бодсон нь. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <p>Ижил үр дүнг <em>Maple</em>-ийн</p>
@@ -1566,6 +1566,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1647,7 +1663,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

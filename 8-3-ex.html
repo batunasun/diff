@@ -1457,7 +1457,7 @@ y(x) = c_0\frac{\cos x}{\sqrt{x}} + c_1\frac{\sin x}{\sqrt{x}}
 \]</span></p>
 <p>-ийг гарга. <a href="#f8-3-2">Зураг 8.3.2</a>-т заасан хоёр шийдийн графикийг үзүүлэв.</p>
 <div id="f8-3-2" class="book-figure">
-<p><img src="images/fig-8-3-2.png" class="img-fluid"></p>
+<p><img src="images/fig-8-3-2.png" loading="lazy" width="558" height="414"></p>
 <p><strong>Зураг 8.3.2.</strong> Бодлого 38-ын <span class="math inline">\(y_1(x) = \dfrac{\cos x}{\sqrt{x}}\)</span> ба <span class="math inline">\(y_2(x) = \dfrac{\sin x}{\sqrt{x}}\)</span> шийдүүд.</p>
 </div>
 <p><span id="b8-3-39"><strong>39.</strong></span> <strong>(a)</strong> 1 эрэмбийн Бесселийн</p>
@@ -1664,6 +1664,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1743,7 +1759,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1419,25 +1419,25 @@ window.Quarto = {
 <p><em>Бодлого 19–22-т бөөм координатын эхээс хөдөлж эхлэн <span class="math inline">\(x\)</span> тэнхлэгийн дагуу явах ба хурдны функц <span class="math inline">\(v(t)\)</span>-ийн график нь <a href="#f1-2-6">Зураг 1.2.6</a>–<a href="#f1-2-9">1.2.9</a>-д үзүүлснээр байна. Гарах байрлалын функц <span class="math inline">\(x(t)\)</span>-ийн графикийг <span class="math inline">\(0 \leqq t \leqq 10\)</span> үед зур.</em></p>
 <p><span id="b1-2-19"><strong>19.</strong></span> <a href="#f1-2-6">Зураг 1.2.6</a>-г үз.</p>
 <div id="f1-2-6" class="book-figure">
-<p><img src="images/fig-1-2-6.png" class="img-fluid"></p>
+<p><img src="images/fig-1-2-6.png" loading="lazy" width="567" height="552"></p>
 <p><strong>Зураг 1.2.6.</strong> Бодлого 19-ийн хурдны функц <span class="math inline">\(v(t)\)</span>-ийн график.</p>
 </div>
 <p><a href="./ans-1.html#h1-2-19" class="ans-btn">Хариу</a></p>
 <p><span id="b1-2-20"><strong>20.</strong></span> <a href="#f1-2-7">Зураг 1.2.7</a>-г үз.</p>
 <div id="f1-2-7" class="book-figure">
-<p><img src="images/fig-1-2-7.png" class="img-fluid"></p>
+<p><img src="images/fig-1-2-7.png" loading="lazy" width="567" height="555"></p>
 <p><strong>Зураг 1.2.7.</strong> Бодлого 20-ийн хурдны функц <span class="math inline">\(v(t)\)</span>-ийн график.</p>
 </div>
 <p><a href="./ans-1.html#h1-2-20" class="ans-btn">Хариу</a></p>
 <p><span id="b1-2-21"><strong>21.</strong></span> <a href="#f1-2-8">Зураг 1.2.8</a>-ыг үз.</p>
 <div id="f1-2-8" class="book-figure">
-<p><img src="images/fig-1-2-8.png" class="img-fluid"></p>
+<p><img src="images/fig-1-2-8.png" loading="lazy" width="567" height="564"></p>
 <p><strong>Зураг 1.2.8.</strong> Бодлого 21-ийн хурдны функц <span class="math inline">\(v(t)\)</span>-ийн график.</p>
 </div>
 <p><a href="./ans-1.html#h1-2-21" class="ans-btn">Хариу</a></p>
 <p><span id="b1-2-22"><strong>22.</strong></span> <a href="#f1-2-9">Зураг 1.2.9</a>-ийг үз.</p>
 <div id="f1-2-9" class="book-figure">
-<p><img src="images/fig-1-2-9.png" class="img-fluid"></p>
+<p><img src="images/fig-1-2-9.png" loading="lazy" width="567" height="555"></p>
 <p><strong>Зураг 1.2.9.</strong> Бодлого 22-ын хурдны функц <span class="math inline">\(v(t)\)</span>-ийн график.</p>
 </div>
 <p><a href="./ans-1.html#h1-2-22" class="ans-btn">Хариу</a></p>
@@ -1529,6 +1529,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1608,7 +1624,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

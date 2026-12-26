@@ -1463,7 +1463,7 @@ P(x) = \frac{x}{x^2 + 9} \quad \text{ба} \quad Q(x) = \frac{x^2}{x^2 + 9}
 <p>тул <a href="#e8-2-6">(6)</a> тэгшитгэлийн онцгой цэгүүд нь зөвхөн <span class="math inline">\(\pm 3i\)</span>. Тэдгээр тус бүрийн 0-ээс (комплекс хавтгай дахь) зай нь 3 тул <span class="math inline">\(\sum c_nx^n\)</span> хэлбэрийн цуваан шийдийн нийлэлтийн радиус 3-аас багагүй. Онцгой цэг бүрийн 4-өөс алслагдсан зай нь 5 тул <span class="math inline">\(\sum c_n(x - 4)^n\)</span> хэлбэрийн цуваан шийдийн нийлэлтийн радиус 5-аас багагүй (<a href="#f8-2-1">Зураг 8.2.1</a>-г үз).</p>
 </div>
 <div id="f8-2-1" class="book-figure">
-<p><img src="images/fig-8-2-1.png" class="img-fluid"></p>
+<p><img src="images/fig-8-2-1.png" loading="lazy" width="451" height="596"></p>
 <p><strong>Зураг 8.2.1.</strong> Нийлэлтийн радиус нь хамгийн ойрын онцгой цэг хүртэлх зай болох нь.</p>
 </div>
 <div id="ex8-2-5" class="book-example">
@@ -1690,7 +1690,7 @@ P_4(x) &amp;= \frac{1}{8}(35x^4 - 30x^2 + 3), &amp; P_5(x) &amp;= \frac{1}{8}(63
 \]</span></p>
 <p>бөгөөд графикуудыг нь <a href="#f8-2-2">Зураг 8.2.2</a>-т үзүүлэв.</p>
 <div id="f8-2-2" class="book-figure">
-<p><img src="images/fig-8-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-8-2-2.png" loading="lazy" width="793" height="585"></p>
 <p><strong>Зураг 8.2.2.</strong> <span class="math inline">\(n = 1\)</span>, 2, 3, 4, 5 үеийн Лежандрын олон гишүүнтүүдийн <span class="math inline">\(y = P_n(x)\)</span> графикууд. Графикуудын онцлог нь <span class="math inline">\(P_n(x)\)</span>-ийн бүх <span class="math inline">\(n\)</span> тэг <span class="math inline">\(-1 &lt; x &lt; 1\)</span> завсарт оршдог явдал юм.</p>
 </div>
 <div class="to-py">
@@ -1754,6 +1754,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1835,7 +1851,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

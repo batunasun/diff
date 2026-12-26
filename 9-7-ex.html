@@ -1438,7 +1438,7 @@ u(x, y) = \frac{100}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}e^{-n\pi y/60
 <h2 class="unnumbered anchored" data-anchor-id="хагас-дугуй-ялтас">Хагас дугуй ялтас</h2>
 <p><em>Бодлого 13–15 нь <a href="#f9-7-8">Зураг 9.7.8</a>-д үзүүлсэн <span class="math inline">\(a\)</span> радиустай хагас дугуй ялтсыг авч үзнэ. Дугуй ирмэг нь өгөгдсөн <span class="math inline">\(u(a, \theta) = f(\theta)\)</span> температуртай. Бодлого бүрд <span class="math inline">\(\theta = 0\)</span> ба <span class="math inline">\(\theta = \pi\)</span> дагуух өгөгдсөн захын нөхцөлүүдийг хангах тогтворжсон <span class="math inline">\(u(r, \theta)\)</span> температурын өгөгдсөн цувааг гаргаж, <span class="math inline">\(c_n\)</span> коэффициентийн томьёог өг.</em></p>
 <div id="f9-7-8" class="book-figure">
-<p><img src="images/fig-9-7-8.png" class="img-fluid"></p>
+<p><img src="images/fig-9-7-8.png" loading="lazy" width="576" height="350"></p>
 <p><strong>Зураг 9.7.8.</strong> Бодлого 13–15-ын хагас дугуй ялтас.</p>
 </div>
 <p><span id="b9-7-13"><strong>13.</strong></span> <span class="math inline">\(u(r, 0) = u(r, \pi) = 0\)</span>;</p>
@@ -1487,7 +1487,7 @@ u_y = \frac{\partial u}{\partial y} = -\frac{U_0}{r^2}a^2\sin 2\theta
 <p>болохыг харуул.</p>
 <p>Цилиндрийг тойрох энэ шингэний урсгалын шугамуудыг <a href="#f9-7-9">Зураг 9.7.9</a>-д үзүүлэв.</p>
 <div id="f9-7-9" class="book-figure">
-<p><img src="images/fig-9-7-9.png" class="img-fluid"></p>
+<p><img src="images/fig-9-7-9.png" loading="lazy" width="575" height="570"></p>
 <p><strong>Зураг 9.7.9.</strong> Цилиндрийг тойрох идеал шингэний урсгалын шугамууд.</p>
 </div>
 <p><strong>Тайлбар.</strong> <em><a href="#f9-7-9">Зураг 9.7.9</a>-ын урсгалын шугамууд нь Бодлого 18-ын (b) хэсэгт өгсөн <span class="math inline">\(\psi(x, y)\)</span> функцийн түвшний шугамууд юм. Ийм түвшний шугам зурах компьютерийн программ бичих нь төвөгтэй. <span class="math inline">\(dy/dx = u_y/u_x\)</span> дифференциал тэгшитгэлийн зарим шийдийг зурах нь хамаагүй хялбар. Бид үүнийг <span class="math inline">\(x_0 = -5\)</span>, <span class="math inline">\(y_0 = -2.7, -2.5, -2.3, \ldots, 2.5, 2.7\)</span> анхны нөхцөлөөр хийсэн. Шийдүүдийг сайжруулсан Эйлерийн аргаар (<a href="./2-5.html">2.5-р хэсэг</a>) 0.02 алхамтайгаар тоогоор гаргасан.</em></p>
@@ -1606,6 +1606,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1685,7 +1701,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

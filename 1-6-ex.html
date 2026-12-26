@@ -1520,7 +1520,7 @@ y = Cx - \tfrac{1}{4}C^2
 \]</span></p>
 <p>шулуун <span class="math inline">\(y = x^2\)</span> параболыг <span class="math inline">\(\left(\frac{1}{2}C, \frac{1}{4}C^2\right)\)</span> цэгт шүргэхийг харуул. Үүнээс яагаад <span class="math inline">\(y = x^2\)</span> нь өгөгдсөн Клерогийн тэгшитгэлийн онцгой шийд гэж гарахыг тайлбарла. Энэ онцгой шийд ба шулуун шийдүүдийн нэг параметрт бүлийг <a href="#f1-6-10">Зураг 1.6.10</a>-д дүрслэв.</p>
 <div id="f1-6-10" class="book-figure">
-<p><img src="images/fig-1-6-10.png" class="img-fluid"></p>
+<p><img src="images/fig-1-6-10.png" loading="lazy" width="585" height="590"></p>
 <p><strong>Зураг 1.6.10.</strong> Бодлого 67-гийн Клерогийн тэгшитгэлийн шийдүүд. <span class="math inline">\(y = Cx - \frac{1}{4}C^2\)</span> тэгшитгэлтэй «төлөөлөх» шулуун параболыг <span class="math inline">\(\left(\frac{1}{2}C, \frac{1}{4}C^2\right)\)</span> цэгт шүргэнэ.</p>
 </div>
 <p><span id="b1-6-68"><strong>68.</strong></span> Энэ хэсгийн <a href="./1-6.html#e1-6-18">(18)</a>-ыг <a href="./1-6.html#e1-6-16">(16)</a> ба <a href="./1-6.html#e1-6-17">(17)</a>-оос гарга.</p>
@@ -1602,7 +1602,7 @@ y(x) = x - 2\tan^{-1}\left(\frac{x - 1 + C}{x + 1 + C}\right) \tag{7}
 <p><strong>Дасгал 4.</strong> Эцэст нь <a href="#a1-6-2">(2)</a> ба <a href="#a1-6-7">(7)</a>-гийн хэлбэрүүдийг нийцүүл. <span class="math inline">\(C\)</span> ба <span class="math inline">\(C1\)</span> тогтмолууд ямар холбоотой вэ?</p>
 <p><strong>Дасгал 5.</strong> <a href="#a1-6-5">(5)</a>-ын интеграл нь <a href="#f1-6-11">Зураг 1.6.11</a>-д үзүүлсэн график тооны машины далд шийдийг шууд өгдгийг харуул.</p>
 <div id="f1-6-11" class="book-figure">
-<p><img src="images/fig-1-6-11.png" class="img-fluid"></p>
+<p><img src="images/fig-1-6-11.png" loading="lazy" width="564" height="429"></p>
 <p><strong>Зураг 1.6.11.</strong> TI Nspire™ CX II CAS график тооны машинаар гаргасан <span class="math inline">\(y' = \sin(x - y)\)</span>-ийн далд шийд. Texas Instruments Incorporated-ийн зөвшөөрлөөр.</p>
 </div>
 <p><strong>Судалгаа.</strong> Өөрийн гэсэн дифференциал тэгшитгэл болгож, <span class="math inline">\(p\)</span> ба <span class="math inline">\(q\)</span>-г оюутны дугаарынхаа тэг биш, ялгаатай хоёр цифр гэж аваад</p>
@@ -1669,6 +1669,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1750,7 +1766,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

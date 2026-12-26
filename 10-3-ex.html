@@ -1428,7 +1428,7 @@ M(1 + \cosh x\cos x) = mx(\cosh x\sin x - \sinh x\cos x).
 \]</span></p>
 <p><span class="math inline">\(x = L\)</span> дэх нөхцөлүүд нь <span class="math inline">\(y_{xx} = 0\)</span> ба <span class="math inline">\(ky = EIy_{xxx}\)</span>.</p>
 <div id="f10-3-5" class="book-figure">
-<p><img src="images/fig-10-3-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-3-5.png" loading="lazy" width="570" height="225"></p>
 <p><strong>Зураг 10.3.5.</strong> Бодлого 13-ын консол.</p>
 </div>
 <p><span id="b10-3-14"><strong>14.</strong></span> Бодлого 12-ын консолын чөлөөт үзүүр дээрх <span class="math inline">\(m\)</span> массыг Бодлого 13-ын пүрштэй холбосон гэж үзье. <span class="math inline">\(x = L\)</span> дэх нөхцөлүүд нь <span class="math inline">\(y_{xx} = 0\)</span> ба <span class="math inline">\(my_{tt} = EIy_{xxx} - ky\)</span>.</p>
@@ -1596,7 +1596,7 @@ y(x, t) = \sum_{n=1}^\infty c_n\left(\cos\frac{\beta_n^2a^2t}{L^2}\right)X_n(x)
 <p><strong>Зураг 10.3.6.</strong> Үзүүрүүд нь бэхлэгдсэн хэлбэлзэх дам нурууны <span class="math inline">\(\cosh x\cos x = 1\)</span> хувийн утгын тэгшитгэлийн эхний 10 эерэг шийд.</p>
 </div>
 <div id="f10-3-7" class="book-figure">
-<p><img src="images/fig-10-3-7.png" class="img-fluid"></p>
+<p><img src="images/fig-10-3-7.png" loading="lazy" width="555" height="525"></p>
 <p><strong>Зураг 10.3.7.</strong> Хоёр үзүүр нь бэхлэгдсэн хоёр Т хэлбэрийн дам нурууны эхний гурван хувийн функцийн <span class="math inline">\(y = X_n(x)\)</span> график.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1618,7 +1618,7 @@ y(0) = y'(0) = y''(L) = y^{(3)}(L) = 0.
 \]</span></p>
 <p>Энэ нь <a href="#f10-3-8">Зураг 10.3.8</a>-д үзүүлсэн усанд үсрэх тавцан мэтийн <strong>консол</strong> юм. Бодлого 15-аар давтамжийн тэгшитгэл нь <span class="math inline">\(\cosh x\cos x = -1\)</span>. Энэ тэгшитгэлийн эхний хэдэн эерэг шийдийг ойролцоолж, <span class="math inline">\(n\)</span> их үед <span class="math inline">\(\beta_n \approx (2n - 1)\pi/2\)</span> болохыг графикаар харуул. Ингэснээр Бодлого 15-д дүрсэлсэн усанд үсрэх тавцангийн хэлбэлзлийн эхний хэдэн хувийн давтамжийг (Гц-ээр) тодорхойл. Эдгээр нь хамгийн их резонансын нөлөө гаргахын тулд тавцан дээрх үсрэгчийн чөлөөт үзүүрт дээш доош дэвхрэх ёстой давтамжууд юм.</p>
 <div id="f10-3-8" class="book-figure">
-<p><img src="images/fig-10-3-8.png" class="img-fluid"></p>
+<p><img src="images/fig-10-3-8.png" loading="lazy" width="570" height="570"></p>
 <p><strong>Зураг 10.3.8.</strong> Хамгийн гайхалтай үсрэлтүүд Тохиолдол 3-ын давтамжийн тэгшитгэлээр тодорхойлогдоно.</p>
 </div>
 
@@ -1684,6 +1684,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1765,7 +1781,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

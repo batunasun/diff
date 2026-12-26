@@ -1452,7 +1452,7 @@ x_2(t) &amp;= -6t - 25
 \]</span></span></p>
 <p>бодлогыг хангахыг харна. Нэгэн төрлийн бус <span class="math inline">\(\mathbf{f} = [\,20 \quad 0 \quad 0\,]^T\)</span> гишүүн энд 1-р сав руу орох 20 фунт/мин давсны урсгалд харгалзах ба 2 ба 3-р сав руу (гаднаас) давс орохгүй.</p>
 <div id="f5-7-1" class="book-figure">
-<p><img src="images/fig-5-7-1.png" class="img-fluid"></p>
+<p><img src="images/fig-5-7-1.png" loading="lazy" width="467" height="724"></p>
 <p><strong>Зураг 5.7.1.</strong> Жишээ 2-ын давстай устай гурван сав.</p>
 </div>
 <p>Нэгэн төрлийн бус гишүүн тогтмол тул туршилтын функцийг мөн тогтмол <span class="math inline">\(\mathbf{x}_p = [\,a_1 \quad a_2 \quad a_3\,]^T\)</span> гэж сонгох нь зүй ёсны бөгөөд үүний хувьд <span class="math inline">\(\mathbf{x}_p' \equiv \mathbf{0}\)</span>. Тэгвэл <span class="math inline">\(\mathbf{x} = \mathbf{x}_p\)</span>-г <a href="#e5-7-6">(6)</a>-д орлуулбал</p>
@@ -1487,7 +1487,7 @@ x_3(t) &amp;= 100 + \tfrac{100}{3}\left(-2e^{-t/2} + 24e^{-t/4} - 25e^{-t/5}\rig
 \]</span></span></p>
 <p>гэж өгөгдөхийг олно. <a href="#f5-7-2">Зураг 5.7.2</a>-т дүрсэлснээр <span class="math inline">\(t \to +\infty\)</span> үед гурван сав тус бүрийн давс 1-р сав руу орох урсгалын давсны нягттай ижил, жигд 2 фунт/гал нягт рүү дөхөхийг харна.</p>
 <div id="f5-7-2" class="book-figure">
-<p><img src="images/fig-5-7-2.png" class="img-fluid"></p>
+<p><img src="images/fig-5-7-2.png" loading="lazy" width="547" height="537"></p>
 <p><strong>Зураг 5.7.2.</strong> <a href="#e5-7-8">(8)</a>-аар тодорхойлогдох давсны хэмжээний шийдийн муруйнууд.</p>
 </div>
 </div>
@@ -1747,6 +1747,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1826,7 +1842,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1444,7 +1444,7 @@ F(s - a) = \int_0^\infty e^{-(s-a)t}f(t)\,dt = \int_0^\infty e^{-st}\left[e^{at}
 <div id="ex7-3-1" class="book-example">
 <p><strong>Жишээ 1. Замхралтай масс–пүршний систем.</strong> Мкс нэгжээр <span class="math inline">\(m = \frac{1}{2}\)</span>, <span class="math inline">\(k = 17\)</span>, <span class="math inline">\(c = 3\)</span> байх масс–пүршний системийг (<a href="#f7-3-1">Зураг 7.3.1</a>) авч үзье. Ердийнхөөрөө <span class="math inline">\(x(t)\)</span> нь <span class="math inline">\(m\)</span> массын тэнцвэрийн байрлалаасаа хазайсан шилжилтийг тэмдэглэнэ. Массыг <span class="math inline">\(x(0) = 3\)</span>, <span class="math inline">\(x'(0) = 1\)</span> нөхцөлтэйгөөр хөдөлгөөнд оруулсан бол гарах замхралтай чөлөөт хэлбэлзлийн <span class="math inline">\(x(t)\)</span>-г ол.</p>
 <div id="f7-3-1" class="book-figure">
-<p><img src="images/fig-7-3-1.png" class="img-fluid"></p>
+<p><img src="images/fig-7-3-1.png" loading="lazy" width="558" height="173"></p>
 <p><strong>Зураг 7.3.1.</strong> Жишээ 1-ийн масс–пүрш–замхруулагчийн систем.</p>
 </div>
 <p><strong>Бодолт.</strong> Дифференциал тэгшитгэл нь <span class="math inline">\(\frac{1}{2}x'' + 3x' + 17x = 0\)</span> тул бид</p>
@@ -1465,7 +1465,7 @@ x(t) = e^{-3t}(3\cos 5t + 2\sin 5t)
 \]</span></p>
 <p>гэж харна. Хурдан унтардаг энэ замхралтай хэлбэлзлийн графикийг <a href="#f7-3-2">Зураг 7.3.2</a>-д үзүүлэв.</p>
 <div id="f7-3-2" class="book-figure">
-<p><img src="images/fig-7-3-2.png" class="img-fluid"></p>
+<p><img src="images/fig-7-3-2.png" loading="lazy" width="558" height="414"></p>
 <p><strong>Зураг 7.3.2.</strong> Жишээ 1-ийн <span class="math inline">\(x(t)\)</span> байрлалын функц.</p>
 </div>
 </div>
@@ -1602,7 +1602,7 @@ x(t) = \frac{5}{29}(-2\cos 2t + 5\sin 2t) + \frac{2}{29}e^{-3t}(5\cos 5t - 2\sin
 \]</span></p>
 <p>байрлалын функц гарна. 2 тойрог давтамжтай гишүүд массын тогтворжсон үелэх албадмал хэлбэлзлийг бүрдүүлэх бол 5 тойрог давтамжтай, экспоненциалаар замхрах гишүүд нь маш хурдан алга болдог шилжилтийн хөдөлгөөнийг бүрдүүлнэ (<a href="#f7-3-3">Зураг 7.3.3</a>-ыг үз). Анхны нөхцөл хоёул тэг боловч шилжилтийн хөдөлгөөн тэгээс ялгаатайг анхаар.</p>
 <div id="f7-3-3" class="book-figure">
-<p><img src="images/fig-7-3-3.png" class="img-fluid"></p>
+<p><img src="images/fig-7-3-3.png" loading="lazy" width="564" height="376"></p>
 <p><strong>Зураг 7.3.3.</strong> Жишээ 4-ийн <span class="math inline">\(x_{\text{sp}}(t)\)</span> үелэх албадмал хэлбэлзэл, замхрах <span class="math inline">\(x_{\text{tr}}(t)\)</span> шилжилтийн хөдөлгөөн, <span class="math inline">\(x(t) = x_{\text{sp}}(t) + x_{\text{tr}}(t)\)</span> шийд.</p>
 </div>
 </div>
@@ -1654,7 +1654,7 @@ C(t) = \frac{F_0}{2\omega_0^2}\sqrt{\omega_0^2t^2 + 1}
 \]</span></p>
 <p>гэж олно. Резонансын шийдийн ороогч муруйг байгуулах энэ аргыг энэ хэсгийн хэрэглээний материалд цаашид үзүүлнэ.</p>
 <div id="f7-3-4" class="book-figure">
-<p><img src="images/fig-7-3-4.png" class="img-fluid"></p>
+<p><img src="images/fig-7-3-4.png" loading="lazy" width="457" height="397"></p>
 <p><strong>Зураг 7.3.4.</strong> <span class="math inline">\(\omega_0 = \frac{1}{2}\)</span>, <span class="math inline">\(F_0 = 1\)</span> үеийн <a href="#e7-3-18">(18)</a> резонансын шийд, түүний <span class="math inline">\(x = \pm C(t)\)</span> ороогч муруйнуудын хамт.</p>
 </div>
 <div id="ex7-3-6" class="book-example">
@@ -1765,6 +1765,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1844,7 +1860,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

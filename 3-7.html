@@ -1406,7 +1406,7 @@ window.Quarto = {
 \]</span></span></p>
 <p>Бид хугацааг секундээр хэмждэг mks цахилгааны нэгжийг үргэлж ашиглана.</p>
 <div id="f3-7-1" class="book-figure">
-<p><img src="images/fig-3-7-1.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-1.png" loading="lazy" width="569" height="441"></p>
 <p><strong>Зураг 3.7.1.</strong> Цуваа <em>RLC</em> хэлхээ.</p>
 </div>
 <p>Цахилгааны элементар зарчмаар хэлхээний гурван элемент дээрх <strong>хүчдэлийн уналт</strong> нь <a href="#f3-7-2">Зураг 3.7.2</a>-ын хүснэгтэд үзүүлсэнтэй адил. Энэ хүснэгт ба Кирхгофын хуулиудын нэгний тусламжтайгаар <a href="#f3-7-1">Зураг 3.7.1</a>-ийн цуваа хэлхээний төлөвийг шинжилж болно:</p>
@@ -1559,11 +1559,11 @@ I_{\text{sp}}(t) = \frac{E_0}{Z}\sin(\omega t - \delta), \tag{14}
 \]</span></span></p>
 <p>Эцэст нь энэ нь тогтворжсон үелэх <span class="math inline">\(I_{\text{sp}}\)</span> гүйдлийн оролтын хүчдэлээс хоцрох <span class="math inline">\(\delta/\omega\)</span> <strong>хугацааны хоцролтыг</strong> (секундээр) өгнө (<a href="#f3-7-5">Зураг 3.7.5</a>).</p>
 <div id="f3-7-4" class="book-figure">
-<p><img src="images/fig-3-7-4.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-4.png" loading="lazy" width="569" height="826"></p>
 <p><strong>Зураг 3.7.4.</strong> Реактив эсэргүүцэл ба хоцролтын өнцөг.</p>
 </div>
 <div id="f3-7-5" class="book-figure">
-<p><img src="images/fig-3-7-5.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-5.png" loading="lazy" width="569" height="451"></p>
 <p><strong>Зураг 3.7.5.</strong> Гүйдлийн өгсөн хүчдэлээс хоцрох хугацааны хоцролт.</p>
 </div>
 </section>
@@ -1652,7 +1652,7 @@ I_0 = \frac{E_0}{Z} = \frac{E_0}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C
 \]</span></span></p>
 <p>болохыг үзсэн. <span class="math inline">\(R\)</span>, <span class="math inline">\(L\)</span>, <span class="math inline">\(C\)</span>, <span class="math inline">\(E_0\)</span> тогтмолуудын ердийн утгад <span class="math inline">\(I_0\)</span>-ийн <span class="math inline">\(\omega\)</span>-ээс хамаарах график <a href="#f3-7-6">Зураг 3.7.6</a>-д үзүүлсэнтэй төстэй. Энэ нь <span class="math inline">\(\omega_m = 1/\sqrt{LC}\)</span> үед максимум утгандаа хүрч, дараа нь <span class="math inline">\(\omega \to +\infty\)</span> үед тэг рүү тэмүүлнэ. Критик <span class="math inline">\(\omega_m\)</span> давтамж нь хэлхээний <strong>резонансын давтамж</strong> юм.</p>
 <div id="f3-7-6" class="book-figure">
-<p><img src="images/fig-3-7-6.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-6.png" loading="lazy" width="574" height="333"></p>
 <p><strong>Зураг 3.7.6.</strong> Давтамжийн <span class="math inline">\(I_0\)</span>-д үзүүлэх нөлөө.</p>
 </div>
 <p><a href="./3-6.html">3.6-р хэсэгт</a> ихэнх механик системд резонансаас зайлсхийх нь чухал болохыг онцолсон (виолончель бол резонансыг <em>эрж хайдаг</em> механик системийн жишээ). Харин олон түгээмэл цахилгаан төхөөрөмж резонансын үзэгдлийг ашиглахгүйгээр зөв ажиллаж чадахгүй. Радио бол танил жишээ. Түүний тохируулах хэлхээний маш хялбаршуулсан загвар нь бидний авч үзсэн <em>RLC</em> хэлхээ юм. Түүний <span class="math inline">\(L\)</span> индукцлэл ба <span class="math inline">\(R\)</span> эсэргүүцэл тогтмол, харин тохируулах бариулыг эргүүлэхэд <span class="math inline">\(C\)</span> багтаамж нь өөрчлөгдөнө.</p>
@@ -1718,6 +1718,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1799,7 +1815,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1722,7 +1722,7 @@ z = r\left(\frac{x}{r} + i\frac{y}{r}\right) = r(\cos\theta + i\sin\theta) = re^
 \]</span></span></p>
 <p>хоёр квадрат язгууртай байх явдал юм. Энд <span class="math inline">\(\sqrt{r}\)</span> нь (эерэг бодит тоонд ердийн адил) <span class="math inline">\(z\)</span>-ийн модулийн эерэг квадрат язгуурыг тэмдэглэнэ.</p>
 <div id="f3-3-1" class="book-figure">
-<p><img src="images/fig-3-3-1.png" class="img-fluid"></p>
+<p><img src="images/fig-3-3-1.png" loading="lazy" width="569" height="397"></p>
 <p><strong>Зураг 3.3.1.</strong> <span class="math inline">\(x + iy\)</span> комплекс тооны модуль ба аргумент.</p>
 </div>
 <div id="ex3-3-5" class="book-example">
@@ -1864,6 +1864,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1943,7 +1959,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

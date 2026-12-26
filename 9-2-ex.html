@@ -1516,11 +1516,11 @@ Plot[fourierSum, {t, -2*Pi, 4*Pi}]</code></pre>
 <h3 class="unnumbered anchored" data-anchor-id="одоо-таны-ээлж">Одоо таны ээлж</h3>
 <p>Фурьегийн цувааг ийм байдлаар символоор гаргах дадлага хийхдээ та энэ хэсгийн Жишээ 1 ба 2-т гараар бодсон Фурьегийн цуваануудыг шалгахаас эхэлж болно. Дараа нь Бодлого 1–21 тохирно. Эцэст нь <a href="#f9-2-4">Зураг 9.2.4</a> ба <a href="#f9-2-5">Зураг 9.2.5</a>-д үзүүлсэн, <span class="math inline">\(2\pi\)</span> үетэй гурвалжин долгион ба трапец долгионы функцүүд онцгой сонирхолтой Фурьегийн цуваатай бөгөөд бид танд тэдгээрийг өөрөө нээхийг санал болгож байна.</p>
 <div id="f9-2-4" class="book-figure">
-<p><img src="images/fig-9-2-4.png" class="img-fluid"></p>
+<p><img src="images/fig-9-2-4.png" loading="lazy" width="565" height="420"></p>
 <p><strong>Зураг 9.2.4.</strong> Гурвалжин долгион.</p>
 </div>
 <div id="f9-2-5" class="book-figure">
-<p><img src="images/fig-9-2-5.png" class="img-fluid"></p>
+<p><img src="images/fig-9-2-5.png" loading="lazy" width="588" height="420"></p>
 <p><strong>Зураг 9.2.5.</strong> Трапец долгион.</p>
 </div>
 
@@ -1582,6 +1582,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1663,7 +1679,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

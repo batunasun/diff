@@ -1837,7 +1837,7 @@ y_1(x) = \frac{\cos x}{x} \quad \text{ба} \quad y_2(x) = \frac{\sin x}{x} \tag
 <p>хоёр Фробениусын цуваан шийдийн шугаман эвлүүлгээр илэрхийлж оллоо. <a href="#f8-3-1">Зураг 8.3.1</a>-д үзүүлсэнчлэн <span class="math inline">\(x = 0\)</span> регуляр онцгой цэгийн орчинд эдгээр Фробениусын цуваан шийдийн нэг нь зааглагдсан, нөгөө нь зааглагдаагүй. Энэ нь илтгэгчдийн ялгавар бүхэл тоо байх үед түгээмэл тохиолддог.</p>
 </div>
 <div id="f8-3-1" class="book-figure">
-<p><img src="images/fig-8-3-1.png" class="img-fluid"></p>
+<p><img src="images/fig-8-3-1.png" loading="lazy" width="574" height="418"></p>
 <p><strong>Зураг 8.3.1.</strong> Жишээ 6-гийн <span class="math inline">\(y_1(x) = \dfrac{\cos x}{x}\)</span> ба <span class="math inline">\(y_2(x) = \dfrac{\sin x}{x}\)</span> шийдүүд.</p>
 </div>
 </section>
@@ -1922,6 +1922,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -2001,7 +2017,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

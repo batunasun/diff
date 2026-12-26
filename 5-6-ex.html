@@ -1510,7 +1510,7 @@ Manipulate[
    {-20, 10}}}, Locator}]</code></pre>
 <p>командуудын нэг хувилбарыг <a href="#f5-6-1">Зураг 5.6.1</a>-ийг үүсгэхэд ашигласан. Энэ зураг <span class="math inline">\(\mathbf{A}\)</span> матрицыг <a href="#a5-6-2">(2)</a>-ынхаар сонгосон <a href="#a5-6-1">(1)</a> системийн дөрвөн шийдийн муруйг харуулна. Шийдийн муруй бүрийн анхны нөхцөлийг (нэг нь манай анхны нөхцөлтэй бодлогын <span class="math inline">\((11, 23)\)</span> цэгийг, нөгөө гурав нь <span class="math inline">\((20, -10)\)</span>, <span class="math inline">\((-20, -10)\)</span>, <span class="math inline">\((-20, 10)\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> цэгүүдийг дайрна) «байршуулагч цэгээр» өгсөн бөгөөд түүнийг фазын хавтгайн хүссэн байрлал руу чөлөөтэй чирч болох ба харгалзах шийдийн муруй тэр дороо дахин зурагдана.</p>
 <div id="f5-6-1" class="book-figure">
-<p><img src="images/fig-5-6-1.png" class="img-fluid"></p>
+<p><img src="images/fig-5-6-1.png" loading="lazy" width="574" height="574"></p>
 <p><strong>Зураг 5.6.1.</strong> Шугаман <a href="#a5-6-1">(1)</a> системийн интерактив дэлгэц. «Байршуулагч цэгүүдийг» өөр байрлал руу чирэхэд шийдийн муруйнууд тэр дороо дахин зурагдаж, системийн төрхийг харуулна.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1601,6 +1601,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1680,7 +1696,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

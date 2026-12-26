@@ -1482,7 +1482,7 @@ c_{n+2} = \frac{(n + 1)c_n}{4(n + 2)}, \quad c_0 = 4, \ c_1 = 1.
   16     0.0001         4.2504
   32     0.0000         1.4988</code></pre>
 <div id="fB-9-1" class="book-figure">
-<p><img src="images/B-9-1.png" class="img-fluid"></p>
+<p><img src="images/B-9-1.png" loading="lazy" width="788" height="556"></p>
 <p><strong>Зураг B.9.1.</strong> Хэсэгчилсэн нийлбэрүүд. Нийлэлтийн завсрын зах <span class="math inline">\(x = 2\)</span> руу ойртох тусам олон гишүүн хэрэгтэй.</p>
 </div>
 <p><span class="math inline">\(x = 1\)</span> дээр 16-р зэрэг хүртэл авахад хангалттай, харин <span class="math inline">\(x = 1.9\)</span> дээр 32-р зэрэг ч хүрэлцэхгүй. Цуваа онолын хувьд нийлдэг байх нь практикт хурдан нийлнэ гэсэн үг биш.</p>
@@ -1510,7 +1510,7 @@ c_{n+2} = \frac{(n + 1)c_n}{4(n + 2)}, \quad c_0 = 4, \ c_1 = 1.
 J1-ийн тэгүүд: [ 3.8317  7.0156 10.1735 13.3237 16.4706]
 хоорондын зай: [3.1153 3.1336 3.1378 3.1394]  pi = 3.1416</code></pre>
 <div id="fB-9-2" class="book-figure">
-<p><img src="images/B-9-2.png" class="wide img-fluid"></p>
+<p><img src="images/B-9-2.png" class="wide" loading="lazy" width="864" height="533"></p>
 <p><strong>Зураг B.9.2.</strong> Бесселийн функцүүд. <span class="math inline">\(x \to 0\)</span> үед <span class="math inline">\(Y_0(x) \to -\infty\)</span>, иймд төвөө агуулсан мужийн бодлогод зөвхөн <span class="math inline">\(J_0\)</span> үлддэг.</p>
 </div>
 <p>Тэгүүд нь <a href="./8-5.html">8.5-р хэсгийн</a> хүснэгттэй таарна. Хөрш тэгүүдийн зай <span class="math inline">\(\pi\)</span> руу ойртож байгаа нь том <span class="math inline">\(x\)</span> үед <span class="math inline">\(J_0\)</span> нь синусоид шиг болдгийг харуулна.</p>
@@ -1597,6 +1597,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1676,7 +1692,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

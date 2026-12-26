@@ -1450,7 +1450,7 @@ window.Quarto = {
 \]</span></p>
 <p><em>дифференциал тэгшитгэлүүдийг хангана. Энд <span class="math inline">\(i = 1, 2\)</span> үед <span class="math inline">\(k_i = r/V_i\)</span>. Бодлого 27 ба 28-д <span class="math inline">\(V_1\)</span> ба <span class="math inline">\(V_2\)</span> эзэлхүүнийг өгөв. Эхлээд <span class="math inline">\(r = 10\)</span> (гал/мин), <span class="math inline">\(x_1(0) = 15\)</span> (фунт), <span class="math inline">\(x_2(0) = 0\)</span> гэж үзээд <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span>-г ол. Дараа нь 2-р саванд байх давсны хамгийн их хэмжээг ол. Эцэст нь <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span>-ийн графикийг харуулсан зураг байгуул. Тооны машин хэрэг болно.</em></p>
 <div id="f5-2-7" class="book-figure">
-<p><img src="images/fig-5-2-7.png" class="img-fluid"></p>
+<p><img src="images/fig-5-2-7.png" loading="lazy" width="526" height="643"></p>
 <p><strong>Зураг 5.2.7.</strong> Бодлого 27 ба 28-ын давстай устай хоёр сав.</p>
 </div>
 <p><span id="b5-2-27"><strong>27.</strong></span> <span class="math inline">\(V_1 = 50\)</span> (гал), <span class="math inline">\(V_2 = 25\)</span> (гал) <a href="./ans-5.html#h5-2-27" class="ans-btn">Хариу</a></p>
@@ -1464,7 +1464,7 @@ window.Quarto = {
 \]</span></p>
 <p><em>дифференциал тэгшитгэлүүдийг хангана. Энд ердийнхөөрөө <span class="math inline">\(k_i = r/V_i\)</span>. Бодлого 29 ба 30-д <span class="math inline">\(r = 10\)</span> (гал/мин), <span class="math inline">\(x_1(0) = 15\)</span> (фунт), <span class="math inline">\(x_2(0) = 0\)</span> гэж үзээд <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span>-г ол. Дараа нь <span class="math inline">\(x_1(t)\)</span> ба <span class="math inline">\(x_2(t)\)</span>-ийн графикийг харуулсан зураг байгуул. Тооны машин хэрэг болно.</em></p>
 <div id="f5-2-8" class="book-figure">
-<p><img src="images/fig-5-2-8.png" class="img-fluid"></p>
+<p><img src="images/fig-5-2-8.png" loading="lazy" width="559" height="279"></p>
 <p><strong>Зураг 5.2.8.</strong> Бодлого 29 ба 30-ын давстай устай хоёр сав.</p>
 </div>
 <p><span id="b5-2-29"><strong>29.</strong></span> <span class="math inline">\(V_1 = 50\)</span> (гал), <span class="math inline">\(V_2 = 25\)</span> (гал) <a href="./ans-5.html#h5-2-29" class="ans-btn">Хариу</a></p>
@@ -1525,7 +1525,7 @@ x_1(0) = 3, \quad x_2(0) = x_3(0) = 1, \quad x_4(0) = 3
 \]</span></p>
 <p>матрицын хувийн утга, хувийн векторыг график тооны машинаар тооцоолсныг үзүүлэв. Гурван хувийн вектор нь харгалзах хувийн утгуудынхаа дарааллаар багана вектор болж харагдана. Энэ дэлгэцэд хувийн векторуудыг <em>нормчилсон</em>, өөрөөр хэлбэл 1 урттай болгохоор зохих скаляраар үржүүлсэн байна. Жишээлбэл, гурав дахь <span class="math inline">\(\lambda = -\frac{1}{2}\)</span> хувийн утгад харгалзах, дэлгэцэд харагдах хувийн вектор нь <span class="math inline">\(\mathbf{v} = [\,1 \quad -2 \quad \frac{5}{3}\,]^T\)</span>-ийн скаляр үржвэр болохыг шалгаж болно.</p>
 <div id="f5-2-9" class="book-figure">
-<p><img src="images/fig-5-2-9.png" class="img-fluid"></p>
+<p><img src="images/fig-5-2-9.png" loading="lazy" width="552" height="414"></p>
 <p><strong>Зураг 5.2.9.</strong> <span class="math inline">\(\mathbf{A}\)</span> матрицын хувийн утга, хувийн векторыг TI-Nspire™ CX II CAS-аар тооцоолсон нь. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <p><em>Maple</em>-ийн</p>
@@ -1611,6 +1611,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1690,7 +1706,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

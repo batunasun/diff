@@ -1579,7 +1579,7 @@ P''(t) = 2k^2P\left(P - \tfrac{1}{2}M\right)(P - M)
 <li>Эцэст нь энэ шулуун <span class="math inline">\(y\)</span> тэнхлэгийг огтлох <span class="math inline">\(a\)</span> утга ба <span class="math inline">\(b\)</span> налууг хэмж.</li>
 </ul>
 <div id="f2-1-8" class="book-figure">
-<p><img src="images/fig-2-1-8.png" class="wide img-fluid"></p>
+<p><img src="images/fig-2-1-8.png" class="wide" loading="lazy" width="1193" height="558"></p>
 <p><strong>Зураг 2.1.8.</strong> <span class="math inline">\(P'(t_i)\)</span> уламжлалын <span class="math inline">\(\dfrac{P_{i+1} - P_{i-1}}{t_{i+1} - t_{i-1}}\)</span> тэгш хэмтэй ялгаварт ойролцоолол.</p>
 </div>
 <p>Гэхдээ (хараахан) үл мэдэгдэх <span class="math inline">\(P\)</span> функцийн <span class="math inline">\(P'(t)\)</span> уламжлалын шаардлагатай утгыг хаанаас олох вэ? Хамгийн хялбар нь <a href="#f2-1-8">Зураг 2.1.8</a>-аас санаа авсан</p>
@@ -1704,7 +1704,7 @@ P_1' = \frac{P_2 - P_0}{t_2 - t_0} = \frac{7.240 - 3.929}{20} \approx 0.166
 <p><strong>Зураг 2.1.9.</strong> АНУ-ын хүн амын өгөгдөл (саяар) ба ойролцоо налуу.</p>
 </div>
 <div id="f2-1-10" class="book-figure">
-<p><img src="images/fig-2-1-10.png" class="img-fluid"></p>
+<p><img src="images/fig-2-1-10.png" loading="lazy" width="639" height="559"></p>
 <p><strong>Зураг 2.1.10.</strong> 1800–1900 оны АНУ-ын хүн амын өгөгдлийн цэгүүд ба ойролцоолох шулуун.</p>
 </div>
 <div id="f2-1-11" class="book-figure">
@@ -1811,6 +1811,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1890,7 +1906,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

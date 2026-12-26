@@ -1401,7 +1401,7 @@ mx'' + cx' + kx = F(t) \quad \text{ба} \quad LI'' + RI' + \frac{1}{C}I = E'(t)
 <p>дифференциал тэгшитгэлүүдийг сана. Практикт албадах гишүүн <span class="math inline">\(F(t)\)</span> эсвэл <span class="math inline">\(E'(t)\)</span> нь тасралттай байх нь элбэг, жишээлбэл цахилгаан хэлхээнд өгөх хүчдэлийг үе үе унтрааж, асаах үед. Ийм тохиолдолд 3-р бүлгийн аргууд нэлээд эвгүй болж, Лапласын хувиргалтын арга илүү тохиромжтой байдаг.</p>
 <p><span class="math inline">\(D\)</span> дифференциалчлалын операторыг, <span class="math inline">\(f(t)\)</span> функцэд үйлчлэхэд шинэ <span class="math inline">\(D\{f(t)\} = f'(t)\)</span> функц өгдөг хувиргалт гэж үзэж болно. Лапласын <span class="math inline">\(\mathcal{L}\)</span> хувиргалт нь интегралчлах үйлдэл агуулах ба <em>шинэ</em> <span class="math inline">\(s\)</span> үл хамаарах хувьсагчийн <span class="math inline">\(\mathcal{L}\{f(t)\} = F(s)\)</span> шинэ функцийг өгнө. Энэ байдлыг <a href="#f7-1-1">Зураг 7.1.1</a>-д бүдүүвчээр үзүүлэв. <span class="math inline">\(f(t)\)</span> функцийн <span class="math inline">\(F(s)\)</span> Лапласын хувиргалтыг хэрхэн тооцохыг энэ хэсэгт сурсны дараа, Лапласын хувиргалт нь үл мэдэгдэх <span class="math inline">\(f(t)\)</span> функцийн <em>дифференциал</em> тэгшитгэлийг <span class="math inline">\(F(s)\)</span>-ийн <em>алгебрын</em> тэгшитгэл болгон хувиргадгийг <a href="./7-2.html">7.2-р хэсэгт</a> үзнэ. Алгебрын тэгшитгэл ерөнхийдөө дифференциал тэгшитгэлээс хялбар бодогддог тул энэ нь <span class="math inline">\(f(t)\)</span> шийдийг олох бодлогыг хялбарчлах нэг арга юм.</p>
 <div id="f7-1-1" class="book-figure">
-<p><img src="images/fig-7-1-1.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-1.png" loading="lazy" width="558" height="1008"></p>
 <p><strong>Зураг 7.1.1.</strong> Функцийн хувиргалт: <span class="math inline">\(\mathcal{L}\)</span> нь <span class="math inline">\(D\)</span>-тэй төстэй.</p>
 </div>
 <div id="t7-1-d1" class="book-def">
@@ -1663,7 +1663,7 @@ f(t) = \mathcal{L}^{-1}\{F(s)\} \tag{18}
 f(c+) = \lim_{\epsilon\to0^+}f(c + \epsilon) \quad \text{ба} \quad f(c-) = \lim_{\epsilon\to0^+}f(c - \epsilon).
 \]</span></p>
 <div id="f7-1-3" class="book-figure">
-<p><img src="images/fig-7-1-3.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-3.png" loading="lazy" width="574" height="397"></p>
 <p><strong>Зураг 7.1.3.</strong> Хэсэгчлэн тасралтгүй функцийн график; дүүргэсэн цэгүүд нь тасралтын цэг дээрх функцийн утгыг заана.</p>
 </div>
 <p>Хамгийн энгийн хэсэгчлэн тасралтгүй (боловч тасралттай) функц нь графикийг нь <a href="#f7-1-4">Зураг 7.1.4</a>-д үзүүлсэн <strong>нэгж алхмын функц</strong> байж магадгүй. Түүнийг</p>
@@ -1679,11 +1679,11 @@ u(t) = \begin{cases} 0, &amp; t &lt; 0, \\ 1, &amp; t \geq 0 \end{cases} \tag{19
 u_a(t) = u(t - a) = \begin{cases} 0, &amp; t &lt; a, \\ 1, &amp; t \geq a. \end{cases} \tag{21}
 \]</span></span></p>
 <div id="f7-1-4" class="book-figure">
-<p><img src="images/fig-7-1-4.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-4.png" loading="lazy" width="571" height="220"></p>
 <p><strong>Зураг 7.1.4.</strong> Нэгж алхмын функцийн график.</p>
 </div>
 <div id="f7-1-5" class="book-figure">
-<p><img src="images/fig-7-1-5.png" class="img-fluid"></p>
+<p><img src="images/fig-7-1-5.png" loading="lazy" width="572" height="220"></p>
 <p><strong>Зураг 7.1.5.</strong> <span class="math inline">\(u_a(t)\)</span> нэгж алхмын функц <span class="math inline">\(t = a\)</span> дээр үсрэлттэй.</p>
 </div>
 <div id="ex7-1-8" class="book-example">
@@ -1831,6 +1831,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1910,7 +1926,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1470,7 +1470,7 @@ x' = 0.2x - 0.005xy, \quad y' = -0.5y + 0.01xy, \quad x(0) = 70, \ y(0) = 30.
 <pre class="text"><code>туулай: 32.7 - 72.5,  үнэг: 19.9 - 70.6
 туулайн тоо оргилд хүрэх сарууд: [ 1.3 21.7 42. ]</code></pre>
 <div id="fB-7-1" class="book-figure">
-<p><img src="images/B-7-1.png" class="wide img-fluid"></p>
+<p><img src="images/B-7-1.png" class="wide" loading="lazy" width="1233" height="556"></p>
 <p><strong>Зураг B.7.1.</strong> Зүүн: хоёр популяцын хэлбэлзэл. Баруун: <span class="math inline">\((50, 40)\)</span> тэнцвэрийн цэгийг тойрсон битүү траекториуд. <a href="./6-3.html#f6-3-2">Зураг 6.3.2</a>, <a href="./6-3.html#f6-3-3">6.3.3</a>-тай харьцуул.</p>
 </div>
 <p>Үнэгний оргил туулайн оргилоос хойш ирж байгааг зүүн талын зургаас анзаараарай.</p>
@@ -1521,7 +1521,7 @@ x' = 0.2x - 0.005xy, \quad y' = -0.5y + 0.01xy, \quad x(0) = 70, \ y(0) = 30.
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"$y$"</span>)</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fB-7-2" class="book-figure">
-<p><img src="images/B-7-2.png" class="img-fluid"></p>
+<p><img src="images/B-7-2.png" loading="lazy" width="752" height="737"></p>
 <p><strong>Зураг B.7.2.</strong> Анхны цэгээсээ хамаарч популяцууд <span class="math inline">\((28, 0)\)</span> эсвэл <span class="math inline">\((0, 32)\)</span> руу очно.</p>
 </div>
 </section>
@@ -1555,7 +1555,7 @@ x' = 0.2x - 0.005xy, \quad y' = -0.5y + 0.01xy, \quad x(0) = 70, \ y(0) = 30.
 <pre class="text"><code>зай 0.001-ээс анх хэтэрсэн агшин: t = 7
 зай 1-ээс анх хэтэрсэн агшин: t = 14</code></pre>
 <div id="fB-7-3" class="book-figure">
-<p><img src="images/B-7-3.png" class="wide img-fluid"></p>
+<p><img src="images/B-7-3.png" class="wide" loading="lazy" width="1378" height="563"></p>
 <p><strong>Зураг B.7.3.</strong> Зүүн: траекторын <span class="math inline">\(xz\)</span> проекц (<a href="./6-5-2.html#f6-5-19">Зураг 6.5.19</a>-тэй харьцуул). Баруун: саяны нэгээр ялгаатай эхэлсэн хоёр шийд эхэндээ давхцаж, дараа нь огт өөр болно.</p>
 </div>
 <p>Эндээс хоёр зүйл гарна. Нэгдүгээрт, анхны утгын өчүүхэн алдаа богино хугацаанд бүх урьдчилсан таамгийг хүчингүй болгоно. Хоёрдугаарт, тоон аргын өөрийнх нь алдаа ч мөн ингэж өсдөг тул <span class="math inline">\(t = 40\)</span> дэх тодорхой тоонд итгэж болохгүй. Харин эрвээхэй хэлбэр өөрөө алхам, нарийвчлалаас хамаарахгүй хэвээр байна.</p>
@@ -1619,6 +1619,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1700,7 +1716,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

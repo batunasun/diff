@@ -1513,7 +1513,7 @@ window.Quarto = {
 Сайжруулсан Эйлер: алдааны харьцаа [3.9 3.9 4.  4. ]
 Рунге–Кутт: алдааны харьцаа [15.3 15.7 15.8 15.9]</code></pre>
 <div id="fB-4-1" class="book-figure">
-<p><img src="images/B-4-1.png" class="img-fluid"></p>
+<p><img src="images/B-4-1.png" loading="lazy" width="772" height="560"></p>
 <p><strong>Зураг B.4.1.</strong> Хоёр тэнхлэг логарифм хуваарьтай. Шулууны налуу нь аргын эрэмбэ: 1, 2, 4.</p>
 </div>
 <p><span class="math inline">\(h\)</span> багасах тусам харьцаа 2, 4, 16 руу ойртож байна.</p>
@@ -1555,7 +1555,7 @@ window.Quarto = {
 <pre class="text"><code>c = 0: нисэх хугацаа 5.00 с, тусгал 692.8 фут, оргил 100.0 фут, унах хурд 160.0 фут/с
 c = 0.0025: нисэх хугацаа 4.02 с, тусгал 340.5 фут, оргил 65.6 фут, унах хурд 78.8 фут/с</code></pre>
 <div id="fB-4-2" class="book-figure">
-<p><img src="images/B-4-2.png" class="wide img-fluid"></p>
+<p><img src="images/B-4-2.png" class="wide" loading="lazy" width="926" height="441"></p>
 <p><strong>Зураг B.4.2.</strong> Агаарын эсэргүүцэлгүй ба эсэргүүцэлтэй бөмбөгийн траектори. <a href="./4-3.html#f4-3-7">Зураг 4.3.7</a>-той харьцуул.</p>
 </div>
 <p>Номд агаарын эсэргүүцэлтэй үеийн тусгалыг 340 фут орчим, хамгийн их өндрийг 66 фут орчим, газарт унах хурдыг 79 фут/с орчим гэж хүснэгтээс уншсан. Энд <code>events</code> ашиглаад унах агшныг шууд олж байна.</p>
@@ -1675,6 +1675,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1754,7 +1770,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

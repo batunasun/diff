@@ -1483,7 +1483,7 @@ EI\frac{d^2\theta}{dx^2} + g\rho x\theta = 0 \tag{9}
 \theta'(0) = 0, \quad \theta(L) = 0. \tag{10}
 \]</span></span></p>
 <div id="f8-6-1" class="book-figure">
-<p><img src="images/fig-8-6-1.png" class="img-fluid"></p>
+<p><img src="images/fig-8-6-1.png" loading="lazy" width="510" height="590"></p>
 <p><strong>Зураг 8.6.1.</strong> Нугарч буй багана.</p>
 </div>
 <p>Бид <a href="#e8-6-9">(9)</a> ба <a href="#e8-6-10">(10)</a>-ыг бодлогын зохих томьёолол гэж хүлээн авч, энэ хэлбэрээр нь бодохыг оролдъё.</p>
@@ -1529,7 +1529,7 @@ FindRoot[BesselJ[-1/3,x]==0, {x,2}]      (Mathematica)
 fzero('besselj(-1/3,x)', 2)              (MATLAB)</code></pre>
 <p>команд бүр (таслалаас хойш таван орон хүртэл зөв тоймлосон) <span class="math inline">\(z_1 = 1.86635\)</span> утгыг өгнө.</p>
 <div id="f8-6-2" class="book-figure">
-<p><img src="images/fig-8-6-2.png" class="img-fluid"></p>
+<p><img src="images/fig-8-6-2.png" loading="lazy" width="569" height="558"></p>
 <p><strong>Зураг 8.6.2.</strong> <span class="math inline">\(J_{-1/3}(z)\)</span>-ийн график.</p>
 </div>
 <p>Багана өөрийнхөө жинд нугарах хамгийн богино <span class="math inline">\(L_1\)</span> урт нь</p>
@@ -1631,6 +1631,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1710,7 +1726,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

@@ -1488,7 +1488,7 @@ f(t) \sim \frac{4}{\pi}\sum_{n \text{ сондгой}}\frac{1}{n}\sin\frac{n\pi 
 \]</span></span></p>
 </div>
 <div id="f9-2-1" class="book-figure">
-<p><img src="images/fig-9-2-1.png" class="img-fluid"></p>
+<p><img src="images/fig-9-2-1.png" loading="lazy" width="575" height="225"></p>
 <p><strong>Зураг 9.2.1.</strong> Жишээ 1-ийн дөрвөлжин долгион.</p>
 </div>
 <section id="нийлэлтийн-теорем" class="level2 unnumbered">
@@ -1509,7 +1509,7 @@ f(t+) = \lim_{u \to t^+} f(u) \quad \text{ба} \quad f(t-) = \lim_{u \to t^-} f
 \]</span></span></p>
 <p>нэг талын хязгаарууд хоёулаа оршин байх бөгөөд төгсгөлөг байх нь мөрдөнө. Ийнхүү хэсэгчлэн тасралтгүй функц нь зөвхөн <a href="#f9-2-2">Зураг 9.2.2</a>-т үзүүлсэн шиг тусгаарлагдсан «төгсгөлөг үсрэлт» хэлбэрийн тасралттай байна.</p>
 <div id="f9-2-2" class="book-figure">
-<p><img src="images/fig-9-2-2.png" class="img-fluid"></p>
+<p><img src="images/fig-9-2-2.png" loading="lazy" width="565" height="570"></p>
 <p><strong>Зураг 9.2.2.</strong> Төгсгөлөг үсрэлттэй тасралт.</p>
 </div>
 <p><a href="./7-5.html">7-р бүлэгт</a> үзсэн дөрвөлжин долгион ба хөрөөний шүдэн функцүүд нь хэсэгчлэн тасралтгүй үелэх функцийн ердийн жишээнүүд юм. <span class="math inline">\(f(t) = \tan t\)</span> нь (<span class="math inline">\(\pi\)</span> үетэй) үелэх функц боловч төгсгөлгүй тасралтуудтай тул хэсэгчлэн тасралтгүй биш. <span class="math inline">\(g(t) = \sin(1/t)\)</span> функц <span class="math inline">\(t = 0\)</span> дэх нэг талын хязгаарууд нь оршин байхгүй тул <span class="math inline">\([-1, 1]\)</span> дээр хэсэгчлэн тасралтгүй биш.</p>
@@ -1563,7 +1563,7 @@ f(t) = \frac{4}{3} + \frac{4}{\pi^2}\sum_{n=1}^\infty\frac{\cos n\pi t}{n^2} - \
 <p>бөгөөд <a href="#t9-2-1">Теорем 1</a> энэ цуваа бүх <span class="math inline">\(t\)</span>-д <span class="math inline">\(f(t)\)</span> рүү нийлэхийг баталгаажуулна.</p>
 </div>
 <div id="f9-2-3" class="book-figure">
-<p><img src="images/fig-9-2-3.png" class="img-fluid"></p>
+<p><img src="images/fig-9-2-3.png" loading="lazy" width="565" height="250"></p>
 <p><strong>Зураг 9.2.3.</strong> Жишээ 2-ын 2 үетэй функц.</p>
 </div>
 <p><a href="#e9-2-15">(15)</a> дахь Фурьегийн цуваанаас сонирхолтой хэдэн мөрдлөгөө гаргаж болно. Хоёр талд нь <span class="math inline">\(t = 0\)</span> гэж орлуулбал</p>
@@ -1649,6 +1649,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1728,7 +1744,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

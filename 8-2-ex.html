@@ -1509,7 +1509,7 @@ y_2(x) = x + \sum_{k=1}^\infty \frac{2 \cdot 5 \cdots (3k - 1)}{(3k + 1)!}x^{3k+
 \]</span></p>
 <p>тусгай эвлүүлгүүд нь математикийн хүснэгт, компьютер алгебрын системүүдэд байдаг стандарт <em>Эйрийн функцүүдийг</em> тодорхойлно. Тэдгээрийн <a href="#f8-2-3">Зураг 8.2.3</a>-т үзүүлсэн графикууд <span class="math inline">\(x &lt; 0\)</span> үед тригонометрийн функц мэт хэлбэлзлийг харуулах бол <span class="math inline">\(x \to +\infty\)</span> үед <span class="math inline">\(\operatorname{Ai}(x)\)</span> экспоненциалаар буурч, <span class="math inline">\(\operatorname{Bi}(x)\)</span> экспоненциалаар өснө. (Эйрийн функцүүдийн өндөр нарийвчлалтай ойролцоололд үндэслэсэн) <a href="#f8-2-3">Зураг 8.2.3</a>-аас нүдээр ялгагдахгүй зураг гаргахын тулд дээрх <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span> цуваанд хэдэн гишүүн үлдээх ёстойг компьютер алгебрын системээр судлах нь сонирхолтой.</p>
 <div id="f8-2-3" class="book-figure">
-<p><img src="images/fig-8-2-3.png" class="img-fluid"></p>
+<p><img src="images/fig-8-2-3.png" loading="lazy" width="923" height="494"></p>
 <p><strong>Зураг 8.2.3.</strong> Эйрийн функцүүдийн <span class="math inline">\(y = \operatorname{Ai}(x)\)</span> ба <span class="math inline">\(y = \operatorname{Bi}(x)\)</span> графикууд.</p>
 </div>
 <p><a href="./ans-8.html#h8-2-34" class="ans-btn">Хариу</a></p>
@@ -1590,7 +1590,7 @@ format rat, b</code></pre>
 <p>тул хоёр рационал бутархай таслалаас хойш 9 орон хүртэл тоймлоход таарна. Учир нь (<em>Mathematica</em>, <em>Maple</em>-аас ялгаатай нь) MATLAB дотооддоо яг арифметикээр биш, аравтын арифметикээр ажилладаг. Харин төгсгөлд нь түүний <code>format rat</code> алгоритм <span class="math inline">\(b_{10}\)</span>-ийн 14 оронтой зөв ойролцооллыг «маш ойрхон боловч яг таг биш» буруу рационал бутархай руу хөрвүүлдэг.</p>
 <p>Дээрх MATLAB командууд нь <a href="#f8-2-4">Зураг 8.2.4</a>-т үзүүлсэн интерактив дэлгэцийн үндэс болно. Энэ дэлгэц нь <span class="math inline">\(b_1 = b_2 = 1\)</span> анхны нөхцөлтэй <a href="#a8-2-1">(1)</a> дифференциал тэгшитгэлийн жинхэнэ шийдийг (цэнхэр муруй), <a href="#a8-2-5">(5)</a>-ын дөрөвдүгээр зэрэг хүртэлх гишүүдээс (<span class="math inline">\(k = 5\)</span>) тогтсон ойролцоо шийдийн (ногоон муруй) хамт графикаар дүрсэлнэ. Гарч ирдэг цэс нь хэрэглэгчид гишүүдийн <span class="math inline">\(k\)</span> тоог өөрчилж, цуваан задаргаанд орсон гишүүдийн тоог өөрчлөхийн график дээрх нөлөөг шууд харах боломж олгоно. <span class="math inline">\(k = 10\)</span> үед энэ харагдах цонхонд жинхэнэ ба ойролцоо шийдүүд ялгагдахгүй.</p>
 <div id="f8-2-4" class="book-figure">
-<p><img src="images/fig-8-2-4.png" class="img-fluid"></p>
+<p><img src="images/fig-8-2-4.png" loading="lazy" width="564" height="473"></p>
 <p><strong>Зураг 8.2.4.</strong> MATLAB-ийн интерактив дэлгэц. Цэнхэр муруй нь <span class="math inline">\(y'' - xy' - x^2y = 0\)</span>, <span class="math inline">\(y(0) = y'(0) = 1\)</span> анхны нөхцөлтэй бодлогын жинхэнэ шийдийг, ногоон муруй нь (5) цуваан шийдийн дөрөвдүгээр зэрэг хүртэлх гишүүдтэй (<span class="math inline">\(k = 5\)</span>) хэсэгчилсэн нийлбэрийн ойролцооллыг дүрсэлнэ.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1655,6 +1655,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1736,7 +1752,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

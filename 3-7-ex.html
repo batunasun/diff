@@ -1404,7 +1404,7 @@ LI' + RI = E(t)
 \]</span></p>
 <p><em>тэгшитгэл болно.</em></p>
 <div id="f3-7-7" class="book-figure">
-<p><img src="images/fig-3-7-7.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-7.png" loading="lazy" width="483" height="435"></p>
 <p><strong>Зураг 3.7.7.</strong> Бодлого 1–6-гийн хэлхээ.</p>
 </div>
 <p><span id="b3-7-1"><strong>1.</strong></span> <a href="#f3-7-7">Зураг 3.7.7</a>-гийн хэлхээнд <span class="math inline">\(L = 5\)</span> Гн, <span class="math inline">\(R = 25\)</span> Ω, ЦХХ-ний <span class="math inline">\(E\)</span> үүсгүүр нь хэлхээнд 100 В өгөх батарей гэж үз. Мөн сэлгүүр 1-р байрлалд удаан хугацаанд байсан тул хэлхээнд тогтворжсон 4 А гүйдэл гүйж байна гэж үз. <span class="math inline">\(t = 0\)</span> хугацаанд сэлгүүрийг 2-р байрлалд шилжүүлэх тул <span class="math inline">\(I(0) = 4\)</span>, <span class="math inline">\(t \geqq 0\)</span> үед <span class="math inline">\(E = 0\)</span>. <span class="math inline">\(I(t)\)</span>-г ол. <a href="./ans-3.html#h3-7-1" class="ans-btn">Хариу</a></p>
@@ -1426,7 +1426,7 @@ R\frac{dQ}{dt} + \frac{1}{C}Q = E(t)
 \]</span></p>
 <p><em>дифференциал тэгшитгэл гарна. <span class="math inline">\(I(t) = Q'(t)\)</span> болохыг анхаар.</em></p>
 <div id="f3-7-8" class="book-figure">
-<p><img src="images/fig-3-7-8.png" class="img-fluid"></p>
+<p><img src="images/fig-3-7-8.png" loading="lazy" width="548" height="408"></p>
 <p><strong>Зураг 3.7.8.</strong> Бодлого 7–10-ын хэлхээ.</p>
 </div>
 <p><span id="b3-7-7"><strong>7.</strong></span></p>
@@ -1531,6 +1531,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1610,7 +1626,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

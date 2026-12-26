@@ -1403,7 +1403,7 @@ window.Quarto = {
 <p><span id="b6-4-3"><strong>3.</strong></span> <span class="math inline">\(\dfrac{dx}{dt} = e^x + 2y - 1, \quad \dfrac{dy}{dt} = 8x + e^y - 1\)</span> <a href="./ans-6.html#h6-4-3" class="ans-btn">Хариу</a></p>
 <p><span id="b6-4-4"><strong>4.</strong></span> <span class="math inline">\(\dfrac{dx}{dt} = \sin x\cos y - 2y, \quad \dfrac{dy}{dt} = 4x - 3\cos x\sin y\)</span></p>
 <div id="f6-4-11" class="book-figure">
-<p><img src="images/fig-6-4-11.png" class="img-fluid"></p>
+<p><img src="images/fig-6-4-11.png" loading="lazy" width="542" height="531"></p>
 <p><strong>Зураг 6.4.11.</strong> Бодлого 2-ын системийн траекториуд.</p>
 </div>
 <p><a href="./ans-6.html#h6-4-4" class="ans-btn">Хариу</a></p>
@@ -1428,15 +1428,15 @@ window.Quarto = {
 <p><span id="b6-4-15"><strong>15.</strong></span> <span class="math inline">\(x'' + 4x - x^2 = 0\)</span>: Энд хүчний функц тэгш хэмтэй биш. Критик цэгүүд <a href="#f6-4-13">Зураг 6.4.13</a>-т үзүүлсэнтэй төстэй болохыг шалга. <a href="./ans-6.html#h6-4-15" class="ans-btn">Хариу</a></p>
 <p><span id="b6-4-16"><strong>16.</strong></span> <span class="math inline">\(x'' + 4x - 5x^3 + x^5 = 0\)</span>: Энд сондгой хүчний функцийн тавдугаар зэрэг хүртэлх гишүүдийг үлдээсэн гэсэн санаа юм. Критик цэгүүд <a href="#f6-4-14">Зураг 6.4.14</a>-т үзүүлсэнтэй төстэй болохыг шалга.</p>
 <div id="f6-4-12" class="book-figure">
-<p><img src="images/fig-6-4-12.png" class="img-fluid"></p>
+<p><img src="images/fig-6-4-12.png" loading="lazy" width="564" height="997"></p>
 <p><strong>Зураг 6.4.12.</strong> Бодлого 14-ийн фазын зураг.</p>
 </div>
 <div id="f6-4-13" class="book-figure">
-<p><img src="images/fig-6-4-13.png" class="img-fluid"></p>
+<p><img src="images/fig-6-4-13.png" loading="lazy" width="569" height="584"></p>
 <p><strong>Зураг 6.4.13.</strong> Бодлого 15-ын фазын зураг.</p>
 </div>
 <div id="f6-4-14" class="book-figure">
-<p><img src="images/fig-6-4-14.png" class="img-fluid"></p>
+<p><img src="images/fig-6-4-14.png" loading="lazy" width="569" height="603"></p>
 <p><strong>Зураг 6.4.14.</strong> Бодлого 16-гийн фазын зураг.</p>
 </div>
 <p><a href="./ans-6.html#h6-4-16" class="ans-btn">Хариу</a></p>
@@ -1556,6 +1556,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1635,7 +1651,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

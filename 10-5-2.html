@@ -1411,7 +1411,7 @@ window.Quarto = {
 <p>захын нөхцөлтэй бодлогыг хангана.</p>
 </div>
 <div id="f10-5-4" class="book-figure">
-<p><img src="images/fig-10-5-4.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-4.png" loading="lazy" width="365" height="475"></p>
 <p><strong>Зураг 10.5.4.</strong> Жишээ 2-ын цул цилиндр.</p>
 </div>
 <p>Дараах хоёр бодлого нь анхны температур тогтмол тохиолдолд энэ дулааны бодлогын бодолтыг тоймлоно.</p>
@@ -1527,7 +1527,7 @@ T_{mn}(t) = \cos\frac{\gamma_{mn}ct}{a} \tag{51}
 \]</span></span></p>
 <p>гарна.</p>
 <div id="f10-5-5" class="book-figure">
-<p><img src="images/fig-10-5-5.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-5.png" loading="lazy" width="560" height="545"></p>
 <p><strong>Зураг 10.5.5.</strong> Эхний хэдэн Бесселийн функцийн график ба эхний тэгүүд.</p>
 </div>
 <p><a href="#e10-5-48">(48)</a>, <a href="#e10-5-50">(50)</a>, <a href="#e10-5-51">(51)</a>-ийг нэгтгэвэл тайван байдлаас нь тавьсан дугуй мембраны захын нөхцөлтэй бодлого маань</p>
@@ -1545,7 +1545,7 @@ r_{jn} = \frac{\gamma_{jn}a}{\gamma_{mn}}, \qquad j = 1, 2, \ldots, m - 1
 \]</span></p>
 <p>радиустай <span class="math inline">\(m - 1\)</span> хөдөлгөөнгүй <em>зангилааны тойрогтойгоор</em> хэлбэлзэнэ. Мөн <span class="math inline">\(\theta = \pi/(2n)\)</span>-ээс эхлэн <span class="math inline">\(\pi/n\)</span> өнцгийн зайтай байрлах <span class="math inline">\(2n\)</span> хөдөлгөөнгүй <em>зангилааны радиустай</em>. <a href="#f10-5-6">Зураг 10.5.6</a>-д зангилааны эдгээр тойрог ба радиусын зарим ердийн байршлыг үзүүлсэн; эдгээр нь дугуйг цагираг секторуудад хуваах бөгөөд мембран хэлбэлзэхэд тэдгээр нь ээлжлэн дээш доош хөдөлнө.</p>
 <div id="f10-5-6" class="book-figure">
-<p><img src="images/fig-10-5-6.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-6.png" loading="lazy" width="580" height="670"></p>
 <p><strong>Зураг 10.5.6.</strong> Хэлбэлзэх дугуй мембраны ердийн зангилааны тойрог ба радиусууд.</p>
 </div>
 <p><a href="#e10-5-52">(52)</a> дахь коэффициентүүдийн томьёо хэлбэлзэх дугуй мембраны практик хэрэглээнд ихэнхдээ шаардлагагүй. Харин <a href="#e10-5-53">(53)</a> дахь шиг тодорхойлсон хувийн функцүүдийн тохиромжтой шугаман эвлүүлгүүдийн графикийг зурж, хэлбэлзэх мембраны боломжуудыг судлахыг санал болгож байна. Жишээлбэл, <a href="#f10-5-7">Зураг 10.5.7</a>-д <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(a = 1\)</span> радиустай дугуй мембраны</p>
@@ -1562,7 +1562,7 @@ plots:-animate(plot3d, [[r, theta, u(r, theta, t)],
    r = 0..1, theta = 0..2*Pi, coords = cylindrical],
    t = 0..1)</code></pre>
 <div id="f10-5-7" class="book-figure">
-<p><img src="images/fig-10-5-7.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-5-7.png" class="wide" loading="lazy" width="1300" height="1205"></p>
 <p><strong>Зураг 10.5.7.</strong> <a href="#e10-5-54">(54)</a> тэгшитгэлээр тодорхойлогдох дугуй мембраны хэлбэлзлийн агшны зургууд.</p>
 </div>
 <section id="бөмбөрцөг-координатын-хэрэглээ" class="level2 unnumbered">
@@ -1573,7 +1573,7 @@ plots:-animate(plot3d, [[r, theta, u(r, theta, t)],
 \]</span></span></p>
 <p>гэж өгөгдөнө. <span class="math inline">\(\rho = \sqrt{x^2 + y^2 + z^2}\)</span> нь <span class="math inline">\(P\)</span> цэгээс <span class="math inline">\(O\)</span> координатын эх хүртэлх зай, <span class="math inline">\(\phi\)</span> нь эерэг <span class="math inline">\(z\)</span> тэнхлэгээс доош <span class="math inline">\(OP\)</span> хүртэлх өнцөг, <span class="math inline">\(\theta\)</span> нь <span class="math inline">\(xy\)</span> хавтгай дахь ердийн туйлын өнцөг болохыг анхаар (зарим номд <span class="math inline">\(\phi\)</span> ба <span class="math inline">\(\theta\)</span>-гийн үүргийг сольдог). Мөн <span class="math inline">\(u\)</span> нь <span class="math inline">\(\rho\)</span>, <span class="math inline">\(\phi\)</span>, <span class="math inline">\(\theta\)</span>-гийн аль нэгээс хамаарахгүй бол харгалзах хоёрдугаар уламжлалын гишүүн <a href="#e10-5-55">(55)</a> тэгшитгэлийн баруун талд байхгүйг ажигла.</p>
 <div id="f10-5-8" class="book-figure">
-<p><img src="images/fig-10-5-8.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-8.png" loading="lazy" width="575" height="440"></p>
 <p><strong>Зураг 10.5.8.</strong> <span class="math inline">\(P\)</span> цэгийн бөмбөрцөг координатыг олох нь.</p>
 </div>
 <div id="ex10-5-3" class="book-example">
@@ -1676,7 +1676,7 @@ s(x) = \begin{cases} -1, &amp; -1 &lt; x &lt; 0 \text{ бол,} \\ +1, &amp; 0 &
 \]</span></span></p>
 <p>Фурье–Лежандрын цувааг гарга. <a href="#f10-5-9">Зураг 10.5.9</a>-д <a href="#e10-5-66">(66)</a> тэгшитгэлийн цувааны 25 гишүүнтэй хэсэгчилсэн нийлбэрийн графикийг үзүүлсэн; <span class="math inline">\(x = 0\)</span>-ийн орчимд Гиббсийн ердийн үзэгдэл илэрч байна.</p>
 <div id="f10-5-9" class="book-figure">
-<p><img src="images/fig-10-5-9.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-9.png" loading="lazy" width="575" height="465"></p>
 <p><strong>Зураг 10.5.9.</strong> <a href="#e10-5-66">(66)</a> тэгшитгэл дэх дөрвөлжин долгионы цувааны 25 гишүүнтэй хэсэгчилсэн нийлбэрийн график.</p>
 </div>
 <p><strong>Төсөл E.</strong> <a href="#f10-5-10">Зураг 10.5.10</a>-т усанд хөвж буй, <span class="math inline">\(a = 1\)</span> метр радиустай цул бөмбөлөг хөвүүрийг үзүүлэв. Хөвүүр жигд <span class="math inline">\(\delta = 0.5\)</span> хувийн жинтэй (нягт нь усныхаас хоёр дахин бага) бол зурагт үзүүлсэнчлэн <span class="math inline">\(h = 1\)</span> метр гүнд живнэ. Усны температур <span class="math inline">\(10^\circ\)</span>, агаарынх <span class="math inline">\(20^\circ\)</span> гэж үзье. Тэгвэл бид</p>
@@ -1685,7 +1685,7 @@ u(1, \phi) = g(\phi) = \begin{cases} 20, &amp; 0 &lt; \phi &lt; \pi/2 \text{ б�
 \]</span></p>
 <p>захын нөхцөлтэй хөвүүр доторх <span class="math inline">\(u(\rho, \phi)\)</span> температурын функцийг олохыг хүснэ.</p>
 <div id="f10-5-10" class="book-figure">
-<p><img src="images/fig-10-5-10.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-10.png" loading="lazy" width="560" height="540"></p>
 <p><strong>Зураг 10.5.10.</strong> <span class="math inline">\(\delta = 0.5\)</span> хувийн жинтэй хөвж буй бөмбөлөг хөвүүр.</p>
 </div>
 <p>Тэгвэл Бодлого 11-ийн <span class="math inline">\(s(x)\)</span> шаталсан функцээр илэрхийлбэл</p>
@@ -1708,7 +1708,7 @@ h^3 - 3h^2 + 4\delta = 0 \tag{68}
 \]</span></span></p>
 <p>куб тэгшитгэлийн шийд болохыг харуул.</p>
 <div id="f10-5-11" class="book-figure">
-<p><img src="images/fig-10-5-11.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-11.png" loading="lazy" width="560" height="540"></p>
 <p><strong>Зураг 10.5.11.</strong> <span class="math inline">\(\delta &lt; 0.5\)</span> үеийн хөвж буй хөвүүр.</p>
 </div>
 <p><span class="math inline">\(\delta\)</span>-г өөрөө сонгоод (магадгүй таны оюутны дугаарын хамгийн бага тэг биш цифрийн аравны нэг) энэ тэгшитгэлийн графикийг зурж, <span class="math inline">\(0 &lt; h &lt; 1\)</span> завсарт ганц язгууртайг хар. Энэ <span class="math inline">\(h\)</span> язгуурыг дор хаяж аравтын хоёр орны нарийвчлалтай ойролцоол. Тэгвэл захын нөхцөл (усны температур <span class="math inline">\(10^\circ\)</span>, агаарын температур <span class="math inline">\(20^\circ\)</span>) нь</p>
@@ -1735,7 +1735,7 @@ u(z) = \sum_{n=0}^\infty c_nz^n \tag{71}
 <p>гэж өгөгдөх нь яагаад мөрдөхийг тайлбарла.</p>
 <p><span class="math inline">\(h = 0.5\)</span> байхаар <span class="math inline">\(\delta\)</span>-г сонгож, <a href="#e10-5-71">(71)</a> дэх 50 гишүүнтэй хэсэгчилсэн нийлбэрээр <a href="#f10-5-12">Зураг 10.5.12</a>-т үзүүлсэн <span class="math inline">\(u(z)\)</span>-ийн графикийг зурсан; температур <span class="math inline">\(u(-1) = 10\)</span>-аас <span class="math inline">\(u(1) = 20\)</span> хүртэл шугаман бусаар өсөхийг эндээс харна. <em>Mathematica</em>-гийн <code>FindRoot</code> функцээр <span class="math inline">\(u(-0.6335) \approx 12.5\)</span>, <span class="math inline">\(u(-0.3473) \approx 15\)</span>, <span class="math inline">\(u(0) = 17.5\)</span> гэж олно.</p>
 <div id="f10-5-12" class="book-figure">
-<p><img src="images/fig-10-5-12.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-12.png" loading="lazy" width="550" height="545"></p>
 <p><strong>Зураг 10.5.12.</strong> <span class="math inline">\(h = 0.5\)</span> үеийн хөвүүрийн босоо тэнхлэгийн <span class="math inline">\(z\)</span> цэг дэх <span class="math inline">\(u(z)\)</span> температур.</p>
 </div>
 <p>Усны түвшин дэх хөвүүрийн огтлолын төв цэгийн температур нь <span class="math inline">\(u(-0.5) \approx 13.6603\)</span> (гэнэхнээр хүлээж болох <span class="math inline">\(15^\circ\)</span> дундаж температур биш). <a href="#f10-5-13">Зураг 10.5.13</a>-аас, хөвүүрийн босоо тэнхлэгээс <span class="math inline">\(x\)</span> зайд орших усны түвшний огтлолын цэг дээр</p>
@@ -1744,11 +1744,11 @@ u(z) = \sum_{n=0}^\infty c_nz^n \tag{71}
 \]</span></p>
 <p>болохыг харна. <a href="#f10-5-14">Зураг 10.5.14</a>-т үзүүлсэн (одоо <span class="math inline">\(x\)</span>-ийн функц болох) <span class="math inline">\(u\)</span>-ийн графикийг <span class="math inline">\(\rho\)</span> ба <span class="math inline">\(\phi\)</span>-ийн эдгээр илэрхийллийг <a href="#e10-5-70">(70)</a> дахь<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> цувааны 50 гишүүнтэй хэсэгчилсэн нийлбэрт орлуулж зурсан. <span class="math inline">\(x\)</span> тэгээс эхлэн өсөхөд <span class="math inline">\(u(x)\)</span> температур эхлээд буурч, дараа нь усны түвшний огтлолын зах тойрог дээр <span class="math inline">\(u = 15^\circ\)</span> хүртэл огцом өсөх нь яагаад болохыг та зөн совингоор ойлгож чадах уу?</p>
 <div id="f10-5-13" class="book-figure">
-<p><img src="images/fig-10-5-13.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-13.png" loading="lazy" width="560" height="565"></p>
 <p><strong>Зураг 10.5.13.</strong> <span class="math inline">\(z = -0.5\)</span>, <span class="math inline">\(-\dfrac{\sqrt{3}}{2} \leq x \leq \dfrac{\sqrt{3}}{2}\)</span> байх усны түвшний огтлол.</p>
 </div>
 <div id="f10-5-14" class="book-figure">
-<p><img src="images/fig-10-5-14.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-14.png" loading="lazy" width="580" height="545"></p>
 <p><strong>Зураг 10.5.14.</strong> <span class="math inline">\(h = 0.5\)</span> үеийн хөвүүрийн усны түвшний огтлол дахь <span class="math inline">\(u(x)\)</span> температур.</p>
 </div>
 </section>
@@ -1782,11 +1782,11 @@ P_n^m(x) = (1 - x^2)^{m/2}P_n^{(m)}(x) \tag{76}
 <p>функцээр илэрхийлсэн бөгөөд баруун талд Лежандрын ердийн <span class="math inline">\(P_n(x)\)</span> олон гишүүнтийн <span class="math inline">\(m\)</span> дүгээр уламжлал байна.</p>
 <p>Жишээлбэл, <span class="math inline">\(c = 5\)</span> радиустай жижиг бөмбөрцөг гаргийн гадарга дээр цалгилах, (нэлээд бодит бус) <span class="math inline">\(h = 1.25\)</span> дундаж гүнтэй усны долгионыг авч үзье. <a href="#f10-5-15">Зураг 10.5.15</a> ба <a href="#f10-5-16">Зураг 10.5.16</a>-д <span class="math inline">\(\rho = c + hY_{mn}(\phi, \theta)\)</span> хэлбэрийн усны гадаргын ердийн хоёр хэлбэрийг үзүүлэв.</p>
 <div id="f10-5-15" class="book-figure">
-<p><img src="images/fig-10-5-15.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-15.png" loading="lazy" width="585" height="635"></p>
 <p><strong>Зураг 10.5.15.</strong> <span class="math inline">\(m = 3\)</span> ба <span class="math inline">\(n = 9\)</span> үед.</p>
 </div>
 <div id="f10-5-16" class="book-figure">
-<p><img src="images/fig-10-5-16.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-16.png" loading="lazy" width="585" height="635"></p>
 <p><strong>Зураг 10.5.16.</strong> <span class="math inline">\(m = 5\)</span> ба <span class="math inline">\(n = 13\)</span> үед.</p>
 </div>
 
@@ -1854,6 +1854,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1935,7 +1951,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

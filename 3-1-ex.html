@@ -1507,7 +1507,7 @@ y(x) = c_1e^{-x} + c_2e^{-2x} \tag{2}
 <pre><code>y'' + 3y' + 2y = 0</code></pre>
 <p>гэсэн энгийн хүсэлтээр гарах хариутай эквивалент.</p>
 <div id="f3-1-11" class="book-figure">
-<p><img src="images/fig-3-1-11.png" class="img-fluid"></p>
+<p><img src="images/fig-3-1-11.png" loading="lazy" width="564" height="424"></p>
 <p><strong>Зураг 3.1.11.</strong> <span class="math inline">\(y'' + 3y' + 2y = 0\)</span>-ийн ерөнхий шийдийг үзүүлсэн TI-Nspire™ CX II CAS-ийн дэлгэц. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <p>Дараа нь <a href="#a3-1-1">(1)</a>-ийн <span class="math inline">\(y(0) = a\)</span>, <span class="math inline">\(y'(0) = b\)</span> нөхцөлийг хангах тухайн шийд <span class="math inline">\(c_1 = 2a + b\)</span>, <span class="math inline">\(c_2 = -a - b\)</span>-д харгалзах, өөрөөр хэлбэл</p>
@@ -1539,7 +1539,7 @@ end</code></pre>
 <p>давталтаар гаргасан.</p>
 <p><em>Maple</em>, <em>Mathematica</em> зэрэг компьютерийн систем, мөн график тооны машинууд энд үзүүлсэн хоёр давталт шиг for давталт гүйцэтгэх командтай. Түүнчлэн ийм системүүд дэлгэц дээрх оролтын хариуд шийдийн муруйг тэр даруй дахин зурдаг <em>интерактив</em> судалгаа хийх боломж олгодог нь олонтаа. Жишээлбэл, <a href="#f3-1-12">Зураг 3.1.12</a>-ыг MATLAB-ийн <code>uicontrol</code> командаар гаргасан бөгөөд гулсуурыг хөдөлгөснөөр хэрэглэгч <span class="math inline">\(y(0) = a\)</span> ба <span class="math inline">\(y'(0) = b\)</span> анхны нөхцөлийн янз бүрийн хослолыг туршиж болно.</p>
 <div id="f3-1-12" class="book-figure">
-<p><img src="images/fig-3-1-12.png" class="img-fluid"></p>
+<p><img src="images/fig-3-1-12.png" loading="lazy" width="569" height="472"></p>
 <p><strong>Зураг 3.1.12.</strong> <span class="math inline">\(a = 2\)</span> ба <span class="math inline">\(b = 1\)</span> үеийн <a href="#a3-1-3">(3)</a>-ын MATLAB график. Гулсуур ашиглан <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span>-г интерактив байдлаар өөрчилж болно.</p>
 </div>
 <p><em>Mathematica</em>-гийн</p>
@@ -1552,7 +1552,7 @@ end</code></pre>
     x = -1..5, y=-5..5))</code></pre>
 <p>команд ч (<span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span>-ийн утгын мужийг заах харилцах цонх гаргасны дараа) мөн адил. Үүнтэй төстэйгөөр зарим график тооны машин заасан параметрүүдийг бодит хугацаанд өөрчлөх боломж олгодог мэдрэгч самбар эсвэл дэлгэцээр шилжих өөр аргатай (<a href="#f3-1-13">Зураг 3.1.13</a>-ыг үз).</p>
 <div id="f3-1-13" class="book-figure">
-<p><img src="images/fig-3-1-13.png" class="img-fluid"></p>
+<p><img src="images/fig-3-1-13.png" loading="lazy" width="558" height="424"></p>
 <p><strong>Зураг 3.1.13.</strong> <span class="math inline">\(a = 2\)</span> ба <span class="math inline">\(b = 1\)</span> үеийн <a href="#a3-1-3">(3)</a>-ын TI-Nspire™ CX II CAS график. Сумнууд <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span>-г интерактив байдлаар өөрчлөх боломж олгоно. (Texas Instruments Incorporated-ийн зөвшөөрлөөр.)</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1618,6 +1618,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1699,7 +1715,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

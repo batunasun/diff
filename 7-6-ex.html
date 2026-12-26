@@ -1457,7 +1457,7 @@ i(t) = \begin{cases} \sin 10t, &amp; t &lt; \pi, \\ 0, &amp; t &gt; \pi \end{cas
 \]</span></p>
 <p>болохыг харуул. Ийнхүү гүйдэл таван цикл хэлбэлзээд, түлхүүрийг салгахад огцом зогсоно (<a href="#f7-6-6">Зураг 7.6.6</a>).</p>
 <div id="f7-6-6" class="book-figure">
-<p><img src="images/fig-7-6-6.png" class="img-fluid"></p>
+<p><img src="images/fig-7-6-6.png" loading="lazy" width="584" height="398"></p>
 <p><strong>Зураг 7.6.6.</strong> Бодлого 18-ын гүйдлийн функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-6-18" class="ans-btn">Хариу</a></p>
@@ -1471,7 +1471,7 @@ i'' + 100i = 10\sum_{n=0}^\infty(-1)^n\delta\left(t - \frac{n\pi}{10}\right); \q
 \]</span></p>
 <p>болохыг харуул. Ийнхүү резонансын үзэгдэл бий болно (<a href="#f7-6-7">Зураг 7.6.7</a>-г үз).</p>
 <div id="f7-6-7" class="book-figure">
-<p><img src="images/fig-7-6-7.png" class="img-fluid"></p>
+<p><img src="images/fig-7-6-7.png" loading="lazy" width="574" height="392"></p>
 <p><strong>Зураг 7.6.7.</strong> Бодлого 19-ийн гүйдлийн функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-6-19" class="ans-btn">Хариу</a></p>
@@ -1485,7 +1485,7 @@ i(t) = \begin{cases} \sin 10t, &amp; n \text{ тэгш}, \\ 0, &amp; n \text{ с
 \]</span></p>
 <p>болохыг харуул. Ийнхүү гүйдэл <span class="math inline">\(\pi/5\)</span> урттай ээлжлэх циклүүдэд эхлээд нэг циклийн турш синус хэлбэлзэл хийж, дараагийн циклийн турш идэвхгүй байх гэх мэтээр үргэлжилнэ (<a href="#f7-6-8">Зураг 7.6.8</a>-ыг үз).</p>
 <div id="f7-6-8" class="book-figure">
-<p><img src="images/fig-7-6-8.png" class="img-fluid"></p>
+<p><img src="images/fig-7-6-8.png" loading="lazy" width="579" height="414"></p>
 <p><strong>Зураг 7.6.8.</strong> Бодлого 20-ийн гүйдлийн функц.</p>
 </div>
 <p><a href="./ans-7.html#h7-6-20" class="ans-btn">Хариу</a></p>
@@ -1559,6 +1559,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1640,7 +1656,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

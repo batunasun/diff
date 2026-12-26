@@ -1471,7 +1471,7 @@ window.Quarto = {
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"y(4) ="</span>, sol.y[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>].<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>y(4) = 3.003</code></pre>
 <div id="fB-2-1" class="book-figure">
-<p><img src="images/B-2-1.png" class="img-fluid"></p>
+<p><img src="images/B-2-1.png" loading="lazy" width="692" height="679"></p>
 <p><strong>Зураг B.2.1.</strong> <span class="math inline">\(y' = x - y\)</span>-ийн налуугийн орон ба <span class="math inline">\((-4, 4)\)</span> цэгийг дайрах шийд. <a href="./1-3.html#f1-3-5">Зураг 1.3.5</a>-тай харьцуул.</p>
 </div>
 <p>Энэ тэгшитгэл шугаман тул <a href="./1-5.html">1.5-р хэсгийн</a> аргаар <span class="math inline">\(y = x - 1 + Ce^{-x}\)</span> гэж бодогдоно. <span class="math inline">\(y(-4) = 4\)</span> нөхцөлөөс <span class="math inline">\(C = 9e^{-4}\)</span>, иймд <span class="math inline">\(y(4) = 3 + 9e^{-8} \approx 3.0030\)</span> болж, дээрх тоотой таарна.</p>
@@ -1497,7 +1497,7 @@ window.Quarto = {
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"$P$"</span>)</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Кодыг хуулах" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fB-2-2" class="book-figure">
-<p><img src="images/B-2-2.png" class="img-fluid"></p>
+<p><img src="images/B-2-2.png" loading="lazy" width="829" height="564"></p>
 <p><strong>Зураг B.2.2.</strong> Анхны популяц ямар ч байсан шийд <span class="math inline">\(P = 150\)</span> хязгаарын популяц руу ойртоно. <a href="./1-3.html#f1-3-8">Зураг 1.3.8</a>-тай харьцуул.</p>
 </div>
 <p>Муруй бүрийг <code>for</code> давталтын нэг алхам зурж байна. Анхны утгын жагсаалтыг өөрчлөөд дахин ажиллуулж үзээрэй.</p>
@@ -1579,6 +1579,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return pages[url];
   }
 
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
+  }
+
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
   function answerOf(el) {
     const parts = [el.closest("p")];
@@ -1658,7 +1674,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

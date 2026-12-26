@@ -1558,7 +1558,7 @@ u = \pm\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}
 \]</span></p>
 <p>давтамжууд нь <span class="math inline">\(\omega_{11} = \sqrt{2} \approx 1.41\)</span> суурь давтамжийн бүхэл үржвэр биш. Энэ нь хэлбэлзэх тэгш өнцөгт мембраны дуу эгшиглэгтэй бус, тиймээс ихэвчлэн хөгжим гэхээсээ шуугиан мэт сонсогддогийг зөв илтгэнэ.</p>
 <div id="f10-5-1" class="book-figure">
-<p><img src="images/fig-10-5-1.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-5-1.png" class="wide" loading="lazy" width="1295" height="1135"></p>
 <p><strong>Зураг 10.5.1.</strong> <span class="math inline">\(u = \sin\dfrac{m\pi x}{a}\sin\dfrac{n\pi y}{b}\)</span> хэлбэрийн гадаргуунууд.</p>
 </div>
 <p><strong>Бодлого 4.</strong> Бодлого 3-ын мембран нь <span class="math inline">\(t = 0\)</span> агшинд тоосгон хана мөргөх пикап машинд босоо, хөндлөн байрлуулсан квадрат хэнгэрэг гэж үзье. Тэгвэл мембран тэг анхны шилжилттэй, тогтмол анхны хурдтайгаар хөдөлгөөнд орох тул анхны нөхцөлүүд нь</p>
@@ -1576,7 +1576,7 @@ u(x, y, 0) = f(x, y) = \min\{x, y, \pi - x, \pi - y\} \tag{25}
 \]</span></span></p>
 <p>анхны байрлалын функцтэйгээр тайван байдлаас нь хөдөлгөсөн гэж үзье. <span class="math inline">\(0 \leq x \leq \pi\)</span>, <span class="math inline">\(0 \leq y \leq \pi\)</span> квадрат дээрх түүний график нь төвдөө <span class="math inline">\(\pi/2\)</span> өндөртэй, квадрат суурьтай майхан буюу пирамид шиг харагдана. Ийнхүү <span class="math inline">\(f(x, y)\)</span> «майхан функц» нь нэг хэмжээст танил гурвалжин функцийн хоёр хэмжээст төсөөтэй зүйл юм. Үүнийг <a href="#f10-5-2">Зураг 10.5.2</a>-т үзүүлсэнчлэн хэсэгчлэн тодорхойлж болно.</p>
 <div id="f10-5-2" class="book-figure">
-<p><img src="images/fig-10-5-2.png" class="img-fluid"></p>
+<p><img src="images/fig-10-5-2.png" loading="lazy" width="570" height="560"></p>
 <p><strong>Зураг 10.5.2.</strong> Майхан функцийг хэсэгчлэн тодорхойлох нь.</p>
 </div>
 <p><a href="#e10-5-18">(18)</a> дахь давхар интегралын томьёо <span class="math inline">\(m \neq n\)</span> бол <span class="math inline">\(c_{mn} = 0\)</span> ба</p>
@@ -1589,7 +1589,7 @@ u(x, y, t) = \frac{4}{\pi}\sum_{n \text{ сондгой}}\frac{\sin nx\sin ny\co
 \]</span></span></p>
 <p>гэж өгөгдөх нь мөрдөнө. <a href="#e10-5-26">(26)</a> дахь нийлбэрт <span class="math inline">\(m \neq n\)</span> байх гишүүн байхгүй тул <span class="math inline">\(u(x, y, t)\)</span> функц (<span class="math inline">\(t\)</span>-ээр) <span class="math inline">\(\pi\sqrt{2}\)</span> үетэй үелэх функц болох нь илт үү? <a href="#e10-5-25">(25)</a> дахь майхан функц квадрат мембраны ийм «хөгжимлөг» хэлбэлзэл өгдгийг бидэнд анх Жон Полкинг (John Polking) хэлсэн юм. <a href="#f10-5-3">Зураг 10.5.3</a>-т энэ хэлбэлзлийн ердийн агшны зургуудыг үзүүлэв. (Энэ зургийн интерактив хувилбарыг <a href="https://media.pearsoncmg.com/cmg/pmmg_mml_shared/animations/geogebra/advanced_math/2022/edwards10.5.3.html">Pearson, Figure 10.5.3</a> хуудаснаас үзнэ үү.)</p>
 <div id="f10-5-3" class="book-figure">
-<p><img src="images/fig-10-5-3.png" class="wide img-fluid"></p>
+<p><img src="images/fig-10-5-3.png" class="wide" loading="lazy" width="1340" height="1310"></p>
 <p><strong>Зураг 10.5.3.</strong> Квадрат мембраны <span class="math inline">\(P = \pi\sqrt{2}\)</span> үетэй хэлбэлзэл.</p>
 </div>
 
@@ -1651,6 +1651,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1732,7 +1748,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

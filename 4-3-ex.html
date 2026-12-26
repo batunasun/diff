@@ -1726,16 +1726,16 @@ x(0) = 1, \quad y(0) = 0, \quad x'(0) = 0, \quad y'(0) = \tfrac{1}{2}\sqrt{6}
 \]</span></p>
 <p><a href="#a4-3-4">(4)</a>-ийн тэгшитгэлүүдийг тоогоор бодож, Галлейн сүүлт одны тойрог замын <a href="#f4-3-15">Зураг 4.3.15</a>-д үзүүлсэн <span class="math inline">\(yz\)</span> проекцын дүрсийг шалга. <span class="math inline">\(xy\)</span> ба <span class="math inline">\(xz\)</span> проекцыг ч мөн зур.</p>
 <div id="f4-3-15" class="book-figure">
-<p><img src="images/fig-4-3-15.png" class="img-fluid"></p>
+<p><img src="images/fig-4-3-15.png" loading="lazy" width="574" height="311"></p>
 <p><strong>Зураг 4.3.15.</strong> Галлейн сүүлт одны тойрог замын <span class="math inline">\(yz\)</span> проекц.</p>
 </div>
 <p><a href="#f4-3-16">Зураг 4.3.16</a>-д Галлейн сүүлт одноос нар хүртэлх <span class="math inline">\(r(t)\)</span> зайн графикийг үзүүлэв. Энэ графикаас Галлейн сүүлт од 40 жилээс арай бага хугацаанд 35 ОН орчим хамгийн их зайд (афелид) хүрч, зууны дөрөвний гурав орчмын дараа перигелидээ буцаж ирдэг нь харагдана. Ойроос харуулсан <a href="#f4-3-17">Зураг 4.3.17</a>-гоос Галлейн сүүлт одны эргэлтийн үе 76 жил орчим болох нь харагдана. Тоон шийдээ ашиглан эдгээр ажиглалтыг нарийвчил. Сүүлт одны дараагийн перигели дайрах огнооны таны хамгийн сайн үнэлгээ юу вэ?</p>
 <div id="f4-3-16" class="book-figure">
-<p><img src="images/fig-4-3-16.png" class="wide img-fluid"></p>
+<p><img src="images/fig-4-3-16.png" class="wide" loading="lazy" width="1378" height="349"></p>
 <p><strong>Зураг 4.3.16.</strong> Галлейн сүүлт одноос нар хүртэлх <span class="math inline">\(r(t)\)</span> зайн 200 жилийн график. <span class="math inline">\(t = 75\)</span> орчимд хурц үзүүр (cusp) бий юу?</p>
 </div>
 <div id="f4-3-17" class="book-figure">
-<p><img src="images/fig-4-3-17.png" class="img-fluid"></p>
+<p><img src="images/fig-4-3-17.png" loading="lazy" width="767" height="531"></p>
 <p><strong>Зураг 4.3.17.</strong> 76 жил орчмын дараах Галлейн сүүлт одны перигели дайралтыг ойроос харах нь.</p>
 </div>
 <p><strong>Таны өөрийн сүүлт од.</strong> 2007 оны төрсөн өдрийнхөө өмнөх шөнө та ойролцоох уулын орой дээр дурангаа байрлуулав. Цэлмэг шөнө байсан бөгөөд танд аз таарчээ: шөнийн 12:30-д та шинэ сүүлт од олж харав. Дараагийн шөнүүдэд ажиглалтаа давтсаны дараа та тэр эхний шөнийн нарны аймаг дахь <span class="math inline">\(\mathbf{p}_0 = (x_0, y_0, z_0)\)</span> координат ба <span class="math inline">\(\mathbf{v}_0 = (v_{x0}, v_{y0}, v_{z0})\)</span> хурдны векторыг нь тооцоолж чаджээ. Энэ мэдээллийг ашиглан дараах зүйлсийг тодорхойл:</p>
@@ -1808,6 +1808,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1889,7 +1905,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

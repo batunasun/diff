@@ -1528,7 +1528,7 @@ c_n = \frac{2}{L\cos\alpha_n}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx.
 \]</span></p>
 <p>тэгшитгэлүүдэд хүргэхийг харуул. Энэ маягаар үргэлжлүүлж, Бодлого 21-ийн (d) хэсэгт өгсөн <span class="math inline">\(y(x, t)\)</span> шийдийг гарга.</p>
 <div id="f9-6-5" class="book-figure">
-<p><img src="images/fig-9-6-5.png" class="wide img-fluid"></p>
+<p><img src="images/fig-9-6-5.png" class="wide" loading="lazy" width="1978" height="1600"></p>
 <p><strong>Зураг 9.6.5.</strong> Жишээ 3, Бодлого 23 ба 24-ийн хэлбэлзэх утасны дараалсан агшин зургууд. Интерактив хувилбар: <a href="https://media.pearsoncmg.com/cmg/pmmg_mml_shared/animations/geogebra/advanced_math/2022/edwards9.6.5.html">Pearson, Figure 9.6.5</a>.</p>
 </div>
 <p><em><a href="#f9-6-5">Зураг 9.6.5</a>-ын агшин зургууд нь <span class="math inline">\(L = \pi\)</span> урттай, <span class="math inline">\(a = 1\)</span> байх (тэгэхээр хэлбэлзлийн үе нь <span class="math inline">\(2\pi\)</span>) хэлбэлзэх утасны дараалсан байрлалуудыг үзүүлнэ. Утас анх тайван, үзүүрүүд нь бэхлэгдсэн бөгөөд <span class="math inline">\(t = 0\)</span> агшинд</em></p>
@@ -1571,7 +1571,7 @@ y(x, t) = \tfrac{1}{2}\left[F(x + at) + F(x - at)\right] \tag{1}
 <pre><code>Manipulate[stringAt[t], {t, 0, Pi}]</code></pre>
 <p>Мөн <code>Show[snapshots]</code> командаар утасны дараалсан байрлалуудыг нэг нийлмэл зурагт зэрэг үзүүлж болно (<a href="#f9-6-6">Зураг 9.6.6</a>-г үз).</p>
 <div id="f9-6-6" class="book-figure">
-<p><img src="images/fig-9-6-6.png" class="img-fluid"></p>
+<p><img src="images/fig-9-6-6.png" loading="lazy" width="738" height="705"></p>
 <p><strong>Зураг 9.6.6.</strong> <span class="math inline">\(f(x) = 2\sin^2x\)</span> анхны байрлалтай хэлбэлзэх утасны дараалсан байрлалууд.</p>
 </div>
 <p>(<a href="./9-2-ex.html#f9-2-4">Зураг 9.2.4</a>-ийн гурвалжин долгионы функцэд харгалзах)</p>
@@ -1583,11 +1583,11 @@ y(x, t) = \tfrac{1}{2}\left[F(x + at) + F(x - at)\right] \tag{1}
               2*Pi/3 &lt;= x &lt;= Pi, Pi - x ] // N</code></pre>
 <p>анхны байрлалын функц <a href="#f9-6-8">Зураг 9.6.8</a>-д үзүүлсэн зургийг гаргана.</p>
 <div id="f9-6-7" class="book-figure">
-<p><img src="images/fig-9-6-7.png" class="img-fluid"></p>
+<p><img src="images/fig-9-6-7.png" loading="lazy" width="590" height="565"></p>
 <p><strong>Зураг 9.6.7.</strong> Гурвалжин анхны байрлалтай хэлбэлзэх утасны дараалсан байрлалууд.</p>
 </div>
 <div id="f9-6-8" class="book-figure">
-<p><img src="images/fig-9-6-8.png" class="img-fluid"></p>
+<p><img src="images/fig-9-6-8.png" loading="lazy" width="590" height="565"></p>
 <p><strong>Зураг 9.6.8.</strong> Трапец анхны байрлалтай хэлбэлзэх утасны дараалсан байрлалууд.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1661,6 +1661,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1742,7 +1758,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();

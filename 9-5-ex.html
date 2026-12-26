@@ -1544,19 +1544,19 @@ u = 4*u0*S/pi;</code></pre>
 <p><a href="#f9-5-7">Зураг 9.5.7</a>-гийн <span class="math inline">\(u(x, 30)\)</span>-ийн график нь 30 секундийн дараа саваа зөвхөн хоёр үзүүрийнхээ ойролцоо мэдэгдэхүйц хөрсөн бөгөөд <span class="math inline">\(10 \leq x \leq 40\)</span> үед температур нь <span class="math inline">\(100^\circ\)</span>C орчим хэвээр байгааг харуулна. <a href="#f9-5-8">Зураг 9.5.8</a>-д 30 минутын дараах <span class="math inline">\(u(x, 1800)\)</span>-ийн графикийг үзүүлсэн бөгөөд энэ нь савааны хамгийн их температур үргэлж <span class="math inline">\(x = 25\)</span> дунд цэгт нь байдаг гэсэн баримтыг (?) харуулж байна.</p>
 <p><a href="#f9-5-9">Зураг 9.5.9</a>-д үзүүлсэн хоёр цагийн хугацааны <span class="math inline">\(u(25, t)\)</span>-ийн график нь дунд цэгийн температур <span class="math inline">\(50^\circ\)</span> хүртэл буурахад 1500 секундээс (25 минутаас) арай илүү хугацаа шаардагдахыг илтгэнэ. <a href="#f9-5-10">Зураг 9.5.10</a>-т <span class="math inline">\(u = 50\)</span> хэвтээ шулуунтай огтлолцох цэгийнх нь ойролцоох графикийг томруулж үзүүлсэн бөгөөд үүнд үнэндээ 1578 секунд (26 мин 18 с) орчим шаардагдахыг харуулна.</p>
 <div id="f9-5-7" class="book-figure">
-<p><img src="images/fig-9-5-7.png" class="img-fluid"></p>
+<p><img src="images/fig-9-5-7.png" loading="lazy" width="568" height="545"></p>
 <p><strong>Зураг 9.5.7.</strong> 30 секундийн дараах савааны температурыг өгөх <span class="math inline">\(u(x, 30)\)</span>-ийн график. Интерактив хувилбар: <a href="https://bit.ly/3DJrPDT">bit.ly/3DJrPDT</a>.</p>
 </div>
 <div id="f9-5-8" class="book-figure">
-<p><img src="images/fig-9-5-8.png" class="img-fluid"></p>
+<p><img src="images/fig-9-5-8.png" loading="lazy" width="565" height="545"></p>
 <p><strong>Зураг 9.5.8.</strong> 30 минутын дараах савааны температурыг өгөх <span class="math inline">\(u(x, 1800)\)</span>-ийн график. Интерактив хувилбар: <a href="https://bit.ly/3DJrPDT">bit.ly/3DJrPDT</a>.</p>
 </div>
 <div id="f9-5-9" class="book-figure">
-<p><img src="images/fig-9-5-9.png" class="img-fluid"></p>
+<p><img src="images/fig-9-5-9.png" loading="lazy" width="570" height="545"></p>
 <p><strong>Зураг 9.5.9.</strong> Савааны дунд цэгийн температурыг өгөх <span class="math inline">\(u(25, t)\)</span>-ийн график.</p>
 </div>
 <div id="f9-5-10" class="book-figure">
-<p><img src="images/fig-9-5-10.png" class="img-fluid"></p>
+<p><img src="images/fig-9-5-10.png" loading="lazy" width="620" height="545"></p>
 <p><strong>Зураг 9.5.10.</strong> Савааны дунд цэгийн температурыг өгөх <span class="math inline">\(u(25, t)\)</span>-ийн графикийн томруулсан хэсэг.</p>
 </div>
 <section id="одоо-таны-ээлж" class="level3 unnumbered">
@@ -1629,6 +1629,22 @@ document.addEventListener("DOMContentLoaded", function () {
       pages[url].catch(function () { delete pages[url]; });
     }
     return pages[url];
+  }
+
+  let mathReady = null;
+  function loadMath(url) {
+    if (!mathReady) mathReady = page(url).then(function (doc) {
+      return new Promise(function (ok, no) {
+        const src = doc.querySelector('script[src*="mathjax" i]');
+        if (!src) { no(); return; }
+        const s = document.createElement("script");
+        s.src = src.getAttribute("src");
+        s.onload = function () { MathJax.startup.promise.then(ok, no); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      });
+    });
+    return mathReady;
   }
 
   // Бодлого (b…), хариуны (h…) id нь зөвхөн дугаар дээрээ байдаг тул агуулгыг дараагийн бодлого, хариу, гарчиг хүртэл цуглуулна.
@@ -1710,7 +1726,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if (extra > 0 && extra < 24) box.style.paddingBottom = 8 + extra + "px";
           if (tip.popperInstance) tip.popperInstance.update();
         };
-        if (!raw || !window.MathJax || !MathJax.typeset) { done(); return; }
+        if (raw && (!window.MathJax || !MathJax.typeset)) {
+          // Өөрөө томьёогүй хуудсанд MathJax ачаалагдаагүй байдаг: эх хуудсынх нь хаягаар ачаална
+          loadMath(url).then(function () { return MathJax.typesetPromise([tip.popper]); }).then(done).catch(done);
+          return;
+        }
+        if (!raw) { done(); return; }
         try {
           MathJax.typeset([tip.popper]);
           done();
