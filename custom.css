@@ -186,3 +186,7 @@ body.quarto-dark .ans-btn { border-color: #4b5a57; color: #a5b5b2 !important; }
 body.quarto-dark .ans-btn:hover, body.quarto-dark .ans-btn:focus { border-color: #5cc4b7; color: #5cc4b7 !important; }
 .xref-note { font-size: .88em; opacity: .85; margin-top: .5em; padding-top: .35em; border-top: 1px solid rgba(128, 128, 128, .3); }
 @media print { .ans-btn { display: none; } }
+
+/* Урьдчилан бичсэн өндөр нь зургийн харьцааг гажуудуулахгүй (lazy-images.lua) */
+main img[height], .xref-preview img[height] { height: auto; }
+:where(main, .xref-preview) img { max-width: 100%; }

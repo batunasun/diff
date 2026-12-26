@@ -231,6 +231,10 @@ book:
     - integrals.qmd
     - glossary.qmd
 
+# Зургийг уншигч ойртоход нь ачаална
+filters:
+  - lazy-images.lua
+
 format:
   html:
     toc-title: "Дэд гарчиг"
